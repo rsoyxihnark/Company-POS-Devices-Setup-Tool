@@ -362,8 +362,6 @@ def extract(data):
         elif kind == "Tasks":
             task, path = safe(row[4]), safe(row[5])
             lines = []
-            if task.startswith("MicrosoftEdgeUpdateTaskMachine"):
-                lines.append("taskkill /f /im MicrosoftEdgeUpdate.exe")
             if "*" in task:
                 lines.append("""powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ScheduledTask -TaskName '%s' -TaskPath '%s\\' | Disable-ScheduledTask\"""" % (task, path))
             else:

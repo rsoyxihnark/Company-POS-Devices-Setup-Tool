@@ -32,8 +32,6 @@ powershell -command Checkpoint-Computer -Description "Debotnet" -RestorePointTyp
 # Delay feature updates
 reg add "HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate" /v DeferUpgrade /t REG_DWORD /d 1 /f
 # Disable CCleaner Monitoring, Update ^&^& telemetry features
-TASKKILL /F /FI "IMAGENAME eq CCleaner*"
-# Disable CCleaner Monitoring, Update ^&^& telemetry features
 SCHTASKS /Change /TN "CCleaner Update" /Disable
 # Disable CCleaner Monitoring, Update ^&^& telemetry features
 reg add "HKCU\Software\Piriform\CCleaner" /v "Monitoring" /t REG_SZ /d 0 /f
@@ -172,18 +170,6 @@ copy /y third-party\Winapp2.ini "%ProgramFiles%\CCleaner\Winapp2.ini"
 curl.exe -L -o "WAU%20Manager.exe" "https://www.carifred.com/wau_manager/WAU%20Manager.exe"
 # Manage Windows updates with WUA Manager
 start "" "WAU Manager.exe"
-# Neutralize Microsoft Edge
-taskkill /f /im "browser_broker.exe"
-# Neutralize Microsoft Edge
-taskkill /f /im "RuntimeBroker.exe"
-# Neutralize Microsoft Edge
-taskkill /f /im "MicrosoftEdge.exe"
-# Neutralize Microsoft Edge
-taskkill /f /im "MicrosoftEdgeCP.exe"
-# Neutralize Microsoft Edge
-taskkill /f /im "MicrosoftEdgeSH.exe"
-# Neutralize Microsoft Edge
-rename C:\Windows\SystemApps\Microsoft.MicrosoftEdge_8wekyb3d8bbwe Microsoft.MicrosoftEdge_8wekyb3d8bbwe_BAK
 # Neutralize Microsoft Edge
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\MicrosoftEdge.exe" /v Debugger /t REG_SZ /d "%windir%\System32\taskkill.exe" /f
 # No License checking

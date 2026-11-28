@@ -10,6 +10,8 @@ VERSION = re.compile(r'^VERSION = "(\d+\.\d+\.\d+)"\r?$', re.M)
 UNLOGGED = ("CLAUDE.md", ".gitignore", "requirements.txt", "README.md", "COMPARISON.md", "swisstool/build.py", "swisstool/check.py", "swisstool/release_check.py")
 DASHES = (chr(0x2013), chr(0x2014))
 LIMIT = 248
+CLIENT_SCRIPT = re.compile(r"^swisstool/# \d+ [^/]+\.py$")
+CLIENT_OUTPUT = re.compile(r"^#\d+ - [^/]+/[^/]+\.bat$")
 
 
 def git(*args):
@@ -64,6 +66,20 @@ def logged(path):
     return path not in UNLOGGED and not path.startswith(".github/")
 
 
+def only_taken_out(parent, sha, changed):
+    paths = [path for path in changed if logged(path)]
+    if not parent or not all(CLIENT_SCRIPT.match(path) or CLIENT_OUTPUT.match(path) for path in paths):
+        return False
+    shrunk = False
+    for path in paths:
+        if CLIENT_OUTPUT.match(path):
+            stat = git("diff", "--numstat", parent, sha, "--", path).split("\t")
+            if len(stat) < 2 or stat[0] != "0" or not stat[1].isdigit():
+                return False
+            shrunk = shrunk or int(stat[1]) > 0
+    return shrunk
+
+
 def check(sha):
     subject = git("log", "-1", "--format=%s", sha).strip()
     body = git("log", "-1", "--format=%b", sha).replace("\r\n", "\n")
@@ -84,7 +100,7 @@ def check(sha):
     if match.group(1) == "no release":
         if before is not None and version != before:
             problems.append("a [no release] commit changes VERSION")
-        if "CHANGELOG.md" not in changed and any(logged(path) for path in changed):
+        if "CHANGELOG.md" not in changed and any(logged(path) for path in changed) and not only_taken_out(parents[0] if parents else None, sha, changed):
             problems.append("a [no release] commit changes what a user gets but leaves CHANGELOG.md untouched")
         return None, problems
     wanted = match.group(1)

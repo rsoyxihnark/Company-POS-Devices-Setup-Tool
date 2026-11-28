@@ -10,6 +10,7 @@ import swisstool
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEFT_OUT = re.compile(r'(?i)(netsh\s+advfirewall|NetFirewallRule|FirewallPolicy\\FirewallRules|^route\s|\\drivers\\etc|>>\s*"?hosts\b|Remove-AppxPackage|Remove-AppxProvisionedPackage|Remove-ProvisionedAppxPackage'
                       r'|/uninstall\b|--uninstall|--force-uninstall|msiexec(\.exe)?\s+/x|Uninstall-Package|geekuninstaller|install_wim_tweak|OneDriveSetup\.exe|^(rd|rmdir|del)\s.*onedrive)')
+PROCESS = re.compile(r'(?i)(^|[\s&|(;"])((taskkill|tskill)(\.exe)?\s+/|(ren|rename)\s)|Stop-Process|Rename-Item|\.Kill\(\)')
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend)-Service\b)')
 
 
@@ -56,6 +57,9 @@ def main():
             found = left_out(content)
             if found:
                 problems.append("%s/%s touches the firewall, IP routes, the hosts file, app packages or an uninstall in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:100]))
+            found = left_out(content, PROCESS)
+            if found:
+                problems.append("%s/%s closes a process or renames a file in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))
             found = left_out(content, SERVICE)
             if found:
                 problems.append("%s/%s runs %d service command(s) instead of going through the registry, such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))

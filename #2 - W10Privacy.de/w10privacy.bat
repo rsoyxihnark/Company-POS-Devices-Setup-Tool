@@ -875,11 +875,7 @@ schtasks /Change /TN "\Microsoft\XblGameSave\XblGameSaveTask" /Disable
 # Disable the "XblGameSaveTaskLogon" task
 schtasks /Change /TN "\Microsoft\XblGameSave\XblGameSaveTaskLogon" /Disable
 # Disable the task "MicrosoftEdgeUpdateTaskMachineCore"
-taskkill /f /im MicrosoftEdgeUpdate.exe
-# Disable the task "MicrosoftEdgeUpdateTaskMachineCore"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ScheduledTask -TaskName 'MicrosoftEdgeUpdateTaskMachineCore*' -TaskPath '\' | Disable-ScheduledTask"
-# Disable the task "MicrosoftEdgeUpdateTaskMachineUA"
-taskkill /f /im MicrosoftEdgeUpdate.exe
 # Disable the task "MicrosoftEdgeUpdateTaskMachineUA"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ScheduledTask -TaskName 'MicrosoftEdgeUpdateTaskMachineUA*' -TaskPath '\' | Disable-ScheduledTask"
 # Disable the "OneDrive Reporting Task" task

@@ -7,7 +7,8 @@ NAME = "Debotnet"
 SOURCE = "debotnet.0.7.800.nupkg"
 
 LEFT_OUT = "/ninite apps/"
-IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s|/uninstall|geekuninstaller|install_wim_tweak|^(rd|rmdir|del)\s.*onedrive)")
+IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s"
+                     r"|/uninstall|geekuninstaller|install_wim_tweak|^(rd|rmdir|del)\s.*onedrive|^(taskkill|tskill)\b|Stop-Process|^(ren|rename)\s|Rename-Item)")
 SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 STARTS = {"boot": 0, "system": 1, "auto": 2, "delayed-auto": 2, "demand": 3, "disabled": 4}
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
@@ -75,7 +76,7 @@ def command(verb, rest):
             return 'reg delete "%s%s" /f' % (SERVICES, gone.group(1))
         return re.sub(r"%([A-Za-z])\b", r"%%\1", rest)
     if verb == "TaskKill":
-        return 'taskkill /f /im "%s"' % rest
+        return None
     if verb == "Get":
         return 'curl.exe -L -o "%s" "%s"' % (rest.rsplit("/", 1)[-1], rest)
     if verb == "GetRaw":
