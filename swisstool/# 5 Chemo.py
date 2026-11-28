@@ -158,7 +158,7 @@ def lines_for(owner, args):
         return ['reg add "HKEY_CURRENT_USER\\Control Panel\\International" /v "%s" /t REG_SZ /d "%s" /f' % (LOCALE[args[1]], quote(args[2]))]
     if owner == "ScreenSaverParameter":
         return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop" /v "%s" /t REG_SZ /d "%s" /f' % (SAVER[args[2]], args[3])]
-    if owner in ("AppPackagesRemoved", "StoreAppsDeprovisioned"):
+    if owner in ("AppPackagesRemoved", "StoreAppsDeprovisioned", "NotRunning", "Uninstalled", "LeftoversDeleted"):
         return []
     if owner == "AllIconsPromoted":
         return ["""for /f "delims=" %%K in ('reg query "HKEY_CURRENT_USER\\Control Panel\\NotifyIconSettings" 2^>nul ^| findstr /b /i "HKEY_"') do reg add "%%K" /v "IsPromoted" /t REG_DWORD /d "1" /f"""]
@@ -205,18 +205,8 @@ def lines_for(owner, args):
         return ['reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\DesktopSpotlight\\Settings" /v "EnabledState" /t REG_DWORD /d "0" /f',
                 'reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Wallpapers" /v "BackgroundType" /t REG_DWORD /d "0" /f',
                 PS + '"' + SPI + "[C.W]::SystemParametersInfo(20, 0, (Join-Path $env:SystemRoot 'Web\\Wallpaper\\Windows\\img0.jpg'), 3) | Out-Null\""]
-    if owner in ("NotRunning", "Uninstalled"):
-        lines = ['taskkill /f /im "OneDrive.exe"', 'taskkill /f /im "FileCoAuth.exe"']
-        if owner == "Uninstalled":
-            lines.append('if exist "%SystemRoot%\\System32\\OneDriveSetup.exe" "%SystemRoot%\\System32\\OneDriveSetup.exe" /uninstall')
-        return lines
     if owner == "UnpinnedFromExplorer":
         return ['reg add "HKEY_CLASSES_ROOT\\CLSID\\{018D5C66-4533-4307-9B53-224DE2ED1FE6}" /v "System.IsPinnedToNameSpaceTree" /t REG_DWORD /d "0" /f']
-    if owner == "LeftoversDeleted":
-        return ['rd /s /q "%LOCALAPPDATA%\\Microsoft\\OneDrive"', 'rd /s /q "%ProgramData%\\Microsoft OneDrive"', 'del /f /q "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\OneDrive.lnk"',
-                PS + "\"$d = $env:OneDrive; if (-not $d) { $d = Join-Path $env:USERPROFILE 'OneDrive' }; "
-                + "if ((Test-Path $d) -and -not (Get-ChildItem -Force $d | Where-Object { $_.Name -ne 'desktop.ini' })) { "
-                + "Remove-Item -Recurse -Force $d; [Environment]::SetEnvironmentVariable('OneDrive', $null, 'User') }\""]
     raise ValueError("unknown Chemo setting " + owner)
 
 

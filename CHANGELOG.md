@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.1
+
+- swisstool now deletes and stops a client's services through the registry instead of with sc delete and net stop.
+- debotnet.bat and dws.bat now mark each service name in the client's rule set that no Windows service carries, and leave it as it is.
+- dws.bat now writes a command that a DWS setting repeats only once.
+
 ## 1.9.0
 
 - swisstool now recognises DWS as client 7 and writes dws.bat from the DWS zip file.

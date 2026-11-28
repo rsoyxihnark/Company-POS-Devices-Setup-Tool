@@ -11,6 +11,10 @@ SOURCE = "DWS-RE-1.0.2.0.23.zip"
 
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s)")
+GONE = {
+    "diagnostics tracking service": "Diagnostics Tracking Service is the display name of DiagTrack, not its service name, so no service of this name exists to delete",
+    "dmwappushsvc": "the service is named dmwappushservice, so no service called dmwappushsvc exists to delete",
+}
 CALLS = ("RunCmd", "DisableService", "DeleteService", "AddHostToHosts", "DigTrackFullRemove", "ProcStartargs", "SetRegValueHkcu", "SetRegValueHklm", "CreateRestorePoint", "get_windowsdefender_disable", "GetPathRoot")
 KINDS = {1: "REG_SZ", 2: "REG_EXPAND_SZ", 3: "REG_BINARY", 4: "REG_DWORD", 7: "REG_MULTI_SZ", 11: "REG_QWORD"}
 CACHE = {}
@@ -240,6 +244,11 @@ def service(name):
     return 'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\%s" /v "Start" /t REG_DWORD /d "4" /f' % name
 
 
+def deleted(name):
+    name = name.strip('"')
+    return ['reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\%s" /f' % name] + ([TAG + GONE[name.lower()]] if name.lower() in GONE else [])
+
+
 def command(text_):
     text_ = text_[3:] if text_.lower().startswith("/c ") else text_
     if IGNORED.search(text_.strip()):
@@ -247,6 +256,12 @@ def command(text_):
     found = re.match(r'(?i)sc config "?([^"\s]+)"? start= ?disabled$', text_.strip())
     if found:
         return [service(found.group(1))] + ([TAG + "sc needs a space after start=, so this command in DWS never changes the service"] if "start=disabled" in text_ else [])
+    found = re.match(r'(?i)(?:sc(?:\.exe)?|net) stop "?([^"]+?)"?$', text_.strip())
+    if found:
+        return [service(found.group(1))]
+    found = re.match(r'(?i)sc(?:\.exe)? delete "?([^"]+?)"?$', text_.strip())
+    if found:
+        return deleted(found.group(1))
     return [re.sub(r"%([A-Za-z])\b", r"%%\1", text_)]
 
 
@@ -273,7 +288,7 @@ def translate(event, data, exe, loaded):
         elif called == "DisableService":
             out.append(service(item if item is not None else [arg for arg in args if isinstance(arg, str)][-1]))
         elif called == "DeleteService":
-            out.append('sc delete %s' % [arg for arg in args if isinstance(arg, str)][-1])
+            out += deleted([arg for arg in args if isinstance(arg, str)][-1])
         elif called in ("SetRegValueHkcu", "SetRegValueHklm"):
             root = "HKEY_CURRENT_USER\\" if called.endswith("Hkcu") else "HKEY_LOCAL_MACHINE\\"
             kind = args[-1]
@@ -325,8 +340,16 @@ def extract(data):
     blocks["Disable Windows Update"] = update
     bat = ["chcp 65001 >nul"]
     for name in sorted(blocks, key=lambda item: item.strip().lower()):
+        seen, repeat = set(), False
         for line in blocks[name]:
-            if not line.startswith(TAG):
-                bat.append(tag(name))
+            if line.startswith(TAG):
+                if not repeat:
+                    bat.append(line)
+                continue
+            repeat = line.lower() in seen
+            if repeat:
+                continue
+            seen.add(line.lower())
+            bat.append(tag(name))
             bat.append(line)
     return {"dws.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

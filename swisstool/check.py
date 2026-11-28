@@ -8,7 +8,9 @@ import tempfile
 import swisstool
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEFT_OUT = re.compile(r'(?i)(netsh\s+advfirewall|NetFirewallRule|FirewallPolicy\\FirewallRules|^route\s|\\drivers\\etc|>>\s*"?hosts\b|Remove-AppxPackage|Remove-AppxProvisionedPackage|Remove-ProvisionedAppxPackage)')
+LEFT_OUT = re.compile(r'(?i)(netsh\s+advfirewall|NetFirewallRule|FirewallPolicy\\FirewallRules|^route\s|\\drivers\\etc|>>\s*"?hosts\b|Remove-AppxPackage|Remove-AppxProvisionedPackage|Remove-ProvisionedAppxPackage'
+                      r'|/uninstall\b|--uninstall|--force-uninstall|msiexec(\.exe)?\s+/x|Uninstall-Package|geekuninstaller|install_wim_tweak|OneDriveSetup\.exe|^(rd|rmdir|del)\s.*onedrive)')
+SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend)-Service\b)')
 
 
 def read(path):
@@ -16,8 +18,8 @@ def read(path):
         return source.read()
 
 
-def left_out(content):
-    return [line for line in content.decode("utf-8").split("\r\n") if not line.startswith("#") and LEFT_OUT.search(line)]
+def left_out(content, pattern=LEFT_OUT):
+    return [line for line in content.decode("utf-8").split("\r\n") if not line.startswith("#") and pattern.search(line)]
 
 
 def main():
@@ -53,7 +55,10 @@ def main():
         for name, content in wanted.items():
             found = left_out(content)
             if found:
-                problems.append("%s/%s touches the firewall, IP routes, the hosts file or app packages in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))
+                problems.append("%s/%s touches the firewall, IP routes, the hosts file, app packages or an uninstall in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:100]))
+            found = left_out(content, SERVICE)
+            if found:
+                problems.append("%s/%s runs %d service command(s) instead of going through the registry, such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))
             target = os.path.join(place, name)
             if not os.path.isfile(target) or read(target) != content:
                 problems.append("%s/%s differs from what swisstool writes from %s" % (swisstool.folder(client), name, client.SOURCE))

@@ -263,14 +263,6 @@ def safe(text):
     return text
 
 
-def echo(line):
-    if '"' in line:
-        raise ValueError("PowerShell line cannot be written with echo: " + line)
-    for mark in "%^&|<>":
-        line = line.replace(mark, ("%" if mark == "%" else "^") + mark)
-    return line
-
-
 def view(key):
     root, _, rest = key.partition("\\")
     roots = {"HKLM": "HKEY_LOCAL_MACHINE", "HKCU": "HKEY_CURRENT_USER", "HKLM64": "HKEY_LOCAL_MACHINE", "HKCU64": "HKEY_CURRENT_USER"}
@@ -377,9 +369,9 @@ def extract(data):
             else:
                 lines.append('schtasks /Change /TN "%s\\%s" /Disable' % (path, task))
             put(tasks, (path + "\\" + task).lower(), lines, row)
-        elif kind in ("Firewall", "IpBlock", "UserApp", "SystemApp", "HostsBlock"):
+        elif kind in ("Firewall", "IpBlock", "UserApp", "SystemApp", "HostsBlock", "Uninstall", "OneDriveHardUninstall", "OneDriveHardUninstallUser"):
             continue
-        elif kind in ("FOLDER", "PS", "Uninstall", "OneDriveHardUninstall", "OneDriveHardUninstallUser"):
+        elif kind in ("FOLDER", "PS"):
             steps.append((kind, row))
         else:
             raise ValueError("unknown W10Privacy action " + kind)
@@ -399,72 +391,12 @@ def extract(data):
     return {"w10privacy.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}
 
 
-REMOVE = [
-    "function R($label) { $branches = @(",
-    "@('ClassesRoot', 'Registry32', 'Installer\\Products', 'ProductName'),",
-    "@('LocalMachine', 'Registry32', 'SOFTWARE\\Classes\\Installer\\Products', 'ProductName'),",
-    "@('LocalMachine', 'Registry64', 'SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'DisplayName'),",
-    "@('LocalMachine', 'Registry64', 'SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'DisplayName'),",
-    "@('CurrentUser', 'Registry32', 'Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'DisplayName'),",
-    "@('LocalMachine', 'Registry64', 'SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Installer\\UserData', 'DisplayName'),",
-    "@('Users', 'Registry32', '.DEFAULT\\Software\\Microsoft\\Installer\\Products', 'ProductName'))",
-    "foreach ($b in $branches) { $base = [Microsoft.Win32.RegistryKey]::OpenBaseKey($b[0], $b[1]); $root = $base.OpenSubKey($b[2])",
-    "if (-not $root) { continue }; $hits = @()",
-    "foreach ($n in $root.GetSubKeyNames()) { $k = $root.OpenSubKey($n); if ($k -and $k.GetValue($b[3]) -eq $label) { $hits += $n } }",
-    "foreach ($n in $hits) { $base.DeleteSubKeyTree($b[2] + '\\' + $n, $false) } } }",
-]
-STOP = "foreach ($p in @('OneDrive', 'OneDrive.Sync.Service', 'FileCoAuth', 'Microsoft.SharePoint')) { Get-Process -Name $p -ErrorAction SilentlyContinue | Stop-Process -Force }"
-SHELL = [
-    "Get-ChildItem -Path $local -Filter 'FileSyncShell*.dll' -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object {",
-    "Start-Process -FilePath 'regsvr32.exe' -ArgumentList ('/u /s ' + [char]34 + $_.FullName + [char]34) -Wait -WindowStyle Hidden }",
-    "Get-Process -Name explorer -ErrorAction SilentlyContinue | Stop-Process -Force",
-    "Wait-Process -Name explorer -Timeout 5 -ErrorAction SilentlyContinue",
-]
-AFTER = [
-    "Start-Process -FilePath (Join-Path $env:SystemRoot 'explorer.exe')",
-    "$lnk = Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs\\OneDrive.lnk'",
-    "if (Test-Path -LiteralPath $lnk) { Remove-Item -LiteralPath $lnk -Force }",
-    "Remove-ItemProperty -Path 'HKCU:\\Environment' -Name 'OneDrive' -ErrorAction SilentlyContinue",
-    "Remove-Item -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\OneDriveSetup.exe' -Recurse -Force -ErrorAction SilentlyContinue",
-]
-
-
-def concat(value, names=None):
-    if isinstance(value, str):
-        return value
-    out = ""
-    for part in value[1]:
-        if part == "&":
-            continue
-        if part[0] in "\"'":
-            out += part[1:-1].replace(part[0] * 2, part[0])
-        elif names and part in names:
-            out += names[part]
-        else:
-            raise ValueError("unknown AutoIt value: " + part)
-    return out
-
-
-def local(script, pattern):
-    found = re.search(r"^\s*Local \$%s\r?$" % pattern, script, re.M)
-    if not found:
-        raise ValueError("the W10Privacy script has no line Local $" + pattern)
-    return literal(found.group(1))
-
-
 def procedure(kind, row, files, name, script):
     out = []
 
     def say(line):
         out.extend(tag([name]))
         out.append(line)
-
-    def run(body):
-        place = '"%%TEMP%%\\w10privacy-%s.ps1"' % re.sub(r"[^A-Za-z0-9_]", "", row[0])
-        for number, line in enumerate(body):
-            say("%s%s echo %s" % (">" if number == 0 else ">>", place, echo(line)))
-        say("powershell -NoProfile -ExecutionPolicy Bypass -File %s" % place)
-        say("del %s" % place)
 
     if kind == "FOLDER":
         if row[4] != ("EXPR", ["@DesktopDir"]):
@@ -492,57 +424,5 @@ def procedure(kind, row, files, name, script):
         say('powershell -NoProfile -ExecutionPolicy Bypass -Command "%s"' % command)
         if icon:
             say('del "%%TEMP%%\\%s"' % icon)
-    elif kind == "Uninstall":
-        body = [
-            "$name = '%s'; $publisher = '%s'; $folder = '%s'" % tuple(safe(part).replace("'", "''") for part in row[5:6] + row[6:7] + row[8:9]),
-            "function U { $base = [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine', '%s')" % ("Registry32" if row[7] == "X86" else "Registry64"),
-            "$root = $base.OpenSubKey('SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'); if (-not $root) { return '' }",
-            "foreach ($n in $root.GetSubKeyNames()) { $k = $root.OpenSubKey($n); if (-not $k) { continue }",
-            "if ($k.GetValue('DisplayName') -eq $name -and $k.GetValue('Publisher') -eq $publisher) { return [string]$k.GetValue('UninstallString') } }",
-            "return '' }",
-        ] + REMOVE + [
-            "$u = U; $clean = $false",
-            "if ($u -eq '') { $clean = Test-Path -LiteralPath $folder } else {",
-            "if ($u -like '*/X{*') { if ($u -notlike '*/quiet*') { $u += ' /quiet /norestart' } } elseif ($u -notlike '*--force-uninstall*') { $u += ' --force-uninstall' }",
-            "Start-Process -FilePath $env:ComSpec -ArgumentList ('/s /c ' + [char]34 + $u + [char]34) -Wait -WindowStyle Hidden; $clean = (U) -ne '' }",
-            "if ($clean) {",
-            "foreach ($p in @('msedge', 'MicrosoftEdgeUpdate')) { Get-Process -Name $p -ErrorAction SilentlyContinue | Stop-Process -Force }",
-            "foreach ($s in @('MicrosoftEdgeElevationService', 'edgeupdate', 'edgeupdatem')) { sc.exe stop $s | Out-Null; $w = 0",
-            "while ($w -lt 10000) { $q = (sc.exe query $s) -join ' '; if ($q -notmatch 'RUNNING' -and $q -notmatch 'PENDING') { break }",
-            "Start-Sleep -Milliseconds 500; $w += 500 }; sc.exe delete $s | Out-Null }",
-            "foreach ($d in @([Environment]::GetFolderPath('CommonDesktopDirectory'), [Environment]::GetFolderPath('Desktop'))) {",
-            "$l = Join-Path $d 'Microsoft Edge.lnk'; if (Test-Path -LiteralPath $l) { Remove-Item -LiteralPath $l -Force } }",
-            "foreach ($t in @('MicrosoftEdgeUpdateTaskMachineCore*', 'MicrosoftEdgeUpdateTaskMachineUA*')) {",
-            "Get-ScheduledTask -TaskName $t -TaskPath '\\' -ErrorAction SilentlyContinue | Unregister-ScheduledTask -Confirm:$false }",
-            concat(local(script, "SUNPINCMD = (.+)")),
-            "$edge = 'C:\\Program Files (x86)\\Microsoft'",
-            "foreach ($f in @('Edge', 'EdgeCore', 'EdgeUpdate')) { $p = Join-Path $edge $f",
-            "if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force -ErrorAction SilentlyContinue } }",
-            "R 'Microsoft Edge' }",
-        ]
-        run(body)
-    elif kind == "OneDriveHardUninstall":
-        task = concat(local(script, 'STASKNAME = ("[^"]*")'))
-        body = [STOP, concat(local(script, "SDEELEVATECMD = (.+)"), {"$STASKNAME": task}), "Start-Sleep -Seconds 2"] + REMOVE + [
-            "$local = Join-Path $env:LOCALAPPDATA 'Microsoft\\OneDrive'",
-            "$folders = @($local, 'C:\\Program Files (x86)\\Microsoft OneDrive', 'C:\\Program Files\\Microsoft OneDrive')",
-            "for ($i = 1; $i -le 3; $i++) {",
-        ] + SHELL + [
-            "foreach ($f in $folders) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Recurse -Force -ErrorAction SilentlyContinue } }",
-            "if (-not (Test-Path -LiteralPath $local)) { break }; if ($i -lt 3) { Start-Sleep -Seconds 2 } }",
-        ] + AFTER + ["R 'OneDrive'"]
-        run(body)
-    elif kind == "OneDriveHardUninstallUser":
-        body = [STOP, "Start-Process -FilePath 'C:\\Windows\\System32\\OneDriveSetup.exe' -ArgumentList '/uninstall' -Wait -WindowStyle Hidden", "Start-Sleep -Seconds 2"] + [
-            "$local = Join-Path $env:LOCALAPPDATA 'Microsoft\\OneDrive'",
-            "for ($i = 1; $i -le 3; $i++) {",
-        ] + SHELL + [
-            "if (Test-Path -LiteralPath $local) { Remove-Item -LiteralPath $local -Recurse -Force -ErrorAction SilentlyContinue }",
-            "if (-not (Test-Path -LiteralPath $local)) { break }; if ($i -lt 3) { Start-Sleep -Seconds 2 } }",
-        ] + AFTER + [
-            "$branch = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
-            "Get-ChildItem -Path $branch -ErrorAction SilentlyContinue | Where-Object { $_.GetValue('DisplayName') -eq 'OneDrive' } | Remove-Item -Recurse -Force",
-        ]
-        run(body)
     out.append("")
     return out

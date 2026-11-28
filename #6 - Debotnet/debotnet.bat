@@ -56,7 +56,7 @@ reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v AllowCortan
 # Disable Cortana (Current Cortana app)
 reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Search" /v BingSearchEnabled /t REG_DWORD /d 0 /f
 # Disable Diagnostics Tracking Service
-net stop DiagTrack
+reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "4" /f
 # Disable Game Bar features
 curl.exe -L --create-dirs -o "third-party\Disable Game Bar features.bat" "https://github.com/mirinsoft/debotnet/blob/master/third-party/Disable Game Bar features.bat"
 # Disable Game Bar features
@@ -85,14 +85,6 @@ reg add "HKLM\Software\Policies\Microsoft\Windows" /v  DisableFileSyncNGSC /t RE
 reg delete "HKEY_CLASSES_ROOT\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}" /f
 # Disable OneDrive everywhere 
 reg delete "HKEY_CLASSES_ROOT\Wow6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}" /f
-# Disable OneDrive everywhere 
-rd "%UserProfile%\OneDrive" /Q /S
-# Disable OneDrive everywhere 
-rd "%LocalAppData%\Microsoft\OneDrive" /Q /S
-# Disable OneDrive everywhere 
-rd "%ProgramData%\Microsoft OneDrive" /Q /S
-# Disable OneDrive everywhere 
-rd "C:\OneDriveTemp" /Q /S
 # Disable password reveal button
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\CredUI" /v DisablePasswordReveal /t REG_DWORD /d 1 /f
 # Disable performance tracking tool
@@ -134,9 +126,10 @@ reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore" /v Dis
 # Disable System Restore
 schtasks /Change /TN "\Microsoft\Windows\SystemRestore\SR" /disable
 # Disable Telemetry
-net stop DiagTrack
+reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "4" /f
 # Disable Telemetry
-net stop dmwappushsvc
+reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushsvc" /v "Start" /t REG_DWORD /d "4" /f
+# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the service is named dmwappushservice, so no service called dmwappushsvc exists to turn off
 # Disable Telemetry
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v AITEnable /t REG_DWORD /d 0 /f
 # Disable Telemetry
@@ -165,8 +158,6 @@ reg add "HKLM\SOFTWARE\Policies\Microsoft\Biometrics" /v Enabled /t REG_DWORD /d
 reg add "HKLM\SOFTWARE\Policies\Microsoft\WMDRM" /v DisableOnline /t REG_DWORD /d 0 /f
 # Download Store app updates
 start "" "ms-windows-store://downloadsandupdates"
-# Download Wim Tweak
-curl.exe -L -o "install_wim_tweak.exe" "https://www.mirinsoft.com/downloads/Debotnet/third-party/install_wim_tweak.exe"
 # Download Windows updates
 start "" "ms-settings:windowsupdate-action"
 # Enable Windows Defender PUA Protection
@@ -233,10 +224,6 @@ start "" "PatchMyPC.exe"
 reg add "HKLM\SOFTWARE\Microsoft" /v DoNotUpdateToEdgeWithChromium /t REG_DWORD /d 1 /f
 # Prevent using diagnostic data
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy" /v TailoredExperiencesWithDiagnosticDataEnabled /t REG_DWORD /d 0 /f
-# Remove Cortana
-curl.exe -L -o "install_wim_tweak.exe" "https://www.mirinsoft.com/downloads/Debotnet/third-party/install_wim_tweak.exe"
-# Remove Cortana
-third-party\install_wim_tweak.exe /o /c Microsoft-Windows-Cortana /r
 # Remove Paint 3D
 for /f "tokens=1* delims=" %%I in (' reg query "HKEY_CLASSES_ROOT\SystemFileAssociations" /s /k /f "3D Edit" ^| find /i "3D Edit" ') do (reg delete "%%I" /f )
 # Remove Paint 3D
@@ -245,14 +232,6 @@ for /f "tokens=1* delims=" %%I in (' reg query "HKEY_CLASSES_ROOT\SystemFileAsso
 for /f "tokens=1* delims=" %%I in (' reg query "HKEY_CLASSES_ROOT\SystemFileAssociations" /s /k /f "3D Edit" ^| find /i "3D Edit" ') do (reg delete "%%I" /f )
 # Remove Print 3D 
 for /f "tokens=1* delims=" %%I in (' reg query "HKEY_CLASSES_ROOT\SystemFileAssociations" /s /k /f "3D Print" ^| find /i "3D Print" ') do (reg delete "%%I" /f )
-# Remove Windows Defender (Advanced)
-curl.exe -L -o "install_wim_tweak.exe" "https://www.mirinsoft.com/downloads/Debotnet/third-party/install_wim_tweak.exe"
-# Remove Windows Defender (Advanced)
-third-party\install_wim_tweak.exe /o /l
-# Remove Windows Defender (Advanced)
-third-party\install_wim_tweak.exe /o /c Windows-Defender /r
-# Remove Windows Defender (Advanced)
-third-party\install_wim_tweak.exe /h /o /l
 # Remove Windows Defender (Advanced)
 reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer" /v SmartScreenEnabled /t REG_SZ /d "Off" /f
 # Remove Windows Defender (Advanced)
@@ -363,40 +342,40 @@ del /F /Q "C:\Windows\SysNative\Tasks\Microsoft\Windows\SettingSync\*"
 # Removing Scheduled tasks (Advanced)
 del /F /Q "C:\Windows\System32\Tasks\Microsoft\Windows\SettingSync\*"
 # Removing Telemetry (Advanced)
-sc delete DiagTrack
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /f
 # Removing Telemetry (Advanced)
-sc delete dmwappushservice
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushservice" /f
 # Removing Telemetry (Advanced)
-sc delete WerSvc
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WerSvc" /f
 # Removing Telemetry (Advanced)
-sc delete OneSyncSvc
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\OneSyncSvc" /f
 # Removing Telemetry (Advanced)
-sc delete MessagingService
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\MessagingService" /f
 # Removing Telemetry (Advanced)
-sc delete wercplsupport
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\wercplsupport" /f
 # Removing Telemetry (Advanced)
-sc delete PcaSvc
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PcaSvc" /f
 # Removing Telemetry (Advanced)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\wlidsvc" /v "Start" /t REG_DWORD /d "3" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: sc needs a space after start=, so this command in Debotnet never changes the service
 # Removing Telemetry (Advanced)
-sc delete wisvc
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\wisvc" /f
 # Removing Telemetry (Advanced)
-sc delete RetailDemo
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\RetailDemo" /f
 # Removing Telemetry (Advanced)
-sc delete diagsvc
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\diagsvc" /f
 # Removing Telemetry (Advanced)
-sc delete shpamsvc
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\shpamsvc" /f
 # Removing Telemetry (Advanced)
-sc delete TermService
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\TermService" /f
 # Removing Telemetry (Advanced)
-sc delete UmRdpService
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\UmRdpService" /f
 # Removing Telemetry (Advanced)
-sc delete SessionEnv
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\SessionEnv" /f
 # Removing Telemetry (Advanced)
-sc delete TroubleshootingSvc
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\TroubleshootingSvc" /f
 # Removing Telemetry (Advanced)
-sc delete diagnosticshub.standardcollector.service
+reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\diagnosticshub.standardcollector.service" /f
 # Removing Telemetry (Advanced)
 for /f "tokens=1" %%I in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services" /k /f "wscsvc" ^| find /i "wscsvc"') do (reg delete %%I /f)
 # Removing Telemetry (Advanced)
@@ -457,5 +436,3 @@ reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" 
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v RotatingLockScreenEnabled /t REG_DWORD /d 0 /f
 # Turn off Windows spotlight features
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v RotatingLockScreenOverlayEnabled /t REG_DWORD /d 0 /f
-# Uninstall apps with GeekUninstaller
-curl.exe -L -o "geek.zip" "https://geekuninstaller.com/geek.zip"

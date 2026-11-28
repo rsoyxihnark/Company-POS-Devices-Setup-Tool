@@ -7,11 +7,13 @@ NAME = "Debotnet"
 SOURCE = "debotnet.0.7.800.nupkg"
 
 LEFT_OUT = "/ninite apps/"
-IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s)")
+IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s|/uninstall|geekuninstaller|install_wim_tweak|^(rd|rmdir|del)\s.*onedrive)")
+SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 STARTS = {"boot": 0, "system": 1, "auto": 2, "delayed-auto": 2, "demand": 3, "disabled": 4}
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 NOTES = {
     "sc config wlidsvc start=demand": "sc needs a space after start=, so this command in Debotnet never changes the service",
+    "net stop dmwappushsvc": "the service is named dmwappushservice, so no service called dmwappushsvc exists to turn off",
     "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Sense\" /f": "this line has no Reg in front of it, so Debotnet itself never runs it",
 }
 CACHE = {}
@@ -64,9 +66,13 @@ def command(verb, rest):
     if verb == "Run":
         service = re.match(r'(?i)sc(?:\.exe)? config "?([^"\s]+)"? start= ?(\S+)$', rest.strip())
         if service and service.group(2).lower() in STARTS:
-            return 'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\%s" /v "Start" /t REG_DWORD /d "%d" /f' % (service.group(1), STARTS[service.group(2).lower()])
-        if re.match(r"(?i)sc(?:\.exe)? stop ", rest.strip()):
-            return None
+            return 'reg add "%s%s" /v "Start" /t REG_DWORD /d "%d" /f' % (SERVICES, service.group(1), STARTS[service.group(2).lower()])
+        stop = re.match(r'(?i)(?:sc(?:\.exe)?|net) stop "?([^"]+?)"?$', rest.strip())
+        if stop:
+            return 'reg add "%s%s" /v "Start" /t REG_DWORD /d "4" /f' % (SERVICES, stop.group(1))
+        gone = re.match(r'(?i)sc(?:\.exe)? delete "?([^"]+?)"?$', rest.strip())
+        if gone:
+            return 'reg delete "%s%s" /f' % (SERVICES, gone.group(1))
         return re.sub(r"%([A-Za-z])\b", r"%%\1", rest)
     if verb == "TaskKill":
         return 'taskkill /f /im "%s"' % rest
