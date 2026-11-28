@@ -47,10 +47,36 @@ def note(marker, *key):
     return [line]
 
 
+LEVELS = {"wilMinimal": "Minimal", "wilRecommended": "Recommended", "wilMaximal": "Maximal", "wilNever": "Never"}
+
+
+def label(item):
+    return "%s (%s)" % (item.get("title"), LEVELS.get(item.get("level"), item.get("level")))
+
+
+def tags(marker, names):
+    lines = []
+    for name in names:
+        line = marker + " " + name
+        if re.search(r'[%&|<>^\r\n]', line) or len(line) > 248:
+            raise ValueError("setting name cannot be written as a comment: " + line)
+        lines.append(line)
+    return lines
+
+
+def add(store, key, entry, name):
+    if key not in store:
+        store[key] = [entry, []]
+    if name not in store[key][1]:
+        store[key][1].append(name)
+
+
 def safe(text):
     if re.search(r'[%"&|<>^\r\n]', text):
         raise ValueError("value cannot be written to a batch file: " + repr(text))
     return text
+
+
 
 
 def extract(data):
@@ -63,7 +89,7 @@ def extract(data):
     def windows(item):
         return any(system.get("id").startswith("osWindows") for system in item.findall("./operatingSystems/os"))
 
-    regs, seen = [], set()
+    regs = {}
     for item, rule in rules("registry"):
         key = rule.get("root") + "\\" + rule.get("key").strip("\\")
         kind = rule.get("type")
@@ -75,55 +101,54 @@ def extract(data):
             typ, value = "REG_SZ", rule.get("protectedString")
         else:
             raise ValueError("unknown registry type " + kind)
-        if (key.lower(), rule.get("value").lower()) in seen:
-            continue
-        seen.add((key.lower(), rule.get("value").lower()))
-        regs.append((safe(key), safe(rule.get("value")), typ, value))
-    regs.sort(key=lambda entry: (entry[0].lower(), entry[1].lower()))
+        add(regs, (key.lower(), rule.get("value").lower()), (safe(key), safe(rule.get("value")), typ, value), label(item))
+    order = sorted(regs, key=lambda entry: (regs[entry][0][0].lower(), regs[entry][0][1].lower()))
 
     reg = ["Windows Registry Editor Version 5.00", ""]
-    for key, name, typ, value in regs:
+    for entry in order:
+        (key, name, typ, value), names = regs[entry]
+        reg += tags(";", names)
         reg.append("[%s]" % key)
         reg.append('"%s"=%s' % (name, "dword:%08x" % value if typ == "REG_DWORD" else '"%s"' % value.replace("\\", "\\\\")))
         reg += note(";", "reg", name, value)
         reg.append("")
 
-    adds = [(key, name, typ, value, note("#", "reg", name, value)) for key, name, typ, value in regs]
-    seen = {(key.lower(), name.lower()) for key, name, typ, value in regs}
+    adds = {}
+    for entry in order:
+        (key, name, typ, value), names = regs[entry]
+        for title in names:
+            add(adds, entry, (key, name, typ, value, note("#", "reg", name, value)), title)
     for item, rule in rules("libreOfficeRegistry"):
         key = safe("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\LibreOffice\\" + rule.get("group").strip("/").replace("/", "\\") + "\\" + rule.get("entry"))
-        if (key.lower(), "value") not in seen:
-            seen.add((key.lower(), "value"))
-            adds.append((key, "Value", "REG_SZ", safe(rule.get("protectedBoolean")), []))
+        add(adds, (key.lower(), "value"), (key, "Value", "REG_SZ", safe(rule.get("protectedBoolean")), []), label(item))
     for item, rule in rules("systemService"):
         service = rule.get("service")
         key = safe("HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\" + service)
-        if (key.lower(), "start") not in seen:
-            seen.add((key.lower(), "start"))
-            adds.append((key, "Start", "REG_DWORD", 4, note("#", "svc", service)))
-    adds.sort(key=lambda entry: (entry[0].lower(), entry[1].lower()))
+        add(adds, (key.lower(), "start"), (key, "Start", "REG_DWORD", 4, note("#", "svc", service)), label(item))
 
     bat = ["chcp 65001 >nul"]
-    for key, name, typ, value, notes in adds:
+    for entry in sorted(adds, key=lambda entry: (adds[entry][0][0].lower(), adds[entry][0][1].lower())):
+        (key, name, typ, value, notes), names = adds[entry]
+        bat += tags("#", names)
         bat.append('reg add "%s" /v "%s" /t %s /d "%s" /f' % (key, name, typ, value))
         bat += notes
     bat.append("")
 
-    tasks, seen = [], set()
+    tasks = {}
     for item, rule in rules("scheduledTask"):
         group = rule.get("group").strip("\\")
         task = safe(("\\" + group + "\\" if group else "\\") + rule.get("entry"))
-        if task.lower() not in seen:
-            seen.add(task.lower())
-            tasks.append(task)
-    for task in sorted(tasks, key=str.lower):
+        add(tasks, task.lower(), task, label(item))
+    for entry in sorted(tasks):
+        task, names = tasks[entry]
+        bat += tags("#", names)
         if "[$USERSID]" in task:
             bat.append("""for /f "tokens=2 delims=," %%%%S in ('whoami /user /fo csv /nh') do schtasks /Change /TN "%s" /Disable""" % task.replace("[$USERSID]", "%%~S"))
         else:
             bat.append('schtasks /Change /TN "%s" /Disable' % task.replace("[$USERNAME]", "%USERNAME%"))
     bat.append("")
 
-    walls, seen = [], set()
+    walls = {}
     for item, rule in [(item, rule) for item in items for rule in item.find("attributes") if rule.tag in ("firewall", "ip")]:
         if rule.tag == "firewall":
             name = safe(rule.get("entry"))
@@ -134,23 +159,22 @@ def extract(data):
                 'netsh advfirewall firewall delete rule name="%s"' % name,
                 'netsh advfirewall firewall add rule name="%s" dir=out action=block remoteip=%s' % (name, safe(rule.get("ip"))),
             ]
-        if name.lower() not in seen:
-            seen.add(name.lower())
-            walls.append((name, lines))
-    for name, lines in sorted(walls, key=lambda wall: wall[0].lower()):
-        bat += lines
+        add(walls, name.lower(), lines, label(item))
+    for entry in sorted(walls):
+        lines, names = walls[entry]
+        for line in lines:
+            bat += tags("#", names)
+            bat.append(line)
     bat.append("")
 
-    hosts, seen = [], set()
+    hosts = {}
     for item, rule in rules("hosts"):
-        if rule.get("hostname").lower() not in seen:
-            seen.add(rule.get("hostname").lower())
-            hosts.append(rule.get("hostname"))
-    hosts.sort(key=str.lower)
+        add(hosts, rule.get("hostname").lower(), rule.get("hostname"), label(item))
     bat.append('pushd "%SystemRoot%\\System32\\drivers\\etc"')
     bat.append("attrib -r hosts")
     lines = []
-    for host in hosts:
+    for entry in sorted(hosts):
+        host, names = hosts[entry]
         shown = host.rstrip("\r\n")
         tail = host[len(shown):]
         if tail.replace("\r\n", ""):
@@ -163,6 +187,7 @@ def extract(data):
             write = "(%s%s)" % (write, "& >>hosts echo." * (len(tail) // 2))
         if not lines:
             bat.append(test + " || >>hosts echo.")
+        lines += tags("#", names)
         lines.append(test + " || " + write)
         lines += note("#", "host", host)
     bat += lines
@@ -171,12 +196,11 @@ def extract(data):
     bat.append("")
 
     bat.append('>"%TEMP%\\rohan.cfg" echo.')
-    prefs, seen = [], set()
+    prefs = {}
     for item, rule in rules("firefoxGlobalConfiguration"):
-        if rule.get("value").lower() not in seen:
-            seen.add(rule.get("value").lower())
-            prefs.append(rule)
-    for rule in sorted(prefs, key=lambda pref: pref.get("value").lower()):
+        add(prefs, rule.get("value").lower(), rule, label(item))
+    for entry in sorted(prefs):
+        rule, names = prefs[entry]
         name = rule.get("value")
         kind = rule.get("type")
         if kind == "mcstBoolean":
@@ -189,6 +213,7 @@ def extract(data):
             value = rule.get("protectedRaw")
         else:
             raise ValueError("unknown Firefox setting type " + kind)
+        bat += tags("#", names)
         bat.append('>>"%%TEMP%%\\rohan.cfg" echo lockPref("%s", %s);' % (safe(name), value))
         bat += note("#", "ff", name, kind)
     bat.append('>"%TEMP%\\rohan-autoconfig.js" echo pref("general.config.filename", "rohan.cfg");')
@@ -199,60 +224,73 @@ def extract(data):
     bat.append('del "%TEMP%\\rohan.cfg" "%TEMP%\\rohan-autoconfig.js"')
     bat.append("")
 
-    for item, rule in sorted(rules("keyValuePair"), key=lambda pair: (pair[1].get("filename").lower(), pair[1].get("key").lower())):
-        path ='"%APPDATA%' + safe(rule.get("filename").replace("[$APPDATA]", "")) + '"'
+    pairs = {}
+    for item, rule in rules("keyValuePair"):
+        add(pairs, (rule.get("filename").lower(), rule.get("key").lower()), rule, label(item))
+    for entry in sorted(pairs):
+        rule, names = pairs[entry]
+        path = '"%APPDATA%' + safe(rule.get("filename").replace("[$APPDATA]", "")) + '"'
         key, value = safe(rule.get("key")), rule.get("protectedString")
-        bat.append('if exist %s findstr /v /i /l /b /c:"%s" %s >"%%TEMP%%\\rohan-keyvalue.ini"' % (path, key, path))
-        bat.append('if exist "%%TEMP%%\\rohan-keyvalue.ini" move /y "%%TEMP%%\\rohan-keyvalue.ini" %s' % path)
-        bat.append('if exist %s >>%s echo %s = %s' % (path, path, key, value))
+        for line in [
+            'if exist %s findstr /v /i /l /b /c:"%s" %s >"%%TEMP%%\\rohan-keyvalue.ini"' % (path, key, path),
+            'if exist "%%TEMP%%\\rohan-keyvalue.ini" move /y "%%TEMP%%\\rohan-keyvalue.ini" %s' % path,
+            'if exist %s >>%s echo %s = %s' % (path, path, key, value),
+        ]:
+            bat += tags("#", names)
+            bat.append(line)
     bat.append("")
 
-    def script(name, body, notes):
+    def script(name, body, notes, names):
         path = '"%%TEMP%%\\rohan-%s.ps1"' % name
-        for number, line in enumerate(body):
+        for number, (line, owners) in enumerate(body):
             if number in notes:
                 bat.extend(notes[number])
             if re.search(r'[%"&|<>^]', line):
                 raise ValueError("PowerShell line cannot be written to a batch file: " + line)
+            bat.extend(tags("#", owners))
             bat.append("%s%s echo %s" % (">" if number == 0 else ">>", path, line))
+        bat.extend(tags("#", names))
         bat.append("powershell -NoProfile -ExecutionPolicy Bypass -File %s" % path)
+        bat.extend(tags("#", names))
         bat.append("del %s" % path)
 
-    found, seen = [], set()
+    found = {}
     for item, rule in rules("json"):
-        if windows(item) and (rule.get("filename"), rule.get("key")) not in seen:
-            seen.add((rule.get("filename"), rule.get("key")))
-            found.append(rule)
-    firefox = [rule for rule in found if rule.get("filename") == "[$LOCALAPPDATA]\\firefox.reg"]
-    vivaldi = [rule for rule in found if rule.get("filename").startswith("[$VIVALDIUSERDATA]")]
+        if windows(item):
+            add(found, (rule.get("filename"), rule.get("key")), rule, label(item))
+    firefox = [found[entry] for entry in found if entry[0] == "[$LOCALAPPDATA]\\firefox.reg"]
+    vivaldi = [found[entry] for entry in found if entry[0].startswith("[$VIVALDIUSERDATA]")]
     if len(firefox) + len(vivaldi) != len(found):
         raise ValueError("a json rule points at a file this client does not know")
     if firefox:
-        body = [
+        everyone = []
+        for rule, names in firefox:
+            everyone += [name for name in names if name not in everyone]
+        body = [(line, []) for line in [
             "$p = Join-Path $env:LOCALAPPDATA 'firefox.reg'",
             "$j = $null; if (Test-Path -LiteralPath $p) { try { $j = ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($p)) } catch { } }",
             "if (-not $j) { $j = New-Object PSObject }",
             "function S($o, [string[]]$k, $v) { $n = $k[0]; if ($k.Count -eq 1) { Add-Member -InputObject $o -Force -NotePropertyName $n -NotePropertyValue $v; return }",
             "if (-not ($o.$n -is [PSCustomObject])) { Add-Member -InputObject $o -Force -NotePropertyName $n -NotePropertyValue (New-Object PSObject) }",
             "S $o.$n @($k[1..($k.Count - 1)]) $v }",
-        ]
-        for rule in sorted(firefox, key=lambda json: json.get("key").lower()):
-            parts =", ".join("'%s'" % safe(part) for part in rule.get("key").split("."))
-            body.append("S $j @(%s) $%s" % (parts, rule.get("protectedBoolean")))
-        body.append("[IO.File]::WriteAllText($p, (ConvertTo-Json -InputObject $j -Depth 20))")
-        script("firefox", body, {1: note("#", "ffjson", firefox[0].get("filename"))})
+        ]]
+        for rule, names in sorted(firefox, key=lambda pair: pair[0].get("key").lower()):
+            parts = ", ".join("'%s'" % safe(part) for part in rule.get("key").split("."))
+            body.append(("S $j @(%s) $%s" % (parts, rule.get("protectedBoolean")), names))
+        body.append(("[IO.File]::WriteAllText($p, (ConvertTo-Json -InputObject $j -Depth 20))", []))
+        script("firefox", body, {1: note("#", "ffjson", firefox[0][0].get("filename"))}, [])
         bat.append("")
-    for rule in sorted(vivaldi, key=lambda json: (json.get("filename").lower(), json.get("key").lower())):
-        place =safe(rule.get("filename").replace("[$VIVALDIUSERDATA]", "Vivaldi\\User Data"))
+    for rule, names in sorted(vivaldi, key=lambda pair: (pair[0].get("filename").lower(), pair[0].get("key").lower())):
+        place = safe(rule.get("filename").replace("[$VIVALDIUSERDATA]", "Vivaldi\\User Data"))
         value = rule.get("protectedBoolean")
         other = "false" if value == "true" else "true"
-        script("vivaldi", [
+        script("vivaldi", [(line, names) for line in [
             "$p = Join-Path $env:LOCALAPPDATA '%s'" % place,
             "$k = [char]34 + '%s' + [char]34 + ':'" % safe(rule.get("key")),
             "if (Test-Path -LiteralPath $p) { $t = [IO.File]::ReadAllText($p) } else { $t = '' }",
             "if ($t.Contains($k)) { $t = $t.Replace($k + '%s', $k + '%s') } elseif ($t.StartsWith('{') -and $t.Length -gt 2) { $t = '{' + $k + '%s,' + $t.Substring(1) }" % (other, value, value),
             "if ($t) { [IO.File]::WriteAllText($p, $t) }",
-        ], {})
+        ]], {}, names)
     while bat[-1] == "":
         bat.pop()
 

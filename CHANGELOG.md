@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+- swisstool now recognises W10Privacy.de as client 2 and writes w10privacy.bat from the W10Privacy setup file.
+- Every command swisstool writes now has the setting's own English name and category on the line above it.
+- Client folders now carry the client's ID, so Rohan's files live in the #1 - Rohan folder.
+
 ## 1.3.1
 
 - swisstool now turns off a client's services through the registry instead of with sc stop and sc config.

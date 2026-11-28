@@ -3,13 +3,14 @@ import os
 import sys
 
 import rohan
+import w10privacy
 
-VERSION = "1.3.1"
-CLIENTS = [rohan]
+VERSION = "1.4.0"
+CLIENTS = [rohan, w10privacy]
 
 
 def folder(client):
-    return "# " + client.NAME
+    return "#%d - %s" % (client.ID, client.NAME)
 
 
 def find(client_id):
