@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- swisstool now recognises Ashampoo AntiSpy as client 4 and writes ashampoo_antispy.bat from Ashampoo_AntiSpy.exe.
+
 ## 1.5.0
 
 - swisstool now recognises WPD.app as client 3 and writes wpd.bat from the WPD zip file.
