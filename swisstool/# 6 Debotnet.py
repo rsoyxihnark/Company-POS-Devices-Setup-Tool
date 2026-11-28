@@ -7,9 +7,6 @@ NAME = "Debotnet"
 SOURCE = "debotnet.0.7.800.nupkg"
 
 LEFT_OUT = "/ninite apps/"
-IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s"
-                     r"|/uninstall|geekuninstaller|install_wim_tweak|^(taskkill|tskill)\b|Stop-Process|^(ren|rename)\s|Rename-Item|^schtasks\b|ScheduledTask"
-                     r"|\b(powershell|pwsh)(\.exe)?\b|\.ps1\b|%te?mp%|\$env:te?mp\b|certutil|^(if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)?(del|erase|rd|rmdir)\s|\\Shell Icons\b|>>?\s*\"[^\"]+\"\s*echo\b)")
 SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 STARTS = {"boot": 0, "system": 1, "auto": 2, "delayed-auto": 2, "demand": 3, "disabled": 4}
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
@@ -19,22 +16,6 @@ NOTES = {
     "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Sense\" /f": "this line has no Reg in front of it, so Debotnet itself never runs it",
 }
 CACHE = {}
-
-
-HIVES = {"hklm": "HKEY_LOCAL_MACHINE", "hkcu": "HKEY_CURRENT_USER", "hkcr": "HKEY_CLASSES_ROOT", "hku": "HKEY_USERS", "hkcc": "HKEY_CURRENT_CONFIG"}
-
-
-def standard(line):
-    line = re.sub(r"(?i)(?<![A-Za-z0-9_])(HKLM|HKCU|HKCR|HKU|HKCC):\\", lambda found: "Registry::" + HIVES[found.group(1).lower()] + "\\", line)
-    line = re.sub(r"(?i)(?<![A-Za-z0-9_:])(HKLM|HKCU|HKCR|HKU|HKCC)(?=\\)", lambda found: HIVES[found.group(1).lower()], line)
-    if re.match(r"(?i)\s*reg(\.exe)?\s+(add|delete)\s", line):
-        line = re.sub(r'(?i)^(\s*reg(?:\.exe)?\s+(?:add|delete)\s+)([^\s"]+)', lambda found: found.group(1) + quoted(found.group(2)), line)
-        line = re.sub(r'(?i)(\s/[vd]\s+)(?!/)([^\s"]+)', lambda found: found.group(1) + quoted(found.group(2)), line)
-    return line
-
-
-def quoted(text):
-    return '"' + text + ("\\" if text.endswith("\\") else "") + '"'
 
 
 def unpack(data):
@@ -132,9 +113,9 @@ def extract(data):
             if len(pieces) == 2 and pieces[-1] in flags and verb.lower().startswith("reg "):
                 rest = ""
             line = command(verb, rest)
-            if line is None or IGNORED.search(line):
+            if line is None:
                 continue
-            lines.append(standard(line))
+            lines.append(line)
             original = verb if verb.lower().startswith("reg ") else rest
             if original.strip() in NOTES:
                 lines.append(TAG + NOTES[original.strip()])

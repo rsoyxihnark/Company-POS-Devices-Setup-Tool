@@ -156,20 +156,13 @@ def lines_for(owner, args):
         return ['reg add "HKEY_CURRENT_USER\\Control Panel\\International" /v "%s" /t REG_SZ /d "%s" /f' % (LOCALE[args[1]], quote(args[2]))]
     if owner == "ScreenSaverParameter":
         return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop" /v "%s" /t REG_SZ /d "%s" /f' % (SAVER[args[2]], args[3])]
-    if owner in ("AppPackagesRemoved", "StoreAppsDeprovisioned", "NotRunning", "Uninstalled", "LeftoversDeleted", "OnlyFileExplorerPinned", "ConnectedNetworksPrivate", "ShortcutOff", "AppAnimationsOff"):
+    if owner in ("AppPackagesRemoved", "StoreAppsDeprovisioned", "NotRunning", "Uninstalled", "LeftoversDeleted", "OnlyFileExplorerPinned", "ConnectedNetworksPrivate", "ShortcutOff", "AppAnimationsOff", "NothingPinned"):
         return []
     if owner == "AllIconsPromoted":
         return ["""for /f "delims=" %%K in ('reg query "HKEY_CURRENT_USER\\Control Panel\\NotifyIconSettings" 2^>nul ^| findstr /b /i "HKEY_"') do reg add "%%K" /v "IsPromoted" /t REG_DWORD /d "1" /f"""]
     if owner == "StoreDatabaseLocked":
         folder = "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalState"
         return ['if exist "%s" if not exist "%s\\store.db" type nul >"%s\\store.db"' % (folder, folder, folder), 'if exist "%s\\store.db" icacls "%s\\store.db" /deny *S-1-1-0:F' % (folder, folder)]
-    if owner == "NothingPinned":
-        key = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"
-        return ['reg add "%s" /v "ConfigureStartPins" /t REG_DWORD /d "1" /f' % key,
-                'reg add "%s" /v "ConfigureStartPinsJSON" /t REG_EXPAND_SZ /d "{\\"applyOnce\\":true,\\"pinnedList\\":[{}]}" /f' % key,
-                "timeout /t 30 /nobreak >nul",
-                'reg delete "%s" /v "ConfigureStartPins" /f' % key,
-                'reg delete "%s" /v "ConfigureStartPinsJSON" /f' % key]
     if owner == "NoSoundsScheme":
         return ['reg add "HKEY_CURRENT_USER\\AppEvents\\Schemes" /ve /t REG_SZ /d ".None" /f']
     if owner == "HibernationOff":

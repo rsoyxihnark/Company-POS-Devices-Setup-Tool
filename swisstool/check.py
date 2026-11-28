@@ -1,6 +1,5 @@
 import argparse
 import os
-import re
 import subprocess
 import sys
 import tempfile
@@ -8,15 +7,63 @@ import tempfile
 import swisstool
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEFT_OUT = re.compile(r'(?i)(netsh\s+advfirewall|NetFirewallRule|FirewallPolicy\\FirewallRules|^route\s|\\drivers\\etc|>>\s*"?hosts\b|Remove-AppxPackage|Remove-AppxProvisionedPackage|Remove-ProvisionedAppxPackage'
-                      r'|/uninstall\b|--uninstall|--force-uninstall|msiexec(\.exe)?\s+/x|Uninstall-Package|geekuninstaller|install_wim_tweak|OneDriveSetup\.exe|^(rd|rmdir|del)\s.*onedrive)')
-PROCESS = re.compile(r'(?i)(^|[\s&|(;"])((taskkill|tskill)(\.exe)?\s+/|(ren|rename)\s)|Stop-Process|Rename-Item|\.Kill\(\)')
-TASK = re.compile(r'(?i)((^|[\s&|(;"])schtasks(\.exe)?\s|ScheduledTask|\\(System32|SysNative)\\Tasks\\)')
-SHORT = re.compile(r'(?i)(?<![A-Za-z0-9_])(HKLM|HKCU|HKCR|HKU|HKCC)(?=[\\:])')
-BARE = re.compile(r'(?i)^\s*reg(\.exe)?\s+(add|delete)\s+((?=[^\s"])|.*\s/[vd]\s+(?=[^\s"/]))')
-FILES = re.compile(r'(?i)\b(powershell|pwsh)(\.exe)?\b|\.ps1\b|%te?mp%|\$env:te?mp\b|certutil|\\Shell Icons\b|>>?\s*"[^"]+"\s*echo\b'
-                   r'|(^|[&|(]\s*|\bdo\s+|^if\s+(not\s+)?exist\s+("[^"]*"|\S+)\s+)(del|erase|rd|rmdir)\s')
-SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend)-Service\b)')
+BROKEN = [
+    'netsh advfirewall firewall add rule name="x" dir=out action=block',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules" /v "x" /t REG_SZ /d "x" /f',
+    'route -p ADD 1.2.3.4 MASK 255.255.255.255 0.0.0.0',
+    'findstr /c:"0.0.0.0 x" "%SystemRoot%\\System32\\drivers\\etc\\hosts" >nul || >>"%SystemRoot%\\System32\\drivers\\etc\\hosts" echo 0.0.0.0 x',
+    'Remove-AppxPackage -Package x',
+    '"%SystemRoot%\\System32\\OneDriveSetup.exe" /uninstall',
+    'taskkill /f /im "x.exe"',
+    'rename C:\\x y',
+    'schtasks /Change /TN "\\x" /Disable',
+    'del /f /q "C:\\x"',
+    'rd /s /q "C:\\x"',
+    'powershell -NoProfile -Command "x"',
+    'copy /y "%TEMP%\\x" "C:\\x"',
+    'certutil -f -decode a b',
+    '>"%ProgramData%\\x.json" echo {}',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Icons" /v "29" /t REG_SZ /d "x.ico" /f',
+    'sc delete x',
+    'net stop x',
+    'sc config x start= disabled',
+    'reg add HKLM\\SOFTWARE\\x /v y /t REG_DWORD /d 0 /f',
+    'for /f %%I in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE" /k /f "x"\') do (reg delete %%I /f)',
+]
+MISORDERED = [
+    ['reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f', 'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /f'],
+    ['reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f', 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f'],
+    ['reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /f', 'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\x" /f'],
+    ['reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f', 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f'],
+]
+SOUND = [
+    'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\x" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\x" /v "Start" /t REG_DWORD /d "4" /f',
+]
+
+
+def sample(commands, names=None):
+    names = names or ["# Sample %d" % number for number in range(len(commands))]
+    lines = [swisstool.CODE_PAGE]
+    for name, command in zip(names, commands):
+        lines += [name, command]
+    return ("\r\n".join(lines) + "\r\n").encode("utf-8")
+
+
+def rules():
+    problems = []
+    for command in BROKEN:
+        if not swisstool.breaches(sample([command])) or command in swisstool.enforce(sample([command])).decode("utf-8"):
+            problems.append("the rules in swisstool.py let this line through: " + command[:120])
+    for commands in MISORDERED:
+        if not swisstool.breaches(sample(commands, ["# Sample"] * len(commands))):
+            problems.append("the rules in swisstool.py let these lines through in this order: " + " then ".join(command[:60] for command in commands))
+    written = swisstool.enforce(sample(list(reversed(SOUND)))).decode("utf-8")
+    spots = [written.find(command) for command in SOUND]
+    if -1 in spots or spots != sorted(spots) or swisstool.breaches(written.encode("utf-8")):
+        problems.append("the rules in swisstool.py do not keep a key delete first and the values added after it")
+    return problems
 
 
 def read(path):
@@ -24,30 +71,11 @@ def read(path):
         return source.read()
 
 
-def left_out(content, pattern=LEFT_OUT):
-    return [line for line in content.decode("utf-8").split("\r\n") if not line.startswith("#") and pattern.search(line)]
-
-
-def unsorted(content):
-    spots, after = [], False
-    for line in content.decode("utf-8").split("\r\n"):
-        if not line or line.startswith("#") or line.lower().startswith("chcp "):
-            continue
-        spot = swisstool.place(line)
-        if spot is None:
-            after = True
-        elif after or (spots and spot < spots[-1]):
-            return line
-        else:
-            spots.append(spot)
-    return None
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--exe")
     args = parser.parse_args()
-    problems = []
+    problems = rules()
 
     ids = [client.ID for client in swisstool.CLIENTS]
     names = [client.NAME.lower() for client in swisstool.CLIENTS]
@@ -74,30 +102,7 @@ def main():
             problems.append("%s is recognised by %s instead of %s alone" % (client.SOURCE, claims or "no client", client.NAME))
         wanted = swisstool.render(client, data)
         for name, content in wanted.items():
-            found = left_out(content)
-            if found:
-                problems.append("%s/%s touches the firewall, IP routes, the hosts file, app packages or an uninstall in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:100]))
-            found = left_out(content, PROCESS)
-            if found:
-                problems.append("%s/%s closes a process or renames a file in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))
-            stray = unsorted(content)
-            if stray:
-                problems.append("%s/%s does not list its registry commands by full key path, first out of place: %s" % (swisstool.folder(client), name, stray[:120]))
-            found = left_out(content, TASK)
-            if found:
-                problems.append("%s/%s touches scheduled tasks in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))
-            found = left_out(content, SHORT)
-            if found:
-                problems.append("%s/%s shortens a registry hive in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))
-            found = left_out(content, BARE)
-            if found:
-                problems.append("%s/%s writes a registry key, value name or value without quotes in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:100]))
-            found = left_out(content, FILES)
-            if found:
-                problems.append("%s/%s deletes files, runs PowerShell, uses the temporary folder or an icon file in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:80]))
-            found = left_out(content, SERVICE)
-            if found:
-                problems.append("%s/%s runs %d service command(s) instead of going through the registry, such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))
+            problems += ["%s/%s %s" % (swisstool.folder(client), name, problem) for problem in swisstool.breaches(content)]
             target = os.path.join(place, name)
             if not os.path.isfile(target) or read(target) != content:
                 problems.append("%s/%s differs from what swisstool writes from %s" % (swisstool.folder(client), name, client.SOURCE))

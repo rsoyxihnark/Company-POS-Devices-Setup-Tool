@@ -10,8 +10,6 @@ NAME = "DWS"
 SOURCE = "DWS-RE-1.0.2.0.23.zip"
 
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
-IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s|^schtasks\b|ScheduledTask"
-                     r"|\b(powershell|pwsh)(\.exe)?\b|\.ps1\b|%te?mp%|\$env:te?mp\b|certutil|^(if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)?(del|erase|rd|rmdir)\s|\\Shell Icons\b|>>?\s*\"[^\"]+\"\s*echo\b)")
 GONE = {
     "diagnostics tracking service": "Diagnostics Tracking Service is the display name of DiagTrack, not its service name, so no service of this name exists to delete",
     "dmwappushsvc": "the service is named dmwappushservice, so no service called dmwappushsvc exists to delete",
@@ -252,8 +250,6 @@ def deleted(name):
 
 def command(text_):
     text_ = text_[3:] if text_.lower().startswith("/c ") else text_
-    if IGNORED.search(text_.strip()):
-        return []
     found = re.match(r'(?i)sc config "?([^"\s]+)"? start= ?disabled$', text_.strip())
     if found:
         return [service(found.group(1))] + ([TAG + "sc needs a space after start=, so this command in DWS never changes the service"] if "start=disabled" in text_ else [])
@@ -283,9 +279,7 @@ def translate(event, data, exe, loaded):
             if len(texts) < 2:
                 continue
             program_, line = texts[-2:]
-            line = "%s %s" % (program_, line.replace("{0}", item))
-            if not IGNORED.search(line):
-                out.append(line)
+            out.append("%s %s" % (program_, line.replace("{0}", item)))
         elif called == "DisableService":
             out.append(service(item if item is not None else [arg for arg in args if isinstance(arg, str)][-1]))
         elif called == "DeleteService":
@@ -308,22 +302,6 @@ def translate(event, data, exe, loaded):
             for inner in events(exe, loaded, "DigTrackFullRemove", ()):
                 out += translate((current,) + inner[1:], data, exe, loaded)
     return out
-
-
-HIVES = {"hklm": "HKEY_LOCAL_MACHINE", "hkcu": "HKEY_CURRENT_USER", "hkcr": "HKEY_CLASSES_ROOT", "hku": "HKEY_USERS", "hkcc": "HKEY_CURRENT_CONFIG"}
-
-
-def standard(line):
-    line = re.sub(r"(?i)(?<![A-Za-z0-9_])(HKLM|HKCU|HKCR|HKU|HKCC):\\", lambda found: "Registry::" + HIVES[found.group(1).lower()] + "\\", line)
-    line = re.sub(r"(?i)(?<![A-Za-z0-9_:])(HKLM|HKCU|HKCR|HKU|HKCC)(?=\\)", lambda found: HIVES[found.group(1).lower()], line)
-    if re.match(r"(?i)\s*reg(\.exe)?\s+(add|delete)\s", line):
-        line = re.sub(r'(?i)^(\s*reg(?:\.exe)?\s+(?:add|delete)\s+)([^\s"]+)', lambda found: found.group(1) + quoted(found.group(2)), line)
-        line = re.sub(r'(?i)(\s/[vd]\s+)(?!/)([^\s"]+)', lambda found: found.group(1) + quoted(found.group(2)), line)
-    return line
-
-
-def quoted(text):
-    return '"' + text + ("\\" if text.endswith("\\") else "") + '"'
 
 
 def tag(name):
@@ -355,17 +333,8 @@ def extract(data):
     blocks["Disable Windows Update"] = update
     bat = ["chcp 65001 >nul"]
     for name in sorted(blocks, key=lambda item: item.strip().lower()):
-        seen, repeat = set(), False
         for line in blocks[name]:
-            if line.startswith(TAG):
-                if not repeat:
-                    bat.append(line)
-                continue
-            line = standard(line)
-            repeat = line.lower() in seen
-            if repeat:
-                continue
-            seen.add(line.lower())
-            bat.append(tag(name))
+            if not line.startswith(TAG):
+                bat.append(tag(name))
             bat.append(line)
     return {"dws.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.5
+
+- chemo.bat, debotnet.bat, dws.bat and w10privacy.bat now run every registry delete before any registry add.
+- debotnet.bat now writes a command that a Debotnet setting repeats only once.
+- debotnet.bat now writes the registry key in quotes in every service loop.
+- ashampoo_antispy.bat, w10privacy.bat and wpd.bat now list the setting names above a shared command alphabetically.
+
 ## 1.9.4
 
 - chemo.bat, debotnet.bat and dws.bat now list registry commands by full key path, HKEY_CURRENT_USER before HKEY_LOCAL_MACHINE.

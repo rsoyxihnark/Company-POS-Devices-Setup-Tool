@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-VERSION = "1.9.4"
+VERSION = "1.9.5"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -29,58 +29,165 @@ def folder(client):
     return "#%d - %s" % (client.ID, client.NAME)
 
 
-COMMAND = re.compile(r'(?i)\breg(?:\.exe)?\s+(?:add|delete)\s+"([^"]+)"(.*)$')
+CODE_PAGE = "chcp 65001 >nul"
+NOTE = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
+HIVES = {"hklm": "HKEY_LOCAL_MACHINE", "hkcu": "HKEY_CURRENT_USER", "hkcr": "HKEY_CLASSES_ROOT", "hku": "HKEY_USERS", "hkcc": "HKEY_CURRENT_CONFIG"}
+SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
+STARTS = {"boot": 0, "system": 1, "auto": 2, "delayed-auto": 2, "demand": 3, "disabled": 4}
+LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
+    "the firewall": r"netsh\s+advfirewall|NetFirewallRule|FirewallPolicy\\FirewallRules",
+    "IP addresses or routes": r"(^|[&|(]\s*)route(\.exe)?\s",
+    "the hosts file": r"\\drivers\\etc\b|>>\s*\"?hosts\b",
+    "app package removal": r"Remove-AppxPackage|Remove-AppxProvisionedPackage|Remove-ProvisionedAppxPackage",
+    "an uninstall": r"/uninstall\b|--uninstall\b|--force-uninstall\b|msiexec(\.exe)?\s+/x|Uninstall-Package|geekuninstaller|install_wim_tweak|OneDriveSetup\.exe",
+    "closing a process": r"(^|[\s&|(;\"])(taskkill|tskill)(\.exe)?\s+/|Stop-Process|\.Kill\(\)",
+    "renaming files": r"(^|[\s&|(;])(ren|rename)\s|Rename-Item",
+    "a scheduled task": r"(^|[\s&|(;\"])schtasks(\.exe)?\s|ScheduledTask|\\(System32|SysNative)\\Tasks\\",
+    "deleting files or folders": r"(^|[&|(]\s*|\bdo\s+|^if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)(del|erase|rd|rmdir)\s",
+    "PowerShell": r"\b(powershell|pwsh)(\.exe)?\b|\.ps1\b",
+    "the temporary folder": r"%te?mp%|\$env:te?mp\b|\\Windows\\Temp\\",
+    "certutil": r"\bcertutil\b",
+    "writing a file with echo": r">>?\s*\"[^\"]+\"\s*echo\b",
+    "an icon file": r"\\Shell Icons\b",
+}.items()}
+SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause|query|qc)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend|Restart)-Service\b)')
+COMMAND = re.compile(r'(?i)\breg(?:\.exe)?\s+(add|delete)\s+"([^"]+)"(.*)$')
 QUERY = re.compile(r'(?i)\breg\s+query\s+"([^"]+)"(?:.*?\s/f\s+"([^"]+)")?')
 VALUE = re.compile(r'(?i)\s/v\s+"([^"]*)"')
-NOTE = "# EVEN THOUGH THERE IS AN INCORRECTION"
+
+
+def quoted(text):
+    return '"' + text + ("\\" if text.endswith("\\") else "") + '"'
+
+
+def standard(line):
+    line = re.sub(r"(?i)(?<![A-Za-z0-9_])(HKLM|HKCU|HKCR|HKU|HKCC):\\", lambda found: "Registry::" + HIVES[found.group(1).lower()] + "\\", line)
+    line = re.sub(r"(?i)(?<![A-Za-z0-9_:])(HKLM|HKCU|HKCR|HKU|HKCC)(?=\\)", lambda found: HIVES[found.group(1).lower()], line)
+    found = re.search(r"(?i)\breg(\.exe)?\s+(add|delete)\s", line)
+    if found:
+        head, tail = line[:found.start()], line[found.start():]
+        tail = re.sub(r'(?i)^(reg(?:\.exe)?\s+(?:add|delete)\s+)([^\s"()]+)', lambda part: part.group(1) + quoted(part.group(2)), tail)
+        tail = re.sub(r'(?i)(\s/[vd]\s+)(?!/)([^\s"()]+)', lambda part: part.group(1) + quoted(part.group(2)), tail)
+        line = head + tail
+    return line
+
+
+def service(line):
+    text = line.strip()
+    found = re.match(r'(?i)sc(?:\.exe)?\s+config\s+"?([^"\s]+)"?\s+start=\s*"?([a-z-]+)"?$', text)
+    if found and found.group(2).lower() in STARTS:
+        return 'reg add "%s%s" /v "Start" /t REG_DWORD /d "%d" /f' % (SERVICES, found.group(1), STARTS[found.group(2).lower()])
+    found = re.match(r'(?i)(?:sc(?:\.exe)?|net)\s+stop\s+"?([^"]+?)"?$', text)
+    if found:
+        return 'reg add "%s%s" /v "Start" /t REG_DWORD /d "4" /f' % (SERVICES, found.group(1))
+    found = re.match(r'(?i)sc(?:\.exe)?\s+delete\s+"?([^"]+?)"?$', text)
+    if found:
+        return 'reg delete "%s%s" /f' % (SERVICES, found.group(1))
+    return None if SERVICE.search(text) else line
 
 
 def place(line):
     found = COMMAND.search(line)
     if not found or line.startswith("#"):
         return None
-    key = found.group(1)
+    key = found.group(2)
     if key.startswith("%%"):
         query = QUERY.search(line)
-        if not query:
-            return None
-        key = query.group(1) + ("\\" + query.group(2) if query.group(2) else "") + key[3:]
-    value = VALUE.search(found.group(2))
-    return key.lower(), value.group(1).lower() if value else ""
+        if query:
+            key = query.group(1) + ("\\" + query.group(2) if query.group(2) else "") + key[3:]
+    value = VALUE.search(found.group(3))
+    if value:
+        value = value.group(1).lower()
+    elif re.search(r"(?i)\s/ve\b", found.group(3)):
+        value = ""
+    return found.group(1).lower(), key.lower(), value
 
 
-def order(content):
-    head, units, labels = [], [], []
+def units(content):
+    found, labels = [], []
     for line in content.decode("utf-8").split("\r\n"):
-        if line.startswith(NOTE) and units and not labels:
-            units[-1].append(line)
+        if line.startswith(NOTE):
+            if labels or not found:
+                raise ValueError("an incorrection note has no command above it: " + line[:120])
+            found[-1][2].append(line)
         elif line.startswith("# "):
             labels.append(line)
-        elif not line:
+        elif not line or (line == CODE_PAGE and not found and not labels):
             continue
-        elif not units and not labels and line.lower().startswith("chcp "):
-            head.append(line)
+        elif not labels:
+            raise ValueError("a command has no setting name above it: " + line[:120])
         else:
-            units.append(labels + [line])
+            found.append([labels, line, []])
             labels = []
     if labels:
-        raise ValueError("a setting name has no command below it: " + labels[0])
-    keyed, rest = [], []
-    for unit in units:
-        spot = place(next(line for line in unit if not line.startswith("# ")))
-        if spot:
-            keyed.append((spot, unit))
+        raise ValueError("a setting name has no command below it: " + labels[0][:120])
+    return found
+
+
+def enforce(content):
+    kept = []
+    for labels, command, notes in units(content):
+        command = service(command)
+        if command is None:
+            continue
+        command = standard(command)
+        if any(rule.search(command) for rule in LEFT_OUT.values()):
+            continue
+        kept.append([sorted(set(labels), key=str.lower), command, notes])
+    touched = {}
+    for labels, command, notes in kept:
+        spot = place(command)
+        if spot and spot[2] is not None:
+            for label in labels:
+                touched.setdefault(label, {}).setdefault(spot[1:], set()).add(spot[0])
+    temporary = {label for label, values in touched.items() if any(len(ops) == 2 for ops in values.values())}
+    seen, unique = set(), []
+    for labels, command, notes in kept:
+        labels = [label for label in labels if label not in temporary]
+        mark = (tuple(labels), command.lower())
+        if labels and mark not in seen:
+            seen.add(mark)
+            unique.append((labels, command, notes))
+    blocks = []
+    for op in ("delete", "add", None):
+        block = [unit for unit in unique if (place(unit[1]) or (None,))[0] == op]
+        if op:
+            block.sort(key=lambda unit: place(unit[1])[1:2] + ((place(unit[1])[2] or ""),))
         else:
-            rest.append(unit)
-    keyed.sort(key=lambda pair: pair[0])
-    lines = head + [line for spot, unit in keyed for line in unit]
-    if rest:
-        lines += [""] + [line for unit in rest for line in unit]
+            block.sort(key=lambda unit: unit[0][0].lower())
+        if block:
+            blocks.append(block)
+    lines = [CODE_PAGE]
+    for number, block in enumerate(blocks):
+        if number:
+            lines.append("")
+        for labels, command, notes in block:
+            lines += labels + [command] + notes
     return ("\r\n".join(lines) + "\r\n").encode("utf-8")
 
 
+def breaches(content):
+    try:
+        parsed = units(content)
+    except ValueError as error:
+        return [str(error)]
+    problems = []
+    for labels, command, notes in parsed:
+        if service(command) != command:
+            problems.append("runs a service command instead of going through the registry: " + command[:120])
+        elif standard(command) != command:
+            problems.append("shortens a registry hive or leaves a key, value name or value without quotes: " + command[:120])
+        problems += ["touches %s: %s" % (name, command[:120]) for name, rule in LEFT_OUT.items() if rule.search(command)]
+    if not problems and enforce(content) != content:
+        problems.append("is not written deletes first, then adds, then the rest, each sorted, with every command once and no setting that undoes itself")
+    return problems
+
+
 def render(client, data):
-    return {name: order(content) if name.lower().endswith(".bat") else content for name, content in client.extract(data).items()}
+    files = client.extract(data)
+    if len(files) != 1 or not list(files)[0].lower().endswith(".bat"):
+        raise ValueError("client %d %s must write one .bat file and nothing else, not %s" % (client.ID, client.NAME, ", ".join(files)))
+    return {name: enforce(content) for name, content in files.items()}
 
 
 def find(client_id):
