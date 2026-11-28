@@ -24,6 +24,7 @@ BROKEN = [
     'certutil -f -decode a b',
     '>"%ProgramData%\\x.json" echo {}',
     'if not exist "C:\\x" type nul >"C:\\x"',
+    'echo "" > "C:\\x"',
     'copy /y x "C:\\x"',
     'curl.exe -L -o "x.zip" "https://example.com/x.zip"',
     'start "" "x.exe"',
@@ -65,6 +66,9 @@ def rules():
     for commands in MISORDERED:
         if not swisstool.breaches(sample(commands, ["# Sample"] * len(commands))):
             problems.append("the rules in swisstool.py let these lines through in this order: " + " then ".join(command[:60] for command in commands))
+    shared = swisstool.enforce(sample([SOUND[1], SOUND[1]])).decode("utf-8")
+    if shared.count(SOUND[1]) != 1 or "# Sample 0\r\n# Sample 1\r\n" + SOUND[1] not in shared:
+        problems.append("the rules in swisstool.py do not write a command shared by two settings once, under both setting names")
     written = swisstool.enforce(sample(list(reversed(SOUND)))).decode("utf-8")
     spots = [written.find(command) for command in SOUND]
     if -1 in spots or spots != sorted(spots) or swisstool.breaches(written.encode("utf-8")):

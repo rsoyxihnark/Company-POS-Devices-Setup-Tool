@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.0
+
+- swisstool now recognises DWT as client 8 and writes dwt.bat from the DWT zip file.
+- chemo.bat and debotnet.bat now write a command that several settings share once, with each setting's name above it.
+- dws.bat again marks the plain mistake in the Disable Windows Update setting.
+
 ## 1.9.5
 
 - chemo.bat, debotnet.bat, dws.bat and w10privacy.bat now run every registry delete before any registry add.

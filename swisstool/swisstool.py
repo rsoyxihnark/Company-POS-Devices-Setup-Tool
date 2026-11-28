@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-VERSION = "1.9.5"
+VERSION = "1.10.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -47,7 +47,7 @@ LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
     "PowerShell": r"\b(powershell|pwsh)(\.exe)?\b|\.ps1\b",
     "the temporary folder": r"%te?mp%|\$env:te?mp\b|\\Windows\\Temp\\",
     "certutil": r"\bcertutil\b",
-    "writing a file": r">>?\s*\"[^\"]+\"\s*echo\b|\btype\s+nul\s*>",
+    "writing a file": r">>?\s*\"[^\"]+\"\s*echo\b|\btype\s+nul\s*>|\becho\b[^&|]*>>?\s*(?!nul\b)[^\s>&|]",
     "copying files": r"(^|[&|(]\s*|\bdo\s+|^if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)(copy|xcopy|robocopy)(\.exe)?\s|Copy-Item",
     "downloading": r"\b(curl|wget|bitsadmin)(\.exe)?\s|Invoke-WebRequest|Start-BitsTransfer",
     "starting a program or a page": r"(^|[&|(]\s*|\bdo\s+)start\s",
@@ -146,13 +146,19 @@ def enforce(content):
             for label in labels:
                 touched.setdefault(label, {}).setdefault(spot[1:], set()).add(spot[0])
     temporary = {label for label, values in touched.items() if any(len(ops) == 2 for ops in values.values())}
-    seen, unique = set(), []
+    merged, unique = {}, []
     for labels, command, notes in kept:
         labels = [label for label in labels if label not in temporary]
-        mark = (tuple(labels), command.lower())
-        if labels and mark not in seen:
-            seen.add(mark)
-            unique.append((labels, command, notes))
+        if not labels:
+            continue
+        if command.lower() not in merged:
+            merged[command.lower()] = (labels, command, notes)
+            unique.append(merged[command.lower()])
+            continue
+        own, first, others = merged[command.lower()]
+        own += [label for label in labels if label not in own]
+        own.sort(key=str.lower)
+        others += [note for note in notes if note not in others]
     blocks = []
     for op in ("delete", "add", None):
         block = [unit for unit in unique if (place(unit[1]) or (None,))[0] == op]
