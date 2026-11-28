@@ -12,6 +12,7 @@ DASHES = (chr(0x2013), chr(0x2014))
 LIMIT = 248
 CLIENT_SCRIPT = re.compile(r"^swisstool/# \d+ [^/]+\.py$")
 CLIENT_OUTPUT = re.compile(r"^#\d+ - [^/]+/[^/]+\.bat$")
+RULE_LINE = re.compile(r'^\s+"[^"]+": r".*",$')
 
 
 def git(*args):
@@ -68,8 +69,13 @@ def logged(path):
 
 def only_taken_out(parent, sha, changed):
     paths = [path for path in changed if logged(path)]
-    if not parent or not all(CLIENT_SCRIPT.match(path) or CLIENT_OUTPUT.match(path) for path in paths):
+    if not parent or not all(CLIENT_SCRIPT.match(path) or CLIENT_OUTPUT.match(path) or path == SOURCE for path in paths):
         return False
+    if SOURCE in paths:
+        diff = git("diff", "-U0", parent, sha, "--", SOURCE).replace("\r", "").split("\n")
+        lines = [line[1:] for line in diff if line[:1] in ("+", "-") and not line.startswith(("+++", "---"))]
+        if not lines or not all(RULE_LINE.match(line) for line in lines):
+            return False
     shrunk = False
     for path in paths:
         if CLIENT_OUTPUT.match(path):

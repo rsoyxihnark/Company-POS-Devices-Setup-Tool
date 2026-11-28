@@ -47,7 +47,12 @@ LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
     "PowerShell": r"\b(powershell|pwsh)(\.exe)?\b|\.ps1\b",
     "the temporary folder": r"%te?mp%|\$env:te?mp\b|\\Windows\\Temp\\",
     "certutil": r"\bcertutil\b",
-    "writing a file with echo": r">>?\s*\"[^\"]+\"\s*echo\b",
+    "writing a file": r">>?\s*\"[^\"]+\"\s*echo\b|\btype\s+nul\s*>",
+    "copying files": r"(^|[&|(]\s*|\bdo\s+|^if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)(copy|xcopy|robocopy)(\.exe)?\s|Copy-Item",
+    "downloading": r"\b(curl|wget|bitsadmin)(\.exe)?\s|Invoke-WebRequest|Start-BitsTransfer",
+    "starting a program or a page": r"(^|[&|(]\s*|\bdo\s+)start\s",
+    "restore points and shadow copies": r"\bvssadmin(\.exe)?\s|\bwmic(\.exe)?\s+shadowcopy",
+    "file permissions": r"\b(icacls|cacls|takeown)(\.exe)?\s",
     "an icon file": r"\\Shell Icons\b",
 }.items()}
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause|query|qc)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend|Restart)-Service\b)')
