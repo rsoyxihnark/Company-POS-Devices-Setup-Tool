@@ -172,7 +172,7 @@ if exist "%LOCALAPPDATA%\Packages\Microsoft.WindowsStore_8wekyb3d8bbwe\LocalStat
 # Turn off system sounds
 reg add "HKEY_CURRENT_USER\AppEvents\Schemes" /ve /t REG_SZ /d ".None" /f
 # Turn off system sounds
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ChildItem 'HKCU:\AppEvents\Schemes\Apps' | Get-ChildItem | ForEach-Object { $v = ''; $n = Join-Path $_.PSPath '.None'; if (Test-Path $n) { $v = [string](Get-Item $n).GetValue('') }; $c = Join-Path $_.PSPath '.Current'; if (-not (Test-Path $c)) { New-Item -Path $c -Force | Out-Null }; Set-Item -Path $c -Value $v }"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ChildItem 'Registry::HKEY_CURRENT_USER\AppEvents\Schemes\Apps' | Get-ChildItem | ForEach-Object { $v = ''; $n = Join-Path $_.PSPath '.None'; if (Test-Path $n) { $v = [string](Get-Item $n).GetValue('') }; $c = Join-Path $_.PSPath '.Current'; if (-not (Test-Path $c)) { New-Item -Path $c -Force | Out-Null }; Set-Item -Path $c -Value $v }"
 # Turn off system sounds
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\BootAnimation" /v "DisableStartupSound" /t REG_DWORD /d "1" /f
 # Turn off system sounds
@@ -210,7 +210,7 @@ reg delete "HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules" /v "PeriodInNanoSec
 # Turn off telemetry
 setx POWERSHELL_TELEMETRY_OPTOUT "1" /M
 # Turn off the Sticky Keys shortcut
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$k = 'HKCU:\Control Panel\Accessibility\StickyKeys'; $f = [int](Get-ItemProperty -Path $k).Flags; Set-ItemProperty -Path $k -Name Flags -Value ([string]($f -band -5))"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$k = 'Registry::HKEY_CURRENT_USER\Control Panel\Accessibility\StickyKeys'; $f = [int](Get-ItemProperty -Path $k).Flags; Set-ItemProperty -Path $k -Name Flags -Value ([string]($f -band -5))"
 # Turn off transparency
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" /v "EnableTransparency" /t REG_DWORD /d "0" /f
 # Turn off web results in search

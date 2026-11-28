@@ -311,6 +311,17 @@ def translate(event, data, exe, loaded):
     return out
 
 
+HIVES = {"hklm": "HKEY_LOCAL_MACHINE", "hkcu": "HKEY_CURRENT_USER", "hkcr": "HKEY_CLASSES_ROOT", "hku": "HKEY_USERS", "hkcc": "HKEY_CURRENT_CONFIG"}
+
+
+def standard(line):
+    line = re.sub(r"(?i)(?<![A-Za-z0-9_])(HKLM|HKCU|HKCR|HKU|HKCC):\\", lambda found: "Registry::" + HIVES[found.group(1).lower()] + "\\", line)
+    line = re.sub(r"(?i)(?<![A-Za-z0-9_:])(HKLM|HKCU|HKCR|HKU|HKCC)(?=\\)", lambda found: HIVES[found.group(1).lower()], line)
+    if re.match(r"(?i)\s*reg(\.exe)?\s+add\s", line):
+        line = re.sub(r'(?i)(\s/d\s+)(?!/)([^\s"]+)', lambda found: found.group(1) + '"' + found.group(2) + ("\\" if found.group(2).endswith("\\") else "") + '"', line)
+    return line
+
+
 def tag(name):
     line = "# " + re.sub(r"([&|<>^])", r"^\1", name).replace("%", "%%")
     if len(line) > 248:
@@ -346,6 +357,7 @@ def extract(data):
                 if not repeat:
                     bat.append(line)
                 continue
+            line = standard(line)
             repeat = line.lower() in seen
             if repeat:
                 continue

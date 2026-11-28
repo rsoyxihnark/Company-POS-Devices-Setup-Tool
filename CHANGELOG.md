@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.2
+
+- debotnet.bat and dws.bat now write every registry value in quotes, such as /d "0".
+- chemo.bat, debotnet.bat and dws.bat now write registry hives by their full names, such as HKEY_LOCAL_MACHINE instead of HKLM.
+
 ## 1.9.1
 
 - swisstool now deletes and stops a client's services through the registry instead of with sc delete and net stop.

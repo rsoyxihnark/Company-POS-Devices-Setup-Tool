@@ -179,7 +179,7 @@ def lines_for(owner, args):
                 'del "%ProgramData%\\Chemo-StartPins.json"']
     if owner == "NoSoundsScheme":
         return ['reg add "HKEY_CURRENT_USER\\AppEvents\\Schemes" /ve /t REG_SZ /d ".None" /f',
-                PS + "\"Get-ChildItem 'HKCU:\\AppEvents\\Schemes\\Apps' | Get-ChildItem | ForEach-Object { $v = ''; $n = Join-Path $_.PSPath '.None'; "
+                PS + "\"Get-ChildItem 'Registry::HKEY_CURRENT_USER\\AppEvents\\Schemes\\Apps' | Get-ChildItem | ForEach-Object { $v = ''; $n = Join-Path $_.PSPath '.None'; "
                 + "if (Test-Path $n) { $v = [string](Get-Item $n).GetValue('') }; $c = Join-Path $_.PSPath '.Current'; "
                 + "if (-not (Test-Path $c)) { New-Item -Path $c -Force | Out-Null }; Set-Item -Path $c -Value $v }\""]
     if owner == "HibernationOff":
@@ -193,7 +193,7 @@ def lines_for(owner, args):
     if owner == "PointerPrecisionOff":
         return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Mouse" /v "%s" /t REG_SZ /d "0" /f' % name for name in ("MouseSpeed", "MouseThreshold1", "MouseThreshold2")]
     if owner == "ShortcutOff":
-        return [PS + "\"$k = 'HKCU:\\Control Panel\\Accessibility\\StickyKeys'; $f = [int](Get-ItemProperty -Path $k).Flags; Set-ItemProperty -Path $k -Name Flags -Value ([string]($f -band -5))\""]
+        return [PS + "\"$k = 'Registry::HKEY_CURRENT_USER\\Control Panel\\Accessibility\\StickyKeys'; $f = [int](Get-ItemProperty -Path $k).Flags; Set-ItemProperty -Path $k -Name Flags -Value ([string]($f -band -5))\""]
     if owner == "GenericFolderViews":
         bags = "HKEY_CURRENT_USER\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell"
         return ['reg delete "%s\\Bags" /f' % bags, 'reg delete "%s\\BagMRU" /f' % bags, 'reg add "%s\\Bags\\AllFolders\\Shell" /v "FolderType" /t REG_SZ /d "NotSpecified" /f' % bags]

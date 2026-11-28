@@ -20,6 +20,17 @@ NOTES = {
 CACHE = {}
 
 
+HIVES = {"hklm": "HKEY_LOCAL_MACHINE", "hkcu": "HKEY_CURRENT_USER", "hkcr": "HKEY_CLASSES_ROOT", "hku": "HKEY_USERS", "hkcc": "HKEY_CURRENT_CONFIG"}
+
+
+def standard(line):
+    line = re.sub(r"(?i)(?<![A-Za-z0-9_])(HKLM|HKCU|HKCR|HKU|HKCC):\\", lambda found: "Registry::" + HIVES[found.group(1).lower()] + "\\", line)
+    line = re.sub(r"(?i)(?<![A-Za-z0-9_:])(HKLM|HKCU|HKCR|HKU|HKCC)(?=\\)", lambda found: HIVES[found.group(1).lower()], line)
+    if re.match(r"(?i)\s*reg(\.exe)?\s+add\s", line):
+        line = re.sub(r'(?i)(\s/d\s+)(?!/)([^\s"]+)', lambda found: found.group(1) + '"' + found.group(2) + ("\\" if found.group(2).endswith("\\") else "") + '"', line)
+    return line
+
+
 def unpack(data):
     if data in CACHE:
         return CACHE[data]
@@ -117,7 +128,7 @@ def extract(data):
             line = command(verb, rest)
             if line is None or IGNORED.search(line):
                 continue
-            lines.append(line)
+            lines.append(standard(line))
             original = verb if verb.lower().startswith("reg ") else rest
             if original.strip() in NOTES:
                 lines.append(TAG + NOTES[original.strip()])
