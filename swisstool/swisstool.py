@@ -1,12 +1,28 @@
 import argparse
+import importlib.util
 import os
+import re
 import sys
 
-import rohan
-import w10privacy
+VERSION = "1.4.1"
+HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
-VERSION = "1.4.0"
-CLIENTS = [rohan, w10privacy]
+
+def load():
+    found = []
+    for name in sorted(os.listdir(HERE)):
+        match = SCRIPT.match(name)
+        if not match:
+            continue
+        spec = importlib.util.spec_from_file_location("client_" + match.group(1), os.path.join(HERE, name))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        found.append(module)
+    return sorted(found, key=lambda client: client.ID)
+
+
+CLIENTS = load()
 
 
 def folder(client):
@@ -21,7 +37,7 @@ def find(client_id):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="swisstool", description="Reads a client's rule set file and writes the client's .reg and .bat files from it.")
+    parser = argparse.ArgumentParser(prog="swisstool", description="Reads a client's rule set file and writes the client's .bat file from it.")
     parser.add_argument("file", nargs="?", help="the rule set file the client sent")
     parser.add_argument("--client", type=int, metavar="ID", help="use this client ID instead of recognising the client from the file")
     parser.add_argument("--out", metavar="FOLDER", help="write the files here instead of the client's # folder next to the rule set file")

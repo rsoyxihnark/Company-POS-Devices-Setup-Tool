@@ -28,7 +28,13 @@ def main():
         problems.append("two clients share a name")
 
     for client in swisstool.CLIENTS:
+        script = os.path.basename(client.__file__)
+        if script != "# %d %s.py" % (client.ID, client.NAME):
+            problems.append("%s holds client %d %s, so it should be named # %d %s.py" % (script, client.ID, client.NAME, client.ID, client.NAME))
         place = os.path.join(ROOT, swisstool.folder(client))
+        written = sorted(name for name in os.listdir(place) if name.lower().endswith(".reg")) if os.path.isdir(place) else []
+        if written:
+            problems.append("%s holds .reg files, and swisstool writes .bat files only: %s" % (swisstool.folder(client), ", ".join(written)))
         source = os.path.join(place, client.SOURCE)
         if not os.path.isfile(source):
             problems.append("%s has no %s" % (swisstool.folder(client), client.SOURCE))

@@ -336,8 +336,7 @@ def extract(data):
             known[entry["id"]] = (entry["text"], entry["color"])
 
     def label(row):
-        text, colour = known[row[0]]
-        return "%s (%s)" % (text, colour)
+        return known[row[0]][0]
 
     registry, tasks, walls, blocks, apps, steps = {}, {}, {}, {}, {}, []
 

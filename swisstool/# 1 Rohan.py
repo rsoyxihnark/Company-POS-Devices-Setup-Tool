@@ -47,11 +47,8 @@ def note(marker, *key):
     return [line]
 
 
-LEVELS = {"wilMinimal": "Minimal", "wilRecommended": "Recommended", "wilMaximal": "Maximal", "wilNever": "Never"}
-
-
 def label(item):
-    return "%s (%s)" % (item.get("title"), LEVELS.get(item.get("level"), item.get("level")))
+    return item.get("title")
 
 
 def tags(marker, names):
@@ -103,15 +100,6 @@ def extract(data):
             raise ValueError("unknown registry type " + kind)
         add(regs, (key.lower(), rule.get("value").lower()), (safe(key), safe(rule.get("value")), typ, value), label(item))
     order = sorted(regs, key=lambda entry: (regs[entry][0][0].lower(), regs[entry][0][1].lower()))
-
-    reg = ["Windows Registry Editor Version 5.00", ""]
-    for entry in order:
-        (key, name, typ, value), names = regs[entry]
-        reg += tags(";", names)
-        reg.append("[%s]" % key)
-        reg.append('"%s"=%s' % (name, "dword:%08x" % value if typ == "REG_DWORD" else '"%s"' % value.replace("\\", "\\\\")))
-        reg += note(";", "reg", name, value)
-        reg.append("")
 
     adds = {}
     for entry in order:
@@ -295,6 +283,5 @@ def extract(data):
         bat.pop()
 
     return {
-        "rohan.reg": b"\xff\xfe" + ("\r\n".join(reg) + "\r\n").encode("utf-16-le"),
         "rohan.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8"),
     }

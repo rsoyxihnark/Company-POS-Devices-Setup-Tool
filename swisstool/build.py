@@ -1,3 +1,4 @@
+import ast
 import os
 import re
 import sys
@@ -54,6 +55,22 @@ def main():
         "--clean",
         "--log-level", "WARN",
     ]
+    for name in sorted(os.listdir(HERE)):
+        if not re.match(r"^# \d+ .+\.py$", name):
+            continue
+        path = os.path.join(HERE, name)
+        args += ["--add-data", path + os.pathsep + "."]
+        with open(path, encoding="utf-8") as source:
+            tree = ast.parse(source.read())
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                modules = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                modules = [node.module]
+            else:
+                continue
+            for module in modules:
+                args += ["--hidden-import", module, "--collect-submodules", module.split(".")[0]]
     if os.name == "nt":
         args += ["--version-file", stamp]
     PyInstaller.__main__.run(args)
