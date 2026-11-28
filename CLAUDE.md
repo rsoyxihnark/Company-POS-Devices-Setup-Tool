@@ -200,3 +200,4 @@ These hold in this repository alone, alongside everything above.
 
 - swisstool turns off every service a client's rule set names through the registry, by setting `Start` to 4 under `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\<service>`, and never with `sc stop` or `sc config`. This holds for Rohan and for every client added after it.
 - Every list swisstool writes for a client is sorted alphabetically, in the `.reg` file and in every part of the `.bat` file, with each incorrection note staying on the line below its value. This holds for Rohan and for every client added after it.
+- Every client has a folder of its own at the top of the repository, named `# ` followed by the client's name, such as `# Rohan`. It holds everything made for that client: the rule set file the client sent and every file swisstool writes from it. swisstool's own code stays in `swisstool/`, outside every client folder. This holds for Rohan and for every client added after it.
