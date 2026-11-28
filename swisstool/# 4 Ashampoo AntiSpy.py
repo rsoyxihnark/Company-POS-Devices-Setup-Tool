@@ -8,6 +8,11 @@ NAME = "Ashampoo AntiSpy"
 SOURCE = "Ashampoo_AntiSpy.exe"
 
 CACHE = {}
+TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
+NOTES = {
+    ("donottrack", "0"): "0 turns Do Not Track off in Microsoft Edge, so websites are never asked to stop tracking",
+    ("{bfa794e4-f964-4fdb-90f6-51056bfe4b44}", "allow"): "Allow lets every app use the location, while this program writes Deny for the other app permissions",
+}
 
 ONE = {}
 def op(code, name, arg):
@@ -205,4 +210,7 @@ def extract(data):
         line, names = registry[key]
         bat += tag(names)
         bat.append(line)
+        for (where, data), text in NOTES.items():
+            if where in key[0].lower() + "\\" + key[1] and ('/d "%s"' % data) in line.lower():
+                bat.append(TAG + text)
     return {"ashampoo_antispy.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

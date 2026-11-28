@@ -27,6 +27,7 @@ MACROS = {
     "@UserProfileDir": "%USERPROFILE%",
 }
 CACHE = {}
+NOTE = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 
 
 def nrv2e(src, pos):
@@ -523,7 +524,7 @@ def hosts(script, files, rows, label):
             if not target:
                 target = line
             full = safe("%s %s # %s%s" % (target, line, marker, tail.group(1)))
-            entries.setdefault(full.lower(), [full, []])
+            entries.setdefault(full.lower(), [full, [], line == target])
             if label(row) not in entries[full.lower()][1]:
                 entries[full.lower()][1].append(label(row))
     folder = path.rsplit("\\", 1)[0]
@@ -531,9 +532,11 @@ def hosts(script, files, rows, label):
     out.append("""powershell -NoProfile -ExecutionPolicy Bypass -Command "try { if ((Get-MpComputerStatus -ErrorAction Stop).AntivirusEnabled) { Add-MpPreference -ExclusionPath '%s' } } catch { }\"""" % safe(folder))
     out.append('pushd "%s"' % safe(folder))
     for key in sorted(entries):
-        full, names = entries[key]
+        full, names, itself = entries[key]
         out += tag(names)
         out.append('findstr /i /l /x /c:"%s" %s >nul || >>%s echo %s' % (full, path.rsplit("\\", 1)[1], path.rsplit("\\", 1)[1], full))
+        if itself:
+            out.append(NOTE + "the first line of the list is only the address the other entries point to, and this program writes it as a host name too, so this line blocks nothing")
     out.append("popd")
     out.append("")
     return out

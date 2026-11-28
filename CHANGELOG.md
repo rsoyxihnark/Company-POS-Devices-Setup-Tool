@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+
+- ashampoo_antispy.bat and w10privacy.bat now mark each place where the client's rule set has a plain mistake, and leave the value as it is.
+
 ## 1.6.0
 
 - swisstool now recognises Ashampoo AntiSpy as client 4 and writes ashampoo_antispy.bat from Ashampoo_AntiSpy.exe.

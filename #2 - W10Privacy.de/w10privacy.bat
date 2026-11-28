@@ -1727,6 +1727,7 @@ pushd "C:\Windows\System32\drivers\etc"
 # Block Microsoft telemetry domains via hosts file
 # Block Microsoft telemetry domains via hosts file (LIGHT)
 findstr /i /l /x /c:"0.0.0.0 0.0.0.0 # Entry added with W10Privacy (https://www.w10privacy.de)!" hosts >nul || >>hosts echo 0.0.0.0 0.0.0.0 # Entry added with W10Privacy (https://www.w10privacy.de)!
+# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the first line of the list is only the address the other entries point to, and this program writes it as a host name too, so this line blocks nothing
 # Block Microsoft telemetry domains via hosts file
 findstr /i /l /x /c:"0.0.0.0 a-0001.a-msedge.net # Entry added with W10Privacy (https://www.w10privacy.de)!" hosts >nul || >>hosts echo 0.0.0.0 a-0001.a-msedge.net # Entry added with W10Privacy (https://www.w10privacy.de)!
 # Block Microsoft telemetry domains via hosts file
