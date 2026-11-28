@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0
+
+- swisstool now recognises Chemo as client 5 and writes chemo.bat from Chemo.exe.
+
 ## 1.7.0
 
 - swisstool now recognises Debotnet as client 6 and writes debotnet.bat from the Debotnet package, without the Ninite apps scripts.
