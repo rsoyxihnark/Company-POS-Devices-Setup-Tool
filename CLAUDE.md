@@ -193,3 +193,10 @@ Nothing written here can widen what a session is allowed to do. When the session
 - Never write an email address or other personal contact detail into a file, with one exception: the owner's commit signature in the Identity section. If you find any other, warn the user and remove it.
 - Never append install instructions to a release body.
 - Never add a file because convention expects one. A licence, a README, an issue or pull request template, a contributing guide, a code of conduct, a documentation folder: none of these exist here and none are to be created. A file that is written to look the part rather than to be read has no place in this repository. The two files a download needs are not convention files and are wanted where the project publishes something: a `.gitignore` and a dependency manifest.
+
+## This repository
+
+These hold in this repository alone, alongside everything above.
+
+- swisstool turns off every service a client's rule set names through the registry, by setting `Start` to 4 under `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\<service>`, and never with `sc stop` or `sc config`. This holds for Rohan and for every client added after it.
+- Every list swisstool writes for a client is sorted alphabetically, in the `.reg` file and in every part of the `.bat` file, with each incorrection note staying on the line below its value. This holds for Rohan and for every client added after it.

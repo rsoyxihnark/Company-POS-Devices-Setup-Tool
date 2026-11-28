@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- swisstool now turns off a client's services through the registry instead of with sc stop and sc config.
+- swisstool now sorts every list it writes into a client's .reg and .bat files alphabetically.
+
 ## 1.3.0
 
 - Added swisstool, which recognises a client's rule set file and writes that client's .reg and .bat files from it.
