@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Fixed rohan.reg and rohan.bat not writing every Spybot Anti-Beacon value exactly as the rule set has it.
+
 ## 1.2.0
 
 - Added rohan.bat, which applies every Spybot Anti-Beacon rule in one run: registry, services, tasks, firewall, hosts and browsers.
