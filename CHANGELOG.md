@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- swisstool now recognises WPD.app as client 3 and writes wpd.bat from the WPD zip file.
+
 ## 1.4.1
 
 - swisstool's client scripts are now named by client number, such as # 1 Rohan.py.
