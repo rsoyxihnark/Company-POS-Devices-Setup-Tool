@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- rohan.reg and rohan.bat now mark each place where the Spybot Anti-Beacon rule set has a mistake, and leave the value as it is.
+- Fixed rohan.bat writing the Firefox setting browser.startup.homepage_override.mstone differently from the Spybot Anti-Beacon rule set.
+
 ## 1.2.1
 
 - Fixed rohan.reg and rohan.bat not writing every Spybot Anti-Beacon value exactly as the rule set has it.
