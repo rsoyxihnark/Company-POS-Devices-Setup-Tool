@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0
+
+- swisstool now recognises Debotnet as client 6 and writes debotnet.bat from the Debotnet package, without the Ninite apps scripts.
+
 ## 1.6.1
 
 - ashampoo_antispy.bat and w10privacy.bat now mark each place where the client's rule set has a plain mistake, and leave the value as it is.

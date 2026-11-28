@@ -1,0 +1,126 @@
+import io
+import re
+import zipfile
+
+ID = 6
+NAME = "Debotnet"
+SOURCE = "debotnet.0.7.800.nupkg"
+
+LEFT_OUT = "/ninite apps/"
+STARTS = {"boot": 0, "system": 1, "auto": 2, "delayed-auto": 2, "demand": 3, "disabled": 4}
+TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
+NOTES = {
+    "sc config wlidsvc start=demand": "sc needs a space after start=, so this command in Debotnet never changes the service",
+    "powershell -command Get-AppxPackage Microsoft3DViewer  Remove-AppxPackage": "the pipe between Get-AppxPackage and Remove-AppxPackage is missing, so this command removes nothing",
+    "powershell -command Get-AppxPackage *Microsoft.549981C3F5F10* | Remove-AppxPackage\"": "the opening quote before Get-AppxPackage is missing, so the pipe is read outside PowerShell and this command removes nothing",
+    "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Sense\" /f": "this line has no Reg in front of it, so Debotnet itself never runs it",
+}
+CACHE = {}
+
+
+def unpack(data):
+    if data in CACHE:
+        return CACHE[data]
+    found = None
+    try:
+        archive = zipfile.ZipFile(io.BytesIO(data))
+        names = archive.namelist()
+        if "tools/debotnet.zip" in names:
+            archive = zipfile.ZipFile(io.BytesIO(archive.read("tools/debotnet.zip")))
+            names = archive.namelist()
+        scripts = [name for name in names if name.lower().startswith("scripts/") and name.lower().endswith(".ds1")]
+        if scripts and any(name.lower() == "debotnet.exe" for name in names):
+            found = {name: archive.read(name) for name in scripts}
+    except zipfile.BadZipFile:
+        found = None
+    CACHE[data] = found
+    return found
+
+
+def detect(data):
+    return unpack(data) is not None
+
+
+def sections(text):
+    found, current = {}, None
+    for line in text.splitlines():
+        if line.startswith("[") and line.rstrip().endswith("]"):
+            current = found.setdefault(line.strip()[1:-1].lower(), [])
+        elif current is not None and "=" in line and not line.startswith(";"):
+            key, value = line.split("=", 1)
+            current.append((key.strip(), value))
+    return found
+
+
+def tag(name):
+    line = "# " + re.sub(r"([&|<>^])", r"^\1", name).replace("%", "%%")
+    if re.search(r"[\r\n]", line) or len(line) > 248:
+        raise ValueError("setting name cannot be written as a comment: " + line)
+    return line
+
+
+def command(verb, rest):
+    if verb == "Reg":
+        return "reg " + rest
+    if verb == "Run":
+        service = re.match(r'(?i)sc(?:\.exe)? config "?([^"\s]+)"? start= ?(\S+)$', rest.strip())
+        if service and service.group(2).lower() in STARTS:
+            return 'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\%s" /v "Start" /t REG_DWORD /d "%d" /f' % (service.group(1), STARTS[service.group(2).lower()])
+        if re.match(r"(?i)sc(?:\.exe)? stop ", rest.strip()):
+            return None
+        return re.sub(r"%([A-Za-z])\b", r"%%\1", rest)
+    if verb == "TaskKill":
+        return 'taskkill /f /im "%s"' % rest
+    if verb == "Get":
+        return 'curl.exe -L -o "%s" "%s"' % (rest.rsplit("/", 1)[-1], rest)
+    if verb == "GetRaw":
+        return 'curl.exe -L --create-dirs -o "third-party\\%s" "%s"' % (rest.rsplit("/", 1)[-1], rest)
+    if verb in ("Start()", "Start"):
+        return 'start "" "%s"' % rest
+    if verb == "Url":
+        return 'start "" "%s"' % rest
+    if verb in ("Try", "IsInstalled"):
+        return None
+    if verb.lower().startswith("reg "):
+        return verb
+    raise ValueError("unknown Debotnet command " + verb)
+
+
+def extract(data):
+    scripts = unpack(data)
+    if not scripts:
+        raise ValueError("this file holds no Debotnet scripts")
+    found = []
+    for path in sorted(scripts):
+        if LEFT_OUT in path.lower():
+            continue
+        parts = sections(scripts[path].decode("utf-8-sig", "replace"))
+        info = dict(parts.get("info", []))
+        values = {key.lower(): value for key, value in parts.get("variables", [])}
+        lines = []
+        for key, value in parts.get("code", []):
+            if not re.match(r"(?i)(task|file|package)\d*$", key):
+                continue
+            value = re.sub(r"%([^%\s]+)%", lambda match: values.get(match.group(1).lower(), match.group(0)), value)
+            pieces = value.split(",")
+            verb = pieces[0]
+            flags = ("STDOUT", "DEFAULT", "SHOWCLI", "WARNING", "S", "third-party")
+            rest = ",".join(pieces[1:-1]) if len(pieces) > 2 and pieces[-1] in flags else ",".join(pieces[1:])
+            if len(pieces) == 2 and pieces[-1] in flags and verb.lower().startswith("reg "):
+                rest = ""
+            line = command(verb, rest)
+            if line is None:
+                continue
+            lines.append(line)
+            original = verb if verb.lower().startswith("reg ") else rest
+            if original.strip() in NOTES:
+                lines.append(TAG + NOTES[original.strip()])
+        if lines:
+            found.append((info.get("ID", path.rsplit("/", 1)[-1][:-4]), path, lines))
+    bat = ["chcp 65001 >nul"]
+    for name, path, lines in sorted(found, key=lambda item: (item[0].lower(), item[1].lower())):
+        for line in lines:
+            if not line.startswith(TAG):
+                bat.append(tag(name))
+            bat.append(line)
+    return {"debotnet.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}
