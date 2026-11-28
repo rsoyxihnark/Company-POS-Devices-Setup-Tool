@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0
+
+- swisstool now recognises DWS as client 7 and writes dws.bat from the DWS zip file.
+
 ## 1.8.0
 
 - swisstool now recognises Chemo as client 5 and writes chemo.bat from Chemo.exe.
