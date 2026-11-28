@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.4
+
+- chemo.bat, debotnet.bat and dws.bat now list registry commands by full key path, HKEY_CURRENT_USER before HKEY_LOCAL_MACHINE.
+
 ## 1.9.3
 
 - debotnet.bat and dws.bat now write every registry key and value name in quotes, such as /v "AITEnable".

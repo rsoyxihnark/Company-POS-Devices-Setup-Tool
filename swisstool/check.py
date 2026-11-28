@@ -28,6 +28,21 @@ def left_out(content, pattern=LEFT_OUT):
     return [line for line in content.decode("utf-8").split("\r\n") if not line.startswith("#") and pattern.search(line)]
 
 
+def unsorted(content):
+    spots, after = [], False
+    for line in content.decode("utf-8").split("\r\n"):
+        if not line or line.startswith("#") or line.lower().startswith("chcp "):
+            continue
+        spot = swisstool.place(line)
+        if spot is None:
+            after = True
+        elif after or (spots and spot < spots[-1]):
+            return line
+        else:
+            spots.append(spot)
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--exe")
@@ -57,7 +72,7 @@ def main():
         claims = [other.NAME for other in swisstool.CLIENTS if other.detect(data)]
         if claims != [client.NAME]:
             problems.append("%s is recognised by %s instead of %s alone" % (client.SOURCE, claims or "no client", client.NAME))
-        wanted = client.extract(data)
+        wanted = swisstool.render(client, data)
         for name, content in wanted.items():
             found = left_out(content)
             if found:
@@ -65,6 +80,9 @@ def main():
             found = left_out(content, PROCESS)
             if found:
                 problems.append("%s/%s closes a process or renames a file in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))
+            stray = unsorted(content)
+            if stray:
+                problems.append("%s/%s does not list its registry commands by full key path, first out of place: %s" % (swisstool.folder(client), name, stray[:120]))
             found = left_out(content, TASK)
             if found:
                 problems.append("%s/%s touches scheduled tasks in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))

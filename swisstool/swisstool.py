@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-VERSION = "1.9.3"
+VERSION = "1.9.4"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -27,6 +27,60 @@ CLIENTS = load()
 
 def folder(client):
     return "#%d - %s" % (client.ID, client.NAME)
+
+
+COMMAND = re.compile(r'(?i)\breg(?:\.exe)?\s+(?:add|delete)\s+"([^"]+)"(.*)$')
+QUERY = re.compile(r'(?i)\breg\s+query\s+"([^"]+)"(?:.*?\s/f\s+"([^"]+)")?')
+VALUE = re.compile(r'(?i)\s/v\s+"([^"]*)"')
+NOTE = "# EVEN THOUGH THERE IS AN INCORRECTION"
+
+
+def place(line):
+    found = COMMAND.search(line)
+    if not found or line.startswith("#"):
+        return None
+    key = found.group(1)
+    if key.startswith("%%"):
+        query = QUERY.search(line)
+        if not query:
+            return None
+        key = query.group(1) + ("\\" + query.group(2) if query.group(2) else "") + key[3:]
+    value = VALUE.search(found.group(2))
+    return key.lower(), value.group(1).lower() if value else ""
+
+
+def order(content):
+    head, units, labels = [], [], []
+    for line in content.decode("utf-8").split("\r\n"):
+        if line.startswith(NOTE) and units and not labels:
+            units[-1].append(line)
+        elif line.startswith("# "):
+            labels.append(line)
+        elif not line:
+            continue
+        elif not units and not labels and line.lower().startswith("chcp "):
+            head.append(line)
+        else:
+            units.append(labels + [line])
+            labels = []
+    if labels:
+        raise ValueError("a setting name has no command below it: " + labels[0])
+    keyed, rest = [], []
+    for unit in units:
+        spot = place(next(line for line in unit if not line.startswith("# ")))
+        if spot:
+            keyed.append((spot, unit))
+        else:
+            rest.append(unit)
+    keyed.sort(key=lambda pair: pair[0])
+    lines = head + [line for spot, unit in keyed for line in unit]
+    if rest:
+        lines += [""] + [line for unit in rest for line in unit]
+    return ("\r\n".join(lines) + "\r\n").encode("utf-8")
+
+
+def render(client, data):
+    return {name: order(content) if name.lower().endswith(".bat") else content for name, content in client.extract(data).items()}
 
 
 def find(client_id):
@@ -78,7 +132,7 @@ def main(argv=None):
     else:
         out = os.path.join(here, folder(client))
 
-    files = client.extract(data)
+    files = render(client, data)
     os.makedirs(out, exist_ok=True)
     print("swisstool %s, client %d %s" % (VERSION, client.ID, client.NAME))
     for name, content in files.items():
