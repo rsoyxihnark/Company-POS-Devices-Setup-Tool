@@ -61,7 +61,7 @@
 
 ## 1.2.0
 
-- Added rohan.bat, which applies every Spybot Anti-Beacon rule in one run: registry, services, tasks and browsers.
+- Added rohan.bat, which applies every Spybot Anti-Beacon rule in one run: registry, services and browsers.
 
 ## 1.0.0
 

@@ -32,8 +32,6 @@ powershell -command Checkpoint-Computer -Description "Debotnet" -RestorePointTyp
 # Delay feature updates
 reg add "HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate" /v DeferUpgrade /t REG_DWORD /d 1 /f
 # Disable CCleaner Monitoring, Update ^&^& telemetry features
-SCHTASKS /Change /TN "CCleaner Update" /Disable
-# Disable CCleaner Monitoring, Update ^&^& telemetry features
 reg add "HKCU\Software\Piriform\CCleaner" /v "Monitoring" /t REG_SZ /d 0 /f
 # Disable CCleaner Monitoring, Update ^&^& telemetry features
 reg add "HKCU\Software\Piriform\CCleaner" /v "HelpImproveCCleaner" /t REG_SZ /d 0 /f
@@ -121,8 +119,6 @@ reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\SystemRestore" /v DisableSR
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore" /v DisableConfig /t "REG_DWORD /d "1" /f
 # Disable System Restore
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore" /v DisableSR /t REG_DWORD /d 1 /f
-# Disable System Restore
-schtasks /Change /TN "\Microsoft\Windows\SystemRestore\SR" /disable
 # Disable Telemetry
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "4" /f
 # Disable Telemetry
@@ -249,84 +245,6 @@ reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution 
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.SecurityAndMaintenance" /v "Enabled" /t REG_DWORD /d 0 /f
 # Remove Windows Defender (Advanced)
 reg delete "HKLM\SYSTEM\CurrentControlSet\Services\SecurityHealthService" /f
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\AppID\SmartScreenSpecific" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Application Experience\AitAgent" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Application Experience\ProgramDataUpdater" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Application Experience\StartupAppTask" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Autochk\Proxy" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\CloudExperienceHost\CreateObjectTask" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Customer Experience Improvement Program\BthSQM" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Customer Experience Improvement Program\Consolidator" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Customer Experience Improvement Program\Uploader" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Customer Experience Improvement Program\UsbCeip" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\DiskFootprint\Diagnostics" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\FileHistory\File History (maintenance mode)" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Maintenance\WinSAT" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\PI\Sqm-Tasks" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Power Efficiency Diagnostics\AnalyzeSystem" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Shell\FamilySafetyMonitor" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Shell\FamilySafetyRefresh" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Shell\FamilySafetyUpload" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Windows Error Reporting\QueueReporting" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\WindowsUpdate\Automatic App Update" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\License Manager\TempSignedLicenseExchange" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Clip\License Validation" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\ApplicationData\DsSvcCleanup" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Power Efficiency Diagnostics\AnalyzeSystem" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\PushToInstall\LoginCheck" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\PushToInstall\Registration" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Shell\FamilySafetyMonitor" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Shell\FamilySafetyMonitorToastTask" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Shell\FamilySafetyRefreshTask" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Subscription\EnableLicenseAcquisition" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Subscription\LicenseAcquisition" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Diagnosis\RecommendedTroubleshootingScanner" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\Diagnosis\Scheduled" /disable
-# Removing Scheduled tasks (Advanced)
-schtasks /Change /TN "Microsoft\Windows\NetTrace\GatherNetworkInfo" /disable
-# Removing Scheduled tasks (Advanced)
-del /F /Q "C:\Windows\SysNative\Tasks\Microsoft\Windows\SettingSync\*"
-# Removing Scheduled tasks (Advanced)
-del /F /Q "C:\Windows\System32\Tasks\Microsoft\Windows\SettingSync\*"
 # Removing Telemetry (Advanced)
 reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /f
 # Removing Telemetry (Advanced)

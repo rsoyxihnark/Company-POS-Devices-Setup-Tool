@@ -308,7 +308,7 @@ def extract(data):
     def label(row):
         return known[row[0]][0]
 
-    registry, tasks, steps = {}, {}, []
+    registry, steps = {}, []
 
     def put(store, key, lines, row):
         if key not in store:
@@ -359,15 +359,7 @@ def extract(data):
             service = safe(row[4].rstrip("*"))
             key = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\" + service
             put(registry, (key.lower(), "", "start", ""), ['reg add "%s" /v "Start" /t REG_DWORD /d "4" /f' % key], row)
-        elif kind == "Tasks":
-            task, path = safe(row[4]), safe(row[5])
-            lines = []
-            if "*" in task:
-                lines.append("""powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ScheduledTask -TaskName '%s' -TaskPath '%s\\' | Disable-ScheduledTask\"""" % (task, path))
-            else:
-                lines.append('schtasks /Change /TN "%s\\%s" /Disable' % (path, task))
-            put(tasks, (path + "\\" + task).lower(), lines, row)
-        elif kind in ("Firewall", "IpBlock", "UserApp", "SystemApp", "HostsBlock", "Uninstall", "OneDriveHardUninstall", "OneDriveHardUninstallUser"):
+        elif kind in ("Tasks", "Firewall", "IpBlock", "UserApp", "SystemApp", "HostsBlock", "Uninstall", "OneDriveHardUninstall", "OneDriveHardUninstallUser"):
             continue
         elif kind in ("FOLDER", "PS"):
             steps.append((kind, row))
@@ -375,13 +367,12 @@ def extract(data):
             raise ValueError("unknown W10Privacy action " + kind)
 
     bat = ["chcp 65001 >nul"]
-    for store in (registry, tasks):
-        for key in sorted(store):
-            lines, names = store[key]
-            for line in lines:
-                bat += tag(names)
-                bat.append(line)
-        bat.append("")
+    for key in sorted(registry):
+        lines, names = registry[key]
+        for line in lines:
+            bat += tag(names)
+            bat.append(line)
+    bat.append("")
     for kind, row in sorted(steps, key=lambda step: label(step[1]).lower()):
         bat += procedure(kind, row, files, label(row), script)
     while bat[-1] == "":

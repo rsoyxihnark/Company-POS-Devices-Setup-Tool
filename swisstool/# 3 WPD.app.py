@@ -169,7 +169,7 @@ def extract(data):
                 params["ValueKind"] = NAMED[params["ValueKind"]]
             params.update({"Type": item["Type"], "Id": "", "Header": item.get("Header", "")})
             found.append(params)
-    registry, tasks = {}, {}
+    registry = {}
 
     def put(store, key, line, name):
         store.setdefault(key, [line, []])
@@ -191,17 +191,15 @@ def extract(data):
             line = 'reg add "%s" /v "Start" /t REG_DWORD /d "4" /f' % key
             put(registry, (key.lower(), "start", line), line, name)
         elif item["Type"] == "Scheduler":
-            task = "\\" + safe(item["Path"].strip("\\")) + "\\" + safe(item["Name"])
-            put(tasks, task.lower(), 'schtasks /Change /TN "%s" /Disable' % task, name)
+            continue
         else:
             raise ValueError("unknown WPD switch type %s" % item["Type"])
     bat = ["chcp 65001 >nul"]
-    for store in (registry, tasks):
-        for key in sorted(store):
-            line, names = store[key]
-            bat += tag(names)
-            bat.append(line)
-        bat.append("")
+    for key in sorted(registry):
+        line, names = registry[key]
+        bat += tag(names)
+        bat.append(line)
+    bat.append("")
     while bat[-1] == "":
         bat.pop()
     return {"wpd.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

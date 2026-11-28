@@ -10,7 +10,7 @@ NAME = "DWS"
 SOURCE = "DWS-RE-1.0.2.0.23.zip"
 
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
-IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s)")
+IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s|^schtasks\b|ScheduledTask)")
 GONE = {
     "diagnostics tracking service": "Diagnostics Tracking Service is the display name of DiagTrack, not its service name, so no service of this name exists to delete",
     "dmwappushsvc": "the service is named dmwappushservice, so no service called dmwappushsvc exists to delete",

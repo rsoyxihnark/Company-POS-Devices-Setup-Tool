@@ -118,20 +118,6 @@ def extract(data):
         bat += notes
     bat.append("")
 
-    tasks = {}
-    for item, rule in rules("scheduledTask"):
-        group = rule.get("group").strip("\\")
-        task = safe(("\\" + group + "\\" if group else "\\") + rule.get("entry"))
-        add(tasks, task.lower(), task, label(item))
-    for entry in sorted(tasks):
-        task, names = tasks[entry]
-        bat += tags("#", names)
-        if "[$USERSID]" in task:
-            bat.append("""for /f "tokens=2 delims=," %%%%S in ('whoami /user /fo csv /nh') do schtasks /Change /TN "%s" /Disable""" % task.replace("[$USERSID]", "%%~S"))
-        else:
-            bat.append('schtasks /Change /TN "%s" /Disable' % task.replace("[$USERNAME]", "%USERNAME%"))
-    bat.append("")
-
     bat.append('>"%TEMP%\\rohan.cfg" echo.')
     prefs = {}
     for item, rule in rules("firefoxGlobalConfiguration"):
