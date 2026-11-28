@@ -39,38 +39,6 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "Sh
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search" /v "SearchboxTaskbarMode" /t REG_DWORD /d "0" /f
 # Hide the search box and Task View
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "ShowTaskViewButton" /t REG_DWORD /d "0" /f
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.BingNews' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.BingSearch' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.BingWeather' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.Copilot' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Clipchamp.Clipchamp' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.Getstarted' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.MicrosoftOfficeHub' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.MicrosoftSolitaireCollection' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.PowerAutomateDesktop' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.WindowsFeedbackHub' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'MicrosoftTeams' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'MSTeams' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.549981C3F5F10' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.Windows.DevHome' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.windowscommunicationsapps' } | Remove-AppxProvisionedPackage -Online"
-# Keep removed apps from coming back
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq 'Microsoft.WindowsMaps' } | Remove-AppxProvisionedPackage -Online"
 # Keep the hardware clock in UTC
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v "RealTimeIsUniversal" /t REG_DWORD /d "1" /f
 # Lock after 15 minutes away
@@ -87,12 +55,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-NetConnectionProfile
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "TaskbarAl" /t REG_DWORD /d "0" /f
 # Remove Copilot and Windows AI
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WSAIFabricSvc" /v "Start" /t REG_DWORD /d "4" /f
-# Remove Copilot and Windows AI
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.Copilot')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove Copilot and Windows AI
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.MicrosoftOfficeHub')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove Copilot and Windows AI
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'MicrosoftWindows.Client.CoreAI')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
 # Remove Copilot and Windows AI
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI" /v "AllowRecallEnablement" /t REG_DWORD /d "0" /f
 # Remove Copilot and Windows AI
@@ -143,44 +105,6 @@ rd /s /q "%ProgramData%\Microsoft OneDrive"
 del /f /q "%APPDATA%\Microsoft\Windows\Start Menu\Programs\OneDrive.lnk"
 # Remove OneDrive
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$d = $env:OneDrive; if (-not $d) { $d = Join-Path $env:USERPROFILE 'OneDrive' }; if ((Test-Path $d) -and -not (Get-ChildItem -Force $d | Where-Object { $_.Name -ne 'desktop.ini' })) { Remove-Item -Recurse -Force $d; [Environment]::SetEnvironmentVariable('OneDrive', $null, 'User') }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.BingNews')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.BingSearch')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.BingWeather')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.Copilot')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Clipchamp.Clipchamp')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.Getstarted')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.MicrosoftOfficeHub')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.MicrosoftSolitaireCollection')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.PowerAutomateDesktop')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.WindowsFeedbackHub')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'MicrosoftTeams')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'MSTeams')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.549981C3F5F10')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.Windows.DevHome')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.windowscommunicationsapps')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove preinstalled apps
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.WindowsMaps')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove Widgets
-taskkill /f /im "WidgetService.exe"
-# Remove Widgets
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'Microsoft.WidgetsPlatformRuntime')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
-# Remove Widgets
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($x in @(Get-AppxPackage -AllUsers -Name 'MicrosoftWindows.Client.WebExperience')) { if ($x.SignatureKind -eq 'System') { foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\EndOfLife\' + $u.UserSecurityId.Sid + '\' + $x.PackageFullName) | Out-Null }; New-Item -Force -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\' + $x.PackageFamilyName) | Out-Null }; Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"
 # Replace the Spotlight wallpaper
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DesktopSpotlight\Settings" /v "EnabledState" /t REG_DWORD /d "0" /f
 # Replace the Spotlight wallpaper

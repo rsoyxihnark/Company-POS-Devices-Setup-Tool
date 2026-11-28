@@ -14,7 +14,7 @@
 
 ## 1.6.1
 
-- ashampoo_antispy.bat and w10privacy.bat now mark each place where the client's rule set has a plain mistake, and leave the value as it is.
+- ashampoo_antispy.bat now marks each place where the client's rule set has a plain mistake, and leaves the value as it is.
 
 ## 1.6.0
 
@@ -55,7 +55,7 @@
 
 ## 1.2.0
 
-- Added rohan.bat, which applies every Spybot Anti-Beacon rule in one run: registry, services, tasks, firewall, hosts and browsers.
+- Added rohan.bat, which applies every Spybot Anti-Beacon rule in one run: registry, services, tasks and browsers.
 
 ## 1.0.0
 

@@ -1,7 +1,6 @@
 import base64
 import io
 import logging
-import math
 import re
 import struct
 import zipfile
@@ -27,7 +26,6 @@ MACROS = {
     "@UserProfileDir": "%USERPROFILE%",
 }
 CACHE = {}
-NOTE = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 
 
 def nrv2e(src, pos):
@@ -249,10 +247,6 @@ def english(files):
     return strings
 
 
-def listing(files, name):
-    return files[name].decode("latin-1").replace("\r\n", "\n").split("\n")
-
-
 def tag(names):
     lines = []
     for name in names:
@@ -307,15 +301,6 @@ def options(script, strings):
     return found, dynamic
 
 
-def ips(files, name):
-    found = []
-    for line in listing(files, name):
-        line = line.strip()
-        if line:
-            found.append(re.split(r"[ \t]", line)[0])
-    return found
-
-
 def extract(data):
     files = unpack(data)
     if not files:
@@ -324,14 +309,6 @@ def extract(data):
     strings = english(files)
     known, dynamic = options(script, strings)
     actions = table(script, "Global $AACTIONDEFINITIONS [ ] [ 11 ] =")
-    size = int(constant(script, "IIPBLOCKCHUNKSIZE")[1][0])
-    for call in re.finditer(r'_APPENDIPBLOCKACTIONROWS \( \$AACTIONDEFINITIONS , "([^"]+)" , "([^"]+)" , "([^"]+)" \)', script):
-        prefix, name, rule = call.groups()
-        count = math.ceil(len(ips(files, name)) / size)
-        option = [entry for entry in dynamic if entry["chunked"] and entry["id"].rstrip("_") == prefix][0]
-        for chunk in range(1, count + 1):
-            known["%s_%03d" % (prefix, chunk)] = ("%s (Block %d/%d)" % (option["text"], chunk, count), option["color"])
-            actions.append(["%s_%03d" % (prefix, chunk), "", "", "IpBlock", name, chunk, "%s-%d" % (rule, chunk), "", "", "", ""])
     for entry in dynamic:
         if not entry["chunked"]:
             known[entry["id"]] = (entry["text"], entry["color"])
@@ -339,7 +316,7 @@ def extract(data):
     def label(row):
         return known[row[0]][0]
 
-    registry, tasks, walls, blocks, apps, steps = {}, {}, {}, {}, {}, []
+    registry, tasks, steps = {}, {}, []
 
     def put(store, key, lines, row):
         if key not in store:
@@ -400,52 +377,22 @@ def extract(data):
             else:
                 lines.append('schtasks /Change /TN "%s\\%s" /Disable' % (path, task))
             put(tasks, (path + "\\" + task).lower(), lines, row)
-        elif kind == "Firewall":
-            exe = safe(row[6])
-            part = row[5] if row[4] == "1" else (exe.rsplit(".", 1)[0] if "." in exe else exe)
-            rule = safe("W10Privacy-Block-Application-%s-%s" % (part, exe))
-            lines = ['netsh advfirewall firewall delete rule name="%s"' % rule]
-            add = 'netsh advfirewall firewall add rule name="%s" dir=out program="%s" action=block enable=yes profile=any'
-            if row[4] == "1":
-                lines.append('for /d %%%%D in ("%%SystemRoot%%\\SystemApps\\*%s*") do %s' % (safe(row[5]), add % (rule, "%%~fD\\" + exe)))
-            else:
-                folder = evaluate(row[5])
-                if folder.lower() == MACROS["@SystemDir"].lower():
-                    folder = "%SystemRoot%\\System32"
-                lines.append(add % (rule, safe(folder) + "\\" + exe))
-            put(walls, rule.lower(), lines, row)
-        elif kind == "IpBlock":
-            listed = ips(files, row[4])[(row[5] - 1) * size:row[5] * size]
-            lines = ['netsh advfirewall firewall delete rule name="%s"' % safe(row[6])]
-            for start in range(0, len(listed), 10):
-                part = ",".join(safe(address) for address in listed[start:start + 10])
-                lines.append('netsh advfirewall firewall add rule name="%s" dir=out remoteip=%s enable=yes profile=any action=block' % (row[6], part))
-            put(blocks, row[6].lower(), lines, row)
-        elif kind in ("UserApp", "SystemApp"):
-            app = safe(row[4])
-            if kind == "UserApp":
-                line = """powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxPackage | Where-Object { $_.Name -like '*%s*' } | Select-Object -First 1 | Remove-AppxPackage\"""" % app
-            else:
-                line = ("""powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -like '*%s*' } """
-                        """| Select-Object -First 1 | ForEach-Object { dism.exe /Online /Remove-ProvisionedAppxPackage /PackageName:$($_.PackageName) }\"""") % app
-            put(apps, (kind, app.lower()), [line], row)
-        elif kind == "HostsBlock":
-            steps.append(("hosts", row))
+        elif kind in ("Firewall", "IpBlock", "UserApp", "SystemApp", "HostsBlock"):
+            continue
         elif kind in ("FOLDER", "PS", "Uninstall", "OneDriveHardUninstall", "OneDriveHardUninstallUser"):
             steps.append((kind, row))
         else:
             raise ValueError("unknown W10Privacy action " + kind)
 
     bat = ["chcp 65001 >nul"]
-    for store in (registry, tasks, walls, blocks, apps):
+    for store in (registry, tasks):
         for key in sorted(store):
             lines, names = store[key]
             for line in lines:
                 bat += tag(names)
                 bat.append(line)
         bat.append("")
-    bat += hosts(script, files, [row for kind, row in steps if kind == "hosts"], label)
-    for kind, row in sorted([step for step in steps if step[0] != "hosts"], key=lambda step: label(step[1]).lower()):
+    for kind, row in sorted(steps, key=lambda step: label(step[1]).lower()):
         bat += procedure(kind, row, files, label(row), script)
     while bat[-1] == "":
         bat.pop()
@@ -503,43 +450,6 @@ def local(script, pattern):
     if not found:
         raise ValueError("the W10Privacy script has no line Local $" + pattern)
     return literal(found.group(1))
-
-
-def hosts(script, files, rows, label):
-    if not rows:
-        return []
-    path = constant(script, "SHOSTSFILEPATH")
-    marker = constant(script, "SHOSTSMARKER")
-    tail = re.search(r'FileWriteLine \( \$HFILE , \$AENTRIES \[ \$I \] & " # " & \$SHOSTSMARKER & "([^"]*)" \)', script)
-    if not tail:
-        raise ValueError("the W10Privacy script writes hosts entries in a way swisstool does not know")
-    entries, everyone = {}, []
-    for row in rows:
-        everyone.append(label(row))
-        target = ""
-        for raw in listing(files, row[4]):
-            line = raw.strip().replace(chr(173), "")
-            if not line or line.startswith("#"):
-                continue
-            if not target:
-                target = line
-            full = safe("%s %s # %s%s" % (target, line, marker, tail.group(1)))
-            entries.setdefault(full.lower(), [full, [], line == target])
-            if label(row) not in entries[full.lower()][1]:
-                entries[full.lower()][1].append(label(row))
-    folder = path.rsplit("\\", 1)[0]
-    out = tag(everyone)
-    out.append("""powershell -NoProfile -ExecutionPolicy Bypass -Command "try { if ((Get-MpComputerStatus -ErrorAction Stop).AntivirusEnabled) { Add-MpPreference -ExclusionPath '%s' } } catch { }\"""" % safe(folder))
-    out.append('pushd "%s"' % safe(folder))
-    for key in sorted(entries):
-        full, names, itself = entries[key]
-        out += tag(names)
-        out.append('findstr /i /l /x /c:"%s" %s >nul || >>%s echo %s' % (full, path.rsplit("\\", 1)[1], path.rsplit("\\", 1)[1], full))
-        if itself:
-            out.append(NOTE + "the first line of the list is only the address the other entries point to, and this program writes it as a host name too, so this line blocks nothing")
-    out.append("popd")
-    out.append("")
-    return out
 
 
 def procedure(kind, row, files, name, script):

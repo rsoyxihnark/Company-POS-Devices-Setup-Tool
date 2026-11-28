@@ -106,7 +106,6 @@ def treatments(data, loaded):
                 elif name.startswith("ldc.i4"):
                     args.append(value if value is not None else (-1 if name.endswith("m1") else int(name.split(".")[-1])))
                 elif name == "stsfld" and label == "statics":
-                    entry.setdefault("lists", []).append([item for item in args if isinstance(item, str)])
                     args = []
                 elif name == "newobj" and label in ("settings", "statics"):
                     owner = owners.get(value & 0xFFFFFF) if value >> 24 == 0x06 else None
@@ -140,21 +139,7 @@ def tag(name):
     return line
 
 
-def strings_of(args):
-    return [item for item in args if isinstance(item, str)]
-
-
-def packages(names, blocking, retire=True):
-    lines = ['taskkill /f /im "%s.exe"' % safe(process) for process in blocking]
-    for name in names:
-        lines.append(PS + '"foreach ($x in @(Get-AppxPackage -AllUsers -Name \'%s\')) { if ($x.SignatureKind -eq \'System\') { ' % safe(name)
-                     + "foreach ($u in $x.PackageUserInformation) { New-Item -Force -Path ('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Appx\\AppxAllUserStore\\EndOfLife\\' + $u.UserSecurityId.Sid + '\\' + $x.PackageFullName) | Out-Null }; "
-                     + "New-Item -Force -Path ('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Appx\\AppxAllUserStore\\Deprovisioned\\' + $x.PackageFamilyName) | Out-Null }; "
-                     + 'Remove-AppxPackage -Package $x.PackageFullName -AllUsers }"')
-    return lines
-
-
-def lines_for(owner, args, entry, store):
+def lines_for(owner, args):
     if owner == "RegistryValue":
         key, name, value, kind = args
         data = quote(value)
@@ -173,12 +158,8 @@ def lines_for(owner, args, entry, store):
         return ['reg add "HKEY_CURRENT_USER\\Control Panel\\International" /v "%s" /t REG_SZ /d "%s" /f' % (LOCALE[args[1]], quote(args[2]))]
     if owner == "ScreenSaverParameter":
         return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop" /v "%s" /t REG_SZ /d "%s" /f' % (SAVER[args[2]], args[3])]
-    if owner == "AppPackagesRemoved":
-        found = strings_of(args)
-        names = store if entry["type"] == "RemoveStoreApps" else [name for group in entry.get("lists", []) for name in group]
-        return packages(names, found[1:])
-    if owner == "StoreAppsDeprovisioned":
-        return [PS + "\"Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq '%s' } | Remove-AppxProvisionedPackage -Online\"" % safe(name) for name in store]
+    if owner in ("AppPackagesRemoved", "StoreAppsDeprovisioned"):
+        return []
     if owner == "AllIconsPromoted":
         return ["""for /f "delims=" %%K in ('reg query "HKEY_CURRENT_USER\\Control Panel\\NotifyIconSettings" 2^>nul ^| findstr /b /i "HKEY_"') do reg add "%%K" /v "IsPromoted" /t REG_DWORD /d "1" /f"""]
     if owner == "OnlyFileExplorerPinned":
@@ -239,33 +220,15 @@ def lines_for(owner, args, entry, store):
     raise ValueError("unknown Chemo setting " + owner)
 
 
-def store_apps(data, loaded):
-    tables = loaded.net.mdtables
-    heap = loaded.net.user_strings
-    for number, row in enumerate(tables.TypeDef, 1):
-        if text(row.TypeName) != "StoreApps":
-            continue
-        for method in row.MethodList:
-            item = tables.MethodDef[method.row_index - 1]
-            if text(item.Name) != ".cctor":
-                continue
-            offset = loaded.get_offset_from_rva(item.Rva)
-            head = data[offset]
-            code = data[offset + 1:offset + 1 + (head >> 2)] if head & 3 == 2 else data[offset + (struct.unpack_from("<H", data, offset)[0] >> 12) * 4:][:struct.unpack_from("<I", data, offset + 4)[0]]
-            return [heap.get(value & 0xFFFFFF).value for name, value in walk(code) if name == "ldstr"]
-    raise ValueError("the Chemo program has no store app list swisstool knows")
-
-
 def extract(data):
     loaded = program(data)
     if loaded is None:
         raise ValueError("this file holds no Chemo treatments")
-    store = store_apps(data, loaded)
     found = [entry for entry in treatments(data, loaded) if entry.get("name")]
     bat = ["chcp 65001 >nul"]
     for entry in sorted(found, key=lambda item: item["name"].lower()):
         for owner, args in entry["settings"]:
-            for line in lines_for(owner, args, entry, store):
+            for line in lines_for(owner, args):
                 bat.append(tag(entry["name"]))
                 bat.append(line)
     return {"chemo.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

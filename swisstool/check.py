@@ -1,5 +1,6 @@
 import argparse
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -7,11 +8,16 @@ import tempfile
 import swisstool
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LEFT_OUT = re.compile(r'(?i)(netsh\s+advfirewall|NetFirewallRule|FirewallPolicy\\FirewallRules|^route\s|\\drivers\\etc|>>\s*"?hosts\b|Remove-AppxPackage|Remove-AppxProvisionedPackage|Remove-ProvisionedAppxPackage)')
 
 
 def read(path):
     with open(path, "rb") as source:
         return source.read()
+
+
+def left_out(content):
+    return [line for line in content.decode("utf-8").split("\r\n") if not line.startswith("#") and LEFT_OUT.search(line)]
 
 
 def main():
@@ -45,6 +51,9 @@ def main():
             problems.append("%s is recognised by %s instead of %s alone" % (client.SOURCE, claims or "no client", client.NAME))
         wanted = client.extract(data)
         for name, content in wanted.items():
+            found = left_out(content)
+            if found:
+                problems.append("%s/%s touches the firewall, IP routes, the hosts file or app packages in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))
             target = os.path.join(place, name)
             if not os.path.isfile(target) or read(target) != content:
                 problems.append("%s/%s differs from what swisstool writes from %s" % (swisstool.folder(client), name, client.SOURCE))

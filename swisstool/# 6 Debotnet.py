@@ -7,12 +7,11 @@ NAME = "Debotnet"
 SOURCE = "debotnet.0.7.800.nupkg"
 
 LEFT_OUT = "/ninite apps/"
+IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s)")
 STARTS = {"boot": 0, "system": 1, "auto": 2, "delayed-auto": 2, "demand": 3, "disabled": 4}
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 NOTES = {
     "sc config wlidsvc start=demand": "sc needs a space after start=, so this command in Debotnet never changes the service",
-    "powershell -command Get-AppxPackage Microsoft3DViewer  Remove-AppxPackage": "the pipe between Get-AppxPackage and Remove-AppxPackage is missing, so this command removes nothing",
-    "powershell -command Get-AppxPackage *Microsoft.549981C3F5F10* | Remove-AppxPackage\"": "the opening quote before Get-AppxPackage is missing, so the pipe is read outside PowerShell and this command removes nothing",
     "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Sense\" /f": "this line has no Reg in front of it, so Debotnet itself never runs it",
 }
 CACHE = {}
@@ -109,7 +108,7 @@ def extract(data):
             if len(pieces) == 2 and pieces[-1] in flags and verb.lower().startswith("reg "):
                 rest = ""
             line = command(verb, rest)
-            if line is None:
+            if line is None or IGNORED.search(line):
                 continue
             lines.append(line)
             original = verb if verb.lower().startswith("reg ") else rest

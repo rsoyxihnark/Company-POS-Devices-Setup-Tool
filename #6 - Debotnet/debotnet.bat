@@ -55,11 +55,6 @@ reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution 
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v AllowCortana /t REG_DWORD /d 0 /f
 # Disable Cortana (Current Cortana app)
 reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Search" /v BingSearchEnabled /t REG_DWORD /d 0 /f
-# Disable Cortana (Current Cortana app)
-reg add "HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules" /v "{2765E0F4-2918-4A46-B9C9-43CDD8FCBA2B}" /t REG_SZ /d  "BlockCortana|Action=Block|Active=TRUE|Dir=Out|App=C:\windows\systemapps\microsoft.windows.cortana_cw5n1h2txyewy\searchui.exe|Name=Search and Cortana application|AppPkgId=S-1-15-2-1861897761-1695161497-2927542615-642690995-327840285-2659745135-2630312742|" /f
-# Disable Cortana (Version 2004 and higher)
-powershell -command Get-AppxPackage *Microsoft.549981C3F5F10* | Remove-AppxPackage"
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the opening quote before Get-AppxPackage is missing, so the pipe is read outside PowerShell and this command removes nothing
 # Disable Diagnostics Tracking Service
 net stop DiagTrack
 # Disable Game Bar features
@@ -238,131 +233,18 @@ start "" "PatchMyPC.exe"
 reg add "HKLM\SOFTWARE\Microsoft" /v DoNotUpdateToEdgeWithChromium /t REG_DWORD /d 1 /f
 # Prevent using diagnostic data
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy" /v TailoredExperiencesWithDiagnosticDataEnabled /t REG_DWORD /d 0 /f
-# Remove 3D Builder
-powershell -command "Get-AppxPackage *Microsoft.3dbuilder* | Remove-AppxPackage"
-# Remove 3D Viewer
-powershell -command Get-AppxPackage Microsoft3DViewer  Remove-AppxPackage
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the pipe between Get-AppxPackage and Remove-AppxPackage is missing, so this command removes nothing
-# Remove Adobe Photoshop Express
-powershell -command "Get-AppxPackage *AdobeSystemsIncorporated.AdobePhotoshopExpress* | Remove-AppxPackage"
-# Remove Alarms ^&^& Clock
-powershell -command "Get-AppxPackage *Microsoft.WindowsAlarms* | Remove-AppxPackage"
-# Remove App Connector 
-powershell -command "Get-AppxPackage *Microsoft.Appconnector* | Remove-AppxPackage"
-# Remove Asphalt 8 Airborne 
-powershell -command "Get-AppxPackage *Microsoft.Asphalt8Airborne* | Remove-AppxPackage"
-# Remove Calculator 
-powershell -command "Get-AppxPackage *Microsoft.WindowsCalculator* | Remove-AppxPackage"
-# Remove Camera
-powershell -command "Get-AppxPackage *Microsoft.WindowsCamera* | Remove-AppxPackage"
-# Remove Candy Crush Soda Saga
-powershell -command "Get-AppxPackage *candycrush* | Remove-AppxPackage"
 # Remove Cortana
 curl.exe -L -o "install_wim_tweak.exe" "https://www.mirinsoft.com/downloads/Debotnet/third-party/install_wim_tweak.exe"
 # Remove Cortana
 third-party\install_wim_tweak.exe /o /c Microsoft-Windows-Cortana /r
-# Remove Dolby Access
-powershell -command "Get-AppxPackage *DolbyLaboratories.DolbyAccess* | Remove-AppxPackage"
-# Remove Drawboard PDF
-powershell -command "Get-AppxPackage *Microsoft.DrawboardPDF* | Remove-AppxPackage"
-# Remove Facebook
-powershell -command "Get-AppxPackage *Facebook* | Remove-AppxPackage"
-# Remove Farm Heroes Saga
-powershell -command "Get-AppxPackage *FarmHeroesSaga* | Remove-AppxPackage"
-# Remove Feedback Hub 
-powershell -command "Get-AppxPackage *Microsoft.WindowsFeedbackHub* | Remove-AppxPackage"
-# Remove Game bar
-powershell -command "Get-AppxPackage *Microsoft.XboxGameOverlay* | Remove-AppxPackage"
-# Remove Get Help
-powershell -command "Get-AppxPackage *Microsoft.GetHelp* | Remove-AppxPackage"
-# Remove Groove Music 
-powershell -command "Get-AppxPackage *Microsoft.ZuneMusic* | Remove-AppxPackage"
-# Remove Mail and Calendar
-powershell -command "Get-AppxPackage *microsoft.windowscommunicationsapps* | Remove-AppxPackage"
-# Remove Maps
-powershell -command "Get-AppxPackage *Microsoft.WindowsMaps* | Remove-AppxPackage"
-# Remove March of Empires
-powershell -command "Get-AppxPackage *empires* | Remove-AppxPackage"
-# Remove Messaging
-powershell -command "Get-AppxPackage *Microsoft.Messaging* | Remove-AppxPackage"
-# Remove Microsoft News
-powershell -command "Get-AppxPackage *Microsoft.BingNews* | Remove-AppxPackage"
-# Remove Microsoft Solitaire Collection 
-powershell -command "Get-AppxPackage *Microsoft.MicrosoftSolitaireCollection* | Remove-AppxPackage"
-# Remove Microsoft Store
-powershell -command "Get-AppxPackage *Microsoft.WindowsStore* | Remove-AppxPackage"
-# Remove Microsoft To-Do
-powershell -command "Get-AppxPackage *Todos* | Remove-AppxPackage"
-# Remove Microsoft Whiteboard
-powershell -command "Get-AppxPackage *Microsoft.Whiteboard* | Remove-AppxPackage"
-# Remove Microsoft Wi-Fi 
-powershell -command "Get-AppxPackage *ConnectivityStore* | Remove-AppxPackage"
-# Remove MinecraftUWP
-powershell -command "Get-AppxPackage *MinecraftUWP* | Remove-AppxPackage"
-# Remove Mixed Reality Portal
-powershell -command "Get-AppxPackage *Microsoft.MixedReality.Portal* | Remove-AppxPackage"
-# Remove Mobile Plans
-powershell -command "Get-AppxPackage *Microsoft.OneConnect* | Remove-AppxPackage"
-# Remove Movies ^&^& TV
-powershell -command "Get-AppxPackage *Microsoft.ZuneVideo* | Remove-AppxPackage"
-# Remove Netflix
-powershell -command "Get-AppxPackage *Netflix* | Remove-AppxPackage"
-# Remove Notepad 
-powershell -command "Get-AppxPackage *Microsoft.WindowsNotepad* | Remove-AppxPackage"
-# Remove Office
-powershell -command "Get-AppxPackage *Microsoft.MicrosoftOfficeHub* | Remove-AppxPackage"
-# Remove OneNote
-powershell -command "Get-AppxPackage *OneNote* | Remove-AppxPackage"
 # Remove Paint 3D
 for /f "tokens=1* delims=" %%I in (' reg query "HKEY_CLASSES_ROOT\SystemFileAssociations" /s /k /f "3D Edit" ^| find /i "3D Edit" ') do (reg delete "%%I" /f )
 # Remove Paint 3D
 for /f "tokens=1* delims=" %%I in (' reg query "HKEY_CLASSES_ROOT\SystemFileAssociations" /s /k /f "3D Print" ^| find /i "3D Print" ') do (reg delete "%%I" /f )
-# Remove Paint 3D
-powershell -command "Get-AppxPackage *Microsoft.MSPaint* | Remove-AppxPackage"
-# Remove Pandora
-powershell -command "Get-AppxPackage *PandoraMediaInc* | Remove-AppxPackage"
-# Remove People 
-powershell -command "Get-AppxPackage *CommsPhone* | Remove-AppxPackage"
-# Remove Phone
-powershell -command "Get-AppxPackage *CommsPhone* | Remove-AppxPackage"
-# Remove Phone Companion
-powershell -command "Get-AppxPackage *windowsphone* | Remove-AppxPackage"
-# Remove Photos 
-powershell -command "Get-AppxPackage *Microsoft.Windows.Photos* | Remove-AppxPackage"
 # Remove Print 3D 
 for /f "tokens=1* delims=" %%I in (' reg query "HKEY_CLASSES_ROOT\SystemFileAssociations" /s /k /f "3D Edit" ^| find /i "3D Edit" ') do (reg delete "%%I" /f )
 # Remove Print 3D 
 for /f "tokens=1* delims=" %%I in (' reg query "HKEY_CLASSES_ROOT\SystemFileAssociations" /s /k /f "3D Print" ^| find /i "3D Print" ') do (reg delete "%%I" /f )
-# Remove Print 3D 
-powershell -command "Get-AppxPackage *Microsoft.Print3D* | Remove-AppxPackage"
-# Remove Remote Desktop
-powershell -command "Get-AppxPackage *Microsoft.RemoteDesktop* | Remove-AppxPackage"
-# Remove Scan
-powershell -command "Get-AppxPackage *WindowsScan* | Remove-AppxPackage"
-# Remove Sketch Book
-powershell -command "Get-AppxPackage *AutodeskSketchBook* | Remove-AppxPackage"
-# Remove Skype
-powershell -command "Get-AppxPackage *Microsoft.SkypeApp* | Remove-AppxPackage"
-# Remove Snip ^&^& Sketch
-powershell -command "Get-AppxPackage *Microsoft.ScreenSketch* | Remove-AppxPackage"
-# Remove Sports 
-powershell -command "Get-AppxPackage *bingsports* | Remove-AppxPackage"
-# Remove Spotify
-powershell -command "Get-AppxPackage *spotify* | Remove-AppxPackage"
-# Remove Sticky Notes 
-powershell -command "Get-AppxPackage *Microsoft.MicrosoftStickyNotes* | Remove-AppxPackage"
-# Remove Sway
-powershell -command "Get-AppxPackage *Office.Sway* | Remove-AppxPackage"
-# Remove Tips 
-powershell -command "Get-AppxPackage *Microsoft.Getstarted* | Remove-AppxPackage"
-# Remove Twitter
-powershell -command "Get-AppxPackage *Twitter* | Remove-AppxPackage"
-# Remove View 3D Preview
-powershell -command "Get-AppxPackage *Microsoft3DViewer* | Remove-AppxPackage"
-# Remove Voice Recorder
-powershell -command "Get-AppxPackage *Microsoft.WindowsSoundRecorder* | Remove-AppxPackage"
-# Remove Weather 
-powershell -command "Get-AppxPackage *Microsoft.BingWeather* | Remove-AppxPackage"
 # Remove Windows Defender (Advanced)
 curl.exe -L -o "install_wim_tweak.exe" "https://www.mirinsoft.com/downloads/Debotnet/third-party/install_wim_tweak.exe"
 # Remove Windows Defender (Advanced)
@@ -402,16 +284,6 @@ reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution 
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.SecurityAndMaintenance" /v "Enabled" /t REG_DWORD /d 0 /f
 # Remove Windows Defender (Advanced)
 reg delete "HKLM\SYSTEM\CurrentControlSet\Services\SecurityHealthService" /f
-# Remove Xbox
-powershell -command "Get-AppxPackage *Microsoft.XboxApp* | Remove-AppxPackage"
-# Remove Xbox (Beta)
-powershell -command "Get-AppxPackage *Microsoft.GamingApp* | Remove-AppxPackage"
-# Remove Xbox Game Speech Window
-powershell -command "Get-AppxPackage *Microsoft.XboxSpeechToTextOverlay* | Remove-AppxPackage"
-# Remove XING
-powershell -command "Get-AppxPackage *xing* | Remove-AppxPackage"
-# Remove Your Phone
-powershell -command "Get-AppxPackage *Microsoft.YourPhone* | Remove-AppxPackage"
 # Removing Scheduled tasks (Advanced)
 schtasks /Change /TN "Microsoft\Windows\AppID\SmartScreenSpecific" /disable
 # Removing Scheduled tasks (Advanced)

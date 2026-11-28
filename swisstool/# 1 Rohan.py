@@ -8,16 +8,12 @@ NAME = "Rohan"
 SOURCE = "rohan.bin"
 
 SHY = chr(0xAD)
-ZWJ = chr(0x200D)
 TAG = "EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 NOTES = {
     ("reg", "tele" + SHY + "metry" + SHY + "devicehealthenabled", 0): "the value name has two invisible soft hyphen characters inside Telemetry, so Windows creates a different value instead of TelemetryDeviceHealthEnabled",
     ("reg", "dontcheckdefaultbrowser", 0): "0 means Firefox still checks whether it is the default browser, the opposite of what this rule and its own macOS and Linux twin ask for",
     ("reg", "disablefirefoxstudies", 0): "0 leaves Firefox studies turned on, the opposite of what this rule and its own macOS and Linux twin ask for",
     ("reg", "toolkit.telemetry.enabled", "false"): "Firefox reads its policies from SOFTWARE\\Policies\\Mozilla\\Firefox, never from SOFTWARE\\Policies\\Firefox\\LockPref, so this value does nothing",
-    ("host", "app-sj01.marketo.com" + ZWJ): "the host name ends with an invisible zero width joiner character, so this line does not block app-sj01.marketo.com",
-    ("host", "26bc2-66ae2.api.pushwoosh.com\r\n"): "the host name ends with a line break, so an empty line follows this entry in the hosts file",
-    ("host", "media24.pushwoosh.com\r\n"): "the host name ends with a line break, so an empty line follows this entry in the hosts file",
     ("svc", "onesyncsvc_session1"): "per user copies of OneSyncSvc are named OneSyncSvc_ plus a random suffix, so no service called OneSyncSvc_Session1 exists",
     ("ff", "browser.startup.homepage_override.mstone", "mcstRaw"): "this is a text setting but the rule gives ignore as a raw value, so Firefox stops reading rohan.cfg at this line and reports an error",
     ("ffjson", "[$localappdata]\\firefox.reg"): "Firefox never reads firefox.reg in the local app data folder, only the registry or policies.json in its own folder, so these values do nothing",
@@ -134,53 +130,6 @@ def extract(data):
             bat.append("""for /f "tokens=2 delims=," %%%%S in ('whoami /user /fo csv /nh') do schtasks /Change /TN "%s" /Disable""" % task.replace("[$USERSID]", "%%~S"))
         else:
             bat.append('schtasks /Change /TN "%s" /Disable' % task.replace("[$USERNAME]", "%USERNAME%"))
-    bat.append("")
-
-    walls = {}
-    for item, rule in [(item, rule) for item in items for rule in item.find("attributes") if rule.tag in ("firewall", "ip")]:
-        if rule.tag == "firewall":
-            name = safe(rule.get("entry"))
-            lines = ['netsh advfirewall firewall set rule name="%s" new enable=yes action=block' % name]
-        else:
-            name = safe("rohan " + item.get("title"))
-            lines = [
-                'netsh advfirewall firewall delete rule name="%s"' % name,
-                'netsh advfirewall firewall add rule name="%s" dir=out action=block remoteip=%s' % (name, safe(rule.get("ip"))),
-            ]
-        add(walls, name.lower(), lines, label(item))
-    for entry in sorted(walls):
-        lines, names = walls[entry]
-        for line in lines:
-            bat += tags("#", names)
-            bat.append(line)
-    bat.append("")
-
-    hosts = {}
-    for item, rule in rules("hosts"):
-        add(hosts, rule.get("hostname").lower(), rule.get("hostname"), label(item))
-    bat.append('pushd "%SystemRoot%\\System32\\drivers\\etc"')
-    bat.append("attrib -r hosts")
-    lines = []
-    for entry in sorted(hosts):
-        host, names = hosts[entry]
-        shown = host.rstrip("\r\n")
-        tail = host[len(shown):]
-        if tail.replace("\r\n", ""):
-            raise ValueError("host name ends in a way that cannot be written: " + repr(host))
-        safe(shown)
-        plain = re.match(r"[\x21-\x7e]*", shown).group(0)
-        test = 'findstr /i /l %s /c:"0.0.0.0 %s" hosts >nul' % ("/x" if plain == shown else "/b", plain)
-        write = ">>hosts echo 0.0.0.0 %s" % shown
-        if tail:
-            write = "(%s%s)" % (write, "& >>hosts echo." * (len(tail) // 2))
-        if not lines:
-            bat.append(test + " || >>hosts echo.")
-        lines += tags("#", names)
-        lines.append(test + " || " + write)
-        lines += note("#", "host", host)
-    bat += lines
-    bat.append("popd")
-    bat.append("ipconfig /flushdns")
     bat.append("")
 
     bat.append('>"%TEMP%\\rohan.cfg" echo.')

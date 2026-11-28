@@ -10,6 +10,7 @@ NAME = "DWS"
 SOURCE = "DWS-RE-1.0.2.0.23.zip"
 
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
+IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s)")
 CALLS = ("RunCmd", "DisableService", "DeleteService", "AddHostToHosts", "DigTrackFullRemove", "ProcStartargs", "SetRegValueHkcu", "SetRegValueHklm", "CreateRestorePoint", "get_windowsdefender_disable", "GetPathRoot")
 KINDS = {1: "REG_SZ", 2: "REG_EXPAND_SZ", 3: "REG_BINARY", 4: "REG_DWORD", 7: "REG_MULTI_SZ", 11: "REG_QWORD"}
 CACHE = {}
@@ -241,6 +242,8 @@ def service(name):
 
 def command(text_):
     text_ = text_[3:] if text_.lower().startswith("/c ") else text_
+    if IGNORED.search(text_.strip()):
+        return []
     found = re.match(r'(?i)sc config "?([^"\s]+)"? start= ?disabled$', text_.strip())
     if found:
         return [service(found.group(1))] + ([TAG + "sc needs a space after start=, so this command in DWS never changes the service"] if "start=disabled" in text_ else [])
@@ -253,8 +256,7 @@ def translate(event, data, exe, loaded):
     looped = bool(loop) and not root and (
         (called in ("RunCmd", "ProcStartargs") and texts and "{0}" in texts[-1])
         or (called == "DisableService" and not texts)
-        or (called in ("SetRegValueHkcu", "SetRegValueHklm") and len([arg for arg in args if not isinstance(arg, int)]) == 2 and args and args[-2] == "Deny")
-        or called == "AddHostToHosts")
+        or (called in ("SetRegValueHkcu", "SetRegValueHklm") and len([arg for arg in args if not isinstance(arg, int)]) == 2 and args and args[-2] == "Deny"))
     items = sorted(data[loop], key=str.lower) if looped else [None]
     out = []
     for item in items:
@@ -265,14 +267,13 @@ def translate(event, data, exe, loaded):
             if len(texts) < 2:
                 continue
             program_, line = texts[-2:]
-            out.append("%s %s" % (program_, line.replace("{0}", item)))
+            line = "%s %s" % (program_, line.replace("{0}", item))
+            if not IGNORED.search(line):
+                out.append(line)
         elif called == "DisableService":
             out.append(service(item if item is not None else [arg for arg in args if isinstance(arg, str)][-1]))
         elif called == "DeleteService":
             out.append('sc delete %s' % [arg for arg in args if isinstance(arg, str)][-1])
-        elif called == "AddHostToHosts":
-            hosts = "%SystemRoot%\\System32\\drivers\\etc\\hosts"
-            out.append('findstr /i /l /x /c:"0.0.0.0 %s" "%s" >nul || >>"%s" echo 0.0.0.0 %s' % (item, hosts, hosts, item))
         elif called in ("SetRegValueHkcu", "SetRegValueHklm"):
             root = "HKEY_CURRENT_USER\\" if called.endswith("Hkcu") else "HKEY_LOCAL_MACHINE\\"
             kind = args[-1]
@@ -328,7 +329,4 @@ def extract(data):
             if not line.startswith(TAG):
                 bat.append(tag(name))
             bat.append(line)
-        if name == "Add spy domains to hosts file":
-            bat.append(tag(name))
-            bat.append("ipconfig /flushdns")
     return {"dws.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}
