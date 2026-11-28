@@ -1,0 +1,65 @@
+import argparse
+import os
+import subprocess
+import sys
+import tempfile
+
+import swisstool
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def read(path):
+    with open(path, "rb") as source:
+        return source.read()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--exe")
+    args = parser.parse_args()
+    problems = []
+
+    ids = [client.ID for client in swisstool.CLIENTS]
+    names = [client.NAME.lower() for client in swisstool.CLIENTS]
+    if len(set(ids)) != len(ids):
+        problems.append("two clients share an ID")
+    if len(set(names)) != len(names):
+        problems.append("two clients share a name")
+
+    for client in swisstool.CLIENTS:
+        place = os.path.join(ROOT, swisstool.folder(client))
+        source = os.path.join(place, client.SOURCE)
+        if not os.path.isfile(source):
+            problems.append("%s has no %s" % (swisstool.folder(client), client.SOURCE))
+            continue
+        data = read(source)
+        claims = [other.NAME for other in swisstool.CLIENTS if other.detect(data)]
+        if claims != [client.NAME]:
+            problems.append("%s is recognised by %s instead of %s alone" % (client.SOURCE, claims or "no client", client.NAME))
+        wanted = client.extract(data)
+        for name, content in wanted.items():
+            target = os.path.join(place, name)
+            if not os.path.isfile(target) or read(target) != content:
+                problems.append("%s/%s differs from what swisstool writes from %s" % (swisstool.folder(client), name, client.SOURCE))
+        if args.exe:
+            with tempfile.TemporaryDirectory() as out:
+                run = subprocess.run([args.exe, source, "--out", out], capture_output=True, text=True)
+                if run.returncode != 0:
+                    problems.append("%s failed on %s: %s" % (args.exe, client.SOURCE, run.stderr.strip()))
+                    continue
+                for name, content in wanted.items():
+                    written = os.path.join(out, name)
+                    if not os.path.isfile(written) or read(written) != content:
+                        problems.append("%s wrote a different %s from %s" % (args.exe, name, client.SOURCE))
+
+    for problem in problems:
+        print(problem)
+    if problems:
+        return 1
+    print("%d client(s) checked" % len(swisstool.CLIENTS))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

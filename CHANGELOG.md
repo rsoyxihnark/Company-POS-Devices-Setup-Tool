@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Added swisstool, which recognises a client's rule set file and writes that client's .reg and .bat files from it.
+- Rohan is client 1 in swisstool, and everything made for Rohan now lives in the # Rohan folder.
+
 ## 1.2.2
 
 - rohan.reg and rohan.bat now mark each place where the Spybot Anti-Beacon rule set has a mistake, and leave the value as it is.

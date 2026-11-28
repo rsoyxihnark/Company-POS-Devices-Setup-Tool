@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Keep line endings as stored
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install build tools
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Check the pushed commits
+        id: check
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python swisstool/release_check.py "$BEFORE" "$GITHUB_SHA"
+
+      - name: Check every client
+        run: python swisstool/check.py
+
+      - name: Build
+        id: build
+        run: |
+          exe=$(python swisstool/build.py)
+          echo "exe=$exe" >> "$GITHUB_OUTPUT"
+
+      - name: Check the built exe
+        env:
+          EXE: ${{ steps.build.outputs.exe }}
+        run: python swisstool/check.py --exe "$EXE"
+
+      - name: Check the version stamp
+        shell: pwsh
+        env:
+          EXE: ${{ steps.build.outputs.exe }}
+        run: |
+          $source = python swisstool/build.py --version
+          $info = (Get-Item $env:EXE).VersionInfo
+          $stamp = "$($info.FileMajorPart).$($info.FileMinorPart).$($info.FileBuildPart)"
+          if ($stamp -ne $source -or $info.FileVersion -ne $source) {
+            Write-Error "The exe is stamped $stamp ($($info.FileVersion)) but the source says $source"
+            exit 1
+          }
+          Write-Output "The exe is stamped $source"
+
+      - name: Publish
+        if: steps.check.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.check.outputs.version }}
+          EXE: ${{ steps.build.outputs.exe }}
+        run: gh release create "v$VERSION" "$EXE" --target "$GITHUB_SHA" --title "swisstool $VERSION" --notes-file release-notes.md
