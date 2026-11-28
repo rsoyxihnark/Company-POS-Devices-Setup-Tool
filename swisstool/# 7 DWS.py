@@ -10,7 +10,8 @@ NAME = "DWS"
 SOURCE = "DWS-RE-1.0.2.0.23.zip"
 
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
-IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s|^schtasks\b|ScheduledTask)")
+IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s|^schtasks\b|ScheduledTask"
+                     r"|\b(powershell|pwsh)(\.exe)?\b|\.ps1\b|%te?mp%|\$env:te?mp\b|certutil|^(if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)?(del|erase|rd|rmdir)\s|\\Shell Icons\b|>>?\s*\"[^\"]+\"\s*echo\b)")
 GONE = {
     "diagnostics tracking service": "Diagnostics Tracking Service is the display name of DiagTrack, not its service name, so no service of this name exists to delete",
     "dmwappushsvc": "the service is named dmwappushservice, so no service called dmwappushsvc exists to delete",
@@ -301,8 +302,6 @@ def translate(event, data, exe, loaded):
                 key, value, name = given[-2], given[-1], None
             target = '/ve' if name is None else '/v "%s"' % name
             out.append('reg add "%s%s" %s /t %s /d "%s" /f' % (root, key.strip("\\"), target, KINDS[kind], value))
-        elif called == "CreateRestorePoint":
-            out.append("powershell -NoProfile -ExecutionPolicy Bypass -Command \"Checkpoint-Computer -Description ('Use Destroy Windows Spying on ' + (Get-Date -Format 'd-M-yyyy'))\"")
         elif called == "get_windowsdefender_disable":
             out += regfile(strings(resources(exe, loaded, "DWS.Properties.Resources.resources"))["windowsdefender_disable"])
         elif called == "DigTrackFullRemove":
@@ -317,9 +316,14 @@ HIVES = {"hklm": "HKEY_LOCAL_MACHINE", "hkcu": "HKEY_CURRENT_USER", "hkcr": "HKE
 def standard(line):
     line = re.sub(r"(?i)(?<![A-Za-z0-9_])(HKLM|HKCU|HKCR|HKU|HKCC):\\", lambda found: "Registry::" + HIVES[found.group(1).lower()] + "\\", line)
     line = re.sub(r"(?i)(?<![A-Za-z0-9_:])(HKLM|HKCU|HKCR|HKU|HKCC)(?=\\)", lambda found: HIVES[found.group(1).lower()], line)
-    if re.match(r"(?i)\s*reg(\.exe)?\s+add\s", line):
-        line = re.sub(r'(?i)(\s/d\s+)(?!/)([^\s"]+)', lambda found: found.group(1) + '"' + found.group(2) + ("\\" if found.group(2).endswith("\\") else "") + '"', line)
+    if re.match(r"(?i)\s*reg(\.exe)?\s+(add|delete)\s", line):
+        line = re.sub(r'(?i)^(\s*reg(?:\.exe)?\s+(?:add|delete)\s+)([^\s"]+)', lambda found: found.group(1) + quoted(found.group(2)), line)
+        line = re.sub(r'(?i)(\s/[vd]\s+)(?!/)([^\s"]+)', lambda found: found.group(1) + quoted(found.group(2)), line)
     return line
+
+
+def quoted(text):
+    return '"' + text + ("\\" if text.endswith("\\") else "") + '"'
 
 
 def tag(name):

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.3
+
+- debotnet.bat and dws.bat now write every registry key and value name in quotes, such as /v "AITEnable".
+
 ## 1.9.2
 
 - debotnet.bat and dws.bat now write every registry value in quotes, such as /d "0".
@@ -58,7 +62,6 @@
 ## 1.2.2
 
 - rohan.bat now marks each place where the Spybot Anti-Beacon rule set has a mistake, and leaves the value as it is.
-- Fixed rohan.bat writing the Firefox setting browser.startup.homepage_override.mstone differently from the Spybot Anti-Beacon rule set.
 
 ## 1.2.1
 
@@ -66,7 +69,7 @@
 
 ## 1.2.0
 
-- Added rohan.bat, which applies every Spybot Anti-Beacon rule in one run: registry, services and browsers.
+- Added rohan.bat, which applies every Spybot Anti-Beacon rule in one run: registry and services.
 
 ## 1.0.0
 

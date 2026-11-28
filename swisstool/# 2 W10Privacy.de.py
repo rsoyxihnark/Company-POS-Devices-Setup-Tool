@@ -1,4 +1,3 @@
-import base64
 import io
 import logging
 import re
@@ -308,7 +307,7 @@ def extract(data):
     def label(row):
         return known[row[0]][0]
 
-    registry, steps = {}, []
+    registry = {}
 
     def put(store, key, lines, row):
         if key not in store:
@@ -321,6 +320,8 @@ def extract(data):
         kind = row[3]
         if kind in ("REG", "REGSEARCH", "NETSHARE"):
             key, flag = view(evaluate(row[4]))
+            if key.lower().endswith("\\explorer\\shell icons"):
+                continue
             name, typ = safe(row[5]), row[6]
             value = base if kind == "NETSHARE" else row[7]
             if value == "":
@@ -359,10 +360,8 @@ def extract(data):
             service = safe(row[4].rstrip("*"))
             key = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\" + service
             put(registry, (key.lower(), "", "start", ""), ['reg add "%s" /v "Start" /t REG_DWORD /d "4" /f' % key], row)
-        elif kind in ("Tasks", "Firewall", "IpBlock", "UserApp", "SystemApp", "HostsBlock", "Uninstall", "OneDriveHardUninstall", "OneDriveHardUninstallUser"):
+        elif kind in ("Tasks", "Firewall", "IpBlock", "UserApp", "SystemApp", "HostsBlock", "Uninstall", "OneDriveHardUninstall", "OneDriveHardUninstallUser", "FOLDER", "PS"):
             continue
-        elif kind in ("FOLDER", "PS"):
-            steps.append((kind, row))
         else:
             raise ValueError("unknown W10Privacy action " + kind)
 
@@ -373,45 +372,7 @@ def extract(data):
             bat += tag(names)
             bat.append(line)
     bat.append("")
-    for kind, row in sorted(steps, key=lambda step: label(step[1]).lower()):
-        bat += procedure(kind, row, files, label(row), script)
     while bat[-1] == "":
         bat.pop()
     return {"w10privacy.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}
 
-
-def procedure(kind, row, files, name, script):
-    out = []
-
-    def say(line):
-        out.extend(tag([name]))
-        out.append(line)
-
-    if kind == "FOLDER":
-        if row[4] != ("EXPR", ["@DesktopDir"]):
-            raise ValueError("W10Privacy folder action outside the desktop: " + repr(row[4]))
-        folder = safe(row[5]).replace("'", "''")
-        if row[7] == "1":
-            say("""powershell -NoProfile -ExecutionPolicy Bypass -Command "New-Item -ItemType Directory -Force -Path (Join-Path ([Environment]::GetFolderPath('Desktop')) '%s') | Out-Null\"""" % folder)
-        elif row[7] == "DELETE":
-            say("""powershell -NoProfile -ExecutionPolicy Bypass -Command "Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('Desktop')) '%s') -Recurse -Force\"""" % folder)
-    elif kind == "PS":
-        command = evaluate(row[9])
-        if not command:
-            return []
-        icon = None
-        if row[0] == "Explorer_011":
-            source = re.search(r'FileInstall \( "([^"]+)" , \$STEMPICONPATH , 1 \)', script).group(1)
-            icon = re.search(r'Local \$STEMPICONPATH = @TempDir & "\\([^"]+)"', script).group(1)
-            coded = base64.b64encode(files[source]).decode("ascii")
-            for start in range(0, len(coded), 64):
-                say('%s"%%TEMP%%\\%s.b64" echo %s' % (">" if start == 0 else ">>", icon, coded[start:start + 64]))
-            say('certutil -f -decode "%%TEMP%%\\%s.b64" "%%TEMP%%\\%s" >nul' % (icon, icon))
-            say('del "%%TEMP%%\\%s.b64"' % icon)
-        if '"' in command or re.search(r"[&<>^]", command):
-            raise ValueError("PowerShell command cannot be written to a batch file: " + command)
-        say('powershell -NoProfile -ExecutionPolicy Bypass -Command "%s"' % command)
-        if icon:
-            say('del "%%TEMP%%\\%s"' % icon)
-    out.append("")
-    return out

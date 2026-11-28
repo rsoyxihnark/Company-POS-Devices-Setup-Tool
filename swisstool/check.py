@@ -13,7 +13,9 @@ LEFT_OUT = re.compile(r'(?i)(netsh\s+advfirewall|NetFirewallRule|FirewallPolicy\
 PROCESS = re.compile(r'(?i)(^|[\s&|(;"])((taskkill|tskill)(\.exe)?\s+/|(ren|rename)\s)|Stop-Process|Rename-Item|\.Kill\(\)')
 TASK = re.compile(r'(?i)((^|[\s&|(;"])schtasks(\.exe)?\s|ScheduledTask|\\(System32|SysNative)\\Tasks\\)')
 SHORT = re.compile(r'(?i)(?<![A-Za-z0-9_])(HKLM|HKCU|HKCR|HKU|HKCC)(?=[\\:])')
-BARE = re.compile(r'(?i)^\s*reg(\.exe)?\s+add\s.*\s/d\s+(?=[^\s"])')
+BARE = re.compile(r'(?i)^\s*reg(\.exe)?\s+(add|delete)\s+((?=[^\s"])|.*\s/[vd]\s+(?=[^\s"/]))')
+FILES = re.compile(r'(?i)\b(powershell|pwsh)(\.exe)?\b|\.ps1\b|%te?mp%|\$env:te?mp\b|certutil|\\Shell Icons\b|>>?\s*"[^"]+"\s*echo\b'
+                   r'|(^|[&|(]\s*|\bdo\s+|^if\s+(not\s+)?exist\s+("[^"]*"|\S+)\s+)(del|erase|rd|rmdir)\s')
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend)-Service\b)')
 
 
@@ -71,7 +73,10 @@ def main():
                 problems.append("%s/%s shortens a registry hive in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))
             found = left_out(content, BARE)
             if found:
-                problems.append("%s/%s writes a registry value without quotes in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))
+                problems.append("%s/%s writes a registry key, value name or value without quotes in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:100]))
+            found = left_out(content, FILES)
+            if found:
+                problems.append("%s/%s deletes files, runs PowerShell, uses the temporary folder or an icon file in %d line(s), such as: %s" % (swisstool.folder(client), name, len(found), found[0][:80]))
             found = left_out(content, SERVICE)
             if found:
                 problems.append("%s/%s runs %d service command(s) instead of going through the registry, such as: %s" % (swisstool.folder(client), name, len(found), found[0][:120]))

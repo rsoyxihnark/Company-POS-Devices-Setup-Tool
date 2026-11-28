@@ -8,7 +8,8 @@ SOURCE = "debotnet.0.7.800.nupkg"
 
 LEFT_OUT = "/ninite apps/"
 IGNORED = re.compile(r"(?i)(Remove-AppxPackage|Remove-AppxProvisionedPackage|netsh\s+advfirewall|FirewallPolicy\\FirewallRules|\\drivers\\etc\\hosts|^route\s"
-                     r"|/uninstall|geekuninstaller|install_wim_tweak|^(rd|rmdir|del)\s.*onedrive|^(taskkill|tskill)\b|Stop-Process|^(ren|rename)\s|Rename-Item|^schtasks\b|ScheduledTask|^del\s.*\\Tasks\\)")
+                     r"|/uninstall|geekuninstaller|install_wim_tweak|^(taskkill|tskill)\b|Stop-Process|^(ren|rename)\s|Rename-Item|^schtasks\b|ScheduledTask"
+                     r"|\b(powershell|pwsh)(\.exe)?\b|\.ps1\b|%te?mp%|\$env:te?mp\b|certutil|^(if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)?(del|erase|rd|rmdir)\s|\\Shell Icons\b|>>?\s*\"[^\"]+\"\s*echo\b)")
 SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 STARTS = {"boot": 0, "system": 1, "auto": 2, "delayed-auto": 2, "demand": 3, "disabled": 4}
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
@@ -26,9 +27,14 @@ HIVES = {"hklm": "HKEY_LOCAL_MACHINE", "hkcu": "HKEY_CURRENT_USER", "hkcr": "HKE
 def standard(line):
     line = re.sub(r"(?i)(?<![A-Za-z0-9_])(HKLM|HKCU|HKCR|HKU|HKCC):\\", lambda found: "Registry::" + HIVES[found.group(1).lower()] + "\\", line)
     line = re.sub(r"(?i)(?<![A-Za-z0-9_:])(HKLM|HKCU|HKCR|HKU|HKCC)(?=\\)", lambda found: HIVES[found.group(1).lower()], line)
-    if re.match(r"(?i)\s*reg(\.exe)?\s+add\s", line):
-        line = re.sub(r'(?i)(\s/d\s+)(?!/)([^\s"]+)', lambda found: found.group(1) + '"' + found.group(2) + ("\\" if found.group(2).endswith("\\") else "") + '"', line)
+    if re.match(r"(?i)\s*reg(\.exe)?\s+(add|delete)\s", line):
+        line = re.sub(r'(?i)^(\s*reg(?:\.exe)?\s+(?:add|delete)\s+)([^\s"]+)', lambda found: found.group(1) + quoted(found.group(2)), line)
+        line = re.sub(r'(?i)(\s/[vd]\s+)(?!/)([^\s"]+)', lambda found: found.group(1) + quoted(found.group(2)), line)
     return line
+
+
+def quoted(text):
+    return '"' + text + ("\\" if text.endswith("\\") else "") + '"'
 
 
 def unpack(data):

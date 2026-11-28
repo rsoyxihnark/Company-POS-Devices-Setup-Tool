@@ -49,8 +49,6 @@ reg add "HKEY_CURRENT_USER\Control Panel\Desktop" /v "ScreenSaveActive" /t REG_S
 reg add "HKEY_CURRENT_USER\Control Panel\Desktop" /v "ScreenSaveTimeOut" /t REG_SZ /d "900" /f
 # Lock after 15 minutes away
 reg add "HKEY_CURRENT_USER\Control Panel\Desktop" /v "ScreenSaverIsSecure" /t REG_SZ /d "1" /f
-# Make your current network private
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-NetConnectionProfile | Where-Object { $_.NetworkCategory -eq 'Public' } | Set-NetConnectionProfile -NetworkCategory Private"
 # Move taskbar icons to the left
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "TaskbarAl" /t REG_DWORD /d "0" /f
 # Remove Copilot and Windows AI
@@ -91,8 +89,6 @@ reg delete "HKEY_CLASSES_ROOT\Wow6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2E
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DesktopSpotlight\Settings" /v "EnabledState" /t REG_DWORD /d "0" /f
 # Replace the Spotlight wallpaper
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Wallpapers" /v "BackgroundType" /t REG_DWORD /d "0" /f
-# Replace the Spotlight wallpaper
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Add-Type -Name W -Namespace C -MemberDefinition '[DllImport(\"user32.dll\")] public static extern bool SystemParametersInfo(int a, int b, string c, int d);'; [C.W]::SystemParametersInfo(20, 0, (Join-Path $env:SystemRoot 'Web\Wallpaper\Windows\img0.jpg'), 3) | Out-Null"
 # Require Ctrl+Alt+Del to sign in
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v "DisableCAD" /t REG_DWORD /d "0" /f
 # Show all tray icons
@@ -123,8 +119,6 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Sta
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\MapsBroker" /v "Start" /t REG_DWORD /d "3" /f
 # Trim background services
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\StorSvc" /v "Start" /t REG_DWORD /d "3" /f
-# Turn off animations
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Add-Type -Name W -Namespace C -MemberDefinition '[DllImport(\"user32.dll\")] public static extern bool SystemParametersInfo(int a, int b, string c, int d);'; [C.W]::SystemParametersInfo(4163, 0, $null, 3) | Out-Null"
 # Turn off animations
 reg add "HKEY_CURRENT_USER\Control Panel\Desktop\WindowMetrics" /v "MinAnimate" /t REG_SZ /d "0" /f
 # Turn off animations
@@ -172,8 +166,6 @@ if exist "%LOCALAPPDATA%\Packages\Microsoft.WindowsStore_8wekyb3d8bbwe\LocalStat
 # Turn off system sounds
 reg add "HKEY_CURRENT_USER\AppEvents\Schemes" /ve /t REG_SZ /d ".None" /f
 # Turn off system sounds
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ChildItem 'Registry::HKEY_CURRENT_USER\AppEvents\Schemes\Apps' | Get-ChildItem | ForEach-Object { $v = ''; $n = Join-Path $_.PSPath '.None'; if (Test-Path $n) { $v = [string](Get-Item $n).GetValue('') }; $c = Join-Path $_.PSPath '.Current'; if (-not (Test-Path $c)) { New-Item -Path $c -Force | Out-Null }; Set-Item -Path $c -Value $v }"
-# Turn off system sounds
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\BootAnimation" /v "DisableStartupSound" /t REG_DWORD /d "1" /f
 # Turn off system sounds
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\EditionOverrides" /v "UserSetting_DisableStartupSound" /t REG_DWORD /d "1" /f
@@ -209,8 +201,6 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules" /v "NumberOfSIUFInPeri
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /f
 # Turn off telemetry
 setx POWERSHELL_TELEMETRY_OPTOUT "1" /M
-# Turn off the Sticky Keys shortcut
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$k = 'Registry::HKEY_CURRENT_USER\Control Panel\Accessibility\StickyKeys'; $f = [int](Get-ItemProperty -Path $k).Flags; Set-ItemProperty -Path $k -Name Flags -Value ([string]($f -band -5))"
 # Turn off transparency
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" /v "EnableTransparency" /t REG_DWORD /d "0" /f
 # Turn off web results in search
@@ -219,10 +209,6 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search" /v 
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search" /v "AllowSearchToUseLocation" /t REG_DWORD /d "0" /f
 # Turn off web results in search
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search" /v "CortanaConsent" /t REG_DWORD /d "0" /f
-# Unpin everything but File Explorer
-powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach ($i in (New-Object -ComObject Shell.Application).NameSpace('shell:AppsFolder').Items()) { if ($i.Path -ne 'Microsoft.Windows.Explorer') { foreach ($v in $i.Verbs()) { if ($v.Name.Replace('&','') -eq 'Unpin from taskbar') { $v.DoIt() } } } }"
-# Unpin everything from Start
->"%ProgramData%\Chemo-StartPins.json" echo {"applyOnce":true,"pinnedList":[{}]}
 # Unpin everything from Start
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "ConfigureStartPins" /t REG_DWORD /d "1" /f
 # Unpin everything from Start
@@ -233,8 +219,6 @@ timeout /t 30 /nobreak >nul
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "ConfigureStartPins" /f
 # Unpin everything from Start
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "ConfigureStartPinsJSON" /f
-# Unpin everything from Start
-del "%ProgramData%\Chemo-StartPins.json"
 # Use a 24-hour clock
 reg add "HKEY_CURRENT_USER\Control Panel\International" /v "sShortTime" /t REG_SZ /d "HH:mm" /f
 # Use a 24-hour clock

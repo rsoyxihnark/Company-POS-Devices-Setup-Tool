@@ -437,10 +437,6 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSear
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching" /v "SearchOrderConfig" /t REG_DWORD /d "0" /f /reg:64
 # Turn off Windows SmartScreen
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer" /v "SmartScreenEnabled" /t REG_SZ /d "Off" /f /reg:64
-# Remove shortcut arrows from all shortcuts
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Icons" /v "29" /t REG_SZ /d "%ProgramData%\Microsoft\Icons\Leeres_Icon.ico,0" /f /reg:64
-# Remove shortcut arrows from all shortcuts
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Icons" /v "29" /t REG_SZ /d "%SystemRoot%\system32\imageres.dll,-121" /f /reg:64
 # Send only basic device data to Microsoft
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection" /v "AllowTelemetry" /t REG_DWORD /d "0" /f /reg:32
 # Send only basic device data to Microsoft
@@ -767,63 +763,3 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WerSvc" /v "Start"
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\wlidsvc" /v "Start" /t REG_DWORD /d "4" /f
 # Disable Windows Search (WSearch)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WSearch" /v "Start" /t REG_DWORD /d "4" /f
-
-# Create the "GodMode" on the desktop
-powershell -NoProfile -ExecutionPolicy Bypass -Command "New-Item -ItemType Directory -Force -Path (Join-Path ([Environment]::GetFolderPath('Desktop')) 'GodMode.{ED7BA470-8E54-465E-825C-99712043E01C}') | Out-Null"
-
-# Remove shortcut arrows from all shortcuts
->"%TEMP%\Leeres_Icon.ico.b64" echo AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAD//wECAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/+sQf//rEH//6xB//+sQf//
-# Remove shortcut arrows from all shortcuts
->>"%TEMP%\Leeres_Icon.ico.b64" echo rEH//6xB//+sQf//rEH//6xB//+sQf//rEH//6xB//+sQf//rEH//6xB//+sQQ==
-# Remove shortcut arrows from all shortcuts
-certutil -f -decode "%TEMP%\Leeres_Icon.ico.b64" "%TEMP%\Leeres_Icon.ico" >nul
-# Remove shortcut arrows from all shortcuts
-del "%TEMP%\Leeres_Icon.ico.b64"
-# Remove shortcut arrows from all shortcuts
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$dir = Join-Path $env:ALLUSERSPROFILE 'Microsoft\Icons'; New-Item -ItemType Directory -Force -Path $dir | Out-Null; Copy-Item -Path '%TEMP%\Leeres_Icon.ico' -Destination (Join-Path $dir 'Leeres_Icon.ico') -Force"
-# Remove shortcut arrows from all shortcuts
-del "%TEMP%\Leeres_Icon.ico"

@@ -11,8 +11,6 @@ KINDS = {1: "REG_SZ", 2: "REG_EXPAND_SZ", 3: "REG_BINARY", 4: "REG_DWORD", 7: "R
 LOCALE = {0x79: "sShortTime", 0x1003: "sTimeFormat", 0x1F: "sShortDate", 0x20: "sLongDate"}
 DATA = {"RegistryValue": 4, "DeletedRegistryValue": 2, "DeletedRegistryKey": 1, "ServiceStartup": 2, "MachineEnvironmentVariable": 2, "LocaleFormat": 3, "ScreenSaverParameter": 4}
 SAVER = {17: "ScreenSaveActive", 15: "ScreenSaveTimeOut", 119: "ScreenSaverIsSecure"}
-PS = "powershell -NoProfile -ExecutionPolicy Bypass -Command "
-SPI = "Add-Type -Name W -Namespace C -MemberDefinition '[DllImport(\\\"user32.dll\\\")] public static extern bool SystemParametersInfo(int a, int b, string c, int d);'; "
 CACHE = {}
 
 ONE = {}
@@ -158,53 +156,38 @@ def lines_for(owner, args):
         return ['reg add "HKEY_CURRENT_USER\\Control Panel\\International" /v "%s" /t REG_SZ /d "%s" /f' % (LOCALE[args[1]], quote(args[2]))]
     if owner == "ScreenSaverParameter":
         return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop" /v "%s" /t REG_SZ /d "%s" /f' % (SAVER[args[2]], args[3])]
-    if owner in ("AppPackagesRemoved", "StoreAppsDeprovisioned", "NotRunning", "Uninstalled", "LeftoversDeleted"):
+    if owner in ("AppPackagesRemoved", "StoreAppsDeprovisioned", "NotRunning", "Uninstalled", "LeftoversDeleted", "OnlyFileExplorerPinned", "ConnectedNetworksPrivate", "ShortcutOff", "AppAnimationsOff"):
         return []
     if owner == "AllIconsPromoted":
         return ["""for /f "delims=" %%K in ('reg query "HKEY_CURRENT_USER\\Control Panel\\NotifyIconSettings" 2^>nul ^| findstr /b /i "HKEY_"') do reg add "%%K" /v "IsPromoted" /t REG_DWORD /d "1" /f"""]
-    if owner == "OnlyFileExplorerPinned":
-        return [PS + "\"foreach ($i in (New-Object -ComObject Shell.Application).NameSpace('shell:AppsFolder').Items()) { if ($i.Path -ne 'Microsoft.Windows.Explorer') { "
-                + "foreach ($v in $i.Verbs()) { if ($v.Name.Replace('&','') -eq 'Unpin from taskbar') { $v.DoIt() } } } }\""]
     if owner == "StoreDatabaseLocked":
         folder = "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalState"
         return ['if exist "%s" if not exist "%s\\store.db" type nul >"%s\\store.db"' % (folder, folder, folder), 'if exist "%s\\store.db" icacls "%s\\store.db" /deny *S-1-1-0:F' % (folder, folder)]
     if owner == "NothingPinned":
         key = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"
-        return ['>"%ProgramData%\\Chemo-StartPins.json" echo {"applyOnce":true,"pinnedList":[{}]}',
-                'reg add "%s" /v "ConfigureStartPins" /t REG_DWORD /d "1" /f' % key,
+        return ['reg add "%s" /v "ConfigureStartPins" /t REG_DWORD /d "1" /f' % key,
                 'reg add "%s" /v "ConfigureStartPinsJSON" /t REG_EXPAND_SZ /d "{\\"applyOnce\\":true,\\"pinnedList\\":[{}]}" /f' % key,
                 "timeout /t 30 /nobreak >nul",
                 'reg delete "%s" /v "ConfigureStartPins" /f' % key,
-                'reg delete "%s" /v "ConfigureStartPinsJSON" /f' % key,
-                'del "%ProgramData%\\Chemo-StartPins.json"']
+                'reg delete "%s" /v "ConfigureStartPinsJSON" /f' % key]
     if owner == "NoSoundsScheme":
-        return ['reg add "HKEY_CURRENT_USER\\AppEvents\\Schemes" /ve /t REG_SZ /d ".None" /f',
-                PS + "\"Get-ChildItem 'Registry::HKEY_CURRENT_USER\\AppEvents\\Schemes\\Apps' | Get-ChildItem | ForEach-Object { $v = ''; $n = Join-Path $_.PSPath '.None'; "
-                + "if (Test-Path $n) { $v = [string](Get-Item $n).GetValue('') }; $c = Join-Path $_.PSPath '.Current'; "
-                + "if (-not (Test-Path $c)) { New-Item -Path $c -Force | Out-Null }; Set-Item -Path $c -Value $v }\""]
+        return ['reg add "HKEY_CURRENT_USER\\AppEvents\\Schemes" /ve /t REG_SZ /d ".None" /f']
     if owner == "HibernationOff":
         return ["powercfg.exe /hibernate off"]
     if owner == "HighPerformanceActive":
         return ["powercfg.exe /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"]
-    if owner == "ConnectedNetworksPrivate":
-        return [PS + "\"Get-NetConnectionProfile | Where-Object { $_.NetworkCategory -eq 'Public' } | Set-NetConnectionProfile -NetworkCategory Private\""]
     if owner == "BlankScreenSaver":
         return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop" /v "SCRNSAVE.EXE" /t REG_SZ /d "%SystemRoot%\\system32\\scrnsave.scr" /f']
     if owner == "PointerPrecisionOff":
         return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Mouse" /v "%s" /t REG_SZ /d "0" /f' % name for name in ("MouseSpeed", "MouseThreshold1", "MouseThreshold2")]
-    if owner == "ShortcutOff":
-        return [PS + "\"$k = 'Registry::HKEY_CURRENT_USER\\Control Panel\\Accessibility\\StickyKeys'; $f = [int](Get-ItemProperty -Path $k).Flags; Set-ItemProperty -Path $k -Name Flags -Value ([string]($f -band -5))\""]
     if owner == "GenericFolderViews":
         bags = "HKEY_CURRENT_USER\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell"
         return ['reg delete "%s\\Bags" /f' % bags, 'reg delete "%s\\BagMRU" /f' % bags, 'reg add "%s\\Bags\\AllFolders\\Shell" /v "FolderType" /t REG_SZ /d "NotSpecified" /f' % bags]
-    if owner == "AppAnimationsOff":
-        return [PS + '"' + SPI + "[C.W]::SystemParametersInfo(4163, 0, $null, 3) | Out-Null\""]
     if owner == "WindowAnimationsOff":
         return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop\\WindowMetrics" /v "MinAnimate" /t REG_SZ /d "0" /f']
     if owner == "SpotlightOff":
         return ['reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\DesktopSpotlight\\Settings" /v "EnabledState" /t REG_DWORD /d "0" /f',
-                'reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Wallpapers" /v "BackgroundType" /t REG_DWORD /d "0" /f',
-                PS + '"' + SPI + "[C.W]::SystemParametersInfo(20, 0, (Join-Path $env:SystemRoot 'Web\\Wallpaper\\Windows\\img0.jpg'), 3) | Out-Null\""]
+                'reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Wallpapers" /v "BackgroundType" /t REG_DWORD /d "0" /f']
     if owner == "UnpinnedFromExplorer":
         return ['reg add "HKEY_CLASSES_ROOT\\CLSID\\{018D5C66-4533-4307-9B53-224DE2ED1FE6}" /v "System.IsPinnedToNameSpaceTree" /t REG_DWORD /d "0" /f']
     raise ValueError("unknown Chemo setting " + owner)
