@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 
+import merge
 import swisstool
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,6 +51,40 @@ SOUND = [
 ]
 
 
+MERGE_KEY = 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "%s" /f'
+MERGE_ROWS = [
+    merge.Row("A", ["Turn x off"], MERGE_KEY % 0, []),
+    merge.Row("B", ["Disable x"], MERGE_KEY % 0, []),
+    merge.Row("C", ["No x"], MERGE_KEY % 1, []),
+    merge.Row("A", ["Shared z"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\z" /v "z" /t REG_DWORD /d "1" /f', []),
+    merge.Row("B", ["Shared z"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Z" /v "z" /t REG_DWORD /d "1" /f', []),
+    merge.Row("A", ["Only w", "Also w"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\w" /v "w" /t REG_DWORD /d "1" /f', []),
+]
+
+
+def merging():
+    problems = []
+    try:
+        files = merge.build(MERGE_ROWS, {("Disable x", "Turn x off"): "Switch x off"}, ["A", "B", "C"])
+    except ValueError as error:
+        return ["merge.py fails on its own sample: " + str(error)[:160]]
+    merged, conflicts = files[merge.MERGED].decode("utf-8"), files[merge.CONFLICTS].decode("utf-8")
+    if "\\x" in merged or (MERGE_KEY % 0) not in conflicts or (MERGE_KEY % 1) not in conflicts:
+        problems.append("merge.py lets a command the programs disagree on into PosCompliance-MERGED.bat")
+    if "# Switch x off\r\n# Set by: A, B\r\n" not in conflicts or "# No x\r\n# Set by: C\r\n" not in conflicts:
+        problems.append("merge.py does not write each conflicting value under its own merged name and the programs behind it")
+    if merged.count("\\z\"") != 1 or "# Shared z\r\nreg add" not in merged:
+        problems.append("merge.py does not write a command two programs share once, under one name")
+    if "# Also w\r\n# Only w\r\n" not in merged:
+        problems.append("merge.py does not keep the names one program gives a command as they are")
+    try:
+        merge.build(MERGE_ROWS, {}, ["A", "B", "C"])
+        problems.append("merge.py does not refuse a shared command that has no merged name")
+    except ValueError:
+        pass
+    return problems
+
+
 def sample(commands, names=None):
     names = names or ["# Sample %d" % number for number in range(len(commands))]
     lines = [swisstool.CODE_PAGE]
@@ -85,7 +120,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--exe")
     args = parser.parse_args()
-    problems = rules()
+    problems = rules() + merging()
 
     ids = [client.ID for client in swisstool.CLIENTS]
     names = [client.NAME.lower() for client in swisstool.CLIENTS]
@@ -126,6 +161,15 @@ def main():
                     written = os.path.join(out, name)
                     if not os.path.isfile(written) or read(written) != content:
                         problems.append("%s wrote a different %s from %s" % (args.exe, name, client.SOURCE))
+
+    try:
+        for name, content in merge.build().items():
+            path = os.path.join(merge.HERE, name)
+            if not os.path.isfile(path) or read(path) != content:
+                problems.append("swisstool/%s is out of date, run merge.py" % name)
+        problems += ["swisstool/%s %s" % (merge.MERGED, problem) for problem in swisstool.breaches(read(os.path.join(merge.HERE, merge.MERGED)))]
+    except ValueError as error:
+        problems.append(str(error))
 
     for problem in problems:
         print(problem)

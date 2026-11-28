@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0
+
+- Added PosCompliance-MERGED.bat, one script with every command the clients agree on, each written once.
+- Added PosCompliance-Conflicts.bat, listing each value the clients set in different ways, with the program behind each.
+- PosCompliance-MERGED.bat gives a command that several clients name differently one name that covers all of them.
+
 ## 1.10.0
 
 - swisstool now recognises DWT as client 8 and writes dwt.bat from the DWT zip file.

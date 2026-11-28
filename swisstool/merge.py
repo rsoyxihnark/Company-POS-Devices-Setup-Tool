@@ -1,0 +1,151 @@
+import os
+import re
+import sys
+from collections import namedtuple
+
+import swisstool
+from merged_names import NAMES
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+MERGED = "PosCompliance-MERGED.bat"
+CONFLICTS = "PosCompliance-Conflicts.bat"
+SET_BY = "# Set by: "
+DATA = re.compile(r'(?i)\s/t\s+(\S+)\s+/d\s+"([^"]*)"')
+SETX = re.compile(r'(?i)^\s*setx\s+"?([^"\s]+)"?\s*(.*)$')
+Row = namedtuple("Row", "program names command notes")
+
+
+def plain(label):
+    return re.sub(r"\^(.)", r"\1", label[2:]).replace("%%", "%").strip()
+
+
+def written(name):
+    line = "# " + re.sub(r"([&|<>^])", r"^\1", name).replace("%", "%%")
+    if len(line) > 248 or re.search(r"[\r\n]", line):
+        raise ValueError("setting name cannot be written as a comment: " + line[:120])
+    return line
+
+
+def target(command):
+    spot = swisstool.place(command)
+    if spot is None:
+        found = SETX.match(command)
+        return ("setx", found.group(1).lower()) if found else ("command", re.sub(r"\s+", " ", command.strip()).lower())
+    key = re.sub(r"\\+", r"\\", spot[1]).rstrip("\\") + "\\"
+    key = re.sub(r"\\controlset\d{3}\\", r"\\currentcontrolset\\", key).replace("\\wow6432node\\", "\\").rstrip("\\")
+    if key == "hkey_classes_root" or key.startswith("hkey_classes_root\\"):
+        key = "hkey_local_machine\\software\\classes" + key[len("hkey_classes_root"):]
+    return (key, spot[2])
+
+
+def effect(command):
+    spot = swisstool.place(command)
+    if spot is None:
+        found = SETX.match(command)
+        return ("set", found.group(2).strip()) if found else ("run",)
+    found = DATA.search(command)
+    if spot[0] == "delete" or not found:
+        return (spot[0],)
+    kind, data = found.group(1).upper(), found.group(2)
+    if kind in ("REG_DWORD", "REG_QWORD"):
+        try:
+            data = str(int(data, 0))
+        except ValueError:
+            pass
+    elif kind == "REG_BINARY":
+        data = re.sub(r"[\s,]", "", data).lower()
+    return ("add", kind, data)
+
+
+def rows():
+    found = []
+    for client in swisstool.CLIENTS:
+        place = os.path.join(ROOT, swisstool.folder(client))
+        scripts = sorted(name for name in os.listdir(place) if name.lower().endswith(".bat"))
+        if len(scripts) != 1:
+            raise ValueError("%s must hold one .bat file, not %d" % (swisstool.folder(client), len(scripts)))
+        with open(os.path.join(place, scripts[0]), "rb") as source:
+            for labels, command, notes in swisstool.units(source.read()):
+                found.append(Row(client.NAME, [plain(label) for label in labels], command, notes))
+    return found
+
+
+def programs(group, order):
+    return sorted({row.program for row in group}, key=order.index)
+
+
+def names(group, order, table, missing, used):
+    found = sorted({name for row in group for name in row.names}, key=str.lower)
+    if len(programs(group, order)) > 1 and len(found) > 1:
+        key = tuple(found)
+        if key not in table:
+            missing.add(key)
+            return [written("(merged name missing)")]
+        used.add(key)
+        return [written(table[key])]
+    return [written(name) for name in found]
+
+
+def commands(group):
+    found = {}
+    for row in group:
+        found.setdefault(re.sub(r"\s+", " ", row.command.strip()).lower(), []).append(row)
+    return [(same[0].command.rstrip(), same) for same in found.values()]
+
+
+def notes(group):
+    found = []
+    for row in group:
+        found += [note for note in row.notes if note not in found]
+    return found
+
+
+def build(found=None, table=None, order=None):
+    found = rows() if found is None else found
+    table = NAMES if table is None else table
+    order = [client.NAME for client in swisstool.CLIENTS] if order is None else order
+    groups = {}
+    for row in found:
+        groups.setdefault(target(row.command), []).append(row)
+    merged, conflicts, missing, used = [swisstool.CODE_PAGE], [swisstool.CODE_PAGE], set(), set()
+    for spot in sorted(groups, key=lambda key: (key[0], key[1] or "")):
+        group = groups[spot]
+        effects = {}
+        for row in group:
+            effects.setdefault(effect(row.command), []).append(row)
+        if len(effects) == 1:
+            for command, same in commands(group):
+                merged += names(same, order, table, missing, used) + [command] + notes(same)
+            continue
+        conflicts.append("")
+        for kind in sorted(effects, key=lambda key: (key[0] != "delete",) + key):
+            conflicts += names(effects[kind], order, table, missing, used)
+            for command, same in commands(effects[kind]):
+                conflicts += [SET_BY + ", ".join(programs(same, order)), command] + notes(same)
+    if missing:
+        raise ValueError("these setting names from several programs need one merged name in merged_names.py:\n" + "\n".join("    %r: \"\"," % (key,) for key in sorted(missing)))
+    stale = sorted(set(table) - used)
+    if stale:
+        raise ValueError("merged_names.py holds names no command uses any more:\n" + "\n".join("    %r" % (key,) for key in stale))
+    return {
+        MERGED: swisstool.enforce(("\r\n".join(merged) + "\r\n").encode("utf-8")),
+        CONFLICTS: ("\r\n".join(conflicts) + "\r\n").encode("utf-8"),
+    }
+
+
+def main():
+    try:
+        files = build()
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
+    for name, content in files.items():
+        with open(os.path.join(HERE, name), "wb") as target_file:
+            target_file.write(content)
+        print("Wrote " + os.path.join(HERE, name))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
