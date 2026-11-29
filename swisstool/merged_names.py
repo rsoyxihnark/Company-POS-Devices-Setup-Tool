@@ -98,6 +98,7 @@ NAMES = {
         "Disable Cortana during search",
         "DISABLE TELEMETRY / TASKS",
         "DisableCortana",
+        "Disabling Cortana",
         "Do not let Microsoft collect and use information to give you suggestions, ideas, reminders, alerts and more",
         "Microsoft Cortana",
         "Privacy - Disable Cortana.",
@@ -212,6 +213,7 @@ NAMES = {
         "Do not show feedback notifications",
         "Microsoft Software Inventory and Usage Framework (SIUF)",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
         "Suppress Microsoft Feedback",
         "Telemetry - Disable",
         "Turn off telemetry",
@@ -254,6 +256,7 @@ NAMES = {
         "Run Windows10Debloater (Community)",
         "SilentInstalledAppsEnabled (user)",
         "Turn off app recommendations",
+        "Windows Store",
     ): "Stop recommended apps from installing automatically",
     (
         "Block Google Chrome Software Reporter Tool",
@@ -331,6 +334,7 @@ NAMES = {
         "Delete services",
         "Privacy - Delete, or disable, unneeded services.",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
         "Services",
     ): "Delete the DiagTrack telemetry service",
     (
@@ -338,6 +342,7 @@ NAMES = {
         "Delete services",
         "Privacy - Delete, or disable, unneeded services.",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
     ): "Remove a telemetry service as part of clearing the DiagTrack log",
     (
         "Clear recently opened document history upon exit",
@@ -585,6 +590,7 @@ NAMES = {
         "lower-ram-usage",
         "Privacy option - Disable Windows Defender.",
         "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
         "Turn off Anti Spyware",
         "Windows Defender Antivirus",
     ): "Turn off Windows Defender Antivirus",
@@ -845,6 +851,7 @@ NAMES = {
         "Privacy - Disable telemetry (or set to Basic in non-enterprise versions).",
         "Remove Telemetry and Data Collection and Disable Cortana",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
         "Windows Application Impact Telemetry",
     ): "Turn off application telemetry (Application Impact Telemetry)",
     (
@@ -908,6 +915,7 @@ NAMES = {
         "DisableUpdateMSRT",
         "Remove Telemetry and Data Collection and Disable Cortana",
         "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
     ): "Stop Windows Update from offering the Malicious Software Removal Tool",
     (
         "Delete Keylogger and Telemetry",
@@ -948,6 +956,7 @@ NAMES = {
         "Privacy - Disable Steps Recorder.",
         "Remove Telemetry and Data Collection and Disable Cortana",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
         "Steps Recorder",
         "Turn off Steps Recorder",
         "Windows Steps Recorder",
@@ -962,12 +971,14 @@ NAMES = {
         "Delete Keylogger and Telemetry",
         "Disable Windows feedback collection",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
         "Telemetry - Disable",
         "Turn off telemetry",
     ): "Turn off the Windows feedback period",
     (
         "Delete Keylogger and Telemetry",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
     ): "Turn off the DiagTrack AutoLogger as part of removing telemetry",
     (
         "Delete Keylogger and Telemetry",
@@ -988,6 +999,11 @@ NAMES = {
     ): "Turn off the Remote Registry service",
     (
         "Delete services",
+        "Disable telemetry",
+        "Removing Telemetry and other unnecessary services",
+    ): "Delete the Diagnostic Policy Service (DPS)",
+    (
+        "Delete services",
         "Disable the Superfetch service!",
         "DisableSuperfetch",
     ): "Turn off the Superfetch service (SysMain)",
@@ -1001,6 +1017,7 @@ NAMES = {
     (
         "Delete services",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
     ): "Delete the Microsoft Diagnostics Hub Standard Collector Service",
     (
         "Delivery Optimization - Disable",
@@ -1069,6 +1086,7 @@ NAMES = {
         "Privacy - Disable Inventory Collector.",
         "Remove Telemetry and Data Collection and Disable Cortana",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
         "Turn off Inventory Collector",
         "Windows Application Compatibility Program Inventory",
     ): "Turn off the Application Compatibility Inventory Collector",
@@ -1085,6 +1103,7 @@ NAMES = {
         "Disable Windows Defender",
         "Don't Report Infections",
         "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
     ): "Stop the Malicious Software Removal Tool from reporting infections to Microsoft",
     (
         "Disable \"Meet Now\"",
@@ -1113,6 +1132,7 @@ NAMES = {
     (
         "Disable \"Program Compatibility Assistant (PCA)\" feature",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
     ): "Turn off the Program Compatibility Assistant",
     (
         "Disable \"Publish to Web\" option for files and folders",
@@ -1889,6 +1909,11 @@ NAMES = {
         "Remove Copilot and Windows AI",
     ): "Turn off Cocreator in Paint",
     (
+        "Disable Compatibility Telemetry",
+        "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
+    ): "Stop the Compatibility Telemetry Runner (CompatTelRunner) from starting",
+    (
         "Disable Connected Web Search",
         "Disable display web results in Search",
         "Disable private settings",
@@ -1981,6 +2006,7 @@ NAMES = {
     (
         "Disable Cortana (Current Cortana app)",
         "Disable Web Search",
+        "Disabling Cortana",
         "Windows Bing Search",
     ): "Turn off Bing search in Windows search and Cortana",
     (
@@ -2022,6 +2048,7 @@ NAMES = {
         "Don't Submit Samples",
         "Privacy - Configure Windows Defender.",
         "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
         "Windows Defender - Disable the transmission of examples of malicious software",
     ): "Stop Windows Defender from sending file samples to Microsoft",
     (
@@ -2036,6 +2063,7 @@ NAMES = {
         "Microsoft Active Protection Service (previously SpyNet)",
         "Privacy - Configure Windows Defender.",
         "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
         "Windows Defender - Disable sending of information about potentially identified safety problems",
     ): "Turn off Windows Defender reporting to Microsoft Active Protection Service (SpyNet)",
     (
@@ -2146,6 +2174,7 @@ NAMES = {
         "Disable SmartScreen Filter",
         "fix-privacy-settings",
         "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
     ): "Turn off SmartScreen in Microsoft Edge (Legacy)",
     (
         "Disable Edge (Legacy) SmartScreen",
@@ -2153,6 +2182,7 @@ NAMES = {
         "Disable Windows Defender antivirus",
         "DisableSmartScreen",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
     ): "Turn off SmartScreen in Microsoft Edge",
     (
         "Disable Edge address data storage",
@@ -2324,6 +2354,7 @@ NAMES = {
         "Disable Windows Error Reporting",
         "Disable Windows Error reporting",
         "Privacy - Disable and configure Windows Error Reporting.",
+        "Turn off Windows Error Reporting",
         "Turn off Windows Error Reporting (GPO)",
         "Windows Error Reporting",
     ): "Turn off Windows Error Reporting",
@@ -2424,6 +2455,7 @@ NAMES = {
         "DisableXboxFeatures",
         "optimize-user-interface",
         "Privacy - Disable game screen recording.",
+        "Xbox and Game DVR",
     ): "Turn off Xbox Game Bar and Game DVR recording by policy",
     (
         "Disable Game DVR",
@@ -2532,6 +2564,7 @@ NAMES = {
         "DisableTelemetry",
         "Microsoft Windows License Telemetry",
         "No License checking",
+        "No license checking",
     ): "Turn off Windows license checking and its telemetry",
     (
         "Disable legacy WCM policy calls",
@@ -2952,6 +2985,7 @@ NAMES = {
         "DisableSmartScreen",
         "Privacy option - Disable SmartScreen.",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
         "Turn off SmartScreen",
         "Windows Defender SmartScreen",
     ): "Turn off Windows Defender SmartScreen",
@@ -3049,6 +3083,7 @@ NAMES = {
     (
         "Disable Push To Install",
         "Security - Disable pushing of apps for installation from the Windows store.",
+        "Windows Store",
     ): "Stop apps being pushed from the Microsoft Store to this computer (Push To Install)",
     (
         "Disable Recall",
@@ -3123,6 +3158,7 @@ NAMES = {
     (
         "Disable Security and Maintenance push notifications",
         "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
     ): "Turn off Security and Maintenance notifications",
     (
         "Disable sending URLs from apps to Windows Store",
@@ -3132,9 +3168,11 @@ NAMES = {
         "Disable Windows Defender antivirus",
         "fix-privacy-settings",
         "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
         "Turn off SmartScreen Filter to check web content (URLs) that Windows Store apps use",
         "Turn on SmartScreen Filter to check web content (URLs)",
         "Turn on SmartScreen Filter to check web content (URLs) that Windows Store apps use?",
+        "Windows Store",
     ): "Turn off the SmartScreen filter for web content that Store apps use",
     (
         "Disable sending Windows Media Player statistics",
@@ -3207,6 +3245,7 @@ NAMES = {
         "Disable SmartScreen checks for apps and files",
         "Disable Windows Defender",
         "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
     ): "Turn off Windows Defender features, such as SmartScreen",
     (
         "Disable SmartScreen for IE",
@@ -3231,6 +3270,10 @@ NAMES = {
         "optimize-user-interface",
         "Turn OFF Sticky Keys when SHIFT is pressed 5 times",
     ): "Turn off the Sticky Keys shortcut",
+    (
+        "Disable Store Apps",
+        "Windows Store",
+    ): "Turn off Microsoft Store apps",
     (
         "Disable storing and autocompleting of credit card data on websites",
         "Enable AutoFill for credit cards",
@@ -3279,6 +3322,10 @@ NAMES = {
         "Privacy - Disable telemetry (or set to Basic in non-enterprise versions).",
         "Windows Telemetry",
     ): "Turn off Windows telemetry by user policy",
+    (
+        "Disable telemetry",
+        "Removing Telemetry and other unnecessary services",
+    ): "Delete the Diagnostic Service Host and Diagnostic System Host services",
     (
         "Disable Telemetry",
         "Services",
@@ -3443,6 +3490,7 @@ NAMES = {
         "HideDefenderTrayIcon",
         "Remove \"Windows Security\" icon from taskbar",
         "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
     ): "Remove the Windows Security icon from the taskbar",
     (
         "Disable Windows Defender antivirus",
@@ -3569,6 +3617,11 @@ NAMES = {
         "Don't Sync Messages (user)",
         "Messaging cloud sync",
     ): "Turn off cloud sync of text messages",
+    (
+        "Edit with 3D Paint / 3D Print",
+        "Remove Paint 3D",
+        "Remove Print 3D",
+    ): "Remove Edit with Paint 3D and 3D Print from the context menu",
     (
         "Enable Classic Context Menus",
         "Right-Click Menu Previous Layout - Enable",
@@ -3881,6 +3934,7 @@ NAMES = {
     (
         "Prevent from creating LNK files in the Recents folder",
         "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
     ): "Stop keeping a history of recently opened documents for the user",
     (
         "Privacy - Disable and configure Windows Spotlight for privacy.",
@@ -3940,6 +3994,14 @@ NAMES = {
         "UNINSTALL ONEDRIVE",
         "Uninstall OneDrive",
     ): "Remove OneDrive from the File Explorer navigation pane",
+    (
+        "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
+    ): "Remove Windows Defender and the Windows Security app",
+    (
+        "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
+    ): "Remove telemetry and other unneeded services",
     (
         "Run Windows10Debloater (Community)",
         "Stop Edge PDF",

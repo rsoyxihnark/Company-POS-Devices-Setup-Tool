@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.27.0"
+VERSION = "1.28.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -133,7 +133,7 @@ def standard(line):
         head, tail = line[:found.start()], line[found.start():]
         tail = re.sub(r'(?i)^(reg(?:\.exe)?\s+(?:add|delete)\s+)([^\s"()]+)', lambda part: part.group(1) + quoted(part.group(2)), tail)
         tail = re.sub(r'(?i)(\s/[vd]\s+)(?!/)([^\s"()]+)', lambda part: part.group(1) + quoted(part.group(2)), tail)
-        tail = re.sub(r'(?i)(\s/v\s+")\s+', r"\1", tail)
+        tail = re.sub(r'(?i)(\s/v\s+")([^"]*)"', lambda part: part.group(1) + part.group(2).strip() + '"', tail)
         tail = re.sub(r'(?i)^(reg(?:\.exe)?\s+(?:add|delete)\s+)"([^"]*)"', lambda part: part.group(1) + '"' + re.sub(r"\\{2,}", r"\\", part.group(2)).rstrip("\\") + '"', tail)
         line = head + tail
     return line

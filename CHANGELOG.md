@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.28.0
+
+- swisstool now recognises the Windows 10 Privacy Guide web page as client 24 and writes windows_10_privacy_guide.bat from its commands.
+- swisstool now also fixes a stray space at the end of a value name.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows 10 Privacy Guide settings.
+
 ## 1.27.0
 
 - swisstool now recognises Windows-10-batch-optimizer as client 23 and writes windows_10_batch_optimizer.bat from its Win10optimizer.bat.

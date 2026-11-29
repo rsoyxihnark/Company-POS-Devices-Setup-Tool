@@ -59,6 +59,7 @@ BROKEN = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\\\x" /v "y" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "Tele' + chr(0xAD) + 'metry" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v " y" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y " /t REG_DWORD /d "0" /f',
 ]
 MISORDERED = [
     ['reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f', 'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /f'],

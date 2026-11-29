@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Windows 10 Privacy Guide - May 2019 Update - Federico Dossena</title>	
+<meta name="description" content="How to make Windows 10 respect your privacy a little more." />
+<meta name="keywords" content="windows 10 privacy, windows 10 creators update, windows 10 disable cortana, windows 10 disable telemetry, windows 10 debotnet" />
+<meta name="author" content="Federico Dossena" />
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, minimum-scale=1, maximum-scale=1" />
+<meta property="og:site_name" content="Federico Dossena"/>
+<meta property="og:image" content="https://fdossena.com/w10debotnet/cover1903.jpg" />
+<meta property="og:title" content="Windows 10 Privacy Guide - May 2019 Update" />
+<meta property="og:description" content="How to make Windows 10 respect your privacy a little more." />
+<meta name="theme-color" content="#2d248f"/>
+<link rel="stylesheet" type="text/css" href="basic.css?20230728" />
+<link rel="icon" href="favicon.ico" />
+<script type="text/javascript">
+String.prototype.isBlank=function(){
+	return !this || /^\s*$/.test(this);
+}
+if(!Function.prototype.bind){
+  Function.prototype.bind=function(oThis){
+    if (typeof this !== "function") throw new TypeError("Function.prototype.bind - what is trying to be bound is not callable");
+    var aArgs=Array.prototype.slice.call(arguments,1),fToBind=this,fNOP=function(){},fBound=function(){return fToBind.apply(this instanceof fNOP && oThis? this: oThis,aArgs.concat(Array.prototype.slice.call(arguments)));};
+    fNOP.prototype=this.prototype;
+    fBound.prototype=new fNOP();
+    return fBound;
+  };
+}
+window.I=function(i){return document.getElementById(i);};
+function escapeCode(s){
+	return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br/>').replace(/\t/g,'&emsp;&emsp;').replace(/\s/g,'&nbsp;');
+}
+function loadText(target,url,onDone,noEscape){
+	var xhr=window.XMLHttpRequest?new XMLHttpRequest():new ActiveXObject("Microsoft.XMLHTTP");
+	xhr.onreadystatechange=function(){
+		if(xhr.readyState==4&&xhr.status==200){
+			target.innerHTML=noEscape?xhr.responseText:escapeCode(xhr.responseText);
+			try{if(onDone)onDone();}catch(e){}
+		}
+	}.bind(this);
+	xhr.open("GET",url,true);
+	xhr.send();
+}
+
+//check browser and redirect to full mode if compatible
+function gotoFull(){
+	if(localStorage.noSwitch)return;
+	document.location.href="index.php"+(document.location.search.isBlank()?"":document.location.search);
+}
+if(window.XMLHttpRequest&&window.JSON&&window.localStorage&&!!window.HTMLCanvasElement&&document.createElement("div").style.animationName!==undefined&&document.createElement("div").style.flex!==undefined){	//any browser with XHR, JSON, localStorage, Canvas, CSS Animation
+	gotoFull();
+}else{
+	loadText(document.createElement("span"),"fetch_frag_info.php?p=w10debotnet/index_1903.frag&random="+Math.random(),null,true);}
+
+function isMobile(){
+	return I("resp_test").offsetWidth>0;
+}
+function isDesktop(){
+	return I("resp_test").offsetWidth==0;
+}
+function isBasicMode(){
+	return true;
+}
+function onFragUnload(){}
+function loadFragment(url,pushState){
+	onFragUnload();
+	url=unescape(url);
+	document.location.href="basic.php?p="+url;
+}
+function showNav(){
+	I("nav").style.display='';
+}
+function hideNav(){
+	I("nav").style.display='none';
+}
+function showPage(){
+	I("fragment").style.display='';
+}
+function hidePage(){
+	I("fragment").style.display='none';
+}
+function openLightbox(imgUrl){
+	window.open(imgUrl,"_blank");
+}
+function closeLightbox(){}
+function flash(color){}
+
+function highlight(target,lang,escape){
+	target.className="code hljs lang-"+lang;
+	if(!I("hljs_load")){
+		setTimeout(function(){ //delay loading so ie6 doesn't crash
+			var d=document.createElement("link");
+			d.id="hljs_load"
+			d.rel="stylesheet";
+			d.href="HLJS/ai.css";
+			I("fragment").appendChild(d);}
+		,100);
+	}
+	//hljs not applied, just basic styling
+	if(escape)target.innerHTML=escapeCode(target.innerHTML);
+}
+function createCommentsForm(id,container){
+	container.innerText="Comments are temporarily disabled due to spam. If you need anything or you just want to get in touch, you can contact me from the about page.";
+}
+function loadComments(id,container){
+	
+}
+
+function showLoading(){
+	I("fragment").innerHTML="";
+}
+function showError(err){
+	loadFragment("error.frag?e="+err);
+}
+function setBackgroundCfg(cfg){}
+function toggleNavExp(){
+	//in mobile view, toggles the menu
+	var nav=I("nav");
+	if(nav.className.isBlank()) nav.className='expanded'; else nav.className='';
+}
+setInterval(function(){
+	try{
+		var iframes=I("fragment").getElementsByTagName("iframe");
+		for(var i=0;i<iframes.length;i++){
+			var x=iframes[i];
+			x.style.height=x.contentDocument.getElementsByTagName("body")[0].clientHeight+"px";
+		}
+	}catch(e){}
+},50);
+</script>
+<!--[if lt IE 8]>
+<script type="text/javascript">
+setInterval(function(){
+//this apparently useless piece of code fixes image stretching on IE6/7
+	try{
+		var imgs=I("fragment").getElementsByTagName("img");
+		for(var i=0;i<imgs.length;i++){
+			var x=imgs[i];
+			if(!x.complete) continue;
+			var p=x.parentNode;
+			var d=document.createElement("div");
+			p.replaceChild(d,x);
+			p.replaceChild(x,d);
+		}
+	}catch(e){}
+},1000);
+</script>
+<![endif]-->
+<style type="text/css">
+.basic_hide{
+	display:none;
+}
+</style>
+<!--[if lt IE 9]>
+<link rel="stylesheet" type="text/css" href="basic_overrides_ie.css?20230728" />
+<![endif]-->
+<link rel="stylesheet" type="text/css" href="print.css?20230728" media="print"/>
+</head>
+<body>
+	<div id="nav" onClick="toggleNavExp()">
+		<html><body><div class="content">
+	<div id="logo">Federico Dossena</div>
+	<a onclick="loadFragment('home.frag');return false;" href="/?p=home.frag">Home</a>
+	<a onclick="loadFragment('articles.php?s=1');return false;" href="/?p=articles.php?s=1">Projects</a>
+	<a onclick="loadFragment('articles.php?s=4');return false;" href="/?p=articles.php?s=4">Blog</a>
+	<a onclick="loadFragment('about.frag');return false;" href="/?p=about.frag">About me</a>
+</div>
+	</div>
+	<img id="campaign-icon" src="w10debotnet/cover1903.jpg" />
+	<script type="text/javascript">
+		I("campaign-icon").style.display="none";
+	</script>
+	<div id="fragment">
+		<div class="basic">
+			<html><body><div>
+<link rel="stylesheet" type="text/css" href="article.css">
+<link rel="stylesheet" type="text/css" href="thumbnail.css">
+<style type="text/css" scoped="scoped">
+	.cmd{color:#80FF80 !important;}
+	.ps{color:#A0A0FF !important;}
+	#mmm h6{margin-top:1.5em;}
+	#mmm h3{margin-top:2em;}
+</style>
+<link rel="stylesheet" href="w10debotnet/github-ribbon/gh-fork-ribbon.css">
+<!--[if lt IE 9]>
+	<link rel="stylesheet" href="w10debotnet/github-ribbon/gh-fork-ribbon.ie.css">
+<![endif]-->
+<div class="github-fork-ribbon-wrapper right resp_hidden" style="position:fixed">
+	<div class="github-fork-ribbon" style="background-color:#900000">
+		<a href="https://github.com/adolfintel/Windows10-Privacy">Fork me on GitHub</a>
+	</div>
+</div>
+<div class="stripe" id="mmm">
+	<div class="content">
+		<h2>Windows 10 Privacy Guide - May 2019 Update</h2>
+		<img src="w10debotnet/nutella_1903.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/nutella_1903.jpg')">
+		<h3>Important: Maintainer needed!</h3>
+		<div class="section">
+            <p>
+                I've been maintaining this guide since 2015 when the first version of Windows 10 came out. To be fair, it was already clear back then that Microsoft had decided to drive power users away from Windows, but I liked the OS so I persevered, and tried my best to make it as usable as possible using this guide.<br>
+                With the release of the 1903 update a few weeks ago, which broke a lot of things on my computer, I just couldn't take it anymore; I'm sorry to let you down but Windows nowadays is as unstable as a crappy arch linux distro, I cannot be productive if the OS keeps breaking with every update.
+                <br><br>
+                So that's it, I have decided to quit Windows, and I'm now using Linux (Kubuntu, to be specific) as my main OS for everything except games (for which I'll keep a machine with Windows 10 LTSC, offline). As a result, 1903 will be the last update for this guide unless some good soul wants to take up the task of maintaining this project.
+                <br><br>
+                I know there are some skilled users out there who can do it, if you're interested, write me at <a href="mailto:"></a>.
+            </p>
+		</div>
+		<h3>Introduction</h3>
+		<div class="section">
+			<p>
+				Windows 10 has raised several concerns about privacy due to the fact that it has a lot of telemetry and online features. In response to these concerns, Microsoft released <a href="https://technet.microsoft.com/itpro/windows/configure/windows-diagnostic-data" target="_blank">a document explaining exactly what data they collect</a>, and now Windows 10 even has a <a href="https://www.microsoft.com/en-us/store/p/diagnostic-data-viewer/9n8wtrrsq8f7" target="_blank">Diagnostic Data Viewer</a>. Most of it seems pretty legit stuff when telemetry is set to basic, but still, if you don't trust them, here's how to prevent Windows 10 from sending your data to Microsoft.<br><br>
+				Last update: July 5, 2019
+			</p>
+			<p>
+				<span class="bold">Important:</span> This procedure cannot be reverted without reinstalling Windows. Do not follow this guide if:</p><ul>
+				<li>You are not an experienced user</li>
+				<li>You need to use a Microsoft Account for any reason (outside of your web browser)</li>
+				<li>You need to download anything from the Windows Store (including distros for the Linux subsystem if you want to use it)</li>
+				<li>You need to add/remove user accounts to your PC (new accounts will not work properly)</li>
+				</ul>				
+			
+			<p>
+				You're doing this at your own risk, I am not responsible for any data loss or damage that may occur.
+			</p>
+			<p>
+				Let's start.
+			</p>
+		</div>
+		<h3>Do not use the default settings</h3>
+		<div class="section">
+			<p>
+				At the end of the setup process, create a local account, don't use Cortana and turn off everything in the privacy settings.
+			</p>
+			<img src="w10debotnet/setup1809_1.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/setup1809_1.jpg')">
+			<img src="w10debotnet/setup1809_2.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/setup1809_2.jpg')">
+			<img src="w10debotnet/setup1809_3.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/setup1809_3.jpg')">
+			<img src="w10debotnet/setup1903_4.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/setup1903_4.jpg')">
+			<img src="w10debotnet/setup1903_5.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/setup1903_5.jpg')">
+			<img src="w10debotnet/setup1809_coll.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/setup1809_coll.jpg')">
+			<p>
+				If you already installed Windows with the default settings, go to Start &gt; Settings &gt; Privacy to turn them off. You should also go to Account and disconnect your Microsoft account because this guide will prevent it from working properly.
+			</p>
+		</div>
+		
+		<h3>Let it download all the updates</h3>
+		<div class="section">
+			<p>
+				Once you get to the desktop, go to Settings &gt; Updates and security, and let it download all the updates. Reboot and repeat until no more updates are available.<br>
+				This is important because Windows Update may interfere with our activities.
+			</p>
+			<img src="w10debotnet/updates1903_1.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/updates1903_1.jpg')">
+		</div>
+		<div class="section">
+			<p>
+				Now open the Store app, and let it download updates too.<br>
+				Again, this is important because updates would interfere with our activities.<br>
+				This may take some time.
+			</p>
+			<img src="w10debotnet/updates1809_2.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/updates1809_2.jpg')">
+			<img src="w10debotnet/updates1809_3.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/updates1809_3.jpg')">
+		</div>
+		<div class="section">
+			<p>
+				Now that the system is fully updated, make sure Windows is activated with your license (or KMSPico).
+			</p>
+		</div>
+		
+		<h3>Remove everything you can</h3>
+		<div class="section">
+			<p>
+				Open the start menu and remove all the applications. Some of them, such as Microsoft Edge, will not have an uninstall option; we'll remove them later.<br>
+				What's important now is to remove all the OEM software and the shitty games like Candy Crush and Minecraft.
+			</p>
+			<p>
+				If you used previous versions of Windows 10, you'll notice that this time we can remove more stuff, like Paint 3D, without resorting to tricks.
+			</p>
+		</div>
+		
+		<h3>Tools</h3>
+		<div class="section">
+			<p>
+				Here's what we need:</p><ul>
+				<li><span class="bold">Install_Wim_Tweak</span>: Download <a href="w10debotnet/install_wim_tweak.zip">this archive</a>, extract it to your Desktop, then move it to C:\Windows\System32. This is a very handy tool that allows us to remove Windows components with a single command. You can delete it from System32 when you're finished with this guide.</li>
+				</ul>
+			
+			<img src="w10debotnet/iwt1809_extr.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/iwt1809_extr.jpg')">
+		</div>
+		<div class="section">
+			<p>
+				We need a command prompt, so click start, type cmd and run it as administrator
+			</p>
+			<img src="w10debotnet/cmd1809_1.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/cmd1809_1.jpg')">
+		</div>
+		<div class="section">
+			<p>
+				We will also need PowerShell, so click start, type PowerShell and run it as administrator
+			</p>
+			<img src="w10debotnet/ps1809_1.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/ps1809_1.jpg')">
+		</div>
+		
+		<h3>Removing Windows defender</h3>
+		<div class="section">
+			<p>In the command prompt, type:</p>
+			<div class="code cmd">
+				reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer" /v SmartScreenEnabled /t REG_SZ /d "Off" /f<br>
+				reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\AppHost" /v "EnableWebContentEvaluation" /t REG_DWORD /d "0" /f<br>
+				reg add "HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Storage\microsoft.microsoftedge_8wekyb3d8bbwe\MicrosoftEdge\PhishingFilter" /v "EnabledV9" /t REG_DWORD /d "0" /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender" /v DisableAntiSpyware /t REG_DWORD /d 1 /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet" /v SpyNetReporting /t REG_DWORD /d 0 /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet" /v SubmitSamplesConsent /t REG_DWORD /d 2 /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet" /v DontReportInfectionInformation /t REG_DWORD /d 1 /f<br>
+				reg delete "HKLM\SYSTEM\CurrentControlSet\Services\Sense" /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\MRT" /v "DontReportInfectionInformation" /t REG_DWORD /d 1 /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\MRT" /v "DontOfferThroughWUAU" /t REG_DWORD /d 1 /f<br>
+				reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" /v "SecurityHealth" /f<br>
+				reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run" /v "SecurityHealth" /f<br>
+				reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\SecHealthUI.exe" /v Debugger /t REG_SZ /d "%windir%\System32\taskkill.exe" /f<br>
+				install_wim_tweak /o /c Windows-Defender /r<br>
+				reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.SecurityAndMaintenance" /v "Enabled" /t REG_DWORD /d 0 /f<br>
+				reg delete "HKLM\SYSTEM\CurrentControlSet\Services\SecurityHealthService" /f<br>
+			</div>
+			<p>This will take 1-2 minutes.<br>
+				Unfortunately, since June 2018, the Windows Security icon in the Start menu can no longer be removed without breaking the system.
+			</p>
+			<p>If Windows complains about the system being unprotected, right click the notification and hide it.</p>
+			<img src="w10debotnet/wdend1803_1.jpg" class="blockImg clickable" onclick="openLightbox('w10debotnet/wdend1803_1.jpg')">
+		</div>
+		
+		<h3>Removing features</h3>
+		<div class="section">
+			<p>
+			We will now remove almost all UWP features in Windows. The only UWP app you'll have left will be the settings app.<br>
+			If you manually install UWP apps later (like cracked UWP games) they may not work properly.
+			</p>
+			<p><span class="bold">Note:</span> if some of the apps reappear after a few minutes, it's because you didn't wait for the updates to finish. You can simply remove them again using the same commands.</p>
+			<p>
+				We will use our command prompt and PowerShell to remove everything we can.<br>
+				The commands in <span class="cmd">green</span> are for the command prompt; the ones in <span class="ps">blue</span> are for PowerShell.
+			</p>
+			<h6>Windows Store</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *store* | Remove-AppxPackage<br>
+			</div>
+			<p>You can ignore any error that pops up. </p>
+			<div class="code cmd">
+				install_wim_tweak /o /c Microsoft-Windows-ContentDeliveryManager /r<br>
+				install_wim_tweak /o /c Microsoft-Windows-Store /r<br>
+				reg add "HKLM\Software\Policies\Microsoft\WindowsStore" /v RemoveWindowsStore /t REG_DWORD /d 1 /f<br>
+				reg add "HKLM\Software\Policies\Microsoft\WindowsStore" /v DisableStoreApps /t REG_DWORD /d 1 /f<br>
+				reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\AppHost" /v "EnableWebContentEvaluation" /t REG_DWORD /d 0 /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\PushToInstall" /v DisablePushToInstall /t REG_DWORD /d 1 /f<br>
+				reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v SilentInstalledAppsEnabled /t REG_DWORD /d 0 /f<br>
+				sc delete PushToInstall<br>
+			</div>
+			<h6>Music, TV, ...</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *zune* | Remove-AppxPackage<br>
+				Get-WindowsPackage -Online | Where PackageName -like *MediaPlayer* | Remove-WindowsPackage -Online -NoRestart<br>
+			</div>
+			<p><span class="bold">Alternatives</span>: <a href="https://mpc-hc.org/" target="_blank">MPC-HC</a> | <a href="https://www.videolan.org/vlc/" target="_blank">VLC</a> | <a href="https://mpv.srsfckn.biz/" target="_blank">MPV</a></p>
+			<h6>Xbox and Game DVR</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *xbox* | Remove-AppxPackage<br>
+			</div>
+			<p>You can ignore any error that pops up</p>
+			<div class="code cmd">
+				sc delete XblAuthManager<br>
+				sc delete XblGameSave<br>
+				sc delete XboxNetApiSvc<br>
+				sc delete XboxGipSvc<br>
+				reg delete "HKLM\SYSTEM\CurrentControlSet\Services\xbgm" /f<br>
+				schtasks /Change /TN "Microsoft\XblGameSave\XblGameSaveTask" /disable<br>
+				schtasks /Change /TN "Microsoft\XblGameSave\XblGameSaveTaskLogon" /disable<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v AllowGameDVR /t REG_DWORD /d 0 /f<br>
+			</div>
+			Additionally, go to Start &gt; Settings &gt; Gaming and turn off everything.
+			
+			<h6>Sticky notes</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *sticky* | Remove-AppxPackage<br>
+			</div>
+			<p>You can ignore any error that pops up.</p>
+			<p><span class="bold">Alternatives</span>: <a href="http://fdossena.com/?p=stickynotes/i.frag" target="_blank">Notebot</a></p>
+			<h6>Maps</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *maps* | Remove-AppxPackage<br>
+			</div>
+			<div class="code cmd">
+				sc delete MapsBroker<br>
+				sc delete lfsvc<br>
+				schtasks /Change /TN "\Microsoft\Windows\Maps\MapsUpdateTask" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\Maps\MapsToastTask" /disable<br>
+			</div>
+			<h6>Alarms and Clock</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *alarms* | Remove-AppxPackage<br>
+				Get-AppxPackage -AllUsers *people* | Remove-AppxPackage<br>
+			</div>
+			<p>You can ignore any error that pops up.</p>
+			<h6>Mail, Calendar, ...</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *comm* | Remove-AppxPackage<br>
+				Get-AppxPackage -AllUsers *mess* | Remove-AppxPackage<br>
+			</div>
+			<p>You can ignore any error that pops up.</p>
+			<p><span class="bold">Alternatives</span>: <a href="https://www.mozilla.org/thunderbird/" target="_blank">Thunderbird</a></p>
+			<h6>OneNote</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *onenote* | Remove-AppxPackage<br>
+			</div>
+			<h6>Photos</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *photo* | Remove-AppxPackage<br>
+			</div>
+			<p><span class="bold">Alternatives</span>: <a href="https://sourceforge.net/projects/jpegview/" target="_blank">JPEGView</a>, or the old Windows Photo Viewer</p>
+			<h6>Camera</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *camera* | Remove-AppxPackage<br>
+			</div>
+			<p>Ignore the errors that pop up</p>
+			<h6>Weather, News, ...</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *bing* | Remove-AppxPackage<br>
+			</div>
+			<h6>Calculator</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *calc* | Remove-AppxPackage<br>
+			</div>
+			<p><span class="bold">Alternatives</span>: <a href="http://www.speedcrunch.org/" target="_blank">SpeedCrunch</a></p>
+			<h6>Sound Recorder</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *soundrec* | Remove-AppxPackage<br>
+			</div>
+			<p><span class="bold">Alternatives</span>: <a href="http://www.audacityteam.org/" target="_blank">Audacity</a></p>
+			<h6>Microsoft Edge</h6>
+			<p>Since May 2019, Edge can no longer be fully removed without breaking Windows Update. We can neutralize it, but the icon will still be there in the start menu.</p>
+			<p>Right click the Edge icon on your taskbar and unpin it.</p>
+			<div class="code ps">
+				taskkill /F /IM browser_broker.exe<br>
+                taskkill /F /IM RuntimeBroker.exe<br>
+                taskkill /F /IM MicrosoftEdge.exe<br>
+                taskkill /F /IM MicrosoftEdgeCP.exe<br>
+                taskkill /F /IM MicrosoftEdgeSH.exe<br>
+                mv C:\Windows\SystemApps\Microsoft.MicrosoftEdge_8wekyb3d8bbwe C:\Windows\SystemApps\Microsoft.MicrosoftEdge_8wekyb3d8bbwe_BAK<br>
+                reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\MicrosoftEdge.exe" /v Debugger /t REG_SZ /d "%windir%\System32\taskkill.exe" /f<br>
+                Get-WindowsPackage -Online | Where PackageName -like *InternetExplorer* | Remove-WindowsPackage -Online -NoRestart<br>
+			</div>
+			<p><span class="bold">Alternatives</span>: <a href="http://www.firefox.com/" target="_blank">Firefox</a> | <a href="http://chromium.woolyss.com/" target="_blank">Chromium</a> | <a href="https://iridiumbrowser.de" target="_blank">Iridium Browser</a> | <a href="https://www.palemoon.org/" target="_blank">Pale Moon</a></p>
+			<h6>Contact Support, Get Help</h6>
+				<div class="code cmd">
+					install_wim_tweak /o /c Microsoft-Windows-ContactSupport /r<br>
+				</div>
+				<div class="code ps">
+					Get-AppxPackage -AllUsers *GetHelp* | Remove-AppxPackage<br>
+				</div>
+				<p>Additionally, Go to Start &gt; Settings &gt; Apps &gt; Manage optional features, and remove Contact Support (if present).</p>
+			<h6>Microsoft Quick Assist</h6>
+			<div class="code ps">
+			Get-WindowsPackage -Online | Where PackageName -like *QuickAssist* | Remove-WindowsPackage -Online -NoRestart<br>
+			</div>
+			<h6>Connect</h6>
+			<div class="code cmd">
+				install_wim_tweak /o /c Microsoft-PPIProjection-Package /r<br>
+			</div>
+			<h6>Your Phone</h6>
+			<div class="code ps">
+				Get-AppxPackage -AllUsers *phone* | Remove-AppxPackage<br>
+			</div>
+			<h6>Hello Face</h6>
+			<div class="code ps">
+				Get-WindowsPackage -Online | Where PackageName -like *Hello-Face* | Remove-WindowsPackage -Online -NoRestart<br>
+			</div>
+			<div class="code cmd">
+				schtasks /Change /TN "\Microsoft\Windows\HelloFace\FODCleanupTask" /Disable<br>
+			</div>
+			<h6>Edit with 3D Paint / 3D Print</h6>
+			<p>It is now possible to remove 3D Paint and 3D Print, but they forgot to remove the option in the context menu when you remove them. To remove it, run this in the command prompt:</p>
+			<div class="code cmd">
+			for /f "tokens=1* delims=" %I in (' reg query "HKEY_CLASSES_ROOT\SystemFileAssociations" /s /k /f "3D Edit" ^| find /i "3D Edit" ') do (reg delete "%I" /f )<br>
+			for /f "tokens=1* delims=" %I in (' reg query "HKEY_CLASSES_ROOT\SystemFileAssociations" /s /k /f "3D Print" ^| find /i "3D Print" ') do (reg delete "%I" /f )<br>
+			</div>
+			<h6>System Restore</h6>
+			<div class="code ps">
+				Disable-ComputerRestore -Drive "C:\"<br>
+				vssadmin delete shadows /all /Quiet<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\SystemRestore" /v "DisableConfig" /t "REG_DWORD" /d "1" /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\SystemRestore" /v "DisableSR " /t "REG_DWORD" /d "1" /f<br>
+				reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore" /v "DisableConfig" /t "REG_DWORD" /d "1" /f<br>
+				reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore" /v "DisableSR " /t "REG_DWORD" /d "1" /f<br>
+				schtasks /Change /TN "\Microsoft\Windows\SystemRestore\SR" /disable<br>
+			</div>
+			<h6>Reboot!</h6>
+			<p>Reboot the system and you're now free of UWP garbage.</p>
+		</div>
+
+		<h3>Disabling Cortana</h3>
+		<div class="section">
+			<p>
+				With the Anniversary Update, Microsoft hid the option to disable Cortana.<br>
+				<span class="bold">Warning:</span> Do not attempt to remove the Cortana package using install_wim_tweak or the PowerShell, as it will break Windows Search and you will have to reinstall Windows!<br>
+				Open our command prompt again and use this command:
+				</p><div class="code cmd">
+					reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v AllowCortana /t REG_DWORD /d 0 /f<br>
+					reg add "HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules"  /v "{2765E0F4-2918-4A46-B9C9-43CDD8FCBA2B}" /t REG_SZ /d  "BlockCortana|Action=Block|Active=TRUE|Dir=Out|App=C:\windows\systemapps\microsoft.windows.cortana_cw5n1h2txyewy\searchui.exe|Name=Search  and Cortana  application|AppPkgId=S-1-15-2-1861897761-1695161497-2927542615-642690995-327840285-2659745135-2630312742|" /f<br>
+					reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Search" /v BingSearchEnabled /t REG_DWORD /d 0 /f<br>
+				</div>
+			
+			<p>Reboot again and Cortana is gone. The icon is still there, but it will open the regular search instead.</p>
+			<p><span class="bold">Note</span>: Windows may say that Indexing is not running, but it will start running again after a few minutes.</p>
+		</div>
+		
+		<h3>More tweaking</h3>
+		<div class="section">
+			<p>Open the command prompt again and get ready to type</p>
+			<h6>Turn off Windows Error Reporting</h6>
+			<p>We will remove the service later, but in case an update reinstalls it, this will at least keep it turned off</p>
+			<div class="code cmd">
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting" /v Disabled /t REG_DWORD /d 1 /f<br>
+				reg add "HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting" /v Disabled /t REG_DWORD /d 1 /f<br>
+			</div>
+			
+			<h6>No more forced updates</h6>
+			<p>This will notify when updates are available, and you decide when to install them</p>
+			<div class="code cmd">
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v NoAutoUpdate /t REG_DWORD /d 0 /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v AUOptions /t REG_DWORD /d 2 /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v ScheduledInstallDay /t REG_DWORD /d 0 /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v ScheduledInstallTime /t REG_DWORD /d 3 /f<br>
+			</div>
+			
+			<h6>No license checking</h6>
+			<p>By default, Windows will check your license every time you turn on your PC, this will prevent it</p>
+			<div class="code cmd">
+				reg add "HKLM\Software\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform" /v NoGenTicket /t REG_DWORD /d 1 /f<br>
+			</div>
+			
+			<h6>Disable sync</h6>
+			<p>It doesn't really affect you if you're not using a Microsoft Account, but it will at least disable the Sync settings from the Settings app</p>
+			<div class="code cmd">
+				reg add "HKLM\Software\Policies\Microsoft\Windows\SettingSync" /v DisableSettingSync /t REG_DWORD /d 2 /f<br>
+				reg add "HKLM\Software\Policies\Microsoft\Windows\SettingSync" /v DisableSettingSyncUserOverride /t REG_DWORD /d 1 /f<br>
+			</div>
+			
+			<h6>No Windows Tips</h6>
+			<div class="code cmd">
+				reg add "HKLM\Software\Policies\Microsoft\Windows\CloudContent" /v DisableSoftLanding /t REG_DWORD /d 1 /f<br>
+				reg add "HKLM\Software\Policies\Microsoft\Windows\CloudContent" /v DisableWindowsSpotlightFeatures /t REG_DWORD /d 1 /f<br>
+				reg add "HKLM\Software\Policies\Microsoft\Windows\CloudContent" /v DisableWindowsConsumerFeatures /t REG_DWORD /d 1 /f<br>
+				reg add "HKLM\Software\Policies\Microsoft\Windows\DataCollection" /v DoNotShowFeedbackNotifications /t REG_DWORD /d 1 /f<br>
+				reg add "HKLM\Software\Policies\Microsoft\WindowsInkWorkspace" /v AllowSuggestedAppsInWindowsInkWorkspace /t REG_DWORD /d 0 /f<br>
+			</div>
+		
+		</div>
+		
+		<h3>Removing Telemetry and other unnecessary services</h3>
+		<div class="section">
+			<p>
+				In the command prompt, type the following commands:
+			</p>
+			<div class="code cmd">
+				sc delete DiagTrack<br>
+				sc delete dmwappushservice<br>
+				sc delete WerSvc<br>
+				sc delete OneSyncSvc<br>
+				sc delete MessagingService<br>
+				sc delete wercplsupport<br>
+				sc delete PcaSvc<br>
+				sc config wlidsvc start=demand<br>
+				sc delete wisvc<br>
+				sc delete RetailDemo<br>
+				sc delete diagsvc<br>
+				sc delete shpamsvc<br>
+				sc delete TermService<br>
+				sc delete UmRdpService<br>
+				sc delete SessionEnv<br>
+				sc delete TroubleshootingSvc<br>
+				for /f "tokens=1" %I in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services" /k /f "wscsvc" ^| find /i "wscsvc"') do (reg delete %I /f)<br>
+				for /f "tokens=1" %I in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services" /k /f "OneSyncSvc" ^| find /i "OneSyncSvc"') do (reg delete %I /f)<br>
+				for /f "tokens=1" %I in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services" /k /f "MessagingService" ^| find /i "MessagingService"') do (reg delete %I /f)<br>
+				for /f "tokens=1" %I in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services" /k /f "PimIndexMaintenanceSvc" ^| find /i "PimIndexMaintenanceSvc"') do (reg delete %I /f)<br>
+				for /f "tokens=1" %I in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services" /k /f "UserDataSvc" ^| find /i "UserDataSvc"') do (reg delete %I /f)<br>
+				for /f "tokens=1" %I in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services" /k /f "UnistoreSvc" ^| find /i "UnistoreSvc"') do (reg delete %I /f)<br>
+				for /f "tokens=1" %I in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services" /k /f "BcastDVRUserService" ^| find /i "BcastDVRUserService"') do (reg delete %I /f)<br>
+				for /f "tokens=1" %I in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services" /k /f "Sgrmbroker" ^| find /i "Sgrmbroker"') do (reg delete %I /f)<br>
+				sc delete diagnosticshub.standardcollector.service<br>
+				reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" /v "NumberOfSIUFInPeriod" /t REG_DWORD /d 0 /f<br>
+				reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /f<br>
+				reg add "HKLM\SYSTEM\ControlSet001\Control\WMI\AutoLogger\AutoLogger-Diagtrack-Listener" /v Start /t REG_DWORD /d 0 /f<br>
+				reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v AITEnable /t REG_DWORD /d 0 /f<br>
+				reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v DisableInventory /t REG_DWORD /d 1 /f<br>
+				reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v DisablePCA /t REG_DWORD /d 1 /f<br>
+				reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v DisableUAR /t REG_DWORD /d 1 /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\PhishingFilter" /v "EnabledV9" /t REG_DWORD /d 0 /f<br>
+				reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "EnableSmartScreen" /t REG_DWORD /d 0 /f<br>
+				reg add "HKCU\Software\Microsoft\Internet Explorer\PhishingFilter" /v "EnabledV9" /t REG_DWORD /d 0 /f<br>
+				reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v "NoRecentDocsHistory" /t REG_DWORD /d 1 /f<br>
+				reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\CompatTelRunner.exe" /v Debugger /t REG_SZ /d "%windir%\System32\taskkill.exe" /f<br>
+				reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\DeviceCensus.exe" /v Debugger /t REG_SZ /d "%windir%\System32\taskkill.exe" /f<br>
+			</div>
+			<p>Press Win+R, type regedit, press enter, and navigate to HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services</p>
+			<p>
+				Here we need to locate the follwing keys:</p><ul>
+					<li>DPS</li>
+					<li>WdiServiceHost</li>
+					<li>WdiSystemHost</li>
+				</ul>
+				These keys have messed up permissions. To delete them, we must fix them, here's a video showing how to do it:
+			
+			<video controls="control" style="width:100%; max-width:40em; height:auto; display:block; margin:0 auto;">
+				<source src="w10debotnet/delkey.webm" type="video/webm"></source>
+				<source src="w10debotnet/delkey.m4v" type="video/mp4"></source>
+				There should be a video here, but your browser doesn't support HTML5 videos.
+			</video>
+			<p>Right click the key and select Permissions, then click Advanced, change the Owner to your username, check "Replace owner on subcontainers and objects" and "Replace all child object permission entries with inheritable permission entries from this object", if inheritance is enabled, disable it and convert to explicit permissions, apply, remove all the permission entries and add one for your username with Full control, confirm everything and delete the key.<br>
+				Repeat for the 3 keys and you're done.
+			</p>
+		</div>
+				
+		<h6>Scheduled tasks</h6>
+		<div class="section">
+			<p>Windows 10 has a huge amount of scheduled tasks that may report some data. Type these commands in the command prompt to remove them:</p>
+			<div class="code cmd">
+				schtasks /Change /TN "Microsoft\Windows\AppID\SmartScreenSpecific" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Application Experience\AitAgent" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Application Experience\ProgramDataUpdater" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Application Experience\StartupAppTask" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Autochk\Proxy" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\CloudExperienceHost\CreateObjectTask" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Customer Experience Improvement Program\BthSQM" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Customer Experience Improvement Program\Consolidator" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Customer Experience Improvement Program\Uploader" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Customer Experience Improvement Program\UsbCeip" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\DiskFootprint\Diagnostics" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\FileHistory\File History (maintenance mode)" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Maintenance\WinSAT" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\PI\Sqm-Tasks" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Power Efficiency Diagnostics\AnalyzeSystem" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Shell\FamilySafetyMonitor" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Shell\FamilySafetyRefresh" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Shell\FamilySafetyUpload" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Windows Error Reporting\QueueReporting" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\WindowsUpdate\Automatic App Update" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\License Manager\TempSignedLicenseExchange" /disable<br>
+				schtasks /Change /TN "Microsoft\Windows\Clip\License Validation" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\ApplicationData\DsSvcCleanup" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\Power Efficiency Diagnostics\AnalyzeSystem" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\PushToInstall\LoginCheck" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\PushToInstall\Registration" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\Shell\FamilySafetyMonitor" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\Shell\FamilySafetyMonitorToastTask" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\Shell\FamilySafetyRefreshTask" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\Subscription\EnableLicenseAcquisition" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\Subscription\LicenseAcquisition" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\Diagnosis\RecommendedTroubleshootingScanner" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\Diagnosis\Scheduled" /disable<br>
+				schtasks /Change /TN "\Microsoft\Windows\NetTrace\GatherNetworkInfo" /disable<br>
+				del /F /Q "C:\Windows\System32\Tasks\Microsoft\Windows\SettingSync\*" <br>
+			</div>
+			<p>Some of these may not exist, it's fine.</p>
+		</div>
+		
+		<h3>Last touches</h3>
+		<div class="section">
+			<p>We must disable Windows Spotlight, and other "Suggestions".<br>
+			Go to Start &gt; Settings &gt; Personalization &gt; Lock screen: </p><ul>
+				<li>Set the background to Picture</li>
+				<li>Set "Get fun facts, tips, tricks and more on your lock screen" to off</li>
+			</ul>
+			Go to Personalization &gt; Start: <ul>
+				<li>Set Show suggestions occasionally in Start to off (They're literally ads)</li>
+			</ul>
+			Go back to Settings and go to System &gt; Notifications and actions<ul>
+				<li>Set Get tips, tricks, and suggestions as you use Windows to off</li>
+				<li>Set Show me the Windows welcome... to off</li>
+			</ul>
+			Go back to Settings and go to System &gt; Multitasking<ul>
+				<li>Set "Show suggestions occasionally in your timeline" to off</li>
+			</ul>
+			Go back to Settings and go to Privacy<ul>
+				<li>Under General, turn off everything</li>
+				<li>Under Activity history, turn off everything</li>
+				<li>Under Speech, turn off everything</li>
+				<li>Under Inking, turn off everything</li>
+				<li>Under App diagnostics, set Let apps access diagnostic information to off</li>
+			</ul>
+			Go back to Settings and go to Search<ul>
+				<li>Under Permissions &amp; History, turn off everything</li>
+			</ul>
+			
+			<p>Later on, you might get a "Suggestions" notification. Right click it and turn it off.</p>
+		</div>
+		
+		<h3>Use a firewall!</h3>
+		<div class="section">
+			<p>
+				For some applications (such as the settings app), the only way to prevent them from reporting data is to block them with a firewall. This is why you should use a firewall to block all traffic except what you explicitly allow.<br>
+				Personally, I allow Windows Update, Network discovery and sharing, DHCP, DNS, my web browser and nothing more. This will limit the traffic of undesired applications to DNS queries, they won't be able to send or receive anything.
+			</p>
+			<p>
+			<a href="https://www.henrypp.org/product/simplewall" target="_blank">SimpleWall</a> is the new recommended firewall for this guide. If you used TinyWall before, it no longer works on 1903, so uninstall it.<br>
+			SimpleWall can block/unblock individual executables, UWP apps, and services, as well as filter by address, port and protocol.<br>
+			Unlike TinyWall unfortunately, it doesn't have an autolearn mode, but it has a very useful notification that pops up when an application is blocked, so you can decide if you want to block it or allow it permanently. This is very useful when installing new software. Get used to seeing a lot of these in the first hours.<br>
+			My recommended configuration for SimpleWall is this:</p><ul>
+			<li>Under Settings &gt; Mode, use Whitelist. This will block all traffic that you don't explicitly allow</li>
+			<li>Under Settings &gt; Settings &gt; General, enable "Load on system startup", "Start minimized", and "Skip User Account Control prompt"</li>
+			<li>Under Settings &gt; Settings &gt; Rules, select "Enable boot-time filters"</li>
+			<li>Under Settings &gt; Settings &gt; Rules &gt; System Rules, allow smb (inbound and outbound), if you plan to use network file sharing, and also Windows Update</li>
+			<li>Under File &gt; Import, you can load my preset: <a href="w10debotnet/simplewall_config.zip">download</a>. It blocks some Windows features that aren't already blocked by the guide, and allows all apps to access the local network but not the Internet.</li>
+			<li>Click on Enable filtering, then select Whitelist</li>
+			</ul>
+			Feel free to experiment with SimpleWall, it is a very powerful tool.<br>
+			The only disadvantage at the moment is that it blocks Windows Update even if you explicitly allow it. The developer is aware of this issue and it will probably be fixed in later releases. A temporary workaround is available <a href="https://github.com/henrypp/simplewall/issues/206#issuecomment-439830634." target="_blank">here</a>.
+			
+		</div>
+
+		<h3>Congratulations! Your copy of Windows is now Debotnetted!</h3>
+		<div class="section">
+			<p>
+				Things will change in the future, and I'll do what I can to keep this guide updated.<br>
+				As of May 2019, this guide works on Windows 10 Pro.
+			</p>
+		</div>
+		
+		<h3>Can Windows revert these changes?</h3>
+		<div class="section">
+			<p>
+				When a major update is installed, almost all changes will be reverted and you'll have to repeat this procedure. Major updates come out about twice a year.
+			</p>
+		</div>
+		
+	</div>
+</div>
+<div class="stripe">
+	<div class="content">
+		<h3>Share this article</h3>
+		<div id="_share_"></div>
+	</div>
+</div>
+<div class="stripe">
+	<div class="content">
+		<h3>Comments</h3>
+		<div id="_comments_"></div>
+	</div>
+</div>
+</div>
+			<div id="footer">
+			<html><body><div class="content">
+	©2015-2026 Federico Dossena, all rights reserved. <a onclick="loadFragment('privacy/index.frag');return false;" href="/?p=privacy/index.frag">Privacy Policy</a>
+</div>
+			</div>
+		</div>
+	</div>
+	<script type="text/javascript">
+		var oldC=I("_comments_");
+		if(oldC)oldC.id="article_comments";
+		var c=I("article_comments");
+		if(c)createCommentsForm('w10debotnet/index_1903.frag',c);
+		var s=I("_share_");
+		if(s){
+			url=document.location.href;
+			s.innerHTML="";
+			var eurl=encodeURIComponent(url);
+			var a=document.createElement("a");
+			a.className="share share_fb";
+			a.target="_blank";
+			a.href="https://www.facebook.com/sharer/sharer.php?u="+eurl;
+			s.appendChild(a);
+			a=document.createElement("a");
+			a.className="share share_tw";
+			a.target="_blank";
+			a.href="https://twitter.com/home?status="+eurl;
+			s.appendChild(a);
+			a=document.createElement("a");
+			a.className="share share_gplus";
+			a.target="_blank";
+			a.href="https://plus.google.com/share?url="+eurl;
+			s.appendChild(a);
+			a=document.createElement("input");
+			a.type="text";
+			a.className="share share_link";
+			a.value=url;
+			a.onclick=a.select;
+			s.appendChild(a);
+		}
+		var aTitle=I("_articleTitle_");
+		if(aTitle)aTitle.id="article_title";
+		aTitle=I("article_title");
+		if(aTitle){
+			aTitle.innerHTML="Windows 10 Privacy Guide - May 2019 Update";
+		}
+		var latest=I("_latestPost_");
+		if(latest){
+			var xlp=window.XMLHttpRequest?new XMLHttpRequest():new ActiveXObject("Microsoft.XMLHTTP");
+			xlp.onreadystatechange=function(){
+				if(xlp.readyState==4){
+					if(xlp.status==200){
+						latest.innerHTML=xlp.responseText;
+					}
+				}
+			}
+			xlp.open("GET","articles.php?lastPost=true&random="+Math.random());
+			xlp.send();
+		}
+		var featured=I("_featuredPost_");
+		if(featured){
+			var xlp2=window.XMLHttpRequest?new XMLHttpRequest():new ActiveXObject("Microsoft.XMLHTTP");
+			xlp2.onreadystatechange=function(){
+				if(xlp2.readyState==4){
+					if(xlp2.status==200){
+						featured.innerHTML=xlp2.responseText;
+					}
+				}
+			}
+			xlp2.open("GET","articles.php?lastPost=featured&forceBasicMode=true&random="+Math.random());
+			xlp2.send();
+		}		
+	</script>
+	<div id="resp_test">&nbsp;</div>
+</body>
+</html>
