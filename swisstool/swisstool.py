@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.26.0"
+VERSION = "1.27.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -86,6 +86,8 @@ NAME_TYPOS = {
     r"\bingore\b": "ignore",
     r"\budpates\b": "updates",
     r"\bfor know file types\b": "for known file types",
+    r"\bRegystry\b": "Registry",
+    r"\bregystry\b": "registry",
 }
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause|query|qc)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend|Restart)-Service\b)')
 DATA = re.compile(r'(?i)(\s/d\s+)("(?:[^"\\]|\\.)*"|[^\s"]+)')
@@ -131,6 +133,7 @@ def standard(line):
         head, tail = line[:found.start()], line[found.start():]
         tail = re.sub(r'(?i)^(reg(?:\.exe)?\s+(?:add|delete)\s+)([^\s"()]+)', lambda part: part.group(1) + quoted(part.group(2)), tail)
         tail = re.sub(r'(?i)(\s/[vd]\s+)(?!/)([^\s"()]+)', lambda part: part.group(1) + quoted(part.group(2)), tail)
+        tail = re.sub(r'(?i)(\s/v\s+")\s+', r"\1", tail)
         tail = re.sub(r'(?i)^(reg(?:\.exe)?\s+(?:add|delete)\s+)"([^"]*)"', lambda part: part.group(1) + '"' + re.sub(r"\\{2,}", r"\\", part.group(2)).rstrip("\\") + '"', tail)
         line = head + tail
     return line
@@ -138,7 +141,7 @@ def standard(line):
 
 def service(line):
     text = line.strip()
-    found = re.match(r'(?i)sc(?:\.exe)?\s+config\s+"?([^"\s]+)"?\s+start=\s*"?([a-z-]+)"?$', text)
+    found = re.match(r'(?i)sc(?:\.exe)?\s+config\s+"?\s*([^"\s]+)\s*"?\s+start=\s*"?([a-z-]+)"?$', text)
     if found and found.group(2).lower() not in STARTS:
         raise ValueError("a service start type swisstool cannot write as one Start value: " + text[:120])
     if found:

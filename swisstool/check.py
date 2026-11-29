@@ -58,6 +58,7 @@ BROKEN = [
     'reg add "HKEY_LOCALMACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\\\x" /v "y" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "Tele' + chr(0xAD) + 'metry" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v " y" /t REG_DWORD /d "0" /f',
 ]
 MISORDERED = [
     ['reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f', 'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /f'],
@@ -164,6 +165,9 @@ def rules():
     depends = swisstool.enforce(sample(["sc.exe config x depend= a/b"])).decode("utf-8")
     if 'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\x" /v "DependOnService" /t REG_MULTI_SZ /d "a\\0b" /f' not in depends:
         problems.append("the rules in swisstool.py do not write the services a service depends on through the registry")
+    spaced = swisstool.enforce(sample(['sc config "x " start= disabled'])).decode("utf-8")
+    if 'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\x" /v "Start" /t REG_DWORD /d "4" /f' not in spaced:
+        problems.append("the rules in swisstool.py do not write a service named with a stray space through the registry")
     hidden = 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_SZ /d "a' + chr(0x200B) + 'b" /f'
     if hidden not in swisstool.enforce(sample([hidden])).decode("utf-8"):
         problems.append("the rules in swisstool.py change the data of a value instead of writing it as the program has it")

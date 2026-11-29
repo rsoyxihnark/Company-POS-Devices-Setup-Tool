@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.27.0
+
+- swisstool now recognises Windows-10-batch-optimizer as client 23 and writes windows_10_batch_optimizer.bat from its Win10optimizer.bat.
+- swisstool now fixes a stray space at the start of a value name or around a quoted service name.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows-10-batch-optimizer settings.
+
 ## 1.26.0
 
 - swisstool now recognises Windows-10-Hardening as client 22 and writes windows_10_hardening.bat from its all.bat.
