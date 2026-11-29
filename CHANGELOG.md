@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.16.0
+
+- swisstool now recognises Bloatynosy as client 13 and writes bloatynosy.bat from its WinRules.ini and its Gaming and Privacy packs.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Bloatynosy settings.
+
 ## 1.15.0
 
 - swisstool now recognises privacy.sexy as client 12 and writes privacy_sexy.bat from its windows.yaml rule set.
