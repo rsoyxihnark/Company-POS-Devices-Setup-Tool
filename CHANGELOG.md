@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.16.1
+
+- chemo.bat no longer writes Turn off hibernation or Use the High performance power plan, which change power settings with powercfg.
+- privacy_sexy.bat no longer runs dism or powercfg, and no longer turns the Volume Shadow Copy service off.
+- PosCompliance-MERGED.bat no longer holds the dism, powercfg and Volume Shadow Copy service lines.
+
 ## 1.16.0
 
 - swisstool now recognises Bloatynosy as client 13 and writes bloatynosy.bat from its WinRules.ini and its Gaming and Privacy packs.

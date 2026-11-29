@@ -4481,8 +4481,6 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\UserDataSvc" /v "S
 for /f "delims=" %%K in ('reg query "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services" /k /f "UserDataSvc_" 2^>nul ^| findstr /b /i "HKEY_"') do reg add "%%K" /v "Start" /t REG_DWORD /d "4" /f
 # Turn off the Update Orchestrator Service (UsoSvc)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\UsoSvc" /v "Start" /t REG_DWORD /d "4" /f
-# Disable Shadow Copy (breaks System Restore and Windows Backup)
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\VSS" /v "Start" /t REG_DWORD /d "4" /f
 # Turn off the Visual Studio Standard Collector Service
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\VSStandardCollectorService150" /v "Start" /t REG_DWORD /d "4" /f
 # Turn off the Windows Update Medic Service (WaaSMedicSvc)
@@ -4542,14 +4540,8 @@ reg add "HKEY_USERS\S-1-5-20\Software\Microsoft\Windows\CurrentVersion\DeliveryO
 for /f "tokens=*" %%i in ('wevtutil.exe el') DO (echo Deleting event log: "%%i" & wevtutil.exe cl %1 "%%i")
 # Clear event logs in Event Viewer application
 wevtutil sl Microsoft-Windows-LiveId/Operational /ca:O:BAG:SYD:(A;;0x1;;;SY)(A;;0x5;;;BA)(A;;0x1;;;LA)
-# Disable hibernation for faster startup and to avoid sensitive data storage
-powercfg -h off
 # Disable NET Core CLI telemetry
 setx DOTNET_CLI_TELEMETRY_OPTOUT 1
-# Disable reserved storage for updates
-dism /online /Set-ReservedStorageState /State:Disabled /NoRestart
-# Remove associations of default apps
-dism /online /Remove-DefaultAppAssociations
 # Remove the controversial `default0` user
 net user defaultuser0 /delete 2>nul
 # Remove Windows product key from registry
@@ -4560,7 +4552,3 @@ w32tm /config /syncfromflags:manual /manualpeerlist:"0.pool.ntp.org 1.pool.ntp.o
 w32tm /config /update
 # Set NTP (time) server to `pool.ntp.org`
 w32tm /resync
-# Turn off hibernation
-powercfg.exe /hibernate off
-# Use the High performance power plan
-powercfg.exe /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c

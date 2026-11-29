@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-VERSION = "1.16.0"
+VERSION = "1.16.1"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -52,7 +52,9 @@ LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
     "copying files": r"(^|[&|(]\s*|\bdo\s+|^if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)(copy|xcopy|robocopy)(\.exe)?\s|Copy-Item",
     "downloading": r"\b(curl|wget|bitsadmin)(\.exe)?\s|Invoke-WebRequest|Start-BitsTransfer",
     "starting a program or a page": r"(^|[&|(]\s*|\bdo\s+)start\s",
-    "restore points and shadow copies": r"\bvssadmin(\.exe)?\s|\bwmic(\.exe)?\s+shadowcopy",
+    "restore points and shadow copies": r"\bvssadmin(\.exe)?\s|\bwmic(\.exe)?\s+shadowcopy|\bdiskshadow(\.exe)?\b|\\Services\\(VSS|swprv)\"",
+    "dism": r"(^|[\s&|(;\"])dism(\.exe)?\s",
+    "power settings": r"(^|[\s&|(;\"])powercfg(\.exe)?\s",
     "file permissions": r"\b(icacls|cacls|takeown)(\.exe)?\s",
     "an icon file": r"\\Shell Icons\b",
 }.items()}

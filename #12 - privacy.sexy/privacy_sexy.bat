@@ -2512,8 +2512,6 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\UserDataSvc" /v "S
 for /f "delims=" %%K in ('reg query "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services" /k /f "UserDataSvc_" 2^>nul ^| findstr /b /i "HKEY_"') do reg add "%%K" /v "Start" /t REG_DWORD /d "4" /f
 # Disable "Update Orchestrator Service" (`UsoSvc`)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\UsoSvc" /v "Start" /t REG_DWORD /d "4" /f
-# Disable Shadow Copy (breaks System Restore and Windows Backup)
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\VSS" /v "Start" /t REG_DWORD /d "4" /f
 # Disable "Visual Studio Standard Collector Service"
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\VSStandardCollectorService150" /v "Start" /t REG_DWORD /d "4" /f
 # Disable "Windows Update Medic Service" (`WaaSMedicSvc`)
@@ -2569,16 +2567,10 @@ reg add "HKEY_USERS\S-1-5-20\Software\Microsoft\Windows\CurrentVersion\DeliveryO
 wevtutil sl Microsoft-Windows-LiveId/Operational /ca:O:BAG:SYD:(A;;0x1;;;SY)(A;;0x5;;;BA)(A;;0x1;;;LA)
 # Clear event logs in Event Viewer application
 for /f "tokens=*" %%i in ('wevtutil.exe el') DO (echo Deleting event log: "%%i" & wevtutil.exe cl %1 "%%i")
-# Disable hibernation for faster startup and to avoid sensitive data storage
-powercfg -h off
 # Disable NET Core CLI telemetry
 setx DOTNET_CLI_TELEMETRY_OPTOUT 1
 # Disable PowerShell telemetry
 setx POWERSHELL_TELEMETRY_OPTOUT 1
-# Disable reserved storage for updates
-dism /online /Set-ReservedStorageState /State:Disabled /NoRestart
-# Remove associations of default apps
-dism /online /Remove-DefaultAppAssociations
 # Remove the controversial `default0` user
 net user defaultuser0 /delete 2>nul
 # Remove Windows product key from registry

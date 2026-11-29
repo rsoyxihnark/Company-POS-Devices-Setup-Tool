@@ -217,9 +217,5 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WSAIFabricSvc" /v 
 # Turn off location tracking
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\Maps" /v "AutoUpdateEnabled" /t REG_DWORD /d "0" /f
 
-# Turn off hibernation
-powercfg.exe /hibernate off
 # Turn off telemetry
 setx POWERSHELL_TELEMETRY_OPTOUT "1" /M
-# Use the High performance power plan
-powercfg.exe /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
