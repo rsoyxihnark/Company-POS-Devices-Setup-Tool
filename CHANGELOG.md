@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.17.0
+
+- swisstool now recognises Privatezilla as client 14 and writes privatezilla.bat from its settings and its scripts.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Privatezilla settings.
+
 ## 1.16.1
 
 - chemo.bat no longer writes Turn off hibernation or Use the High performance power plan, which change power settings with powercfg.
