@@ -11,6 +11,7 @@ CACHE = {}
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 NOTES = {
     ("donottrack", "0"): "0 turns Do Not Track off in Microsoft Edge, so websites are never asked to stop tracking",
+    ("policies\\microsoft\\windows\\currentversion\\deliveryoptimization\\config\\dodownloadmode", "0"): "Windows reads the Delivery Optimization policy from HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization, so this key has no effect",
     ("{bfa794e4-f964-4fdb-90f6-51056bfe4b44}", "allow"): "Allow lets every app use the location, while this program writes Deny for the other app permissions",
 }
 

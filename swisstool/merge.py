@@ -76,7 +76,7 @@ def programs(group, order):
 
 
 def names(group, order, table, missing, used):
-    found = sorted({name for row in group for name in row.names}, key=str.lower)
+    found = sorted({name for row in group for name in row.names}, key=lambda name: (name.lower(), name))
     if len(programs(group, order)) > 1 and len(found) > 1:
         key = tuple(found)
         if key not in table:

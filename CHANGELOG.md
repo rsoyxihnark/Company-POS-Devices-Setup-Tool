@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.14.0
+
+- swisstool now recognises DoNotSpy11 as client 11 and writes donotspy11.bat from the DoNotSpy11 setup file.
+- ashampoo_antispy.bat now marks the DODownloadMode line that writes to a Delivery Optimization key Windows does not read.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the DoNotSpy11 settings.
+
 ## 1.13.0
 
 - swisstool now recognises PrivateWin10 as client 10 and writes privatewin10.bat from the PrivateWin10 setup file.

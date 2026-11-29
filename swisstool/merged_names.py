@@ -1,11 +1,20 @@
 NAMES = {
     (
+        "access",
+        "Disable Telemetry Dashboard (Access solutions)",
+    ): "Keep Access solutions out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
         "Advertising ID",
         "Turn off Advertising ID",
         "Windows Personalized Ads",
     ): "Turn off the Windows advertising ID and personalized ads",
     (
+        "agave",
+        "Disable Telemetry Dashboard (Apps for Office)",
+    ): "Keep apps for Office out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
         "Allow apps and services to request your location?",
+        "Disable Access to Location Info",
         "Disable position detection for the signed in user",
         "Disable private settings",
     ): "Stop apps and services from detecting the location of the signed in user",
@@ -15,11 +24,13 @@ NAMES = {
     ): "Turn off Microsoft clipboard history",
     (
         "Allow Clipboard synchronization across devices",
+        "Disable Clipboard Synchronization Across Devices",
         "Disable Cloud Clipboard",
     ): "Turn off clipboard sync across devices",
     (
         "Allow Cortana",
         "Delete Keylogger and Telemetry",
+        "Disable and Reset Cortana",
         "Disable Cortana",
         "Disable Cortana (Current Cortana app)",
         "Do not let Microsoft collect and use information to give you suggestions, ideas, reminders, alerts and more",
@@ -32,6 +43,7 @@ NAMES = {
     ): "Keep the device name out of Windows telemetry data",
     (
         "Allow publishing of User Activities",
+        "Disable Publishing of User Activities",
         "Don't Publish User Activities",
         "Turn off telemetry",
         "Windows User Activities",
@@ -43,19 +55,26 @@ NAMES = {
     ): "Stop Windows search and Cortana from using location",
     (
         "Allow upload of User Activities",
+        "Disable Upload of User Activities",
         "Don't Upload User Activities",
         "Windows User Activities",
     ): "Turn off uploading of user activities",
     (
         "Allow Windows to automatically connect to suggested open hotspots, to networks shared by contacts, and to hotspots offering paid services",
         "Disable Wi-Fi Sense",
+        "Disable WiFi Sense",
         "Disable WiFi-Sense",
         "Windows Wi-Fi Sense Hotspot Sharing",
     ): "Turn off Wi-Fi Sense, so Windows does not connect to suggested, shared or paid hotspots on its own",
     (
+        "appaddins",
+        "Disable Telemetry Dashboard (Application-specific add-ins)",
+    ): "Keep application-specific add-ins out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
         "Ask for feedback?",
         "Delete Keylogger and Telemetry",
         "Disable private settings",
+        "Disable Windows Feedback Requests",
         "Microsoft Software Inventory and Usage Framework (SIUF)",
         "Removing Telemetry (Advanced)",
         "Turn off telemetry",
@@ -87,6 +106,10 @@ NAMES = {
         "Windows Telemetry",
     ): "Turn off Windows telemetry",
     (
+        "comaddins",
+        "Disable Telemetry Dashboard (COM add-ins)",
+    ): "Keep COM add-ins out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
         "Connected Devices Platform User Service",
         "Disable Connected Devices Platform User Service (CDPUserSvc)",
     ): "Turn off the Connected Devices Platform User Service (CDPUserSvc)",
@@ -110,6 +133,7 @@ NAMES = {
     ): "Turn off Windows Spotlight and suggested content",
     (
         "Customer Experience Improvement Program",
+        "Disable Customer Experience Improvement Program",
         "Microsoft Office 16 (2016)",
         "qmenable",
     ): "Leave the Customer Experience Improvement Program in Microsoft Office 2016",
@@ -121,6 +145,7 @@ NAMES = {
         "Delete Keylogger and Telemetry",
         "Device Management Wireless Application Protocol (WAP) Push message Routing Service",
         "Disable Push Service",
+        "Disable Telemetry",
         "Disable the WAP Push Message Routing Service (dmwappushservice)",
         "Log keystrokes (WAP Push Message Routing Service)?",
         "Windows Telemetry",
@@ -128,6 +153,7 @@ NAMES = {
     (
         "Delete Keylogger and Telemetry",
         "Disable App. Compat. Telemetry",
+        "Disable Application Telemetry",
         "Disable Telemetry",
         "Disable the application telemetry",
         "Removing Telemetry (Advanced)",
@@ -160,9 +186,26 @@ NAMES = {
     ): "Turn off the Windows Error Reporting Service (WerSvc)",
     (
         "Delete Keylogger and Telemetry",
+        "Disable Malicious Software Removal Tool via Windows Update",
         "Disable MRT-Tool",
         "Remove Windows Defender (Advanced)",
     ): "Stop Windows Update from offering the Malicious Software Removal Tool",
+    (
+        "Delete Keylogger and Telemetry",
+        "Disable Steps Recorder",
+        "Removing Telemetry (Advanced)",
+        "Steps Recorder",
+        "Turn off Steps Recorder",
+        "Windows Steps Recorder",
+    ): "Turn off the Windows Steps Recorder",
+    (
+        "Delete Keylogger and Telemetry",
+        "Disable Telemetry",
+        "Minimize Telemetry",
+        "Telemetry",
+        "Turn off telemetry",
+        "Windows Telemetry",
+    ): "Turn off Windows telemetry by policy",
     (
         "Delete Keylogger and Telemetry",
         "Disable the Geolocation service (lfsvc)",
@@ -175,6 +218,7 @@ NAMES = {
     (
         "Delete Keylogger and Telemetry",
         "Disable the Windows Customer Experience Improvement program",
+        "Disable Windows Customer Experience Improvement Program",
         "Turn off CEIP",
         "Windows Customer Experience Improvement Program",
         "Windows Customer Experience Improvement Program (CEIP)",
@@ -187,22 +231,8 @@ NAMES = {
     ): "Turn off the Sync Host service (OneSyncSvc), part of the OneDrive and sync settings",
     (
         "Delete Keylogger and Telemetry",
-        "Minimize Telemetry",
-        "Telemetry",
-        "Turn off telemetry",
-        "Windows Telemetry",
-    ): "Turn off Windows telemetry by policy",
-    (
-        "Delete Keylogger and Telemetry",
         "Removing Telemetry (Advanced)",
     ): "Turn off the DiagTrack AutoLogger as part of removing telemetry",
-    (
-        "Delete Keylogger and Telemetry",
-        "Removing Telemetry (Advanced)",
-        "Steps Recorder",
-        "Turn off Steps Recorder",
-        "Windows Steps Recorder",
-    ): "Turn off the Windows Steps Recorder",
     (
         "Delete Keylogger and Telemetry",
         "Removing Telemetry (Advanced)",
@@ -218,6 +248,86 @@ NAMES = {
         "WMPNetworkSvc",
     ): "Turn off the Windows Media Player Network Sharing Service (WMPNetworkSvc)",
     (
+        "Disable Access to Account Info",
+        "Don't Let Apps Access AccountInfo",
+        "Let Windows apps access account information",
+    ): "Stop Windows apps from accessing account information",
+    (
+        "Disable Access to Calendar",
+        "Don't Let Apps Access Calendar",
+        "Let Windows apps access the calendar",
+    ): "Stop Windows apps from accessing the calendar",
+    (
+        "Disable Access to Call History",
+        "Don't Let Apps Access CallHistory",
+        "Let Windows apps access call history",
+    ): "Stop Windows apps from accessing call history",
+    (
+        "Disable Access to Camera",
+        "Don't Let Apps Access Camera",
+        "Let Windows apps access the camera",
+    ): "Stop Windows apps from accessing the camera",
+    (
+        "Disable Access to Contacts",
+        "Don't Let Apps Access Contacts",
+        "Let Windows apps access the contacts",
+    ): "Stop Windows apps from accessing contacts",
+    (
+        "Disable Access to Diagnostic Data",
+        "Don't Let Apps get Diagnostic Info",
+        "Let Windows apps access diagnostic information about other apps",
+    ): "Stop Windows apps from reading diagnostic information about other apps",
+    (
+        "Disable Access to Email",
+        "Don't Let Apps Access Email",
+        "Let Windows apps access email",
+    ): "Stop Windows apps from accessing email",
+    (
+        "Disable Access to Eye Tracking",
+        "Let Windows apps access an eye tracker device",
+    ): "Stop Windows apps from accessing an eye tracker",
+    (
+        "Disable Access to Language List",
+        "Don't Share Lang List",
+        "Let websites provide locally relevant content by accessing my language list",
+        "Let websites provide locally relevant content by accessing my language list?",
+    ): "Stop websites from using your language list to show local content",
+    (
+        "Disable Access to Location Info",
+        "Don't Let Apps Access Location",
+        "Let Windows apps access location",
+    ): "Stop Windows apps from accessing location",
+    (
+        "Disable Access to Messaging",
+        "Don't Let Apps Access Messaging",
+        "Let Windows apps access messaging",
+    ): "Stop Windows apps from accessing messaging",
+    (
+        "Disable Access to Microphone",
+        "Don't Let Apps Access Microphone",
+        "Let Windows apps access the microphone",
+    ): "Stop Windows apps from accessing the microphone",
+    (
+        "Disable Access to Motion / Activity",
+        "Don't Let Apps Access Motion",
+        "Let Windows apps access motion",
+    ): "Stop Windows apps from accessing motion data",
+    (
+        "Disable Access to Notifications",
+        "Don't Let Apps Access Notifications",
+        "Let Windows apps access notifications",
+    ): "Stop Windows apps from accessing notifications",
+    (
+        "Disable Access to Radios",
+        "Don't Let Apps Access Radios",
+        "Let Windows apps control radios",
+    ): "Stop Windows apps from controlling radios",
+    (
+        "Disable Access to Tasks",
+        "Don't Let Apps Access Tasks",
+        "Let Windows apps access Tasks",
+    ): "Stop Windows apps from accessing tasks",
+    (
         "Disable Active Probing",
         "Windows Network Connectivity Status Indicator active tests",
     ): "Turn off the internet tests of the Network Connectivity Status Indicator",
@@ -228,14 +338,62 @@ NAMES = {
         "Windows User Activities",
     ): "Turn off the activity feed and Timeline history",
     (
+        "Disable Advertising in Windows Explorer",
+        "Show sync provider notifications",
+    ): "Turn off sync provider notifications (ads) in File Explorer",
+    (
+        "Disable and Reset Advertising ID",
+        "Disable private settings",
+    ): "Turn off the advertising ID",
+    (
         "Disable asking for Feedback",
         "Disable private settings",
         "Microsoft Software Inventory and Usage Framework (SIUF)",
     ): "Stop Windows feedback requests (SIUF)",
     (
+        "Disable Auto Map Download",
+        "Turn off Auto Maps Update",
+    ): "Turn off automatic map downloads and updates",
+    (
+        "Disable Automatic Driver Update",
+        "Don't Update Drivers With",
+        "No more forced driver updates",
+    ): "Stop Windows from installing drivers automatically",
+    (
+        "Disable Automatic Driver Update",
+        "No more forced driver updates",
+    ): "Stop Windows from installing drivers automatically",
+    (
+        "Disable Automatic Speech Model Updates",
+        "Don't Update SpeechModel",
+    ): "Turn off automatic speech model updates",
+    (
         "Disable Automatic Windows Update",
+        "Disable Automatic Windows Updates",
         "Disable the Windows Update feature! IS NOT RECOMMENDED!",
     ): "Turn off automatic Windows updates",
+    (
+        "Disable Background Applications",
+        "Stop Store apps running in the background",
+    ): "Stop Store apps from running in the background",
+    (
+        "Disable Background Applications",
+        "Stop Store apps running in the background",
+        "Windows Background Access Applications",
+    ): "Stop Store apps from running in the background",
+    (
+        "Disable Biometrics",
+        "Disable private settings",
+        "Disable Windows Hello Biometrics",
+    ): "Turn off Windows Hello biometrics",
+    (
+        "Disable Click to Do",
+        "Remove Copilot and Windows AI",
+    ): "Turn off Click to Do",
+    (
+        "Disable Clipboard History",
+        "Disable Clipboard history",
+    ): "Turn off clipboard history",
     (
         "Disable Connected Web Search",
         "Disable private settings",
@@ -243,15 +401,58 @@ NAMES = {
         "Windows Web Search",
     ): "Turn off web search in the Start menu",
     (
+        "Disable Continue Experiences",
+        "Disable Cross Device Experience",
+    ): "Turn off continuing experiences on other devices",
+    (
+        "Disable Copilot",
+        "Remove Copilot and Windows AI",
+        "Windows CoPilot",
+    ): "Turn off Windows Copilot",
+    (
         "Disable Cortana (Current Cortana app)",
+        "Disable Web Search",
         "Windows Bing Search",
     ): "Turn off Bing search in Windows search and Cortana",
+    (
+        "Disable Enabling Lock Screen Camera",
+        "Disable private settings",
+        "Windows Lock Screen Camera",
+    ): "Turn off the camera on the lock screen",
+    (
+        "Disable Facts, Tips, Tricks and More on your Lock Screen",
+        "Turn off lock screen tips",
+        "Turn off Windows spotlight features",
+    ): "Turn off Windows Spotlight tips on the lock screen",
+    (
+        "Disable Facts, Tips, Tricks and More on your Lock Screen",
+        "Turn off lock screen tips",
+        "Windows Application Suggestions and Auto-Installation",
+    ): "Turn off tips and suggestions on the lock screen",
+    (
+        "Disable Feedback",
+        "Microsoft Office 16 (2016)",
+    ): "Turn off feedback in Microsoft Office 2016",
+    (
+        "Disable First Run Movie",
+        "disablemovie",
+    ): "Turn off the Microsoft Office 2016 first run movie",
     (
         "Disable Handwriting Data Sharing",
         "Disable Input Personalization and reporting",
         "Disable private settings",
         "Windows Handwriting Data Sharing",
     ): "Stop sharing handwriting data with Microsoft",
+    (
+        "Disable Handwriting Error Reporting",
+        "Disable Input Personalization and reporting",
+        "Disable private settings",
+    ): "Turn off handwriting error reports",
+    (
+        "Disable Help Improve Proofing Tools",
+        "Microsoft Office 16 (2016)",
+        "ptwoptin",
+    ): "Stop Microsoft Office 2016 proofing tools from sending reports to Microsoft",
     (
         "Disable IE CEIP",
         "Internet Explorer Customer Experience Improvement Program",
@@ -268,18 +469,25 @@ NAMES = {
     ): "Turn off input personalization and online speech recognition",
     (
         "Disable Input Personalization and reporting",
-        "Disable private settings",
-    ): "Turn off input personalization reporting and other private data sharing",
-    (
-        "Disable Input Personalization and reporting",
         "Disable Text Collection",
         "Handwriting automatic learning",
     ): "Turn off automatic learning from handwriting and other input",
     (
         "Disable Internet access for the Windows Media Digital Rights Management (DRM)",
+        "Disable Windows Media DRM Internet Access",
         "Microsoft Media Player Online Data Collection",
     ): "Block Internet access for Windows Media DRM, stopping its online data collection",
     (
+        "Disable Inventory Collector",
+        "Disable private settings",
+        "Disable the Inventory Collector",
+        "Inventory Collector",
+        "Removing Telemetry (Advanced)",
+        "Turn off Inventory Collector",
+        "Windows Application Compatibility Program Inventory",
+    ): "Turn off the Application Compatibility Inventory Collector",
+    (
+        "Disable KMS Client Online Validation",
         "Disable KMS GenTicket",
         "Microsoft Windows License Telemetry",
         "No License checking",
@@ -293,19 +501,41 @@ NAMES = {
         "Windows Messenger Customer Experience Improvement Program",
     ): "Turn off the Windows Messenger Customer Experience Improvement Program",
     (
+        "Disable Location",
+        "Disable private settings",
+        "Windows Device Location",
+    ): "Turn off device location",
+    (
         "Disable Location Provider",
         "Disable private settings",
         "Windows Location",
     ): "Turn off Windows location services",
     (
+        "Disable Logging in Outlook",
+        "Microsoft Office 16 (2016)",
+    ): "Turn off logging in Microsoft Outlook 2016",
+    (
+        "Disable Logging in Word",
+        "Microsoft Office 16 (2016)",
+    ): "Turn off logging in Microsoft Word 2016",
+    (
+        "Disable Message Service Cloud Sync",
+        "Don't Sync Messages",
+    ): "Turn off cloud sync of text messages",
+    (
         "Disable Microsoft Account Sign-in Assistant (wlidsvc)",
         "Disable MS Account Login Service",
     ): "Turn off the Microsoft Account Sign-in Assistant service (wlidsvc)",
     (
-        "Disable OneDrive everywhere",
-        "Remove OneDrive",
-    ): "Remove OneDrive from File Explorer everywhere",
+        "Disable News and Interests",
+        "Microsoft Windows Feeds Diagnostics",
+    ): "Turn off news and interests on the taskbar",
     (
+        "Disable Notepad AI Features",
+        "Remove Copilot and Windows AI",
+    ): "Turn off AI features in Notepad",
+    (
+        "Disable OneDrive",
         "Disable OneDrive Usage",
         "Microsoft OneDrive",
         "Prevent the usage of OneDrive for file storage",
@@ -313,6 +543,35 @@ NAMES = {
         "Use OneDrive for file storage",
     ): "Prevent OneDrive from being used for file storage",
     (
+        "Disable OneDrive everywhere",
+        "Remove OneDrive",
+    ): "Remove OneDrive from File Explorer everywhere",
+    (
+        "Disable OneDrive Network Traffic Pre User SignIn",
+        "Silence OneDrive",
+    ): "Stop OneDrive network traffic before a user signs in",
+    (
+        "Disable OneDrive Sign In",
+        "skydrivesigninoption",
+    ): "Turn off OneDrive sign in in Microsoft Office 2016",
+    (
+        "Disable Online Speech Recognition",
+        "Turn off telemetry",
+    ): "Turn off online speech recognition",
+    (
+        "Disable Paint Cocreator",
+        "Remove Copilot and Windows AI",
+    ): "Turn off Cocreator in Paint",
+    (
+        "Disable Paint Generative Fill",
+        "Remove Copilot and Windows AI",
+    ): "Turn off Generative fill in Paint",
+    (
+        "Disable Paint Image Creator",
+        "Remove Copilot and Windows AI",
+    ): "Turn off Image Creator in Paint",
+    (
+        "Disable Password Reveal Button",
         "Disable password reveal button",
         "Disable private settings",
     ): "Hide the password reveal button",
@@ -321,22 +580,26 @@ NAMES = {
         "PerfTrack",
     ): "Turn off PerfTrack, the performance tracking tool",
     (
+        "Disable Phone Calls on this Device",
+        "Let Windows apps make phone calls",
+    ): "Stop Windows apps from making phone calls",
+    (
         "Disable private settings",
-        "Disable the Inventory Collector",
-        "Inventory Collector",
-        "Removing Telemetry (Advanced)",
-        "Turn off Inventory Collector",
-        "Windows Application Compatibility Program Inventory",
-    ): "Turn off the Application Compatibility Inventory Collector",
+        "Disable Sensors",
+        "Windows Sensors Telemetry",
+    ): "Turn off sensors and their telemetry",
+    (
+        "Disable private settings",
+        "Disable Web Search",
+        "Provide web results when I use the Windows search bar?",
+        "Turn off web results in search",
+        "Windows Bing Search",
+    ): "Turn off Bing web results in Windows search",
     (
         "Disable private settings",
         "Disable Web Search",
         "Windows Web Search",
     ): "Turn off web search in Windows search",
-    (
-        "Disable private settings",
-        "Disable Windows Hello Biometrics",
-    ): "Turn off Windows Hello biometrics",
     (
         "Disable private settings",
         "Let apps use my advertising ID?",
@@ -351,12 +614,6 @@ NAMES = {
     ): "Restrict what Cortana and telemetry collect from your input",
     (
         "Disable private settings",
-        "Provide web results when I use the Windows search bar?",
-        "Turn off web results in search",
-        "Windows Bing Search",
-    ): "Turn off Bing web results in Windows search",
-    (
-        "Disable private settings",
         "Send Microsoft info about how I write?",
         "Turn off telemetry",
     ): "Stop sending Microsoft info about how you write",
@@ -366,47 +623,150 @@ NAMES = {
     ): "Turn off location tracking",
     (
         "Disable private settings",
-        "Windows Device Location",
-    ): "Turn off device location",
-    (
-        "Disable private settings",
         "Windows Location",
     ): "Turn off Windows location services",
-    (
-        "Disable private settings",
-        "Windows Lock Screen Camera",
-    ): "Turn off the camera on the lock screen",
-    (
-        "Disable private settings",
-        "Windows Sensors Telemetry",
-    ): "Turn off sensors and their telemetry",
     (
         "Disable private settings",
         "Windows Wireless Device Sharing and Syncing",
     ): "Turn off sharing and syncing with wireless devices",
     (
+        "Disable Recall (Snapshots)",
+        "Microsoft Windows Recall",
+        "Remove Copilot and Windows AI",
+    ): "Turn off Windows Recall and its AI data analysis",
+    (
+        "Disable Recommendations for Tips, Shortcuts, New Apps",
+        "Turn off app recommendations",
+    ): "Turn off recommendations for tips, shortcuts and new apps in Start",
+    (
+        "Disable Retrieving Device Metadata",
+        "Don't get Device Info from Web",
+        "Stop devices from installing their own apps",
+    ): "Stop Windows from downloading device information and apps from the internet",
+    (
+        "Disable Screenshot Border Settings",
+        "Let Windows apps turn off the screenshot border",
+    ): "Stop Windows apps from turning off the screenshot border",
+    (
+        "Disable Setting Sync",
         "Disable Settings Sync",
         "Disable Sync",
         "Sync your settings",
     ): "Turn off syncing of your settings",
     (
+        "Disable Settings Agentic Search Experience",
+        "Remove Copilot and Windows AI",
+    ): "Turn off the AI agent in Settings search",
+    (
+        "Disable Small Updates to Improve Reliability",
+        "Microsoft Office 16 (2016)",
+        "updatereliabilitydata",
+    ): "Stop Microsoft Office 2016 from receiving small reliability updates",
+    (
         "Disable SmartScreen for Edge",
         "Removing Telemetry (Advanced)",
     ): "Turn off SmartScreen in Microsoft Edge",
     (
+        "Disable SmartScreen-Filter for URLs",
+        "Remove Windows Defender (Advanced)",
+        "Turn on SmartScreen Filter to check web content (URLs) that Windows Store apps use?",
+    ): "Turn off the SmartScreen filter for web content that Store apps use",
+    (
         "Disable Spynet Reporting",
         "Disable Windows Defender",
+        "Disable Windows Defender Sample Submission",
         "Microsoft Active Protection Service (previously SpyNet)",
         "Remove Windows Defender (Advanced)",
     ): "Turn off Windows Defender reporting to Microsoft Active Protection Service (SpyNet)",
+    (
+        "Disable Start Menu App Suggestions",
+        "Turn off app recommendations",
+    ): "Turn off app suggestions in the Start menu",
+    (
+        "Disable Suggested Content in the Settings App",
+        "Turn off ads in Settings app",
+    ): "Turn off ads and suggested content in the Settings app",
+    (
+        "Disable Suggested Content in the Settings App",
+        "Turn off ads in Settings app",
+        "Windows Application Suggestions and Auto-Installation",
+    ): "Turn off ads and suggested content in the Settings app",
     (
         "Disable Sync",
         "Force Disable Settings Sync",
     ): "Stop users from turning settings sync back on",
     (
+        "Disable Sync With Unpaired Devices",
+        "Don't Let Apps Sync With Devices",
+        "Let Windows apps sync with devices",
+    ): "Stop Windows apps from syncing with devices",
+    (
+        "Disable Tailored Experience using Diagnostic Data",
+        "Limit Tailored Experiences",
+    ): "Stop Windows from using diagnostic data for tailored experiences",
+    (
         "Disable Telemetry",
         "Services",
     ): "Turn off the dmwappushsvc telemetry service",
+    (
+        "Disable Telemetry (1/2)",
+        "Microsoft Office Telemetry",
+    ): "Turn off Microsoft Office telemetry",
+    (
+        "Disable Telemetry (2/2)",
+        "Send Telemetry",
+        "sendtelemetry",
+    ): "Stop Microsoft Office from sending telemetry",
+    (
+        "Disable Telemetry Agent Logging",
+        "Enablelogging",
+        "Microsoft Office 16 (2016)",
+    ): "Turn off Microsoft Office 2016 telemetry logging",
+    (
+        "Disable Telemetry Agent Uploads",
+        "EnableUpload",
+        "Microsoft Office 16 (2016)",
+    ): "Stop Microsoft Office 2016 from uploading telemetry data",
+    (
+        "Disable Telemetry Dashboard (Excel solutions)",
+        "xl",
+    ): "Keep Excel solutions out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
+        "Disable Telemetry Dashboard (Microsoft Outlook solutions)",
+        "olk",
+    ): "Keep Outlook solutions out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
+        "Disable Telemetry Dashboard (Office document files)",
+        "documentfiles",
+    ): "Keep Office document files out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
+        "Disable Telemetry Dashboard (Office template files)",
+        "templatefiles",
+    ): "Keep Office template files out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
+        "Disable Telemetry Dashboard (OneNote solutions)",
+        "onenote",
+    ): "Keep OneNote solutions out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
+        "Disable Telemetry Dashboard (PowerPoint solutions)",
+        "ppt",
+    ): "Keep PowerPoint solutions out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
+        "Disable Telemetry Dashboard (Project solutions)",
+        "project",
+    ): "Keep Project solutions out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
+        "Disable Telemetry Dashboard (Publisher solutions)",
+        "publisher",
+    ): "Keep Publisher solutions out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
+        "Disable Telemetry Dashboard (Visio solutions)",
+        "visio",
+    ): "Keep Visio solutions out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
+        "Disable Telemetry Dashboard (Word solutions)",
+        "wd",
+    ): "Keep Word solutions out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Disable User Data Access service (UserDataSvc)",
         "User Data Access",
@@ -450,10 +810,26 @@ NAMES = {
         "Disable Windows Search Service",
     ): "Turn off the Windows Search service (WSearch)",
     (
+        "Disable Windows Spotlight on Lock Screen",
+        "No Windows Tips",
+    ): "Turn off Windows Spotlight",
+    (
         "Disable Windows Update",
         "Disable Windows Update Service",
         "Windows Update",
     ): "Turn off the Windows Update service",
+    (
+        "Disable Windows Update Sharing",
+        "Get updates from or send updates to other PCs?",
+        "Turn off distributing updates to other computers",
+        "Updates and apps will no longer be distributed to other clients (disables the other two distribution options)",
+        "Windows Defender collection",
+        "Windows update sharing",
+    ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
+    (
+        "Disable Windows Update Sharing",
+        "Windows update sharing",
+    ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
     (
         "Disable Xbox DVR",
         "Disable Xbox Game Bar/Game DVR (game recording)",
@@ -484,82 +860,13 @@ NAMES = {
         "Windows Feedback",
     ): "Turn off Windows feedback notifications and tips",
     (
-        "Don't get Device Info from Web",
-        "Stop devices from installing their own apps",
-    ): "Stop Windows from downloading device information and apps from the internet",
-    (
-        "Don't Let Apps Access AccountInfo",
-        "Let Windows apps access account information",
-    ): "Stop Windows apps from accessing account information",
-    (
-        "Don't Let Apps Access Calendar",
-        "Let Windows apps access the calendar",
-    ): "Stop Windows apps from accessing the calendar",
-    (
-        "Don't Let Apps Access CallHistory",
-        "Let Windows apps access call history",
-    ): "Stop Windows apps from accessing call history",
-    (
-        "Don't Let Apps Access Camera",
-        "Let Windows apps access the camera",
-    ): "Stop Windows apps from accessing the camera",
-    (
-        "Don't Let Apps Access Contacts",
-        "Let Windows apps access the contacts",
-    ): "Stop Windows apps from accessing contacts",
-    (
-        "Don't Let Apps Access Email",
-        "Let Windows apps access email",
-    ): "Stop Windows apps from accessing email",
-    (
-        "Don't Let Apps Access Location",
-        "Let Windows apps access location",
-    ): "Stop Windows apps from accessing location",
-    (
-        "Don't Let Apps Access Messaging",
-        "Let Windows apps access messaging",
-    ): "Stop Windows apps from accessing messaging",
-    (
-        "Don't Let Apps Access Microphone",
-        "Let Windows apps access the microphone",
-    ): "Stop Windows apps from accessing the microphone",
-    (
-        "Don't Let Apps Access Motion",
-        "Let Windows apps access motion",
-    ): "Stop Windows apps from accessing motion data",
-    (
-        "Don't Let Apps Access Notifications",
-        "Let Windows apps access notifications",
-    ): "Stop Windows apps from accessing notifications",
-    (
-        "Don't Let Apps Access Radios",
-        "Let Windows apps control radios",
-    ): "Stop Windows apps from controlling radios",
-    (
-        "Don't Let Apps Access Tasks",
-        "Let Windows apps access Tasks",
-    ): "Stop Windows apps from accessing tasks",
-    (
         "Don't Let Apps Access TrustedDevices",
         "Let Windows apps access trusted devices",
     ): "Stop Windows apps from accessing trusted devices",
     (
-        "Don't Let Apps get Diagnostic Info",
-        "Let Windows apps access diagnostic information about other apps",
-    ): "Stop Windows apps from reading diagnostic information about other apps",
-    (
         "Don't Let Apps Run In Background",
         "Let Windows apps run in the background",
     ): "Stop Windows apps from running in the background",
-    (
-        "Don't Let Apps Sync With Devices",
-        "Let Windows apps sync with devices",
-    ): "Stop Windows apps from syncing with devices",
-    (
-        "Don't Share Lang List",
-        "Let websites provide locally relevant content by accessing my language list",
-        "Let websites provide locally relevant content by accessing my language list?",
-    ): "Stop websites from using your language list to show local content",
     (
         "Don't show Windows Tips",
         "Microsoft Windows Tips",
@@ -570,10 +877,6 @@ NAMES = {
         "Messaging cloud sync",
     ): "Turn off cloud sync of text messages",
     (
-        "Don't Update Drivers With",
-        "No more forced driver updates",
-    ): "Stop Windows Update from installing driver updates",
-    (
         "Don't Update Search Companion",
         "Search Companion",
     ): "Stop Search Companion from downloading content updates",
@@ -582,28 +885,14 @@ NAMES = {
         "Skip the lock screen",
     ): "Skip the lock screen",
     (
+        "Enable File Obfuscation in Telemetry Agent",
         "EnableFileObfuscation",
         "Microsoft Office 16 (2016)",
     ): "Hide file names in Microsoft Office 2016 telemetry logs",
     (
-        "Enablelogging",
-        "Microsoft Office 16 (2016)",
-    ): "Turn off Microsoft Office 2016 telemetry logging",
-    (
-        "EnableUpload",
-        "Microsoft Office 16 (2016)",
-    ): "Stop Microsoft Office 2016 from uploading telemetry data",
-    (
         "feedback",
         "Microsoft Office 16 (2016)",
     ): "Turn off feedback in Microsoft Office 2016",
-    (
-        "Get updates from or send updates to other PCs?",
-        "Turn off distributing updates to other computers",
-        "Updates and apps will no longer be distributed to other clients (disables the other two distribution options)",
-        "Windows Defender collection",
-        "Windows update sharing",
-    ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
     (
         "Hide the search box and Task View",
         "Remove Search Box",
@@ -612,6 +901,10 @@ NAMES = {
         "includescreenshot",
         "Microsoft Office 16 (2016)",
     ): "Stop Microsoft Office 2016 feedback from including screenshots",
+    (
+        "Let Windows apps take screenshots of various windows or displays",
+        "Prevent Apps From Taking Screenshots",
+    ): "Stop Windows apps from taking screenshots",
     (
         "Let Windows track app launches to improve Start and search results",
         "Turn off telemetry",
@@ -626,6 +919,7 @@ NAMES = {
         "No Windows Tips",
         "Turn off app recommendations",
         "Turn off Consumer Experiences",
+        "Turn Off Microsoft Consumer Experiences",
         "Windows Application Suggestions and Auto-Installation",
     ): "Turn off Microsoft consumer experiences, such as tips and app suggestions",
     (
@@ -642,17 +936,9 @@ NAMES = {
     ): "Turn off automatic map updates",
     (
         "Microsoft Office 16 (2016)",
-        "ptwoptin",
-    ): "Stop Microsoft Office 2016 from sending error reports",
-    (
-        "Microsoft Office 16 (2016)",
         "Send personal information",
         "sendcustomerdata",
     ): "Stop Microsoft Office 2016 from sending personal information",
-    (
-        "Microsoft Office 16 (2016)",
-        "updatereliabilitydata",
-    ): "Stop Microsoft Office 2016 from receiving small reliability updates",
     (
         "Microsoft OneDrive",
         "Uninstall OneDrive",
@@ -670,10 +956,6 @@ NAMES = {
         "Turn off VS telemetry",
     ): "Turn off Visual Studio telemetry",
     (
-        "Microsoft Windows Recall",
-        "Remove Copilot and Windows AI",
-    ): "Turn off Windows Recall and its AI data analysis",
-    (
         "OemPreInstalledAppsEnabled (user)",
         "Turn off app recommendations",
         "Windows Application Suggestions and Auto-Installation",
@@ -690,42 +972,22 @@ NAMES = {
         "Windows Tailored Experience",
     ): "Turn off tailored experiences that use diagnostic data",
     (
-        "Remove Copilot and Windows AI",
-        "Windows CoPilot",
-    ): "Turn off Windows Copilot",
+        "Remove \"Gallery\" from Explorer Navigation Pane",
+        "Remove Home and Gallery",
+    ): "Remove Gallery from the File Explorer navigation pane",
     (
-        "Remove Windows Defender (Advanced)",
-        "Turn on SmartScreen Filter to check web content (URLs) that Windows Store apps use?",
-    ): "Turn off the SmartScreen filter for web content that Store apps use",
+        "Remove \"Home\" from Explorer Navigation Pane",
+        "Remove Home and Gallery",
+    ): "Remove Home from the File Explorer navigation pane",
     (
         "Removing Telemetry (Advanced)",
         "Turn off SmartScreen",
         "Windows Defender SmartScreen",
     ): "Turn off Windows Defender SmartScreen",
     (
-        "Send Telemetry",
-        "sendtelemetry",
-    ): "Stop Microsoft Office from sending telemetry",
-    (
-        "Stop Store apps running in the background",
-        "Windows Background Access Applications",
-    ): "Stop Store apps from running in the background",
-    (
-        "Turn off ads in Settings app",
-        "Windows Application Suggestions and Auto-Installation",
-    ): "Turn off ads and suggestions in the Settings app",
-    (
         "Turn off app recommendations",
         "Windows Application Suggestions and Auto-Installation",
     ): "Turn off app recommendations and automatic app installs",
-    (
-        "Turn off lock screen tips",
-        "Turn off Windows spotlight features",
-    ): "Turn off Windows Spotlight tips on the lock screen",
-    (
-        "Turn off lock screen tips",
-        "Windows Application Suggestions and Auto-Installation",
-    ): "Turn off tips and suggestions on the lock screen",
     (
         "Turn off web results in search",
         "Windows Web Search",
