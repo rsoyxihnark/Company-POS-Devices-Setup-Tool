@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.0
+
+- swisstool now recognises PrivateWin10 as client 10 and writes privatewin10.bat from the PrivateWin10 setup file.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the PrivateWin10 settings.
+
 ## 1.12.1
 
 - PosCompliance-Conflicts.bat now stops as soon as it starts, so running it by mistake changes nothing.

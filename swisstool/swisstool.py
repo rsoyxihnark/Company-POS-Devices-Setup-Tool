@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-VERSION = "1.12.1"
+VERSION = "1.13.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -66,6 +66,13 @@ TYPOS = {
 NAME_TYPOS = {
     r"\bThelemetry\b": "Telemetry",
     r"\bOne Drive\b": "OneDrive",
+    r"\bTorn off\b": "Turn off",
+    r"\bTurn of\b(?= [A-Z])": "Turn off",
+    r"\bSmartScrean\b": "SmartScreen",
+    r"\bTest Collection\b": "Text Collection",
+    r"\bInc Collection\b": "Ink Collection",
+    r"\bBlank Stat Page\b": "Blank Start Page",
+    r"\bProbeing\b": "Probing",
 }
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause|query|qc)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend|Restart)-Service\b)')
 COMMAND = re.compile(r'(?i)\breg(?:\.exe)?\s+(add|delete)\s+"([^"]+)"(.*)$')
