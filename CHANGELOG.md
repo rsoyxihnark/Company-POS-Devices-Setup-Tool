@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.25.0
+
+- swisstool now recognises Win10-Initial-Setup-Script as client 21 and writes win10_initial_setup_script.bat from its Win10.psm1 functions.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Win10-Initial-Setup-Script settings.
+- A change Win10-Initial-Setup-Script makes only on some Windows builds or editions now checks the build or edition before it runs.
+- swisstool now keeps a setting that writes a value on some Windows builds or editions and removes it on others.
+- PosCompliance-Conflicts.bat now holds the bcdedit, reagentc and fsutil commands that two settings run in different ways.
+- PosCompliance-Conflicts.bat now holds a registry change to an environment variable together with every setx of that variable.
+
 ## 1.24.0
 
 - swisstool now recognises Windows10Debloater as client 20 and writes windows10debloater.bat from its buttons and Individual Scripts.

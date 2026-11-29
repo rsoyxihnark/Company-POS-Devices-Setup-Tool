@@ -71,6 +71,10 @@ SOUND = [
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\x" /v "Start" /t REG_DWORD /d "4" /f',
 ]
 
+UNDONE = ['reg add "HKEY_CURRENT_USER\\SOFTWARE\\u" /v "u" /t REG_DWORD /d "1" /f', 'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\u" /v "u" /f']
+BUILT = "for /f \"tokens=3\" %%B in ('reg query \"HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\" /v \"CurrentBuild\" 2^>nul ^| findstr \"REG_SZ\"') do if %%B "
+STATION = 'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\ProductOptions" /v "ProductType" 2>nul | findstr /i /e /c:"REG_SZ    WinNT" >nul '
+
 
 MERGE_KEY = 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "%s" /f'
 MERGE_ROWS = [
@@ -112,6 +116,21 @@ def merging():
         problems.append("merge.py does not write every way a value is set into PosCompliance-Conflicts.bat")
     if "# Also w; Only w\r\n" not in merged:
         problems.append("merge.py does not keep the names one program gives a command as they are")
+    for first, second in (("bcdedit /set {current} nx OptIn", "bcdedit /set {current} nx OptOut"), ("bcdedit /set {current} x y", "bcdedit /deletevalue {current} x"), ("reagentc /enable", "reagentc /disable"), ("fsutil behavior set x 1", BUILT + "GEQ 1 fsutil behavior set x 2")):
+        try:
+            apart = merge.build([merge.Row("A", ["One"], first, []), merge.Row("B", ["Two"], second, [])], {}, ["A", "B"])
+        except ValueError as error:
+            problems.append("merge.py fails on a command sample: " + str(error)[:160])
+            continue
+        if first in apart[merge.MERGED].decode("utf-8") or second in apart[merge.MERGED].decode("utf-8"):
+            problems.append("merge.py lets two commands that set the same thing in different ways into PosCompliance-MERGED.bat: " + first)
+    unset = 'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment" /v "E" /f'
+    try:
+        apart = merge.build([merge.Row("A", ["Set e"], 'setx E "1" /M', []), merge.Row("B", ["Unset e"], unset, [])], {}, ["A", "B"])
+        if "setx E" in apart[merge.MERGED].decode("utf-8") or unset in apart[merge.MERGED].decode("utf-8"):
+            problems.append("merge.py does not treat a registry change to an environment variable and a setx of it as the same value")
+    except ValueError as error:
+        problems.append("merge.py fails on an environment variable sample: " + str(error)[:160])
     try:
         merge.build(MERGE_ROWS, {}, ["A", "B", "C"])
         problems.append("merge.py does not refuse a shared command that has no merged name")
@@ -160,6 +179,17 @@ def rules():
     for client in swisstool.CLIENTS:
         if getattr(client, "GUESS", swisstool.GUESS) != swisstool.GUESS:
             problems.append("client %d %s marks a worked out value differently from swisstool.py" % (client.ID, client.NAME))
+    for first, second, kept in (
+        (UNDONE[0], UNDONE[1], False),
+        (BUILT + "LEQ 14393 " + UNDONE[0], BUILT + "GTR 14393 " + UNDONE[1], True),
+        (BUILT + "GEQ 14393 " + UNDONE[0], BUILT + "LEQ 14393 " + UNDONE[1], False),
+        (BUILT + "NEQ 10240 " + UNDONE[0], UNDONE[1], False),
+        (STATION + "&& " + UNDONE[0], STATION + "|| " + UNDONE[1], True),
+        (STATION + "&& " + UNDONE[0], STATION + "&& " + UNDONE[1], False),
+    ):
+        both = swisstool.enforce(sample([first, second], ["# Sample"] * 2)).decode("utf-8")
+        if (first in both and second in both) != kept or (first in both) != (second in both):
+            problems.append("the rules in swisstool.py %s a setting that writes a value and takes it out again: %s" % ("leave out" if kept else "keep", first[-60:]))
     written = swisstool.enforce(sample(list(reversed(SOUND)))).decode("utf-8")
     spots = [written.find(command) for command in SOUND]
     if -1 in spots or spots != sorted(spots) or swisstool.breaches(written.encode("utf-8")):

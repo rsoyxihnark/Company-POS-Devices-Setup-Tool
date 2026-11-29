@@ -13,6 +13,13 @@ CONFLICTS = "PosCompliance-Conflicts.bat"
 STOP = ["# Every value below is one the programs disagree on, so this file stops here until each one is settled by hand", "exit /b 1"]
 DATA = re.compile(r'(?i)\s/t\s+(\S+)\s+/d\s+"([^"]*)"')
 SETX = re.compile(r'(?i)^\s*setx\s+"?([^"\s]+)"?\s*(.*)$')
+ENVIRONMENT = ("hkey_local_machine\\system\\currentcontrolset\\control\\session manager\\environment", "hkey_current_user\\environment")
+NATIVE = (
+    (re.compile(r"(?i)\bbcdedit(?:\.exe)?\s+/set\s+(\S+)\s+(\S+)\s+(.+?)\s*$"), lambda found: (("bcdedit", found.group(1).lower() + " " + found.group(2).lower()), ("set", found.group(3)))),
+    (re.compile(r"(?i)\bbcdedit(?:\.exe)?\s+/deletevalue\s+(\S+)\s+(\S+)\s*$"), lambda found: (("bcdedit", found.group(1).lower() + " " + found.group(2).lower()), ("delete",))),
+    (re.compile(r"(?i)\breagentc(?:\.exe)?\s+/(enable|disable)\s*$"), lambda found: (("reagentc", "/enable or /disable"), (found.group(1).lower(),))),
+    (re.compile(r"(?i)\bfsutil(?:\.exe)?\s+behavior\s+set\s+(\S+)\s+(\S+)\s*$"), lambda found: (("fsutil", found.group(1).lower()), ("set", found.group(2)))),
+)
 Row = namedtuple("Row", "program names command notes")
 
 
@@ -27,15 +34,27 @@ def written(name):
     return line
 
 
+def native(command):
+    for pattern, read in NATIVE:
+        found = pattern.search(command)
+        if found:
+            return read(found)
+    return None
+
+
 def target(command):
     spot = swisstool.place(command)
     if spot is None:
         found = SETX.match(command)
-        return ("setx", found.group(1).lower()) if found else ("command", re.sub(r"\s+", " ", command.strip()).lower())
+        if found:
+            return ("setx", found.group(1).lower())
+        return native(command)[0] if native(command) else ("command", re.sub(r"\s+", " ", command.strip()).lower())
     key = re.sub(r"\\+", r"\\", spot[1]).rstrip("\\") + "\\"
     key = re.sub(r"\\controlset\d{3}\\", r"\\currentcontrolset\\", key).replace("\\wow6432node\\", "\\").rstrip("\\")
     if key == "hkey_classes_root" or key.startswith("hkey_classes_root\\"):
         key = "hkey_local_machine\\software\\classes" + key[len("hkey_classes_root"):]
+    if key in ENVIRONMENT and spot[2]:
+        return ("setx", spot[2])
     return (key, spot[2])
 
 
@@ -43,7 +62,9 @@ def effect(command):
     spot = swisstool.place(command)
     if spot is None:
         found = SETX.match(command)
-        return ("set", found.group(2).strip()) if found else ("run",)
+        if found:
+            return ("set", found.group(2).strip())
+        return native(command)[1] if native(command) else ("run",)
     found = DATA.search(command)
     if spot[0] == "delete" or not found:
         return (spot[0],)

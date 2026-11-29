@@ -1,10 +1,11 @@
 import argparse
 import importlib.util
+import operator
 import os
 import re
 import sys
 
-VERSION = "1.24.0"
+VERSION = "1.25.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -87,6 +88,9 @@ DATA = re.compile(r'(?i)(\s/d\s+)("(?:[^"\\]|\\.)*"|[^\s"]+)')
 COMMAND = re.compile(r'(?i)\breg(?:\.exe)?\s+(add|delete)\s+"([^"]+)"(.*)$')
 QUERY = re.compile(r'(?i)\breg\s+query\s+"([^"]+)"(?:.*?\s/f\s+"([^"]+)")?')
 VALUE = re.compile(r'(?i)\s/v\s+"([^"]*)"')
+BUILD = re.compile(r"""for /f "tokens=3" %%B in \('reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion" /v "CurrentBuild" 2\^>nul \^\| findstr "REG_SZ"'\) do ((?:if %%B (?:EQU|NEQ|GEQ|GTR|LEQ|LSS) \d+ )+)""")
+WORKSTATION = re.compile(r'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\ProductOptions" /v "ProductType" 2>nul \| findstr /i /e /c:"REG_SZ    WinNT" >nul (&&|\|\|) ')
+COMPARE = {"EQU": operator.eq, "NEQ": operator.ne, "GEQ": operator.ge, "GTR": operator.gt, "LEQ": operator.le, "LSS": operator.lt}
 
 
 def quoted(text):
@@ -165,6 +169,21 @@ def place(line):
     return found.group(1).lower(), key.lower(), value
 
 
+def condition(command):
+    found = BUILD.search(command)
+    tests = [(test, int(number)) for test, number in re.findall(r"if %%B (\w+) (\d+) ", found.group(1))] if found else []
+    station = WORKSTATION.search(command)
+    return tests, (station.group(1) == "&&") if station else None
+
+
+def together(one, two):
+    if one[1] is not None and two[1] is not None and one[1] != two[1]:
+        return False
+    tests = one[0] + two[0]
+    points = {0, 10 ** 9} | {number + step for test, number in tests for step in (-1, 0, 1)}
+    return any(all(COMPARE[test](point, number) for test, number in tests) for point in points)
+
+
 def units(content):
     found, labels = [], []
     for line in content.decode("utf-8").split("\r\n"):
@@ -212,8 +231,8 @@ def enforce(content):
         spot = place(command)
         if spot and spot[2] is not None:
             for label in labels:
-                touched.setdefault(label, {}).setdefault(spot[1:], set()).add(spot[0])
-    temporary = {label for label, values in touched.items() if any(len(ops) == 2 for ops in values.values())}
+                touched.setdefault(label, {}).setdefault(spot[1:], []).append((spot[0], condition(command)))
+    temporary = {label for label, values in touched.items() if any(one[0] != two[0] and together(one[1], two[1]) for ops in values.values() for one in ops for two in ops)}
     merged, unique = {}, []
     for labels, command, notes in kept:
         labels = [label for label in labels if label not in temporary]
