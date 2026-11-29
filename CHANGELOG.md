@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.26.0
+
+- swisstool now recognises Windows-10-Hardening as client 22 and writes windows_10_hardening.bat from its all.bat.
+- windows_10_hardening.bat also holds the optional settings that Windows-10-Hardening ships turned off in all.bat.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows-10-Hardening settings.
+
 ## 1.25.0
 
 - swisstool now recognises Win10-Initial-Setup-Script as client 21 and writes win10_initial_setup_script.bat from its Win10.psm1 functions.

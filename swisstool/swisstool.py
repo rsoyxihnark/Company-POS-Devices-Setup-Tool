@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.25.0"
+VERSION = "1.26.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -82,6 +82,10 @@ NAME_TYPOS = {
     r"\bTips, Ticks\b": "Tips, Tricks",
     r"\u00a0": " ",
     r'"Videos"folder\b': '"Videos" folder',
+    r"\bphising\b": "phishing",
+    r"\bingore\b": "ignore",
+    r"\budpates\b": "updates",
+    r"\bfor know file types\b": "for known file types",
 }
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause|query|qc)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend|Restart)-Service\b)')
 DATA = re.compile(r'(?i)(\s/d\s+)("(?:[^"\\]|\\.)*"|[^\s"]+)')

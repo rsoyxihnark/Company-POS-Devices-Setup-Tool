@@ -2,6 +2,7 @@ NAMES = {
     (
         "access",
         "Disable Telemetry Dashboard (Access solutions)",
+        "Privacy - Disable data collection and telemetry in Office.",
     ): "Keep Access solutions out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Activate deferring of upgrades",
@@ -44,6 +45,7 @@ NAMES = {
         "Disable ad customization with Advertising ID",
         "Disable Advertising ID to prevent apps from evaluating the ID in different apps (system-wide setting)",
         "DisableAdvertisingID",
+        "Privacy - Disable app access to user advertising information.",
         "Turn off Advertising ID",
         "Tweak settings for privacy",
         "Windows Personalized Ads",
@@ -51,6 +53,7 @@ NAMES = {
     (
         "agave",
         "Disable Telemetry Dashboard (Apps for Office)",
+        "Privacy - Disable data collection and telemetry in Office.",
     ): "Keep apps for Office out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Align Taskbar Left",
@@ -90,6 +93,7 @@ NAMES = {
         "DisableCortana",
         "Do not let Microsoft collect and use information to give you suggestions, ideas, reminders, alerts and more",
         "Microsoft Cortana",
+        "Privacy - Disable Cortana.",
         "Protect Privacy",
         "Run Windows10Debloater (Community)",
     ): "Turn off Cortana and the data Microsoft collects through it for suggestions, reminders and alerts",
@@ -109,6 +113,7 @@ NAMES = {
         "Cortana and search are disallowed to use location",
         "Disable search's access to location",
         "Forbid the Use of Location",
+        "Privacy - Disable Cortana.",
         "Windows Web Search",
     ): "Stop Windows search and Cortana from using location",
     (
@@ -132,6 +137,7 @@ NAMES = {
     (
         "appaddins",
         "Disable Telemetry Dashboard (Application-specific add-ins)",
+        "Privacy - Disable data collection and telemetry in Office.",
     ): "Keep application-specific add-ins out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Apply Recommended",
@@ -153,6 +159,7 @@ NAMES = {
         "DisableUpdateDriver",
         "Don't get Device Info from Web",
         "Prevent Device Companion Apps",
+        "Privacy - Disable device metadata retrieval from the Internet.",
         "Stop devices from installing their own apps",
     ): "Stop Windows from downloading device information and apps from the internet",
     (
@@ -163,6 +170,7 @@ NAMES = {
     (
         "Apply Recommended",
         "Disable Windows Update driver installation wizard",
+        "General (optional) - Disable automatic driver updates.",
     ): "Turn off the Windows Update search in the driver installation wizard",
     (
         "Apply Recommended",
@@ -215,6 +223,7 @@ NAMES = {
         "Disable use of biometrics",
         "Disable Windows Hello Biometrics",
         "DisableBiometrics",
+        "General (optional) - Disable Biometrics.",
     ): "Turn off Windows Hello biometrics",
     (
         "Block apps hidden in your PC's firmware",
@@ -288,6 +297,7 @@ NAMES = {
         "Disable the application telemetry",
         "DisableTelemetry",
         "Minimize Telemetry",
+        "Privacy - Disable telemetry (or set to Basic in non-enterprise versions).",
         "Protect Privacy",
         "Run Windows10Debloater (Community)",
         "Send only basic device data to Microsoft",
@@ -302,13 +312,19 @@ NAMES = {
     (
         "Clear DiagTrack log",
         "Delete Keylogger and Telemetry",
+        "Privacy - Delete, or disable, unneeded services.",
         "Removing Telemetry (Advanced)",
         "Services",
     ): "Delete the DiagTrack telemetry service",
     (
         "Clear DiagTrack log",
+        "Privacy - Delete, or disable, unneeded services.",
         "Removing Telemetry (Advanced)",
     ): "Remove a telemetry service as part of clearing the DiagTrack log",
+    (
+        "Clear recently opened document history upon exit",
+        "Privacy - Disable recent documents in Explorer.",
+    ): "Clear the list of recently opened documents when you sign out",
     (
         "Collect telemetry data?",
         "Delete Keylogger and Telemetry",
@@ -327,6 +343,7 @@ NAMES = {
     (
         "comaddins",
         "Disable Telemetry Dashboard (COM add-ins)",
+        "Privacy - Disable data collection and telemetry in Office.",
     ): "Keep COM add-ins out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Combine taskbar buttons only when it's full",
@@ -349,6 +366,7 @@ NAMES = {
         "Disable Telemetry Service (DiagTrack-Listener)",
         "disable-services",
         "DisableDiagTrack",
+        "Privacy - Stop unneeded services.",
         "Protect Privacy",
         "Run Windows10Debloater (Community)",
         "Send data about functional issues to Microsoft (Diagnostics Tracking Service)?",
@@ -368,6 +386,7 @@ NAMES = {
         "Disable Windows Tips",
         "Microsoft consumer experiences",
         "No Windows Tips",
+        "Privacy - Windows Consumer Features.",
         "Protect Privacy",
         "remove-default-apps",
         "Run Windows10Debloater (Community)",
@@ -498,6 +517,7 @@ NAMES = {
         "disable-services",
         "DisableWAPPush",
         "Log keystrokes (WAP Push Message Routing Service)?",
+        "Privacy - Stop unneeded services.",
         "Protect Privacy",
         "Windows Telemetry",
     ): "Turn off the WAP Push Message Routing Service (dmwappushservice)",
@@ -525,6 +545,8 @@ NAMES = {
         "Disable Services",
         "disable-services",
         "DisableMediaSharing",
+        "Privacy - Delete, or disable, unneeded services.",
+        "Privacy - Stop unneeded services.",
         "Telemetry of third-party apps (Template)",
         "Windows Media Player Network Sharing Service",
         "WMPNetworkSvc",
@@ -540,6 +562,7 @@ NAMES = {
         "Disable telemetry",
         "Disable the application telemetry",
         "DisableTelemetry",
+        "Privacy - Disable telemetry (or set to Basic in non-enterprise versions).",
         "Removing Telemetry (Advanced)",
         "Windows Application Impact Telemetry",
     ): "Turn off application telemetry (Application Impact Telemetry)",
@@ -565,6 +588,7 @@ NAMES = {
         "Disable the Windows Customer Experience Improvement program",
         "Disable Windows Customer Experience Improvement Program",
         "DisableTelemetry",
+        "Privacy - Disable CEIP for apps, and generally.",
         "Turn off CEIP",
         "Windows Customer Experience Improvement Program",
         "Windows Customer Experience Improvement Program (CEIP)",
@@ -631,6 +655,7 @@ NAMES = {
         "Disable Steps Recorder",
         "Disable Steps Recorder (collects screenshots, mouse/keyboard input and UI data)",
         "Disable user steps recorder",
+        "Privacy - Disable Steps Recorder.",
         "Removing Telemetry (Advanced)",
         "Steps Recorder",
         "Turn off Steps Recorder",
@@ -678,11 +703,27 @@ NAMES = {
         "Tweak settings for privacy",
     ): "Stop Windows from tracking app starts",
     (
+        "Disable \"App Sync\" setting synchronization",
+        "Privacy - Disable setting sync for each item.",
+    ): "Turn off syncing of app settings (App Sync) and stop users from turning it back on",
+    (
+        "Disable \"Application\" setting synchronization",
+        "Privacy - Disable setting sync for each item.",
+    ): "Turn off syncing of application settings and stop users from turning it back on",
+    (
         "Disable \"Credentials\" setting synchronization",
         "Disable private settings",
         "Disable synchronization of credentials (passwords)",
         "fix-privacy-settings",
     ): "Turn off syncing of credentials",
+    (
+        "Disable \"Credentials\" setting synchronization",
+        "Privacy - Disable setting sync for each item.",
+    ): "Turn off syncing of passwords and credentials and stop users from turning it back on",
+    (
+        "Disable \"Desktop Theme\" setting synchronization",
+        "Privacy - Disable setting sync for each item.",
+    ): "Turn off syncing of the desktop theme and stop users from turning it back on",
     (
         "Disable \"Diagnostic Execution Service\" (`diagsvc`)",
         "Windows Telemetry",
@@ -690,6 +731,7 @@ NAMES = {
     (
         "Disable \"Internet File Association\" service",
         "Disable Internet OpenWith",
+        "Privacy - Disable online content in Explorer.",
     ): "Stop Windows from looking up unknown file types online",
     (
         "Disable \"Inventory Collector\" task",
@@ -699,6 +741,7 @@ NAMES = {
         "Disable the Inventory Collector",
         "DisableTelemetry",
         "Inventory Collector",
+        "Privacy - Disable Inventory Collector.",
         "Removing Telemetry (Advanced)",
         "Turn off Inventory Collector",
         "Windows Application Compatibility Program Inventory",
@@ -733,9 +776,21 @@ NAMES = {
         "NVidia Telemetry System Service",
     ): "Turn off the Nvidia Telemetry Container service",
     (
+        "Disable \"Order Prints\" picture task",
+        "Privacy - Disable online content in Explorer.",
+    ): "Turn off the Order Prints picture task",
+    (
+        "Disable \"Personalization\" setting synchronization",
+        "Privacy - Disable setting sync for each item.",
+    ): "Turn off syncing of personalization settings and stop users from turning it back on",
+    (
         "Disable \"Program Compatibility Assistant (PCA)\" feature",
         "Removing Telemetry (Advanced)",
     ): "Turn off the Program Compatibility Assistant",
+    (
+        "Disable \"Publish to Web\" option for files and folders",
+        "Privacy - Disable online content in Explorer.",
+    ): "Turn off the Publish to Web option for files and folders",
     (
         "Disable \"Razer Game Scanner Service\"",
         "Razer Game Scanner",
@@ -745,6 +800,10 @@ NAMES = {
         "Disable search with AI in search box",
     ): "Turn off search highlights in the taskbar search box",
     (
+        "Disable \"Start Layout\" setting synchronization",
+        "Privacy - Disable setting sync for each item.",
+    ): "Turn off syncing of the Start layout and stop users from turning it back on",
+    (
         "Disable \"Update Orchestrator Service\" (`UsoSvc`)",
         "Disable Updates",
         "Update Orchestrator Service",
@@ -753,6 +812,14 @@ NAMES = {
         "Disable \"Visual Studio Standard Collector Service\"",
         "Microsoft Visual Studio Feedback",
     ): "Turn off the Visual Studio Standard Collector Service",
+    (
+        "Disable \"Web Browser\" setting synchronization",
+        "Privacy - Disable setting sync for each item.",
+    ): "Turn off syncing of web browser settings and stop users from turning it back on",
+    (
+        "Disable \"Windows Connect Now\" wizard",
+        "Privacy - Disable the Windows Connect Now wizard.",
+    ): "Turn off the Windows Connect Now wizard",
     (
         "Disable \"Windows Defender Advanced Threat Protection Service\" service",
         "Disable Windows Defender",
@@ -779,11 +846,16 @@ NAMES = {
         "Windows Update",
     ): "Turn off the Windows Update service",
     (
+        "Disable \"Windows\" setting synchronization",
+        "Privacy - Disable setting sync for each item.",
+    ): "Turn off syncing of Windows settings and stop users from turning it back on",
+    (
         "Disable Access to Account Info",
         "Disable app access to account information, name, and picture",
         "DisableUWPAccountInfo",
         "Don't Let Apps Access AccountInfo",
         "Let Windows apps access account information",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing account information",
     (
         "Disable access to account information on this device",
@@ -795,6 +867,7 @@ NAMES = {
         "DisableUWPCalendar",
         "Don't Let Apps Access Calendar",
         "Let Windows apps access the calendar",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing the calendar",
     (
         "Disable Access to Call History",
@@ -802,6 +875,7 @@ NAMES = {
         "DisableUWPCallHistory",
         "Don't Let Apps Access CallHistory",
         "Let Windows apps access call history",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing call history",
     (
         "Disable Access to Camera",
@@ -809,6 +883,7 @@ NAMES = {
         "DisableCamera",
         "Don't Let Apps Access Camera",
         "Let Windows apps access the camera",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing the camera",
     (
         "Disable Access to Contacts",
@@ -816,6 +891,7 @@ NAMES = {
         "DisableUWPContacts",
         "Don't Let Apps Access Contacts",
         "Let Windows apps access the contacts",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing contacts",
     (
         "Disable access to diagnosis data on this device",
@@ -827,6 +903,7 @@ NAMES = {
         "DisableUWPDiagInfo",
         "Don't Let Apps get Diagnostic Info",
         "Let Windows apps access diagnostic information about other apps",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from reading diagnostic information about other apps",
     (
         "Disable access to document libraries on this device",
@@ -841,6 +918,7 @@ NAMES = {
         "DisableUWPEmail",
         "Don't Let Apps Access Email",
         "Let Windows apps access email",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing email",
     (
         "Disable Access to Eye Tracking",
@@ -864,6 +942,7 @@ NAMES = {
         "Disable app access to location",
         "Don't Let Apps Access Location",
         "Let Windows apps access location",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing location",
     (
         "Disable Access to Messaging",
@@ -871,6 +950,7 @@ NAMES = {
         "DisableUWPMessaging",
         "Don't Let Apps Access Messaging",
         "Let Windows apps access messaging",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing messaging",
     (
         "Disable Access to Microphone",
@@ -878,12 +958,14 @@ NAMES = {
         "DisableMicrophone",
         "Don't Let Apps Access Microphone",
         "Let Windows apps access the microphone",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing the microphone",
     (
         "Disable Access to Motion / Activity",
         "Disable app access to motion activity",
         "Don't Let Apps Access Motion",
         "Let Windows apps access motion",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing motion data",
     (
         "Disable Access to Notifications",
@@ -891,6 +973,7 @@ NAMES = {
         "DisableUWPNotifications",
         "Don't Let Apps Access Notifications",
         "Let Windows apps access notifications",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing notifications",
     (
         "Disable access to picture libraries on this device",
@@ -905,6 +988,7 @@ NAMES = {
         "DisableUWPRadios",
         "Don't Let Apps Access Radios",
         "Let Windows apps control radios",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from controlling radios",
     (
         "Disable Access to Tasks",
@@ -912,6 +996,7 @@ NAMES = {
         "DisableUWPTasks",
         "Don't Let Apps Access Tasks",
         "Let Windows apps access Tasks",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing tasks",
     (
         "Disable access to tasks on this device",
@@ -941,6 +1026,7 @@ NAMES = {
         "Disable active connectivity tests (breaks internet connection status, captive portals)",
         "Disable Active Probing",
         "DisableNCSIProbe",
+        "Privacy - Disable the Network Connectivity Status Indicator.",
         "Windows Network Connectivity Status Indicator active tests",
     ): "Turn off the internet tests of the Network Connectivity Status Indicator",
     (
@@ -980,6 +1066,7 @@ NAMES = {
     (
         "Disable AddressBar Suggestions",
         "Disable Edge (Legacy) search suggestions",
+        "Privacy - Disable search suggestions in Edge.",
     ): "Turn off search suggestions in the Edge (Legacy) address bar",
     (
         "Disable Adobe Acrobat Subscription Button on PDF Viewer",
@@ -1067,13 +1154,19 @@ NAMES = {
         "Disable Setting Sync",
         "Disable Settings Sync",
         "Disable Sync",
+        "Privacy - Disable setting sync.",
         "Sync your settings",
     ): "Turn off syncing of your settings",
     (
         "Disable all settings synchronization",
         "Disable Sync",
         "Force Disable Settings Sync",
+        "Privacy - Disable setting sync.",
     ): "Stop users from turning settings sync back on",
+    (
+        "Disable all settings synchronization",
+        "Privacy - Disable setting sync.",
+    ): "Turn off settings sync, including on metered connections",
     (
         "Disable animation when logging on to the system for the first time",
         "DisableFirstLogonAnimation",
@@ -1096,6 +1189,7 @@ NAMES = {
         "Disable app access to background activity (breaks Cortana, Search, live tiles, notifications)",
         "DisableUWPBackgroundApps",
         "Don't Let Apps Run In Background",
+        "General (optional) - Disable all apps from running in the background.",
         "Let Windows apps run in the background",
     ): "Stop Windows apps from running in the background",
     (
@@ -1217,12 +1311,14 @@ NAMES = {
         "DisableUWPOtherDevices",
         "Don't Let Apps Sync With Devices",
         "Let Windows apps sync with devices",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from syncing with devices",
     (
         "Disable app access to phone calls (breaks phone calls through Phone Link)",
         "Disable Phone Calls on this Device",
         "DisableUWPPhoneCalls",
         "Let Windows apps make phone calls",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from making phone calls",
     (
         "Disable app access to physical movement",
@@ -1259,6 +1355,7 @@ NAMES = {
         "Disable app access to trusted devices",
         "Don't Let Apps Access TrustedDevices",
         "Let Windows apps access trusted devices",
+        "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing trusted devices",
     (
         "Disable app access to use voice activation",
@@ -1297,6 +1394,10 @@ NAMES = {
         "System Tray Notifications & Calendar - Disable",
     ): "Turn off app notification banners",
     (
+        "Disable app usage tracking",
+        "Privacy - Prevent data collection in Edge, and generally improve privacy.",
+    ): "Turn off app usage tracking",
+    (
         "Disable asking for Feedback",
         "Disable feedback reminders",
         "Disable private settings",
@@ -1314,6 +1415,7 @@ NAMES = {
         "Disable Auto Map Download",
         "Disable automatic download and update of map data",
         "Disable automatic map downloads",
+        "Privacy - Disable automatic downloads of Map data.",
         "Turn off Auto Maps Update",
     ): "Turn off automatic map downloads and updates",
     (
@@ -1361,6 +1463,7 @@ NAMES = {
     (
         "Disable automatic map downloads",
         "Disable unsolicited network traffic on the offline maps settings page",
+        "Privacy - Disable automatic downloads of Map data.",
         "Turn off unsolicited Maps Downloads",
     ): "Turn off unsolicited map downloads",
     (
@@ -1371,6 +1474,7 @@ NAMES = {
         "Disable Automatic Speech Model Updates",
         "Disable updates to the speech recognition and speech synthesis modules",
         "Don't Update SpeechModel",
+        "Privacy (optional) - Disable speech recognition updates.",
     ): "Turn off automatic speech model updates",
     (
         "Disable automatic start of the Edge browser (1 / 2)",
@@ -1398,16 +1502,30 @@ NAMES = {
     (
         "Disable AutoPlay and AutoRun",
         "DisableAutorun",
+        "Security - Disable Autorun.",
     ): "Turn off AutoPlay and AutoRun for every kind of drive",
+    (
+        "Disable AutoPlay and AutoRun",
+        "Security - Disable Autorun.",
+    ): "Turn off AutoRun",
     (
         "Disable Background Applications",
         "Stop Store apps running in the background",
     ): "Stop Store apps from running in the background",
     (
+        "Disable backtracking",
+        "Privacy - Prevent data collection in Edge, and generally improve privacy.",
+    ): "Turn off switching back through recent apps (backtracking)",
+    (
         "Disable backup of text messages into the cloud",
         "Disable Message Service Cloud Sync",
         "Don't Sync Messages",
+        "Privacy - Disable setting sync for each item.",
     ): "Turn off cloud sync of text messages",
+    (
+        "Disable behavior monitoring",
+        "Privacy - Configure Windows Defender.",
+    ): "Turn off Windows Defender behavior monitoring",
     (
         "Disable Bing Chat eligibility in Windows Copilot",
         "Disable Copilot access",
@@ -1463,6 +1581,10 @@ NAMES = {
         "Telemetry of third-party apps (Template)",
     ): "Stop CCleaner from sending anonymous usage data",
     (
+        "Disable certificate error ignoring",
+        "Security - Disable SSLv3 fallback, and the ability to ignore certificate errors, in Internet Explorer.",
+    ): "Stop Internet Explorer users from ignoring certificate errors",
+    (
         "Disable check for saved payment methods by sites",
         "Prevent Websites From Querying for Available Payment Methods",
     ): "Stop websites from checking for saved payment methods in Microsoft Edge",
@@ -1509,6 +1631,7 @@ NAMES = {
         "Disable Cloud Search",
         "Disable cloud search",
         "Disable Cortana's access to cloud services such as OneDrive and SharePoint",
+        "Privacy - Disable Cortana.",
     ): "Turn off cloud search in Windows search",
     (
         "Disable cloud-based speech recognition",
@@ -1532,6 +1655,7 @@ NAMES = {
         "Disable private settings",
         "Disable web results in Windows Search",
         "Disable web search in start menu",
+        "Privacy - Disable Cortana.",
         "Windows Web Search",
     ): "Turn off web results in Windows search",
     (
@@ -1547,6 +1671,7 @@ NAMES = {
         "Disable web search in search bar",
         "DisableWebSearch",
         "Do not search online and do not include web results",
+        "Privacy - Disable Cortana.",
         "Protect Privacy",
         "Run Windows10Debloater (Community)",
         "Windows Web Search",
@@ -1560,6 +1685,7 @@ NAMES = {
         "Disable Tailored Experiences",
         "DisableTailoredExperiences",
         "Limit Tailored Experiences (user)",
+        "Privacy - Disable and configure Windows Spotlight for privacy.",
         "Windows Tailored Experience",
     ): "Stop Windows from using diagnostic data for tailored experiences",
     (
@@ -1619,6 +1745,7 @@ NAMES = {
     (
         "Disable Cortana above lock screen",
         "Disable Cortana speech interaction while the system is locked",
+        "Privacy - Disable Cortana.",
     ): "Turn off Cortana above the lock screen",
     (
         "Disable Cortana experience",
@@ -1640,12 +1767,17 @@ NAMES = {
         "Microsoft Edge - Debloat",
     ): "Turn off default browser campaigns in Microsoft Edge",
     (
+        "Disable Defender Antivirus \"Block at First Sight\" feature",
+        "Privacy - Configure Windows Defender.",
+    ): "Turn off the Windows Defender Block at First Sight feature",
+    (
         "Disable Defender Antivirus automatic file submission to Microsoft",
         "Disable submitting data samples to Microsoft",
         "Disable Windows Defender",
         "Disable Windows Defender antivirus",
         "DisableDefenderCloud",
         "Don't Submit Samples",
+        "Privacy - Configure Windows Defender.",
         "Remove Windows Defender (Advanced)",
         "Windows Defender - Disable the transmission of examples of malicious software",
     ): "Stop Windows Defender from sending file samples to Microsoft",
@@ -1658,6 +1790,7 @@ NAMES = {
         "Disable Windows Defender Sample Submission",
         "DisableDefenderCloud",
         "Microsoft Active Protection Service (previously SpyNet)",
+        "Privacy - Configure Windows Defender.",
         "Remove Windows Defender (Advanced)",
         "Windows Defender - Disable sending of information about potentially identified safety problems",
     ): "Turn off Windows Defender reporting to Microsoft Active Protection Service (SpyNet)",
@@ -1666,6 +1799,10 @@ NAMES = {
         "fix-privacy-settings",
         "Windows Defender collection",
     ): "Turn off Windows Defender reporting to Microsoft Active Protection Service (SpyNet)",
+    (
+        "Disable Defender Antivirus cloud protection reporting",
+        "Privacy - Configure Windows Defender.",
+    ): "Stop local settings from overriding Windows Defender cloud protection reporting",
     (
         "Disable Defender Antivirus network inspection service",
         "Disable Windows Defender",
@@ -1676,6 +1813,14 @@ NAMES = {
         "Disable Windows Defender",
         "disable-windows-defender",
     ): "Turn off the Windows Defender Antivirus service (WinDefend)",
+    (
+        "Disable Defender Antivirus service always-on state",
+        "Privacy option - Disable Windows Defender.",
+    ): "Stop the Windows Defender service from always running",
+    (
+        "Disable Defender Antivirus Watson event reporting",
+        "Privacy - Configure Windows Defender.",
+    ): "Stop Windows Defender from sending Watson error reports",
     (
         "Disable Defender Application Guard isolation",
         "Turn off Application Guard",
@@ -1691,6 +1836,7 @@ NAMES = {
         "Disable Sensors",
         "Disable sensors for locating the system and its orientation",
         "DisableSensors",
+        "Privacy - Disable location and sensors.",
         "Sensors",
         "Windows Sensors Telemetry",
     ): "Turn off sensors and their telemetry",
@@ -1709,6 +1855,7 @@ NAMES = {
         "Disable diagnostic data from customizing user experiences",
         "Disable Tailored Experiences",
         "Prevent using diagnostic data",
+        "Privacy - Disable tailored experiences with diagnostic data.",
         "Tailored experiences",
         "Telemetry - Disable",
         "Turn off telemetry",
@@ -1737,6 +1884,7 @@ NAMES = {
         "Disable Windows Media DRM Internet Access",
         "DisableMediaOnlineAccess",
         "Microsoft Media Player Online Data Collection",
+        "Privacy - Disable metadata retrieval in Windows Media Player.",
         "Telemetry of third-party apps (Template)",
     ): "Block Internet access for Windows Media DRM, stopping its online data collection",
     (
@@ -1909,6 +2057,10 @@ NAMES = {
         "Turn off mouse acceleration",
     ): "Turn off mouse acceleration (Enhance pointer precision)",
     (
+        "Disable Enhanced AddressBar Suggestions",
+        "Privacy - Disable enhanced, and other, suggestions.",
+    ): "Turn off enhanced address bar suggestions in Internet Explorer",
+    (
         "Disable Enhanced Notifications",
         "Disable non-critical Windows Security notifications",
     ): "Turn off non-critical Windows Security notifications",
@@ -1928,6 +2080,7 @@ NAMES = {
         "Disable error reporting",
         "Disable Windows Error Reporting",
         "Disable Windows Error reporting",
+        "Privacy - Disable and configure Windows Error Reporting.",
         "Turn off Windows Error Reporting (GPO)",
         "Windows Error Reporting",
     ): "Turn off Windows Error Reporting",
@@ -1965,11 +2118,13 @@ NAMES = {
         "DisableFeedback",
         "Do not Show Feedback Notifications",
         "No Windows Tips",
+        "Privacy - Disable telemetry (or set to Basic in non-enterprise versions).",
         "Windows Feedback",
     ): "Turn off Windows feedback notifications and tips",
     (
         "Disable Find My Device",
         "Don't Allow FindMyDevice",
+        "Privacy - Disable Find My Device.",
     ): "Turn off Find My Device",
     (
         "Disable Finish Setup Ads",
@@ -1992,6 +2147,7 @@ NAMES = {
     (
         "Disable First Run Movie",
         "disablemovie",
+        "Privacy - Disable data collection and telemetry in Office.",
     ): "Turn off the Microsoft Office 2016 first run movie",
     (
         "Disable First Run Wizard",
@@ -2013,12 +2169,14 @@ NAMES = {
         "Disable private settings",
         "DisableLocation",
         "Global location features are enabled",
+        "Privacy - Disable location and sensors.",
         "Windows Location",
     ): "Turn off Windows location services",
     (
         "Disable functionality to locate the system",
         "Disable private settings",
         "Disable Windows Location Provider",
+        "Privacy - Disable location and sensors.",
         "Windows Location",
     ): "Turn off Windows location services",
     (
@@ -2030,6 +2188,7 @@ NAMES = {
         "Disable Xbox Game Bar/Game DVR (game recording)",
         "DisableXboxFeatures",
         "optimize-user-interface",
+        "Privacy - Disable game screen recording.",
     ): "Turn off Xbox Game Bar and Game DVR recording by policy",
     (
         "Disable Game DVR",
@@ -2060,6 +2219,7 @@ NAMES = {
         "Handwriting data sharing",
         "Prevent the determined handwriting data from being passed on to Microsoft",
         "Prevent using handwriting data",
+        "Privacy - Disable and configurate Input Personalization and reporting.",
         "Tweak settings for privacy",
         "Windows Handwriting Data Sharing",
     ): "Stop sharing handwriting data with Microsoft",
@@ -2070,6 +2230,7 @@ NAMES = {
         "Disable sharing of handwriting error reports",
         "Disable text and handwriting data collection",
         "Prevent using handwriting data",
+        "Privacy - Disable and configurate Input Personalization and reporting.",
     ): "Turn off handwriting error reports",
     (
         "Disable Help Experience Program",
@@ -2078,6 +2239,7 @@ NAMES = {
     (
         "Disable Help Improve Proofing Tools",
         "Microsoft Office 16 (2016)",
+        "Privacy - Disable data collection and telemetry in Office.",
         "ptwoptin",
     ): "Stop Microsoft Office 2016 proofing tools from sending reports to Microsoft",
     (
@@ -2103,17 +2265,20 @@ NAMES = {
     (
         "Disable history of recently opened documents",
         "DisableRecentFiles",
+        "Privacy - Disable recent documents in Explorer.",
     ): "Stop keeping a history of recently opened documents",
     (
         "Disable IE CEIP",
         "Disable Internet Explorer Customer Experience Improvement Program (CEIP) participation",
         "Internet Explorer Customer Experience Improvement Program",
+        "Privacy - Disable Internet Explorer CEIP.",
     ): "Turn off the Internet Explorer Customer Experience Improvement Program",
     (
         "Disable Ink Collection",
         "Disable Input Personalization and reporting",
         "Disable text and handwriting data collection",
         "Prevent using handwriting data",
+        "Privacy - Disable and configurate Input Personalization and reporting.",
     ): "Stop Windows from collecting handwriting (ink) to learn from",
     (
         "Disable input personalization",
@@ -2126,6 +2291,7 @@ NAMES = {
         "Input personalization",
         "Microsoft Online Speech Recognition",
         "Prevent using handwriting data",
+        "Privacy - Disable and configurate Input Personalization and reporting.",
         "Tweak settings for privacy",
     ): "Turn off input personalization and online speech recognition",
     (
@@ -2134,11 +2300,20 @@ NAMES = {
         "Disable Text Collection",
         "Handwriting automatic learning",
         "Prevent using handwriting data",
+        "Privacy - Disable and configurate Input Personalization and reporting.",
     ): "Turn off automatic learning from handwriting and other input",
     (
         "Disable insecure connections from .NET apps",
         "EnableDotNetStrongCrypto",
     ): "Make .NET apps use strong cryptography and refuse insecure connections",
+    (
+        "Disable Internet Explorer geolocation",
+        "Privacy - Disable Geolocation in Internet Explorer.",
+    ): "Turn off geolocation in Internet Explorer",
+    (
+        "Disable Internet Explorer InPrivate logging",
+        "Privacy - Disable Internet Explorer InPrivate logging.",
+    ): "Turn off InPrivate logging in Internet Explorer",
     (
         "Disable Key Management Service Online Activation",
         "Disable KMS Client Online Validation",
@@ -2150,6 +2325,10 @@ NAMES = {
         "No License checking",
     ): "Turn off Windows license checking and its telemetry",
     (
+        "Disable legacy WCM policy calls",
+        "Security - Disable SSLv3 fallback, and the ability to ignore certificate errors, in Internet Explorer.",
+    ): "Turn off legacy WCM policy calls in Internet Explorer",
+    (
         "Disable Linguistic Data Collection",
         "DisableTelemetry",
         "Improve Inking and Typing",
@@ -2157,6 +2336,7 @@ NAMES = {
     ): "Stop sending inking and typing data to Microsoft",
     (
         "Disable Live Messenger CEIP",
+        "Privacy - Disable Windows Messenger CEIP.",
         "Windows Messenger Customer Experience Improvement Program",
     ): "Turn off the Windows Messenger Customer Experience Improvement Program",
     (
@@ -2185,6 +2365,7 @@ NAMES = {
         "Disable private settings",
         "Disable scripting functionality to locate the system",
         "DisableLocation",
+        "Privacy - Disable location and sensors.",
         "Windows Location",
     ): "Turn off Windows location services",
     (
@@ -2195,6 +2376,10 @@ NAMES = {
         "Lock Screen - Disable",
         "Skip the lock screen",
     ): "Skip the lock screen",
+    (
+        "Disable lock screen app notifications",
+        "Privacy - Disable lockscreen app notifications.",
+    ): "Turn off app notifications on the lock screen",
     (
         "Disable Logging in Outlook",
         "Disable Microsoft Office logging",
@@ -2213,11 +2398,13 @@ NAMES = {
         "Disable metadata retrieval",
         "DisableMediaOnlineAccess",
         "Microsoft Media Player Online Data Collection",
+        "Privacy - Disable metadata retrieval in Windows Media Player.",
     ): "Stop Windows Media Player from retrieving media information online",
     (
         "Disable metadata retrieval",
         "DisableMediaOnlineAccess",
         "Microsoft Media Player Online Data Collection",
+        "Privacy - Disable metadata retrieval in Windows Media Player.",
         "Telemetry of third-party apps (Template)",
     ): "Stop Windows Media Player from retrieving media information online",
     (
@@ -2230,6 +2417,10 @@ NAMES = {
         "Disable MS Account Login Service",
     ): "Turn off the Microsoft Account Sign-in Assistant service (wlidsvc)",
     (
+        "Disable Microsoft Accounts",
+        "Privacy (optional) - Disable Microsoft account user authentication.",
+    ): "Block Microsoft accounts from being added or used to sign in",
+    (
         "Disable Microsoft Defender",
         "Disable outdated Defender Antivirus",
         "Disable Windows Defender",
@@ -2237,10 +2428,15 @@ NAMES = {
         "disable-windows-defender",
         "DisableDefender",
         "lower-ram-usage",
+        "Privacy option - Disable Windows Defender.",
         "Remove Windows Defender (Advanced)",
         "Turn off Anti Spyware",
         "Windows Defender Antivirus",
     ): "Turn off Windows Defender Antivirus",
+    (
+        "Disable Microsoft feature trials",
+        "Privacy - Disable Windows Insider Program.",
+    ): "Turn off Microsoft feature trials (configuration flighting)",
     (
         "Disable Microsoft Office client telemetry",
         "Disable Telemetry (1/2)",
@@ -2259,6 +2455,7 @@ NAMES = {
         "Disable Telemetry Agent Logging",
         "Enablelogging",
         "Microsoft Office 16 (2016)",
+        "Privacy - Disable data collection and telemetry in Office.",
         "Telemetry of third-party apps (Template)",
     ): "Turn off Microsoft Office 2016 telemetry logging",
     (
@@ -2266,6 +2463,7 @@ NAMES = {
         "Disable Telemetry Agent Uploads",
         "EnableUpload",
         "Microsoft Office 16 (2016)",
+        "Privacy - Disable data collection and telemetry in Office.",
         "Telemetry of third-party apps (Template)",
     ): "Stop Microsoft Office 2016 from uploading telemetry data",
     (
@@ -2289,6 +2487,7 @@ NAMES = {
         "DisableOneDrive",
         "Microsoft OneDrive",
         "Prevent the usage of OneDrive for file storage",
+        "Privacy - Disable OneDrive for file storage.",
         "Remove OneDrive",
         "remove-onedrive",
         "Use OneDrive for file storage",
@@ -2296,6 +2495,8 @@ NAMES = {
     (
         "Disable Microsoft Retail Demo",
         "Disable the retail demo service (retaildemo)",
+        "Privacy - Delete, or disable, unneeded services.",
+        "Privacy - Stop unneeded services.",
     ): "Turn off the Retail Demo service",
     (
         "Disable Microsoft Search in Bing suggestions in the address bar",
@@ -2342,12 +2543,17 @@ NAMES = {
     ): "Remove OneDrive from File Explorer everywhere",
     (
         "Disable OneDrive Sign In",
+        "Privacy - Disable saving/login to OneDrive in Office.",
         "skydrivesigninoption",
     ): "Turn off OneDrive sign in in Microsoft Office 2016",
     (
         "Disable Online Speech Recognition",
         "Microsoft Online Speech Recognition",
     ): "Turn off online speech recognition and input personalization",
+    (
+        "Disable OnlineTips in Settings",
+        "Privacy - Disable online content in Explorer.",
+    ): "Turn off online tips in Settings",
     (
         "Disable outdated Edge metrics data sending",
         "Disable sending data about browser usage",
@@ -2394,9 +2600,14 @@ NAMES = {
         "Turn off PerfWatson2.exe",
     ): "Turn off the Visual Studio Experience Improvement Program (PerfWatson2.exe)",
     (
+        "Disable passive connectivity tests (breaks internet connection status)",
+        "Privacy - Disable the Network Connectivity Status Indicator.",
+    ): "Turn off passive connectivity tests, which breaks the internet connection status",
+    (
         "Disable Password Reveal Button",
         "Disable password reveal button",
         "Disable private settings",
+        "Privacy/Security - Disable the password reveal button.",
     ): "Hide the password reveal button",
     (
         "Disable People icon in the taskbar",
@@ -2425,6 +2636,7 @@ NAMES = {
     (
         "Disable prevention of users and apps from accessing dangerous websites",
         "Enable Network Protection (Exploit Guard)",
+        "Security option - Do not allow users and apps to connect to malicious websites.",
     ): "Turn on Windows Defender Network Protection against dangerous websites",
     (
         "Disable private settings",
@@ -2463,10 +2675,19 @@ NAMES = {
         "fix-privacy-settings",
     ): "Turn off syncing of personalization settings",
     (
+        "Disable provider list downloads for wizards",
+        "Privacy - Disable online content in Explorer.",
+    ): "Stop wizards from downloading provider lists from the internet",
+    (
+        "Disable Push To Install",
+        "Security - Disable pushing of apps for installation from the Windows store.",
+    ): "Stop apps being pushed from the Microsoft Store to this computer (Push To Install)",
+    (
         "Disable real-time monitoring",
         "Disable Real-Time Protection",
         "Disable Windows Defender",
         "disable-windows-defender",
+        "Privacy option - Disable Windows Defender.",
     ): "Turn off Windows Defender real-time monitoring",
     (
         "Disable Recall",
@@ -2483,7 +2704,12 @@ NAMES = {
     (
         "Disable receipt of Windows preview builds",
         "DisableTelemetry",
+        "Privacy - Disable Windows Insider Program.",
     ): "Stop this computer from receiving Windows preview builds",
+    (
+        "Disable recent apps",
+        "Privacy - Prevent data collection in Edge, and generally improve privacy.",
+    ): "Turn off the recent apps list",
     (
         "Disable Recommendations for Tips, Shortcuts, New Apps",
         "Disable Start Menu Ads",
@@ -2495,6 +2721,10 @@ NAMES = {
         "Disable Windows Remote Assistance feature",
         "DisableRemoteAssistance",
     ): "Turn off Remote Assistance connections to this computer",
+    (
+        "Disable remote assistance connections to this computer",
+        "Security - Disable and configure Windows Remote Desktop and Remote Desktop Services.",
+    ): "Turn off Remote Assistance connections to this computer by policy",
     (
         "Disable remote connections to this computer",
         "DisableRemoteDesktop",
@@ -2512,6 +2742,14 @@ NAMES = {
         "Disable Windows Defender",
         "disable-windows-defender",
     ): "Stop Windows Defender from taking action on threats by itself",
+    (
+        "Disable scan heuristics",
+        "Privacy option - Disable Windows Defender.",
+    ): "Turn off Windows Defender scan heuristics",
+    (
+        "Disable scanning of all downloaded files and attachments",
+        "Privacy option - Disable Windows Defender.",
+    ): "Stop Windows Defender from scanning downloaded files and attachments",
     (
         "Disable search box in task bar",
         "Hide Search from Taskbar",
@@ -2557,13 +2795,15 @@ NAMES = {
     (
         "Disable Services",
         "disable-services",
-        "Services - Set to Manual",
-    ): "Turn off the Internet Connection Sharing service (SharedAccess)",
+        "Privacy - Delete, or disable, unneeded services.",
+        "Privacy - Stop unneeded services.",
+        "Windows Remote Registry",
+    ): "Turn off the Remote Registry service",
     (
         "Disable Services",
         "disable-services",
-        "Windows Remote Registry",
-    ): "Turn off the Remote Registry service",
+        "Services - Set to Manual",
+    ): "Turn off the Internet Connection Sharing service (SharedAccess)",
     (
         "Disable Settings Agentic Search Experience",
         "Disable the Settings agent",
@@ -2582,6 +2822,10 @@ NAMES = {
         "Enforce Search Privacy",
     ): "Share only anonymous data from Windows search (Search Privacy)",
     (
+        "Disable Signing Into Office",
+        "Privacy - Disable saving/login to OneDrive in Office.",
+    ): "Stop signing in to Microsoft Office 2016 with online accounts",
+    (
         "Disable Small Updates to Improve Reliability",
         "Microsoft Office 16 (2016)",
         "updatereliabilitydata",
@@ -2595,14 +2839,24 @@ NAMES = {
         "Disable SmartScreen checks for apps and files",
         "Disable Windows Defender antivirus",
         "DisableSmartScreen",
+        "Privacy option - Disable SmartScreen.",
         "Removing Telemetry (Advanced)",
         "Turn off SmartScreen",
         "Windows Defender SmartScreen",
     ): "Turn off Windows Defender SmartScreen",
     (
+        "Disable SmartScreen for IE",
+        "Do not help protect me from malicious sites and downloads with SmartScreen Filter",
+        "Privacy option - Disable Internet Explorer phishing filter.",
+    ): "Turn off the SmartScreen phishing filter in Internet Explorer",
+    (
         "Disable Software Keyboard Word Suggestions",
         "Disable text suggestions when typing on the software keyboard",
     ): "Turn off text suggestions on the touch keyboard",
+    (
+        "Disable SSLv3 fallback",
+        "Security - Disable SSLv3 fallback, and the ability to ignore certificate errors, in Internet Explorer.",
+    ): "Turn off SSL 3.0 fallback in Internet Explorer",
     (
         "Disable Start menu account notifications",
         "Do Not Show Account-Related Notifications",
@@ -2657,12 +2911,13 @@ NAMES = {
     ): "Turn off the DiagTrack AutoLogger",
     (
         "Disable Telemetry",
-        "Services",
-    ): "Turn off the dmwappushsvc telemetry service",
-    (
-        "Disable Telemetry",
+        "Privacy - Disable telemetry (or set to Basic in non-enterprise versions).",
         "Windows Telemetry",
     ): "Turn off Windows telemetry by user policy",
+    (
+        "Disable Telemetry",
+        "Services",
+    ): "Turn off the dmwappushsvc telemetry service",
     (
         "DISABLE TELEMETRY / TASKS",
         "Disable Wi-Fi Sense",
@@ -2713,42 +2968,52 @@ NAMES = {
     ): "Let the Mixed Reality Portal be removed in Settings",
     (
         "Disable Telemetry Dashboard (Excel solutions)",
+        "Privacy - Disable data collection and telemetry in Office.",
         "xl",
     ): "Keep Excel solutions out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Disable Telemetry Dashboard (Microsoft Outlook solutions)",
         "olk",
+        "Privacy - Disable data collection and telemetry in Office.",
     ): "Keep Outlook solutions out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Disable Telemetry Dashboard (Office document files)",
         "documentfiles",
+        "Privacy - Disable data collection and telemetry in Office.",
     ): "Keep Office document files out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Disable Telemetry Dashboard (Office template files)",
+        "Privacy - Disable data collection and telemetry in Office.",
         "templatefiles",
     ): "Keep Office template files out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Disable Telemetry Dashboard (OneNote solutions)",
         "onenote",
+        "Privacy - Disable data collection and telemetry in Office.",
     ): "Keep OneNote solutions out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Disable Telemetry Dashboard (PowerPoint solutions)",
         "ppt",
+        "Privacy - Disable data collection and telemetry in Office.",
     ): "Keep PowerPoint solutions out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Disable Telemetry Dashboard (Project solutions)",
+        "Privacy - Disable data collection and telemetry in Office.",
         "project",
     ): "Keep Project solutions out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Disable Telemetry Dashboard (Publisher solutions)",
+        "Privacy - Disable data collection and telemetry in Office.",
         "publisher",
     ): "Keep Publisher solutions out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Disable Telemetry Dashboard (Visio solutions)",
+        "Privacy - Disable data collection and telemetry in Office.",
         "visio",
     ): "Keep Visio solutions out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Disable Telemetry Dashboard (Word solutions)",
+        "Privacy - Disable data collection and telemetry in Office.",
         "wd",
     ): "Keep Word solutions out of the Microsoft Office 2016 Telemetry Dashboard",
     (
@@ -2771,6 +3036,7 @@ NAMES = {
         "Disable the display of recently used files in Quick Access",
         "Do not show frequently used files in Quick access",
         "HideRecentShortcuts",
+        "Privacy - Do not show recently or frequently accessed files in Quick access (Explorer).",
     ): "Do not show recently used files in Quick Access",
     (
         "Disable the Superfetch service!",
@@ -2909,6 +3175,7 @@ NAMES = {
         "Don't show Windows Tips",
         "Microsoft Windows Tips",
         "No Windows Tips",
+        "Privacy - Disable Windows Tips.",
     ): "Turn off Windows tips",
     (
         "DisableAccessibilityKeys",
@@ -2919,6 +3186,10 @@ NAMES = {
         "Notifications and Action Center",
         "System Tray Notifications & Calendar - Disable",
     ): "Turn off the notification center",
+    (
+        "DisableAdobeFlash",
+        "Security (optional) - Disable Flash player in Edge.",
+    ): "Turn off Adobe Flash in Microsoft Edge (Legacy)",
     (
         "DisableAeroShake",
         "optimize-user-interface",
@@ -2967,6 +3238,10 @@ NAMES = {
     ): "Turn off the Windows startup sound",
     (
         "DisableTelemetry",
+        "Privacy - Disable CEIP for apps, and generally.",
+    ): "Turn off the App-V Customer Experience Improvement Program",
+    (
+        "DisableTelemetry",
         "Telemetry - Disable",
         "Turn off telemetry",
     ): "Turn off PowerShell telemetry",
@@ -2992,12 +3267,17 @@ NAMES = {
         "Tweak settings for privacy",
     ): "Stop Windows search from using location",
     (
+        "Do not Report Errors",
+        "Privacy - Disable and configure Windows Error Reporting.",
+    ): "Stop Windows from reporting errors (PCHealth policy)",
+    (
         "Do not send browsing history to Microsoft (system-wide)",
         "Tweak settings for privacy",
     ): "Stop Microsoft Edge from using browsing data to personalize ads, search and news",
     (
         "Do not show frequently used folders in Quick access",
         "HideRecentShortcuts",
+        "Privacy - Do not show recently or frequently accessed files in Quick access (Explorer).",
     ): "Do not show frequently used folders in Quick Access",
     (
         "Do not show recently opened items in Jump Lists on \"Start\" or the taskbar",
@@ -3009,12 +3289,17 @@ NAMES = {
     ): "Turn off cloud sync of text messages",
     (
         "Don't Update Search Companion",
+        "Privacy - Prevent Search Companion from downloading files from Microsoft.",
         "Search Companion",
     ): "Stop Search Companion from downloading content updates",
     (
         "Enable Classic Context Menus",
         "Right-Click Menu Previous Layout - Enable",
     ): "Bring back the classic right-click menu",
+    (
+        "Enable Data Execution Prevention (DEP)",
+        "Security - Force enable Data Execution Prevention (DEP).",
+    ): "Keep Data Execution Prevention (DEP) turned on",
     (
         "Enable Edge PDF",
         "enable-edge-pdf",
@@ -3023,6 +3308,7 @@ NAMES = {
         "Enable File Obfuscation in Telemetry Agent",
         "EnableFileObfuscation",
         "Microsoft Office 16 (2016)",
+        "Privacy - Disable data collection and telemetry in Office.",
     ): "Hide file names in Microsoft Office 2016 telemetry logs",
     (
         "Enable Game Mode",
@@ -3032,6 +3318,10 @@ NAMES = {
         "Enable Long Paths",
         "EnableNTFSLongPaths",
     ): "Allow file paths longer than 260 characters",
+    (
+        "Enable SmartScreen warning dismissal for apps",
+        "Security option - Enable SmartScreen.",
+    ): "Let users dismiss SmartScreen warnings for apps",
     (
         "enable-photo-viewer",
         "Set default photo viewer",
@@ -3081,6 +3371,7 @@ NAMES = {
     (
         "feedback",
         "Microsoft Office 16 (2016)",
+        "Privacy - Disable feedback in Office.",
     ): "Turn off feedback in Microsoft Office 2016",
     (
         "File Explorer Automatic Folder Discovery - Disable",
@@ -3089,6 +3380,7 @@ NAMES = {
     (
         "File Explorer File Extensions",
         "optimize-user-interface",
+        "Security - Do not hide extensions for known file types.",
         "Show extensions for known file types in File Explorer",
         "Show File Extensions",
         "Show file extensions, hidden files, and more",
@@ -3127,6 +3419,10 @@ NAMES = {
         "fix-privacy-settings",
         "Windows Defender collection",
     ): "Stop Windows Defender from sending file samples to Microsoft",
+    (
+        "General - Hide \"People\" bar in File Explorer.",
+        "Hide People from Taskbar",
+    ): "Hide the People bar on the taskbar",
     (
         "Hide \"task view\" button on the taskbar",
         "Hide Task View Button",
@@ -3221,6 +3517,7 @@ NAMES = {
     (
         "includescreenshot",
         "Microsoft Office 16 (2016)",
+        "Privacy - Disable feedback in Office.",
     ): "Stop Microsoft Office 2016 feedback from including screenshots",
     (
         "Keep the hardware clock in UTC",
@@ -3240,6 +3537,7 @@ NAMES = {
     ): "Show menus without delay",
     (
         "Microsoft Edge Do-Not-Track",
+        "Privacy (optional) - Send the Do Not Track (DNT) request header in Edge.",
         "Set 'DoNotTrack'",
     ): "Send Do Not Track requests from Microsoft Edge",
     (
@@ -3255,6 +3553,14 @@ NAMES = {
         "Microsoft Support Diagnostic Tool",
         "Turn off MSDT",
     ): "Turn off the Microsoft Support Diagnostic Tool (MSDT)",
+    (
+        "Microsoft Windows Live Tile Data Collection",
+        "Privacy - Prevent data collection in Edge, and generally improve privacy.",
+    ): "Stop Microsoft Edge from collecting data for Live Tiles",
+    (
+        "Microsoft Windows Spotlight",
+        "Privacy - Disable and configure Windows Spotlight for privacy.",
+    ): "Turn off Windows Spotlight on the lock screen and in Action Center",
     (
         "No more forced updates",
         "optimize-windows-update",
@@ -3279,6 +3585,34 @@ NAMES = {
         "Show file extensions, hidden files, and more",
         "ShowEmptyDrives",
     ): "Show empty drives in File Explorer",
+    (
+        "Privacy - Disable and configure Windows Error Reporting.",
+        "Windows Error Reporting",
+    ): "Stop Windows Error Reporting from sending additional data",
+    (
+        "Privacy - Disable and configure Windows Spotlight for privacy.",
+        "Turn off Windows Spotlight",
+    ): "Turn off all Windows Spotlight features",
+    (
+        "Privacy - Disable data collection and telemetry in Office.",
+        "shownfirstrunoptin",
+    ): "Skip the Microsoft Office 2016 first run privacy opt-in",
+    (
+        "Privacy - Disable enhanced, and other, suggestions.",
+        "Turn off Site Suggestions",
+    ): "Turn off Suggested Sites in Internet Explorer",
+    (
+        "Privacy - Disable telemetry (or set to Basic in non-enterprise versions).",
+        "Windows Telemetry",
+    ): "Do not limit enhanced diagnostic data to the minimum Windows Analytics needs",
+    (
+        "Privacy - Set NTP server to pool.ntp.org",
+        "Set NTP (time) server to `pool.ntp.org`",
+    ): "Use the pool.ntp.org time servers",
+    (
+        "Privacy/Security - Only download Windows Updates from LAN peers, and Microsoft servers.",
+        "SetP2PUpdateLocal",
+    ): "Share updates and apps only with computers on the local network",
     (
         "Reduce Diagnostic Data",
         "Revert Changes",
