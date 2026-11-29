@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-VERSION = "1.14.1"
+VERSION = "1.15.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -35,11 +35,12 @@ HIVES = {"hklm": "HKEY_LOCAL_MACHINE", "hkcu": "HKEY_CURRENT_USER", "hkcr": "HKE
 SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 STARTS = {"boot": 0, "system": 1, "auto": 2, "delayed-auto": 2, "demand": 3, "disabled": 4}
 LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
-    "the firewall": r"netsh\s+advfirewall|NetFirewallRule|FirewallPolicy\\FirewallRules",
+    "the firewall": r"netsh\s+advfirewall|NetFirewallRule|\\FirewallPolicy\b|\\WindowsFirewall\b|\\Services\\(MpsSvc|mpsdrv|BFE)\"|"
+                    r"\\Firewall and network protection\b",
     "IP addresses or routes": r"(^|[&|(]\s*)route(\.exe)?\s",
     "the hosts file": r"\\drivers\\etc\b|>>\s*\"?hosts\b",
     "app package removal": r"Remove-AppxPackage|Remove-AppxProvisionedPackage|Remove-ProvisionedAppxPackage",
-    "an uninstall": r"/uninstall\b|--uninstall\b|--force-uninstall\b|msiexec(\.exe)?\s+/x|Uninstall-Package|geekuninstaller|install_wim_tweak|OneDriveSetup\.exe",
+    "an uninstall": r"/uninstall\b|--uninstall\b|--force-uninstall\b|msiexec(\.exe)?\s+/x|Uninstall-Package|geekuninstaller|install_wim_tweak|OneDriveSetup\.exe|,UninstallPackage\b|/v\s+\"?AllowUninstall\b",
     "closing a process": r"(^|[\s&|(;\"])(taskkill|tskill)(\.exe)?\s+/|Stop-Process|\.Kill\(\)",
     "renaming files": r"(^|[\s&|(;])(ren|rename)\s|Rename-Item",
     "a scheduled task": r"(^|[\s&|(;\"])schtasks(\.exe)?\s|ScheduledTask|\\(System32|SysNative)\\Tasks\\",
@@ -76,6 +77,7 @@ NAME_TYPOS = {
     r"\bRequestes\b": "Requests",
     r"\bTips, Ticks\b": "Tips, Tricks",
     r"\u00a0": " ",
+    r'"Videos"folder\b': '"Videos" folder',
 }
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause|query|qc)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend|Restart)-Service\b)')
 COMMAND = re.compile(r'(?i)\breg(?:\.exe)?\s+(add|delete)\s+"([^"]+)"(.*)$')
@@ -108,6 +110,10 @@ def service(line):
     found = re.match(r'(?i)sc(?:\.exe)?\s+config\s+"?([^"\s]+)"?\s+start=\s*"?([a-z-]+)"?$', text)
     if found and found.group(2).lower() in STARTS:
         return 'reg add "%s%s" /v "Start" /t REG_DWORD /d "%d" /f' % (SERVICES, found.group(1), STARTS[found.group(2).lower()])
+    found = re.match(r'(?i)sc(?:\.exe)?\s+config\s+"?([^"\s]+)"?\s+depend=\s*"?([^"\s]*)"?$', text)
+    if found:
+        needs = "" if found.group(2) == "/" else found.group(2).replace("/", "\\0")
+        return 'reg add "%s%s" /v "DependOnService" /t REG_MULTI_SZ /d "%s" /f' % (SERVICES, found.group(1), needs)
     found = re.match(r'(?i)(?:sc(?:\.exe)?|net)\s+stop\s+"?([^"]+?)"?$', text)
     if found:
         return 'reg add "%s%s" /v "Start" /t REG_DWORD /d "4" /f' % (SERVICES, found.group(1))

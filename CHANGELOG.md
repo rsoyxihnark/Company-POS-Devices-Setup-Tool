@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.15.0
+
+- swisstool now recognises privacy.sexy as client 12 and writes privacy_sexy.bat from its windows.yaml rule set.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the privacy.sexy settings.
+
 ## 1.14.1
 
 - donotspy11.bat now marks the DenyAllGPState line in Disable OneDrive, which denies access to all removable storage.

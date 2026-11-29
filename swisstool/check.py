@@ -35,6 +35,12 @@ BROKEN = [
     'sc delete x',
     'net stop x',
     'sc config x start= disabled',
+    'sc.exe config x depend= a/b',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile" /v "EnableFirewall" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\MpsSvc" /v "Start" /t REG_DWORD /d "4" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows Defender Security Center\\Firewall and network protection" /v "UILockdown" /t REG_DWORD /d "1" /f',
+    'rundll32 "%PROGRAMFILES%\\x\\NVI2.DLL",UninstallPackage x',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\EdgeUpdateDev" /v "AllowUninstall" /t REG_DWORD /d "1" /f',
     'reg add HKLM\\SOFTWARE\\x /v y /t REG_DWORD /d 0 /f',
     'for /f %%I in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE" /k /f "x"\') do (reg delete %%I /f)',
     'reg add "HKEY_LOCALMACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "0" /f',
@@ -113,6 +119,9 @@ def rules():
     renamed = swisstool.enforce(sample([SOUND[1]], ["# Delete Keylogger and Thelemetry"])).decode("utf-8")
     if "# Delete Keylogger and Telemetry\r\n" not in renamed:
         problems.append("the rules in swisstool.py do not fix a certain spelling mistake in a setting name")
+    depends = swisstool.enforce(sample(["sc.exe config x depend= a/b"])).decode("utf-8")
+    if 'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\x" /v "DependOnService" /t REG_MULTI_SZ /d "a\\0b" /f' not in depends:
+        problems.append("the rules in swisstool.py do not write the services a service depends on through the registry")
     written = swisstool.enforce(sample(list(reversed(SOUND)))).decode("utf-8")
     spots = [written.find(command) for command in SOUND]
     if -1 in spots or spots != sorted(spots) or swisstool.breaches(written.encode("utf-8")):
