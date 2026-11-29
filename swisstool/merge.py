@@ -71,6 +71,10 @@ def rows():
     return found
 
 
+def clients(count):
+    return "1 client" if count == 1 else "%d clients" % count
+
+
 def programs(group, order):
     return sorted({row.program for row in group}, key=order.index)
 
@@ -122,7 +126,7 @@ def build(found=None, table=None, order=None):
         for kind in sorted(effects, key=lambda key: (key[0] != "delete",) + key):
             name = names(effects[kind], order, table, missing, used)
             for command, same in commands(effects[kind]):
-                conflicts += [written("%s (set by %s)" % (name, ", ".join(programs(same, order)))), command] + notes(same)
+                conflicts += [written("%s (set by %s)" % (name, clients(len(programs(same, order))))), command] + notes(same)
     if missing:
         raise ValueError("these setting names from several programs need one merged name in merged_names.py:\n" + "\n".join("    %r: \"\"," % (key,) for key in sorted(missing)))
     stale = sorted(set(table) - used)

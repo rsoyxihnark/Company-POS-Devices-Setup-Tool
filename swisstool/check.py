@@ -98,8 +98,8 @@ def merging():
     merged, conflicts = files[merge.MERGED].decode("utf-8"), files[merge.CONFLICTS].decode("utf-8")
     if "\\x" in merged or (MERGE_KEY % 0) not in conflicts or (MERGE_KEY % 1) not in conflicts:
         problems.append("merge.py lets a command the programs disagree on into PosCompliance-MERGED.bat")
-    if "# Switch x off (set by A, B)\r\n" not in conflicts or "# No x (set by C)\r\n" not in conflicts:
-        problems.append("merge.py does not write each conflicting value under its own merged name and the programs behind it")
+    if "# Switch x off (set by 2 clients)\r\n" not in conflicts or "# No x (set by 1 client)\r\n" not in conflicts:
+        problems.append("merge.py does not write each conflicting value under its own merged name and how many clients set it")
     if merged.count("\\z\"") != 1 or "# Shared z\r\nreg add" not in merged:
         problems.append("merge.py does not write a command two programs share once, under one name")
     start = conflicts.split("\r\n")[:3]

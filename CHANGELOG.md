@@ -1,10 +1,14 @@
 # Changelog
 
+## 1.23.0
+
+- PosCompliance-Conflicts.bat now says how many clients set each value, such as (set by 3 clients), instead of naming them.
+- PosCompliance-Conflicts.bat now calls the DiagTrack setting Turn off Connected User Experiences and Telemetry, the DiagTrack service.
+
 ## 1.22.0
 
 - swisstool now recognises Debloat-Windows-10 as client 19 and writes debloat_windows_10.bat from its scripts.
 - PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Debloat-Windows-10 settings.
-- PosCompliance-Conflicts.bat now calls the DiagTrack service setting Turn off DiagTrack.
 - Fixed swisstool naming WinUtil in its error about a windows10-debloat script with an unclosed bracket.
 
 ## 1.21.0

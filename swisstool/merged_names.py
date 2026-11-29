@@ -309,7 +309,7 @@ NAMES = {
         "Trim background services",
         "Turn off telemetry",
         "Windows Telemetry",
-    ): "Turn off DiagTrack",
+    ): "Turn off Connected User Experiences and Telemetry, the DiagTrack service",
     (
         "ConsumerFeatures - Disable",
         "Disable consumer features",
