@@ -21,9 +21,9 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOpt
 # Location for this device (set by Ashampoo AntiSpy)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Allow" /f /reg:32
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Allow lets every app use the location, while this program writes Deny for the other app permissions
-# Turn off location detection for the signed in user (set by W10Privacy.de)
+# Stop apps and services from detecting the location of the signed in user (set by W10Privacy.de)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Deny" /f /reg:32
-# Turn off location detection for the signed in user (set by DWS)
+# Stop apps and services from detecting the location of the signed in user (set by DWS, Windows 10 Dominator)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Deny" /f
 
 # Disable Xbox Game Bar/Game DVR (game recording) for the logged-in user (set by W10Privacy.de)
@@ -64,7 +64,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Capability
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "0" /f /reg:64
 # Stop sharing updates and apps with other computers (Delivery Optimization) (set by Ashampoo AntiSpy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "0" /f /reg:64
-# Stop sharing updates and apps with other computers (Delivery Optimization) (set by Debotnet, DWT)
+# Stop sharing updates and apps with other computers (Delivery Optimization) (set by Debotnet, DWT, Windows 10 Dominator)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "0" /f
 # Share updates and apps only with computers on the local network (set by Rohan)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "1" /f
@@ -136,7 +136,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\WMDRM" /v "DisableOnline
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "3" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT writes 3 (start by hand) here when it turns the service off and 4 (disabled) when it reverts, the wrong way round
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
-# Turn off Connected User Experiences and Telemetry, the DiagTrack service (set by Rohan, W10Privacy.de, WPD.app, Chemo, Debotnet, DWS, DWT)
+# Turn off Connected User Experiences and Telemetry, the DiagTrack service (set by Rohan, W10Privacy.de, WPD.app, Chemo, Debotnet, DWS, DWT, Windows 10 Dominator)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "4" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
 # Turn off Connected User Experiences and Telemetry, the DiagTrack service (set by Debotnet)

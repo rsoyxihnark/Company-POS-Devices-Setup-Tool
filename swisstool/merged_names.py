@@ -4,6 +4,11 @@ NAMES = {
         "Windows Personalized Ads",
     ): "Turn off the Windows advertising ID and personalized ads",
     (
+        "Allow apps and services to request your location?",
+        "Disable position detection for the signed in user",
+        "Disable private settings",
+    ): "Stop apps and services from detecting the location of the signed in user",
+    (
         "Allow Clipboard History",
         "Microsoft Clipboard History",
     ): "Turn off Microsoft clipboard history",
@@ -37,6 +42,14 @@ NAMES = {
         "Windows Wi-Fi Sense Hotspot Sharing",
     ): "Turn off Wi-Fi Sense, so Windows does not connect to suggested, shared or paid hotspots on its own",
     (
+        "Ask for feedback?",
+        "Delete Keylogger and Telemetry",
+        "Disable private settings",
+        "Microsoft Software Inventory and Usage Framework (SIUF)",
+        "Removing Telemetry (Advanced)",
+        "Turn off telemetry",
+    ): "Stop Windows from asking for feedback (SIUF)",
+    (
         "Biometrics",
         "Disable the biometric login (e.g. fingerprint)",
     ): "Turn off biometrics, such as fingerprint sign in",
@@ -55,6 +68,13 @@ NAMES = {
         "Removing Telemetry (Advanced)",
     ): "Remove a telemetry service as part of clearing the DiagTrack log",
     (
+        "Collect telemetry data?",
+        "Delete Keylogger and Telemetry",
+        "Disable Telemetry",
+        "Turn off telemetry",
+        "Windows Telemetry",
+    ): "Turn off Windows telemetry",
+    (
         "Connected Devices Platform User Service",
         "Disable Connected Devices Platform User Service (CDPUserSvc)",
     ): "Turn off the Connected Devices Platform User Service (CDPUserSvc)",
@@ -64,6 +84,7 @@ NAMES = {
         "Disable Connected User Experiences and Telemetry (DiagTrack)",
         "Disable Diagnostics Tracking Service",
         "Disable Telemetry",
+        "Send data about functional issues to Microsoft (Diagnostics Tracking Service)?",
         "Services",
         "Trim background services",
         "Turn off telemetry",
@@ -81,6 +102,7 @@ NAMES = {
         "Delete Keylogger and Telemetry",
         "Device Management Wireless Application Protocol (WAP) Push message Routing Service",
         "Disable the WAP Push Message Routing Service (dmwappushservice)",
+        "Log keystrokes (WAP Push Message Routing Service)?",
         "Windows Telemetry",
     ): "Turn off the WAP Push Message Routing Service (dmwappushservice)",
     (
@@ -95,24 +117,11 @@ NAMES = {
     ): "Turn off the Microsoft Diagnostics Hub Standard Collector Service",
     (
         "Delete Keylogger and Telemetry",
-        "Disable private settings",
-        "Microsoft Software Inventory and Usage Framework (SIUF)",
-        "Removing Telemetry (Advanced)",
-        "Turn off telemetry",
-    ): "Stop Windows from asking for feedback (SIUF)",
-    (
-        "Delete Keylogger and Telemetry",
         "Disable Telemetry",
         "Disable the application telemetry",
         "Removing Telemetry (Advanced)",
         "Windows Application Impact Telemetry",
     ): "Turn off application telemetry (Application Impact Telemetry)",
-    (
-        "Delete Keylogger and Telemetry",
-        "Disable Telemetry",
-        "Turn off telemetry",
-        "Windows Telemetry",
-    ): "Turn off Windows telemetry",
     (
         "Delete Keylogger and Telemetry",
         "Disable the Geolocation service (lfsvc)",
@@ -217,10 +226,6 @@ NAMES = {
         "PerfTrack",
     ): "Turn off PerfTrack, the performance tracking tool",
     (
-        "Disable position detection for the signed in user",
-        "Disable private settings",
-    ): "Turn off location detection for the signed in user",
-    (
         "Disable private settings",
         "Disable the Inventory Collector",
         "Inventory Collector",
@@ -238,28 +243,31 @@ NAMES = {
     ): "Turn off Windows Hello biometrics",
     (
         "Disable private settings",
-        "Microsoft Cortana Restrictions",
-        "Turn off telemetry",
-    ): "Restrict what Cortana and telemetry collect from your input",
-    (
-        "Disable private settings",
+        "Let apps use my advertising ID?",
         "Turn off Advertising ID for Relevant Ads",
         "Turn off telemetry",
         "Windows Personalized Ads",
     ): "Turn off the advertising ID used for relevant ads",
     (
         "Disable private settings",
-        "Turn off location tracking",
-    ): "Turn off location tracking",
-    (
-        "Disable private settings",
+        "Microsoft Cortana Restrictions",
         "Turn off telemetry",
-    ): "Turn off telemetry and other private data sharing",
+    ): "Restrict what Cortana and telemetry collect from your input",
     (
         "Disable private settings",
+        "Provide web results when I use the Windows search bar?",
         "Turn off web results in search",
         "Windows Bing Search",
     ): "Turn off Bing web results in Windows search",
+    (
+        "Disable private settings",
+        "Send Microsoft info about how I write?",
+        "Turn off telemetry",
+    ): "Stop sending Microsoft info about how you write",
+    (
+        "Disable private settings",
+        "Turn off location tracking",
+    ): "Turn off location tracking",
     (
         "Disable private settings",
         "Windows Device Location",
@@ -340,6 +348,17 @@ NAMES = {
         "Lock screen camera",
     ): "Turn off the camera on the lock screen",
     (
+        "Get updates from or send updates to other PCs?",
+        "Turn off distributing updates to other computers",
+        "Updates and apps will no longer be distributed to other clients (disables the other two distribution options)",
+        "Windows Defender collection",
+        "Windows update sharing",
+    ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
+    (
+        "Let websites provide locally relevant content by accessing my language list",
+        "Let websites provide locally relevant content by accessing my language list?",
+    ): "Stop websites from using your language list to show local content",
+    (
         "Let Windows track app launches to improve Start and search results",
         "Turn off telemetry",
         "Windows Application Suggestions and Auto-Installation",
@@ -399,6 +418,10 @@ NAMES = {
         "Windows CoPilot",
     ): "Turn off Windows Copilot",
     (
+        "Remove Windows Defender (Advanced)",
+        "Turn on SmartScreen Filter to check web content (URLs) that Windows Store apps use?",
+    ): "Turn off the SmartScreen filter for web content that Store apps use",
+    (
         "Removing Telemetry (Advanced)",
         "Windows Defender SmartScreen",
     ): "Turn off Windows Defender SmartScreen",
@@ -414,12 +437,6 @@ NAMES = {
         "Turn off app recommendations",
         "Windows Application Suggestions and Auto-Installation",
     ): "Turn off app recommendations and automatic app installs",
-    (
-        "Turn off distributing updates to other computers",
-        "Updates and apps will no longer be distributed to other clients (disables the other two distribution options)",
-        "Windows Defender collection",
-        "Windows update sharing",
-    ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
     (
         "Turn off lock screen tips",
         "Turn off Windows spotlight features",

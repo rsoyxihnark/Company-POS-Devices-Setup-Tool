@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.0
+
+- swisstool now recognises Windows 10 Dominator as client 9 and writes windows_10_dominator.bat from the Dominator10 zip file.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows 10 Dominator settings.
+
 ## 1.11.1
 
 - Every command in every .bat file now has a single comment line, holding the names of all the settings it serves.
