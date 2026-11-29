@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.1
+
+- PosCompliance-Conflicts.bat now stops as soon as it starts, so running it by mistake changes nothing.
+- DWT is now called DisableWinTracking, and its file is now disablewintracking.bat in the #8 - DisableWinTracking folder.
+- disablewintracking.bat now notes that DisableWinTracking greys out Windows Defender collection and never applies it.
+
 ## 1.12.0
 
 - swisstool now recognises Windows 10 Dominator as client 9 and writes windows_10_dominator.bat from the Dominator10 zip file.

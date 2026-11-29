@@ -5,7 +5,7 @@ import zipfile
 import zlib
 
 ID = 8
-NAME = "DWT"
+NAME = "DisableWinTracking"
 SOURCE = "dwt-3.2.6-cp39-win_x86.zip"
 
 COOKIE = b"MEI\x0c\x0b\x0a\x0b\x0e"
@@ -13,12 +13,14 @@ TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 SKIPPED = ("ip_block", "host_file", "app_manager")
 NOTES = {
-    ("services", "Start", 3): "DWT writes 3 (start by hand) here when it turns the service off and 4 (disabled) when it reverts, the wrong way round",
-    ("onedrive", "DisableFileSyncNGSC", 0): "DWT writes 0 here, which leaves OneDrive file sync allowed, and 1 when it reverts, the wrong way round",
-    ("onedrive", "System.IsPinnedToNameSpaceTree", 1): "DWT writes 1 here, which keeps OneDrive in the File Explorer sidebar, though Uninstall OneDrive says it removes it from Explorer",
+    ("services", "Start", 3): "DisableWinTracking writes 3 (start by hand) here when it turns the service off and 4 (disabled) when it reverts, the wrong way round",
+    ("onedrive", "DisableFileSyncNGSC", 0): "DisableWinTracking writes 0 here, which leaves OneDrive file sync allowed, and 1 when it reverts, the wrong way round",
+    ("onedrive", "System.IsPinnedToNameSpaceTree", 1): "DisableWinTracking writes 1 here, which keeps OneDrive in the File Explorer sidebar, though Uninstall OneDrive says it removes it from Explorer",
 }
 WRONG_NAMES = {"dmwappushsvc": "the service is named dmwappushservice, so no service called dmwappushsvc exists"}
-SIZE_NOTE = "DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line"
+GREYED = ("defender",)
+GREYED_NOTE = "DisableWinTracking greys out Windows Defender collection and leaves it out of -silent, so the program never writes this line"
+SIZE_NOTE = "DisableWinTracking reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line"
 NAMES = {1: "POP_TOP", 4: "DUP_TOP", 12: "UNARY_NOT", 25: "BINARY_SUBSCR", 83: "RETURN_VALUE", 90: "STORE_NAME", 95: "STORE_ATTR", 100: "LOAD_CONST", 101: "LOAD_NAME",
          102: "BUILD_TUPLE", 103: "BUILD_LIST", 105: "BUILD_MAP", 106: "LOAD_ATTR", 110: "JUMP_FORWARD", 113: "JUMP_ABSOLUTE", 114: "POP_JUMP_IF_FALSE", 115: "POP_JUMP_IF_TRUE",
          116: "LOAD_GLOBAL", 124: "LOAD_FAST", 125: "STORE_FAST", 131: "CALL_FUNCTION", 136: "LOAD_DEREF", 141: "CALL_FUNCTION_KW", 156: "BUILD_CONST_KEY_MAP",
@@ -166,7 +168,7 @@ def function(module, name):
     for code in children(module):
         if code.name == name:
             return code
-    raise ValueError("the DWT program has no function " + name)
+    raise ValueError("the DisableWinTracking program has no function " + name)
 
 
 def call(target, args, keywords, writes):
@@ -297,7 +299,7 @@ def notes(command, extra):
 def extract(data):
     found = modules(data)
     if not found:
-        raise ValueError("this file holds no DWT program")
+        raise ValueError("this file holds no DisableWinTracking program")
     util = found["dwt_util"]
     panel = function(function(found["dwt"], "MainPanel"), "__init__")
     go = function(function(found["dwt"], "MainPanel"), "go")
@@ -316,12 +318,12 @@ def extract(data):
         else:
             local, writes = run(function(util, target))
             if not writes:
-                raise ValueError("DWT setting %s writes nothing swisstool knows" % target)
+                raise ValueError("DisableWinTracking setting %s writes nothing swisstool knows" % target)
             for hive, key, value, kind, content in writes:
                 command = 'reg add "%s\\%s" /v "%s" /t %s /d "%s" /f' % (hive.text.split(".")[-1], key, value, kind.text.split(".")[-1], content)
                 lines.append((command, [NOTES[(target, value, content)]] if (target, value, content) in NOTES else []))
         for command, extra in lines:
             bat.append(tag(setting))
             bat.append(command)
-            bat += notes(command, extra + ([SIZE_NOTE] if unreachable else []))
-    return {"dwt.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}
+            bat += notes(command, extra + ([SIZE_NOTE] if unreachable else []) + ([GREYED_NOTE] if target in GREYED else []))
+    return {"disablewintracking.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

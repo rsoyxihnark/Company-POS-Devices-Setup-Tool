@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MERGED = "PosCompliance-MERGED.bat"
 CONFLICTS = "PosCompliance-Conflicts.bat"
+STOP = ["# Every value below is one the programs disagree on, so this file stops here until each one is settled by hand", "exit /b 1"]
 DATA = re.compile(r'(?i)\s/t\s+(\S+)\s+/d\s+"([^"]*)"')
 SETX = re.compile(r'(?i)^\s*setx\s+"?([^"\s]+)"?\s*(.*)$')
 Row = namedtuple("Row", "program names command notes")
@@ -107,7 +108,7 @@ def build(found=None, table=None, order=None):
     groups = {}
     for row in found:
         groups.setdefault(target(row.command), []).append(row)
-    merged, conflicts, missing, used = [swisstool.CODE_PAGE], [swisstool.CODE_PAGE], set(), set()
+    merged, conflicts, missing, used = [swisstool.CODE_PAGE], [swisstool.CODE_PAGE] + STOP, set(), set()
     for spot in sorted(groups, key=lambda key: (key[0], key[1] or "")):
         group = groups[spot]
         effects = {}

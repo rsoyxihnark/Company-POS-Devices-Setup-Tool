@@ -78,6 +78,9 @@ def merging():
         problems.append("merge.py does not write each conflicting value under its own merged name and the programs behind it")
     if merged.count("\\z\"") != 1 or "# Shared z\r\nreg add" not in merged:
         problems.append("merge.py does not write a command two programs share once, under one name")
+    start = conflicts.split("\r\n")[:3]
+    if len(start) < 3 or start[0] != swisstool.CODE_PAGE or not start[1].startswith("# ") or start[2] != "exit /b 1":
+        problems.append("merge.py does not stop PosCompliance-Conflicts.bat at its start, under one comment line saying why")
     if "# Also w; Only w\r\n" not in merged:
         problems.append("merge.py does not keep the names one program gives a command as they are")
     try:
