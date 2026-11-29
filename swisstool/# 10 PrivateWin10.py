@@ -17,6 +17,7 @@ KINDS = {1: "SetRegistry", 2: "SetGPO", 3: "DisableService", 4: "DisableTask", 5
 SKIPPED = ("DisableTask", "BlockFile")
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 NOTES = {
+    ("Teredo_State", "Disabled"): "Disabled turns off Teredo, the tunnel that carries IPv6 traffic over IPv4, which is a network setting rather than a privacy one",
     ("DODownloadMode", "100"): "PrivateWin10 writes 100 here as text (REG_SZ), though Delivery Optimization reads DODownloadMode as a number (REG_DWORD)",
 }
 CACHE = {}

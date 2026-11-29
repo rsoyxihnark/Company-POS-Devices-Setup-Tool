@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.14.1
+
+- donotspy11.bat now marks the DenyAllGPState line in Disable OneDrive, which denies access to all removable storage.
+- privatewin10.bat now marks the Disable Teredo Tunneling line as a network setting rather than a privacy one.
+
 ## 1.14.0
 
 - swisstool now recognises DoNotSpy11 as client 11 and writes donotspy11.bat from the DoNotSpy11 setup file.

@@ -24,6 +24,7 @@ SKIPPED = ("ignore", "exists")
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 NOTES = {
     ("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\\Config", "DODownloadMode"): "Windows reads the Delivery Optimization policy from HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization, so this key has no effect",
+    ("HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Storage\\EnabledDenyGP", "DenyAllGPState"): "DenyAllGPState 1 is the policy state that denies access to all removable storage, which Disable OneDrive does not say it does",
 }
 CACHE = {}
 
