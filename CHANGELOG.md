@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.20.0
+
+- swisstool now recognises Win10BloatRemover as client 17 and writes win10bloatremover.bat from its 5.0 source.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Win10BloatRemover settings.
+
 ## 1.19.2
 
 - Fixed PosCompliance-MERGED.bat writing values marked as plainly wrong; they now wait in PosCompliance-Conflicts.bat.
