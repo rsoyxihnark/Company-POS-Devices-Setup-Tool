@@ -112,6 +112,7 @@ NAMES = {
         "Disable WiFi Sense for all users",
         "Disable WiFi-Sense",
         "Run Windows10Debloater (Community)",
+        "Wifi Sense",
         "Windows Wi-Fi Sense Hotspot Sharing",
     ): "Turn off Wi-Fi Sense, so Windows does not connect to suggested, shared or paid hotspots on its own",
     (
@@ -193,7 +194,9 @@ NAMES = {
     (
         "Block automatic Installation of apps",
         "Disable automatic installation of recommended Windows Store Apps",
+        "Disable installation of advertising apps and games (for the logged on user)",
         "Disable Silent App Installation",
+        "Disable Silent Installed Apps",
         "Run Windows10Debloater (Community)",
         "SilentInstalledAppsEnabled (user)",
         "Turn off app recommendations",
@@ -758,10 +761,12 @@ NAMES = {
     ): "Turn off Bluetooth advertising",
     (
         "Disable Advertising ID for Relevant Ads",
+        "Disable Advertising ID to prevent apps from evaluating the ID in different apps (system-wide setting)",
         "Disable and Reset Advertising ID",
         "Disable and reset Advertising ID and info",
         "Disable private settings",
         "Run Windows10Debloater (Community)",
+        "Turn off Advertising ID for Relevant Ads",
     ): "Turn off the advertising ID",
     (
         "Disable AI features in Notepad",
@@ -896,6 +901,7 @@ NAMES = {
     (
         "Disable app access to location",
         "Disable Location",
+        "Disable location for this device",
         "Disable private settings",
         "Run Windows10Debloater (Community)",
         "Windows Device Location",
@@ -1661,6 +1667,16 @@ NAMES = {
         "Disable Xbox Game Bar/Game DVR (game recording) for the logged-in user",
     ): "Turn off Xbox Game Bar and Game DVR recording",
     (
+        "Disable Getting to know me",
+        "Disable Input Personalization",
+        "Disable speech recognition, hands-free and input",
+        "Opt out of Windows privacy consent",
+        "Run Windows10Debloater (Community)",
+        "Speech, inking and typing (Windows and Cortana)",
+        "Telemetry - Disable",
+        "Turn off telemetry",
+    ): "Opt out of the Windows privacy policy consent",
+    (
         "Disable Handwriting Data Sharing",
         "Disable Input Personalization and reporting",
         "Disable private settings",
@@ -1713,22 +1729,27 @@ NAMES = {
         "Disable private settings",
         "Microsoft Cortana Restrictions",
         "Run Windows10Debloater (Community)",
+        "Speech, inking and typing (Windows and Cortana)",
         "Telemetry - Disable",
         "Turn off telemetry",
     ): "Restrict what Cortana and telemetry collect from your input",
     (
         "Disable Inking and Typing Personalization",
         "Disable Input Personalization",
+        "Disable speech recognition, hands-free and input",
         "Disable text and handwriting data collection",
         "Run Windows10Debloater (Community)",
+        "Speech, inking and typing (Windows and Cortana)",
         "Telemetry - Disable",
         "Turn off telemetry",
     ): "Turn off text and handwriting data collection",
     (
         "Disable Inking and Typing Personalization",
         "Disable Input Personalization",
+        "Disable speech recognition, hands-free and input",
         "Microsoft Cortana Restrictions",
         "Run Windows10Debloater (Community)",
+        "Speech, inking and typing (Windows and Cortana)",
         "Telemetry - Disable",
         "Turn off telemetry",
     ): "Restrict what Cortana and telemetry collect from your input",
@@ -1742,13 +1763,6 @@ NAMES = {
         "Microsoft Online Speech Recognition",
         "Prevent using handwriting data",
     ): "Turn off input personalization and online speech recognition",
-    (
-        "Disable Input Personalization",
-        "Opt out of Windows privacy consent",
-        "Run Windows10Debloater (Community)",
-        "Telemetry - Disable",
-        "Turn off telemetry",
-    ): "Opt out of the Windows privacy policy consent",
     (
         "Disable Input Personalization and reporting",
         "Disable text and handwriting data collection",
@@ -1782,6 +1796,7 @@ NAMES = {
     ): "Stop Microsoft Edge (Legacy) from preloading the start and new tab pages",
     (
         "Disable location",
+        "Disable location for this device",
         "Disable private settings",
         "Disable Windows Geolocation Service",
         "Location Tracking - Disable",
@@ -1917,7 +1932,9 @@ NAMES = {
     ): "Turn off notifications on the lock screen",
     (
         "Disable occasionally showing app suggestions in Start menu",
+        "Disable Start Menu App Suggestions",
         "Disable suggestions in Start",
+        "Do not show app suggestions (advertising) in the Start menu",
         "Run Windows10Debloater (Community)",
         "Turn off app recommendations",
         "Windows Application Suggestions and Auto-Installation",
@@ -1984,6 +2001,7 @@ NAMES = {
     ): "Hide the password reveal button",
     (
         "Disable People icon in the taskbar",
+        "Hide \"contacts\" button on the taskbar",
         "Run Windows10Debloater (Community)",
     ): "Hide the People icon on the taskbar",
     (
@@ -2035,12 +2053,14 @@ NAMES = {
         "Disable Web Search",
         "Disable web search from Windows Desktop Search",
         "Disable web search in search bar",
+        "Do not search online and do not include web results",
         "Run Windows10Debloater (Community)",
         "Windows Web Search",
     ): "Turn off web search in Windows search",
     (
         "Disable real-time monitoring",
         "Disable Real-Time Protection",
+        "Disable Windows Defender",
     ): "Turn off Windows Defender real-time monitoring",
     (
         "Disable Recall",
@@ -2068,6 +2088,10 @@ NAMES = {
         "Disable Reserved Storage",
         "Disable reserved storage for updates",
     ): "Turn off reserved storage for updates",
+    (
+        "Disable routine remediation",
+        "Disable Windows Defender",
+    ): "Stop Windows Defender from taking action on threats by itself",
     (
         "Disable search box in task bar",
         "Hide Search from Taskbar",

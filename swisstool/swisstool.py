@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-VERSION = "1.19.0"
+VERSION = "1.19.1"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -31,9 +31,10 @@ def folder(client):
 
 CODE_PAGE = "chcp 65001 >nul"
 NOTE = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
+GUESS = "# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: "
 HIVES = {"hklm": "HKEY_LOCAL_MACHINE", "hkcu": "HKEY_CURRENT_USER", "hkcr": "HKEY_CLASSES_ROOT", "hku": "HKEY_USERS", "hkcc": "HKEY_CURRENT_CONFIG"}
 SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
-STARTS = {"boot": 0, "system": 1, "auto": 2, "delayed-auto": 2, "demand": 3, "disabled": 4}
+STARTS = {"boot": 0, "system": 1, "auto": 2, "demand": 3, "disabled": 4}
 LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
     "the firewall": r"netsh\s+advfirewall|NetFirewallRule|\\FirewallPolicy\b|\\WindowsFirewall\b|\\Services\\(MpsSvc|mpsdrv|BFE)\"|"
                     r"\\Firewall and network protection\b",
@@ -82,6 +83,7 @@ NAME_TYPOS = {
     r'"Videos"folder\b': '"Videos" folder',
 }
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause|query|qc)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend|Restart)-Service\b)')
+DATA = re.compile(r'(?i)(\s/d\s+)("(?:[^"\\]|\\.)*"|[^\s"]+)')
 COMMAND = re.compile(r'(?i)\breg(?:\.exe)?\s+(add|delete)\s+"([^"]+)"(.*)$')
 QUERY = re.compile(r'(?i)\breg\s+query\s+"([^"]+)"(?:.*?\s/f\s+"([^"]+)")?')
 VALUE = re.compile(r'(?i)\s/v\s+"([^"]*)"')
@@ -91,8 +93,27 @@ def quoted(text):
     return '"' + text + ("\\" if text.endswith("\\") else "") + '"'
 
 
+def data(line):
+    found = DATA.search(line) if re.search(r"(?i)\breg(\.exe)?\s+add\s", line) else None
+    return (found.start(2), found.end(2)) if found else (len(line), len(line))
+
+
+def same(command, spaces=False):
+    start, end = data(command)
+    outside = [command[:start], command[end:]]
+    if spaces:
+        outside = [re.sub(r"\s+", " ", part) for part in outside]
+        outside[0], outside[1] = outside[0].lstrip(), outside[1].rstrip()
+    return outside[0].lower() + command[start:end] + outside[1].lower()
+
+
+def undecided(notes):
+    return any(note.startswith(GUESS) or (note.startswith(NOTE) and re.search(r"\bREG_[A-Z_]+\b", note)) for note in notes)
+
+
 def standard(line):
-    line = re.sub(INVISIBLE, "", line)
+    start, end = data(line)
+    line = re.sub(INVISIBLE, "", line[:start]) + line[start:end] + re.sub(INVISIBLE, "", line[end:])
     for wrong, right in TYPOS.items():
         line = re.sub("(?i)" + wrong, right, line)
     line = re.sub(r"(?i)(?<![A-Za-z0-9_])(HKLM|HKCU|HKCR|HKU|HKCC):\\", lambda found: "Registry::" + HIVES[found.group(1).lower()] + "\\", line)
@@ -110,7 +131,9 @@ def standard(line):
 def service(line):
     text = line.strip()
     found = re.match(r'(?i)sc(?:\.exe)?\s+config\s+"?([^"\s]+)"?\s+start=\s*"?([a-z-]+)"?$', text)
-    if found and found.group(2).lower() in STARTS:
+    if found and found.group(2).lower() not in STARTS:
+        raise ValueError("a service start type swisstool cannot write as one Start value: " + text[:120])
+    if found:
         return 'reg add "%s%s" /v "Start" /t REG_DWORD /d "%d" /f' % (SERVICES, found.group(1), STARTS[found.group(2).lower()])
     found = re.match(r'(?i)sc(?:\.exe)?\s+config\s+"?([^"\s]+)"?\s+depend=\s*"?([^"\s]*)"?$', text)
     if found:
@@ -145,7 +168,7 @@ def place(line):
 def units(content):
     found, labels = [], []
     for line in content.decode("utf-8").split("\r\n"):
-        if line.startswith(NOTE):
+        if line.startswith(NOTE) or line.startswith(GUESS):
             if labels or not found:
                 raise ValueError("an incorrection note has no command above it: " + line[:120])
             found[-1][2].append(line)
@@ -196,11 +219,11 @@ def enforce(content):
         labels = [label for label in labels if label not in temporary]
         if not labels:
             continue
-        if command.lower() not in merged:
-            merged[command.lower()] = (labels, command, notes)
-            unique.append(merged[command.lower()])
+        if same(command) not in merged:
+            merged[same(command)] = (labels, command, notes)
+            unique.append(merged[same(command)])
             continue
-        own, first, others = merged[command.lower()]
+        own, first, others = merged[same(command)]
         own += [label for label in labels if label not in own]
         own.sort(key=str.lower)
         others += [note for note in notes if note not in others]
@@ -232,6 +255,11 @@ def breaches(content):
         return [str(error)]
     problems = []
     for labels, command, notes in parsed:
+        try:
+            service(command)
+        except ValueError as error:
+            problems.append(str(error))
+            continue
         if service(command) != command:
             problems.append("runs a service command instead of going through the registry: " + command[:120])
         elif standard(command) != command:

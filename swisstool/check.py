@@ -71,6 +71,11 @@ MERGE_ROWS = [
     merge.Row("A", ["Shared z"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\z" /v "z" /t REG_DWORD /d "1" /f', []),
     merge.Row("B", ["Shared z"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Z" /v "z" /t REG_DWORD /d "1" /f', []),
     merge.Row("A", ["Only w", "Also w"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\w" /v "w" /t REG_DWORD /d "1" /f', []),
+    merge.Row("A", ["Typed t"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\tt" /v "t" /t REG_DWORD /d "1" /f', []),
+    merge.Row("B", ["Typed t"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\tt" /v "t" /t REG_SZ /d "1" /f', []),
+    merge.Row("A", ["Guessed g"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\gg" /v "g" /t REG_DWORD /d "1" /f', [swisstool.GUESS + "sample"]),
+    merge.Row("B", ["Guessed g"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\gg" /v "g" /t REG_DWORD /d "1" /f', []),
+    merge.Row("A", ["Noted n"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\nn" /v "n" /t REG_SZ /d "0" /f', [swisstool.NOTE + "A writes 0 here as text (REG_SZ)"]),
 ]
 
 
@@ -90,6 +95,11 @@ def merging():
     start = conflicts.split("\r\n")[:3]
     if len(start) < 3 or start[0] != swisstool.CODE_PAGE or not start[1].startswith("# ") or start[2] != "exit /b 1":
         problems.append("merge.py does not stop PosCompliance-Conflicts.bat at its start, under one comment line saying why")
+    for spot in ("\\tt\"", "\\gg\"", "\\nn\""):
+        if spot in merged or spot not in conflicts:
+            problems.append("merge.py lets a value into PosCompliance-MERGED.bat whose type two programs disagree on, no program gives or a note calls wrong: " + spot)
+    if "\\tt\" /v \"t\" /t REG_DWORD" not in conflicts or "\\tt\" /v \"t\" /t REG_SZ" not in conflicts or conflicts.count("\\gg\"") != 1:
+        problems.append("merge.py does not write every way a value is set into PosCompliance-Conflicts.bat")
     if "# Also w; Only w\r\n" not in merged:
         problems.append("merge.py does not keep the names one program gives a command as they are")
     try:
@@ -125,6 +135,21 @@ def rules():
     depends = swisstool.enforce(sample(["sc.exe config x depend= a/b"])).decode("utf-8")
     if 'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\x" /v "DependOnService" /t REG_MULTI_SZ /d "a\\0b" /f' not in depends:
         problems.append("the rules in swisstool.py do not write the services a service depends on through the registry")
+    hidden = 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_SZ /d "a' + chr(0x200B) + 'b" /f'
+    if hidden not in swisstool.enforce(sample([hidden])).decode("utf-8"):
+        problems.append("the rules in swisstool.py change the data of a value instead of writing it as the program has it")
+    cased = ['reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_SZ /d "Deny" /f', 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_SZ /d "deny" /f']
+    both = swisstool.enforce(sample(cased)).decode("utf-8")
+    if any(command not in both for command in cased):
+        problems.append("the rules in swisstool.py treat two values that differ in letter case as one")
+    try:
+        swisstool.enforce(sample(["sc config x start= delayed-auto"]))
+        problems.append("the rules in swisstool.py write a service start type that has no single Start value")
+    except ValueError:
+        pass
+    for client in swisstool.CLIENTS:
+        if getattr(client, "GUESS", swisstool.GUESS) != swisstool.GUESS:
+            problems.append("client %d %s marks a worked out value differently from swisstool.py" % (client.ID, client.NAME))
     written = swisstool.enforce(sample(list(reversed(SOUND)))).decode("utf-8")
     spots = [written.find(command) for command in SOUND]
     if -1 in spots or spots != sorted(spots) or swisstool.breaches(written.encode("utf-8")):

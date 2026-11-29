@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.19.1
+
+- Fixed PosCompliance-MERGED.bat writing values whose type no program states or a note calls wrong; they now wait in PosCompliance-Conflicts.bat.
+- chemo.bat, privatezilla.bat and rohan.bat now mark every value whose type or form the program does not give, so the owner can decide it.
+- Fixed swisstool writing a service set to start delayed as a plain automatic start; it now stops with an error instead.
+- Fixed swisstool being able to drop invisible characters or letter case from a value's data instead of writing it as the program has it.
+
 ## 1.19.0
 
 - swisstool now recognises WinUtil as client 16 and writes winutil.bat from winutil.ps1.

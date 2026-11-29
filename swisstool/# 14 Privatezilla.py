@@ -21,6 +21,8 @@ IGNORED = re.compile(r"(?i)^(New-Item|mkdir|force-mkdir|New-PSDrive|Remove-PSDri
                      r"Write-Output|Write-Host|Start-Sleep|Start-Process|Stop-Process|taskkill|Import-Module|Get-ScheduledTask|"
                      r"Disable-ScheduledTask|Start-Service|Remove-item\s+env:|do\s*\{\}|&)")
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
+GUESS = "# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: "
+UNTYPED = GUESS + "the Privatezilla script gives no type here, and PowerShell only writes %s when the value does not exist yet"
 NOTES = {
     ("HKEY_LOCAL_MACHINE\\Software\\Policies\\Microsoft\\Windows\\Windows Search", "BingSearchEnabled"): "Windows reads BingSearchEnabled from HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Search, not from this policy key",
     ("HKEY_LOCAL_MACHINE\\Software\\Policies\\Microsoft\\Windows\\OneDrive", "OneDrive"): "the program writes a value named OneDrive holding the text DisableFileSyncNGSC, while the policy needs DisableFileSyncNGSC set to 1",
@@ -206,11 +208,13 @@ def statement(line, names, loaded, guarded):
         key = registry(named["path"][1])
         kind = named.get("type") or named.get("propertytype")
         kind = KINDS[kind[1].upper()] if kind else None
+        stated = kind is not None
         data_text, kind = value(named.get("value"), kind)
         command = add(key, named["name"][1], data_text, kind)
+        marks = [] if stated else [UNTYPED % kind]
         if verb == "new-itemproperty" and "force" not in switches:
-            return ['reg query "%s" /v "%s" >nul 2>&1 || %s' % (key, named["name"][1], command)]
-        return [command]
+            return ['reg query "%s" /v "%s" >nul 2>&1 || %s' % (key, named["name"][1], command)] + marks
+        return [command] + marks
     if verb == "remove-itemproperty":
         named, switches = parameters(rest, ("path", "name"))
         return ['reg delete "%s" /v "%s" /f' % (registry(named["path"][1]), named["name"][1])]
@@ -336,6 +340,9 @@ def extract(data):
         else:
             continue
         for command in written:
+            if command.startswith(GUESS):
+                bat.append(command)
+                continue
             bat += [tag(name), command]
             match = re.match(r'reg add "([^"]+)" /v "([^"]+)"', command)
             note = NOTES.get((match.group(1), match.group(2))) if match else None

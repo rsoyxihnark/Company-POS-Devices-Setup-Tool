@@ -8,6 +8,9 @@ NAME = "Rohan"
 SOURCE = "rohan.bin"
 
 TAG = "EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
+GUESS = "# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: "
+BOOLEAN = GUESS + "the Rohan rule set gives a yes or no here without a registry type, so REG_DWORD 1 or 0 is not the rule set's own choice"
+LIBRE = GUESS + "the Rohan rule set gives no registry type for this LibreOffice value, so REG_SZ is not the rule set's own choice"
 NOTES = {
     ("reg", "dontcheckdefaultbrowser", 0): "0 means Firefox still checks whether it is the default browser, the opposite of what this rule and its own macOS and Linux twin ask for",
     ("reg", "disablefirefoxstudies", 0): "0 leaves Firefox studies turned on, the opposite of what this rule and its own macOS and Linux twin ask for",
@@ -75,7 +78,7 @@ def extract(data):
     def rules(tag):
         return [(item, rule) for item in items for rule in item.find("attributes") if rule.tag == tag]
 
-    regs = {}
+    regs, guessed = {}, set()
     for item, rule in rules("registry"):
         key = rule.get("root") + "\\" + rule.get("key").strip("\\")
         kind = rule.get("type")
@@ -83,6 +86,7 @@ def extract(data):
             typ, value = "REG_DWORD", int(rule.get("protectedInteger")) & 0xFFFFFFFF
         elif kind == "rdBoolean":
             typ, value = "REG_DWORD", 1 if rule.get("protectedBoolean") == "true" else 0
+            guessed.add((key.lower(), rule.get("value").lower()))
         elif kind == "rdString":
             typ, value = "REG_SZ", rule.get("protectedString")
         else:
@@ -94,10 +98,10 @@ def extract(data):
     for entry in order:
         (key, name, typ, value), names = regs[entry]
         for title in names:
-            add(adds, entry, (key, name, typ, value, note("#", "reg", name, value)), title)
+            add(adds, entry, (key, name, typ, value, note("#", "reg", name, value) + ([BOOLEAN] if entry in guessed else [])), title)
     for item, rule in rules("libreOfficeRegistry"):
         key = safe("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\LibreOffice\\" + rule.get("group").strip("/").replace("/", "\\") + "\\" + rule.get("entry"))
-        add(adds, (key.lower(), "value"), (key, "Value", "REG_SZ", safe(rule.get("protectedBoolean")), []), label(item))
+        add(adds, (key.lower(), "value"), (key, "Value", "REG_SZ", safe(rule.get("protectedBoolean")), [LIBRE]), label(item))
     for item, rule in rules("systemService"):
         service = rule.get("service")
         key = safe("HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\" + service)

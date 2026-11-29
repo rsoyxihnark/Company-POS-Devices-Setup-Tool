@@ -90,7 +90,7 @@ def names(group, order, table, missing, used):
 def commands(group):
     found = {}
     for row in group:
-        found.setdefault(re.sub(r"\s+", " ", row.command.strip()).lower(), []).append(row)
+        found.setdefault(swisstool.same(row.command.strip(), spaces=True), []).append(row)
     return [(same[0].command.rstrip(), same) for same in found.values()]
 
 
@@ -114,7 +114,7 @@ def build(found=None, table=None, order=None):
         effects = {}
         for row in group:
             effects.setdefault(effect(row.command), []).append(row)
-        if len(effects) == 1:
+        if len(effects) == 1 and not any(swisstool.undecided(row.notes) for row in group):
             for command, same in commands(group):
                 merged += [written(names(same, order, table, missing, used)), command] + notes(same)
             continue

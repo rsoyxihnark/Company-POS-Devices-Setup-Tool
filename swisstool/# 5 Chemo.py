@@ -11,6 +11,9 @@ KINDS = {1: "REG_SZ", 2: "REG_EXPAND_SZ", 3: "REG_BINARY", 4: "REG_DWORD", 7: "R
 LOCALE = {0x79: "sShortTime", 0x1003: "sTimeFormat", 0x1F: "sShortDate", 0x20: "sLongDate"}
 DATA = {"RegistryValue": 4, "DeletedRegistryValue": 2, "DeletedRegistryKey": 1, "ServiceStartup": 2, "MachineEnvironmentVariable": 2, "LocaleFormat": 3, "ScreenSaverParameter": 4}
 SAVER = {17: "ScreenSaveActive", 15: "ScreenSaveTimeOut", 119: "ScreenSaverIsSecure"}
+GUESS = "# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: "
+WINDOWS = GUESS + "Chemo sets this through a Windows call, not the registry, so this key, value name and REG_SZ are where Windows keeps it"
+FOLDER = GUESS + "Chemo works this path out from the Windows system folder as it runs, so the SystemRoot variable stands in for it here"
 CACHE = {}
 
 ONE = {}
@@ -153,9 +156,9 @@ def lines_for(owner, args):
     if owner == "MachineEnvironmentVariable":
         return ['setx %s "%s" /M' % (safe(args[0]), quote(args[1]))]
     if owner == "LocaleFormat":
-        return ['reg add "HKEY_CURRENT_USER\\Control Panel\\International" /v "%s" /t REG_SZ /d "%s" /f' % (LOCALE[args[1]], quote(args[2]))]
+        return ['reg add "HKEY_CURRENT_USER\\Control Panel\\International" /v "%s" /t REG_SZ /d "%s" /f' % (LOCALE[args[1]], quote(args[2])), WINDOWS]
     if owner == "ScreenSaverParameter":
-        return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop" /v "%s" /t REG_SZ /d "%s" /f' % (SAVER[args[2]], args[3])]
+        return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop" /v "%s" /t REG_SZ /d "%s" /f' % (SAVER[args[2]], args[3]), WINDOWS]
     if owner in ("AppPackagesRemoved", "StoreAppsDeprovisioned", "NotRunning", "Uninstalled", "LeftoversDeleted", "OnlyFileExplorerPinned", "ConnectedNetworksPrivate", "ShortcutOff", "AppAnimationsOff", "NothingPinned"):
         return []
     if owner == "AllIconsPromoted":
@@ -170,14 +173,14 @@ def lines_for(owner, args):
     if owner == "HighPerformanceActive":
         return ["powercfg.exe /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"]
     if owner == "BlankScreenSaver":
-        return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop" /v "SCRNSAVE.EXE" /t REG_SZ /d "%SystemRoot%\\system32\\scrnsave.scr" /f']
+        return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop" /v "SCRNSAVE.EXE" /t REG_SZ /d "%SystemRoot%\\system32\\scrnsave.scr" /f', FOLDER]
     if owner == "PointerPrecisionOff":
-        return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Mouse" /v "%s" /t REG_SZ /d "0" /f' % name for name in ("MouseSpeed", "MouseThreshold1", "MouseThreshold2")]
+        return [line for name in ("MouseSpeed", "MouseThreshold1", "MouseThreshold2") for line in ('reg add "HKEY_CURRENT_USER\\Control Panel\\Mouse" /v "%s" /t REG_SZ /d "0" /f' % name, WINDOWS)]
     if owner == "GenericFolderViews":
         bags = "HKEY_CURRENT_USER\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell"
         return ['reg delete "%s\\Bags" /f' % bags, 'reg delete "%s\\BagMRU" /f' % bags, 'reg add "%s\\Bags\\AllFolders\\Shell" /v "FolderType" /t REG_SZ /d "NotSpecified" /f' % bags]
     if owner == "WindowAnimationsOff":
-        return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop\\WindowMetrics" /v "MinAnimate" /t REG_SZ /d "0" /f']
+        return ['reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop\\WindowMetrics" /v "MinAnimate" /t REG_SZ /d "0" /f', WINDOWS]
     if owner == "SpotlightOff":
         return ['reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\DesktopSpotlight\\Settings" /v "EnabledState" /t REG_DWORD /d "0" /f',
                 'reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Wallpapers" /v "BackgroundType" /t REG_DWORD /d "0" /f']
@@ -195,6 +198,7 @@ def extract(data):
     for entry in sorted(found, key=lambda item: item["name"].lower()):
         for owner, args in entry["settings"]:
             for line in lines_for(owner, args):
-                bat.append(tag(entry["name"]))
+                if not line.startswith(GUESS):
+                    bat.append(tag(entry["name"]))
                 bat.append(line)
     return {"chemo.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

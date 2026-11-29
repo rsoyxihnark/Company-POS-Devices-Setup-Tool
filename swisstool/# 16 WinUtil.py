@@ -11,7 +11,7 @@ SCRIPT = "winutil.ps1"
 MARK = "$sync.configs.tweaks = @'"
 SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 KINDS = {"dword": "REG_DWORD", "qword": "REG_QWORD", "string": "REG_SZ", "expandstring": "REG_EXPAND_SZ", "multistring": "REG_MULTI_SZ", "binary": "REG_BINARY"}
-STARTS = {"disabled": 4, "manual": 3, "automatic": 2, "automaticdelayedstart": 2, "boot": 0, "system": 1}
+STARTS = {"disabled": 4, "manual": 3, "automatic": 2, "boot": 0, "system": 1}
 DRIVES = {"HKLM": "HKEY_LOCAL_MACHINE", "HKCU": "HKEY_CURRENT_USER", "HKCR": "HKEY_CLASSES_ROOT", "HKU": "HKEY_USERS", "HKCC": "HKEY_CURRENT_CONFIG"}
 REMOVE = "<RemoveEntry>"
 UPDATES = ("WPFUpdatessecurity", "WPFUpdatesdefault", "WPFUpdatesdisable")
@@ -391,6 +391,8 @@ def registry(path):
 
 
 def written(value, kind):
+    if kind is None:
+        raise ValueError("WinUtil gives no type for a registry value, and swisstool never picks one: %r" % (value,))
     if isinstance(value, bytes):
         return value.hex(), kind or "REG_BINARY"
     if isinstance(value, bool) or value is None or isinstance(value, Unknown):
@@ -411,6 +413,8 @@ def add(key, name, value, kind):
 
 
 def service(name, start):
+    if start.lower() not in STARTS:
+        raise ValueError("WinUtil sets a service start type swisstool cannot write as one Start value: " + start)
     return 'reg add "%s%s" /v "Start" /t REG_DWORD /d "%d" /f' % (SERVICES, name, STARTS[start.lower()])
 
 
@@ -583,8 +587,6 @@ def command(tokens, names, source, before):
         key = registry(named.get("path"))
         kind = named.get("type") or named.get("propertytype")
         kind = KINDS[kind.lower()] if isinstance(kind, str) else None
-        if kind is None and key and key.lower().startswith(SERVICES.lower()) and str(named.get("name")).lower() == "start":
-            kind = "REG_DWORD"
         if key is None:
             raise ValueError("WinUtil writes a registry value swisstool cannot place: " + " ".join(str(token[1]) for token in tokens[:8]))
         line = add(key, named["name"], named.get("value"), kind)
