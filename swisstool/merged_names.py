@@ -309,7 +309,7 @@ NAMES = {
         "Trim background services",
         "Turn off telemetry",
         "Windows Telemetry",
-    ): "Turn off the DiagTrack telemetry service",
+    ): "Turn off DiagTrack",
     (
         "ConsumerFeatures - Disable",
         "Disable consumer features",
@@ -340,6 +340,12 @@ NAMES = {
         "Microsoft Office 16 (2016)",
         "qmenable",
     ): "Leave the Customer Experience Improvement Program in Microsoft Office 2016",
+    (
+        "Dark Theme for Windows",
+        "dark-theme",
+        "Enable Dark Mode",
+        "Use dark mode",
+    ): "Turn on dark mode",
     (
         "Dark Theme for Windows",
         "Enable Dark Mode",
@@ -818,8 +824,10 @@ NAMES = {
     (
         "Disable ads in Windows Explorer/OneDrive",
         "Disable Advertising in Windows Explorer",
+        "Disable advertising in Windows Explorer",
         "Disable File Explorer Ads",
         "Disable sync provider notifications",
+        "optimize-user-interface",
         "Show sync provider notifications",
     ): "Turn off sync provider notifications (ads) in File Explorer",
     (
@@ -1149,6 +1157,7 @@ NAMES = {
         "Disable Automatic Driver Update",
         "Disable automatic driver updates through Windows Update",
         "Disable Windows Update driver search",
+        "lower-ram-usage",
         "No more forced driver updates",
         "Razer Software Auto-Install - Disable",
     ): "Stop Windows from installing drivers automatically",
@@ -1185,6 +1194,7 @@ NAMES = {
         "Disable forced Windows updates",
         "Disable the Windows Update feature! IS NOT RECOMMENDED!",
         "Disable Updates",
+        "optimize-windows-update",
     ): "Turn off automatic Windows updates",
     (
         "Disable automatic updates",
@@ -1217,6 +1227,8 @@ NAMES = {
     (
         "Disable Bing search and recent search suggestions (breaks search history)",
         "Disable extension of Windows search with Bing",
+        "Disable Search \"Auto Suggestions\" in the File Explorer",
+        "optimize-user-interface",
     ): "Turn off Bing search suggestions in the Windows search box",
     (
         "Disable Bing Search in Start Menu",
@@ -1677,6 +1689,7 @@ NAMES = {
     ): "Turn off Spotlight recommendations in Microsoft Edge",
     (
         "Disable Enhance Pointer Precision",
+        "optimize-user-interface",
         "Turn off mouse acceleration",
     ): "Turn off mouse acceleration (Enhance pointer precision)",
     (
@@ -1789,18 +1802,24 @@ NAMES = {
         "Disable Xbox DVR",
         "Disable Xbox Game Bar and Game DVR",
         "Disable Xbox Game Bar/Game DVR (game recording)",
-    ): "Turn off Xbox Game Bar and Game DVR recording",
+        "optimize-user-interface",
+    ): "Turn off Xbox Game Bar and Game DVR recording by policy",
     (
         "Disable Game DVR",
         "Disable game screen recording",
         "Disable Xbox DVR",
         "Disable Xbox Game Bar and Game DVR",
+        "lower-ram-usage",
     ): "Turn off Xbox Game Bar and Game DVR recording",
     (
         "Disable Game DVR",
         "Disable Xbox Game Bar and Game DVR",
         "Disable Xbox Game Bar/Game DVR (game recording) for the logged-in user",
     ): "Turn off Xbox Game Bar and Game DVR recording",
+    (
+        "Disable Game DVR",
+        "lower-ram-usage",
+    ): "Turn off fullscreen optimizations for games",
     (
         "Disable Getting to know me",
         "Disable Input Personalization",
@@ -1844,6 +1863,10 @@ NAMES = {
         "Hibernation - Disable",
         "Turn off hibernation",
     ): "Hide the hibernate option",
+    (
+        "Disable Hibernation",
+        "lower-ram-usage",
+    ): "Turn off Fast Startup",
     (
         "Disable Highlights",
         "Disable the search highlights in the taskbar",
@@ -1999,6 +2022,7 @@ NAMES = {
         "Disable Windows Defender",
         "Disable Windows Defender antivirus",
         "disable-windows-defender",
+        "lower-ram-usage",
         "Remove Windows Defender (Advanced)",
         "Turn off Anti Spyware",
         "Windows Defender Antivirus",
@@ -2067,6 +2091,10 @@ NAMES = {
         "Disable Microsoft Search in Bing suggestions in the address bar",
         "Enable Microsoft Search in Bing suggestions in the address bar",
     ): "Turn off Microsoft Search in Bing suggestions in the Microsoft Edge address bar for the user",
+    (
+        "Disable Network Throttling",
+        "lower-ram-usage",
+    ): "Turn off network throttling for multimedia",
     (
         "Disable News and Interests",
         "Disable news and interests in the task bar",
@@ -2167,6 +2195,10 @@ NAMES = {
         "Disable personal cloud content search in taskbar",
         "Disable work or school cloud content search",
     ): "Turn off work or school cloud content in Windows search",
+    (
+        "Disable Power Throttling",
+        "lower-ram-usage",
+    ): "Turn off Power Throttling",
     (
         "Disable preload of pages for faster browsing and searching",
         "Enable network prediction",
@@ -2340,6 +2372,10 @@ NAMES = {
         "Disable Start menu account notifications",
         "Do Not Show Account-Related Notifications",
     ): "Turn off account notifications in the Start menu",
+    (
+        "Disable Sticky Keys Shortcut",
+        "optimize-user-interface",
+    ): "Turn off the Sticky Keys shortcut",
     (
         "Disable storing and autocompleting of credit card data on websites",
         "Enable AutoFill for credit cards",
@@ -2613,6 +2649,10 @@ NAMES = {
         "Game Mode",
     ): "Turn on Game Mode",
     (
+        "enable-photo-viewer",
+        "Set default photo viewer",
+    ): "Open pictures with Windows Photo Viewer",
+    (
         "Enforce system-wide policy blocking personalization of speech recognition, handwriting, and typing input",
         "Tweak settings for privacy",
     ): "Turn off input personalization by policy",
@@ -2626,14 +2666,25 @@ NAMES = {
     ): "Use the same view for every folder in File Explorer",
     (
         "File Explorer File Extensions",
+        "optimize-user-interface",
+        "Show extensions for known file types in File Explorer",
         "Show File Extensions",
         "Show file extensions, hidden files, and more",
     ): "Show file extensions",
     (
         "File Explorer Hidden Files",
+        "optimize-user-interface",
         "Show file extensions, hidden files, and more",
         "Show Hidden Files and Folders",
+        "Show hidden files, folders or drives in File Explorer",
     ): "Show hidden files and folders",
+    (
+        "File Explorer Home and Gallery - Disable",
+        "File Explorer opens at \"This PC\" instead of \"Quick Access\"",
+        "Open File Explorer in This PC",
+        "optimize-user-interface",
+        "Remove Home and Gallery",
+    ): "Open File Explorer in This PC",
     (
         "File Explorer Home and Gallery - Disable",
         "Hide Gallery from Navigation Pane",
@@ -2646,11 +2697,6 @@ NAMES = {
         "Remove \"Home\" from Explorer Navigation Pane",
         "Remove Home and Gallery",
     ): "Remove Home from the File Explorer navigation pane",
-    (
-        "File Explorer Home and Gallery - Disable",
-        "Open File Explorer in This PC",
-        "Remove Home and Gallery",
-    ): "Open File Explorer in This PC",
     (
         "fix-privacy-settings",
         "Windows Defender collection",
@@ -2682,6 +2728,10 @@ NAMES = {
         "Logon Verbose Mode",
         "Show Verbose Status Messages",
     ): "Show detailed status messages at sign-in and shutdown",
+    (
+        "lower-ram-usage",
+        "Prioritize Games in the Scheduler",
+    ): "Give games a higher priority in the scheduler",
     (
         "Microsoft Edge Do-Not-Track",
         "Set 'DoNotTrack'",
@@ -2724,6 +2774,43 @@ NAMES = {
         "Visual Effects - Set to Best Performance",
     ): "Set visual effects for best performance",
     (
+        "optimize-user-interface",
+        "Remove \"Desktop\" folder from This PC in File Explorer",
+    ): "Remove the Desktop folder from This PC in File Explorer",
+    (
+        "optimize-user-interface",
+        "Remove \"Documents\" folder from This PC in File Explorer",
+    ): "Remove the Documents folder from This PC in File Explorer",
+    (
+        "optimize-user-interface",
+        "Remove \"Downloads\" folder from This PC in File Explorer",
+    ): "Remove the Downloads folder from This PC in File Explorer",
+    (
+        "optimize-user-interface",
+        "Remove \"Music\" folder from This PC in File Explorer",
+    ): "Remove the Music folder from This PC in File Explorer",
+    (
+        "optimize-user-interface",
+        "Remove \"Pictures\" folder from This PC in File Explorer",
+    ): "Remove the Pictures folder from This PC in File Explorer",
+    (
+        "optimize-user-interface",
+        "Remove \"Videos\" folder from This PC in File Explorer",
+    ): "Remove the Videos folder from This PC in File Explorer",
+    (
+        "optimize-user-interface",
+        "Remove outdated \"3D Objects\" folder from This PC in File Explorer",
+        "Run Windows10Debloater (Community)",
+    ): "Remove the 3D Objects folder from This PC in File Explorer",
+    (
+        "optimize-user-interface",
+        "Run Windows10Debloater (Community)",
+    ): "Remove the 3D Objects folder from This PC in File Explorer",
+    (
+        "optimize-user-interface",
+        "Show file extensions, hidden files, and more",
+    ): "Show empty drives in File Explorer",
+    (
         "PreInstalledAppsEnabled (user)",
         "remove-default-apps",
         "Run Windows10Debloater (Community)",
@@ -2751,10 +2838,6 @@ NAMES = {
         "remove-onedrive",
         "Run Windows10Debloater (Community)",
     ): "Remove OneDrive from the File Explorer navigation pane",
-    (
-        "Remove outdated \"3D Objects\" folder from This PC in File Explorer",
-        "Run Windows10Debloater (Community)",
-    ): "Remove the 3D Objects folder from This PC in File Explorer",
     (
         "remove-default-apps",
         "Run Windows10Debloater (Community)",

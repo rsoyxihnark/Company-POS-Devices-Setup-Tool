@@ -149,7 +149,7 @@ def closing(tokens, at):
             depth -= 1
             if not depth:
                 return spot
-    raise ValueError("the WinUtil script has a bracket that is never closed")
+    raise ValueError("a windows10-debloat script has a bracket that is never closed")
 
 
 def statements(tokens):
