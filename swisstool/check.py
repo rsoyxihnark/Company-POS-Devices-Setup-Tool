@@ -1,13 +1,22 @@
 import argparse
+import io
 import os
+import re
 import subprocess
 import sys
 import tempfile
+import tokenize
+import unicodedata
 
 import merge
 import swisstool
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DASHES = (chr(0x2013), chr(0x2014))
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+LESSON = "Valuable-Run-Lesson:"
+LIMIT = 248
+RULES = "CLAUDE.md"
 BROKEN = [
     'netsh advfirewall firewall add rule name="x" dir=out action=block',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules" /v "x" /t REG_SZ /d "x" /f',
@@ -76,6 +85,7 @@ MERGE_ROWS = [
     merge.Row("A", ["Guessed g"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\gg" /v "g" /t REG_DWORD /d "1" /f', [swisstool.GUESS + "sample"]),
     merge.Row("B", ["Guessed g"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\gg" /v "g" /t REG_DWORD /d "1" /f', []),
     merge.Row("A", ["Noted n"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\nn" /v "n" /t REG_SZ /d "0" /f', [swisstool.NOTE + "A writes 0 here as text (REG_SZ)"]),
+    merge.Row("A", ["Noted v"], 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\vv" /v "v" /t REG_DWORD /d "1" /f', [swisstool.NOTE + "1 turns this on, the opposite of the setting name"]),
 ]
 
 
@@ -95,9 +105,9 @@ def merging():
     start = conflicts.split("\r\n")[:3]
     if len(start) < 3 or start[0] != swisstool.CODE_PAGE or not start[1].startswith("# ") or start[2] != "exit /b 1":
         problems.append("merge.py does not stop PosCompliance-Conflicts.bat at its start, under one comment line saying why")
-    for spot in ("\\tt\"", "\\gg\"", "\\nn\""):
+    for spot in ("\\tt\"", "\\gg\"", "\\nn\"", "\\vv\""):
         if spot in merged or spot not in conflicts:
-            problems.append("merge.py lets a value into PosCompliance-MERGED.bat whose type two programs disagree on, no program gives or a note calls wrong: " + spot)
+            problems.append("merge.py lets a value into PosCompliance-MERGED.bat that settings write in two types, that has no type from its program or that carries a note: " + spot)
     if "\\tt\" /v \"t\" /t REG_DWORD" not in conflicts or "\\tt\" /v \"t\" /t REG_SZ" not in conflicts or conflicts.count("\\gg\"") != 1:
         problems.append("merge.py does not write every way a value is set into PosCompliance-Conflicts.bat")
     if "# Also w; Only w\r\n" not in merged:
@@ -162,11 +172,90 @@ def read(path):
         return source.read()
 
 
+def decoded(raw):
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode("utf-16")
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return None
+    return None if "\0" in text else text
+
+
+def dashes(name, text):
+    return ["%s holds an en or em dash" % name] if any(dash in text for dash in DASHES) else []
+
+
+def contacts(name, text):
+    found = [match.group() for match in EMAIL.finditer(text)]
+    return ["%s holds an e-mail address" % name] if found else []
+
+
+def code(name, text):
+    problems = []
+    for token in tokenize.generate_tokens(io.StringIO(text).readline):
+        if token.type == tokenize.COMMENT and not token.string.lstrip("#").strip().startswith(LESSON):
+            problems.append("%s carries a code comment on line %d" % (name, token.start[0]))
+        if token.type == tokenize.STRING and len(token.string) > LIMIT:
+            problems.append("%s has a text of %d characters on line %d, over %d" % (name, len(token.string), token.start[0], LIMIT))
+    return problems
+
+
+def labels(name, text):
+    problems = []
+    for number, line in enumerate(text.replace("\r\n", "\n").split("\n"), 1):
+        if not line.startswith("#"):
+            continue
+        if len(line) > LIMIT:
+            problems.append("%s has a comment line of %d characters on line %d, over %d" % (name, len(line), number, LIMIT))
+        if any(ord(char) > 127 and unicodedata.category(char).startswith("L") for char in line):
+            problems.append("%s has a letter outside English on line %d" % (name, number))
+    return problems
+
+
+def tracked():
+    run = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True)
+    if run.returncode != 0:
+        return None
+    return [name for name in run.stdout.decode("utf-8").split("\0") if name]
+
+
+def writing():
+    problems = []
+    for scan, known in ((dashes, "a " + DASHES[1] + " b"), (contacts, "write to someone" + chr(64) + "example.com"), (code, "x = 1  # note\n"), (code, "x = '" + "y" * LIMIT + "'\n"), (labels, "# Caf" + chr(0xE9)), (labels, "# " + "x" * LIMIT)):
+        if not scan("a known case", known):
+            problems.append("the %s scan in check.py finds nothing even in a case it must find" % scan.__name__)
+    if code("a run lesson", "x = 1  # " + LESSON + " shown by the owner's test\n"):
+        problems.append("the code scan in check.py refuses a note that starts with " + LESSON)
+    names = tracked()
+    if not names:
+        return problems + ["check.py cannot list the files git tracks, so the writing rules went unchecked"]
+    scanned = 0
+    for name in names:
+        path = os.path.join(ROOT, name)
+        if not os.path.isfile(path):
+            continue
+        text = decoded(read(path))
+        if text is None:
+            continue
+        scanned += 1
+        problems += dashes(name, text)
+        if name != RULES:
+            problems += contacts(name, text)
+        if name.startswith("swisstool/") and name.endswith(".py"):
+            problems += code(name, text)
+        if name.endswith(".bat"):
+            problems += labels(name, text)
+    if not any(name.endswith(".py") for name in names) or not scanned:
+        problems.append("check.py scanned no source files, so the writing rules went unchecked")
+    return problems
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--exe")
     args = parser.parse_args()
-    problems = rules() + merging()
+    problems = rules() + merging() + writing()
 
     ids = [client.ID for client in swisstool.CLIENTS]
     names = [client.NAME.lower() for client in swisstool.CLIENTS]

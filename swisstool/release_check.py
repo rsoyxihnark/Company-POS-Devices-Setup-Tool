@@ -12,6 +12,7 @@ DASHES = (chr(0x2013), chr(0x2014))
 LIMIT = 248
 CLIENT_SCRIPT = re.compile(r"^swisstool/# \d+ [^/]+\.py$")
 CLIENT_OUTPUT = re.compile(r"^#\d+ - [^/]+/[^/]+\.bat$")
+SIGNATURE = re.compile(r"Always commit as `([^`<]+?) <([^>`]+)>`")
 RULE_LINE = re.compile(r'^\s+"[^"]+": r".*",$')
 
 
@@ -86,6 +87,17 @@ def only_taken_out(parent, sha, changed):
     return shrunk
 
 
+def signature(sha):
+    found = SIGNATURE.search(read(sha, "CLAUDE.md") or "")
+    return (found.group(1), found.group(2)) if found else None
+
+
+def authored(author, owner):
+    if owner is None:
+        return ["CLAUDE.md names no commit signature to check the author against"]
+    return [] if author == owner else ["the commit is authored by %s <%s> instead of the signature CLAUDE.md names" % author]
+
+
 def check(sha):
     subject = git("log", "-1", "--format=%s", sha).strip()
     body = git("log", "-1", "--format=%b", sha).replace("\r\n", "\n")
@@ -99,6 +111,8 @@ def check(sha):
     before = version_at(parents[0]) if parents else None
     message = git("log", "-1", "--format=%B", sha).replace("\r\n", "\n")
     problems = wording("the commit message", message)
+    author = tuple(git("log", "-1", "--format=%an%n%ae", sha).strip().split("\n"))
+    problems += authored(author, signature(sha))
     if ATTRIBUTION.search(message):
         problems.append("the commit message carries an attribution line")
     if "CHANGELOG.md" in changed:
@@ -131,6 +145,9 @@ def check(sha):
 
 
 def main():
+    if not authored(("a", "b"), ("c", "d")) or authored(("c", "d"), ("c", "d")) or not authored(("c", "d"), None):
+        print("the author check in release_check.py does not refuse a commit by someone else")
+        sys.exit(1)
     before, after = sys.argv[1], git("rev-parse", sys.argv[2]).strip()
     if not before or set(before) == {"0"}:
         shas = [after]

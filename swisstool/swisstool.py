@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-VERSION = "1.19.1"
+VERSION = "1.19.2"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -108,7 +108,7 @@ def same(command, spaces=False):
 
 
 def undecided(notes):
-    return any(note.startswith(GUESS) or (note.startswith(NOTE) and re.search(r"\bREG_[A-Z_]+\b", note)) for note in notes)
+    return any(note.startswith(GUESS) or note.startswith(NOTE) for note in notes)
 
 
 def standard(line):

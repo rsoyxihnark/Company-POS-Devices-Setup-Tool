@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.19.2
+
+- Fixed PosCompliance-MERGED.bat writing values marked as plainly wrong; they now wait in PosCompliance-Conflicts.bat.
+
 ## 1.19.1
 
 - Fixed PosCompliance-MERGED.bat writing values whose type no program states or a note calls wrong; they now wait in PosCompliance-Conflicts.bat.
