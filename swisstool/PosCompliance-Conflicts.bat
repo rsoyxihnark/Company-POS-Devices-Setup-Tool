@@ -5,12 +5,12 @@ exit /b 1
 # "Do Not Track" in Microsoft edge (set by Ashampoo AntiSpy)
 reg add "HKEY_CURRENT_USER\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Storage\microsoft.microsoftedge_8wekyb3d8bbwe\MicrosoftEdge\Main" /v "DoNotTrack" /t REG_DWORD /d "0" /f /reg:64
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: 0 turns Do Not Track off in Microsoft Edge, so websites are never asked to stop tracking
-# Microsoft Edge Do-Not-Track (set by Rohan)
+# Send Do Not Track requests from Microsoft Edge (Legacy) (set by Rohan, O^&O ShutUp10)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Storage\microsoft.microsoftedge_8wekyb3d8bbwe\MicrosoftEdge\Main" /v "DoNotTrack" /t REG_DWORD /d "1" /f
 
 # Turn off the Windows feedback period (set by Chemo, Debotnet, DWS, privacy.sexy)
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /f
-# Stop Windows feedback requests (SIUF) (set by Rohan, DWS, Privatezilla)
+# Stop Windows feedback requests (SIUF) (set by Rohan, DWS, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /t REG_DWORD /d "0" /f
 # Stop Windows feedback requests (SIUF) (set by W10Privacy.de)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /t REG_DWORD /d "0" /f /reg:32
@@ -19,7 +19,7 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" /v "PeriodInNanoSecond
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization" /v "SystemSettingsDownloadMode" /t REG_DWORD /d "0" /f /reg:64
 # Stop sharing updates and apps with other computers (Delivery Optimization) (set by DoNotSpy11)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeliveryOptimization" /v "SystemSettingsDownloadMode" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeliveryOptimization" /v "SystemSettingsDownloadMode" /t REG_DWORD /d "0" /f
-# Stop sharing updates and apps with other computers (Delivery Optimization) (set by privacy.sexy)
+# Stop sharing updates and apps with other computers (Delivery Optimization) (set by privacy.sexy, O^&O ShutUp10)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeliveryOptimization" /v "SystemSettingsDownloadMode" /t REG_DWORD /d "0" /f
 # Windows Update Bandwidth Sharing (set by Rohan)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization" /v "SystemSettingsDownloadMode" /t REG_DWORD /d "3" /f
@@ -27,16 +27,16 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOpt
 # Location for this device (set by Ashampoo AntiSpy)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Allow" /f /reg:32
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Allow lets every app use the location, while this program writes Deny for the other app permissions
-# Stop apps and services from detecting the location of the signed in user (set by W10Privacy.de)
+# Stop Windows apps from accessing location (set by W10Privacy.de)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Deny" /f /reg:32
-# Stop apps and services from detecting the location of the signed in user (set by DWS, Windows 10 Dominator, privacy.sexy)
+# Stop Windows apps from accessing location (set by DWS, Windows 10 Dominator, privacy.sexy, O^&O ShutUp10)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Deny" /f
-# Stop apps and services from detecting the location of the signed in user (set by DoNotSpy11)
+# Stop Windows apps from accessing location (set by DoNotSpy11)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Deny" /f
 
 # Turn off Xbox Game Bar and Game DVR recording (set by W10Privacy.de)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v "AppCaptureEnabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off Xbox Game Bar and Game DVR recording (set by Bloatynosy)
+# Turn off Xbox Game Bar and Game DVR recording (set by Bloatynosy, O^&O ShutUp10)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v "AppCaptureEnabled" /t REG_DWORD /d "0" /f
 # Disable Game Bar features (set by Debotnet)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR" /v "AppCaptureEnabled" /t REG_SZ /d "0" /f
@@ -49,20 +49,22 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Search" /v 
 
 # Hide the search box on the taskbar (set by W10Privacy.de)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Search" /v "SearchboxTaskbarMode" /t REG_DWORD /d "0" /f /reg:32
-# Hide the search box on the taskbar (set by Chemo, PrivateWin10, Bloatynosy)
+# Hide the search box on the taskbar (set by Chemo, PrivateWin10, Bloatynosy, O^&O ShutUp10)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search" /v "SearchboxTaskbarMode" /t REG_DWORD /d "0" /f
 # Show Search Icon Only (set by Bloatynosy)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search" /v "SearchboxTaskbarMode" /t REG_DWORD /d "1" /f
 
 # Turn off search history on this device (set by W10Privacy.de)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SearchSettings" /v "IsDeviceSearchHistoryEnabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off search history on this device (set by DoNotSpy11)
+# Turn off search history on this device (set by DoNotSpy11, O^&O ShutUp10)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SearchSettings" /v "IsDeviceSearchHistoryEnabled" /t REG_DWORD /d "0" /f
 # Disable local search history (breaks recent suggestions) (set by privacy.sexy)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SearchSettings" /v "IsDeviceSearchHistoryEnabled" /t REG_DWORD /d "1" /f
 
-# Disable "Search Highlights" in the taskbar search box (set by W10Privacy.de)
+# Turn off search highlights in the taskbar search box (set by W10Privacy.de)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SearchSettings" /v "IsDynamicSearchBoxEnabled" /t REG_DWORD /d "0" /f /reg:32
+# Turn off search highlights in the taskbar search box (set by O^&O ShutUp10)
+reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SearchSettings" /v "IsDynamicSearchBoxEnabled" /t REG_DWORD /d "0" /f
 # Disable Windows search highlights (set by privacy.sexy)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SearchSettings" /v "IsDynamicSearchBoxEnabled" /t REG_DWORD /d "1" /f
 
@@ -151,14 +153,14 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image F
 
 # Windows Device Location (set by Rohan)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location" /v "Value" /t REG_DWORD /d "0" /f
-# Stop Windows apps from accessing location (set by Chemo, privacy.sexy, Privatezilla)
+# Stop Windows apps from accessing location (set by Chemo, privacy.sexy, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location" /v "Value" /t REG_SZ /d "Deny" /f
 
 # Stop sharing updates and apps with other computers (Delivery Optimization) (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "0" /f /reg:64
 # Stop sharing updates and apps with other computers (Delivery Optimization) (set by Ashampoo AntiSpy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "0" /f /reg:64
-# Stop sharing updates and apps with other computers (Delivery Optimization) (set by Debotnet, DisableWinTracking, Windows 10 Dominator, DoNotSpy11, privacy.sexy)
+# Stop sharing updates and apps with other computers (Delivery Optimization) (set by Debotnet, DisableWinTracking, Windows 10 Dominator, DoNotSpy11, privacy.sexy, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "0" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DisableWinTracking greys out Windows Defender collection and leaves it out of -silent, so the program never writes this line
 # Share updates and apps only with computers on the local network (set by Rohan)
@@ -168,7 +170,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOp
 # Bypass Delivery Optimization completely (disables the other two distribution options) (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "100" /f /reg:64
 
-# Turn off Windows telemetry (set by Rohan, Chemo, Debotnet, DWS, Windows 10 Dominator, privacy.sexy, Privatezilla)
+# Turn off Windows telemetry (set by Rohan, Chemo, Debotnet, DWS, Windows 10 Dominator, privacy.sexy, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection" /v "AllowTelemetry" /t REG_DWORD /d "0" /f
 # Turn off Windows telemetry (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection" /v "AllowTelemetry" /t REG_DWORD /d "0" /f /reg:32
@@ -176,6 +178,11 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\D
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Policies\DataCollection" /v "AllowTelemetry" /t REG_DWORD /d "0" /f
 # Reduce Diagnostic Data (set by Bloatynosy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection" /v "AllowTelemetry" /t REG_DWORD /d "1" /f
+
+# Disable updates for other Microsoft products on Windows Update (set by W10Privacy.de)
+reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Services\7971f918-a847-4430-9279-4a52d1efe18d" /v "RegisteredWithAU" /f /reg:64
+# Disable Windows Updates for other products (e.g. Microsoft Office) (set by O^&O ShutUp10)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Services\7971f918-a847-4430-9279-4a52d1efe18d" /v "RegisteredWithAU" /t REG_DWORD /d "0" /f
 
 # Disable Chrome system cleanup scans (set by privacy.sexy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome" /v "ChromeCleanupEnabled" /t REG_DWORD /d "0" /f
@@ -199,7 +206,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "NewTabPageAllo
 
 # Disable Edge top sites and sponsored links on new tab page (set by privacy.sexy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "NewTabPageHideDefaultTopSites" /t REG_DWORD /d "0" /f
-# Hide default top sites on the Microsoft Edge new tab page (set by DoNotSpy11, Bloatynosy)
+# Hide default top sites on the Microsoft Edge new tab page (set by DoNotSpy11, Bloatynosy, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "NewTabPageHideDefaultTopSites" /t REG_DWORD /d "1" /f
 
 # Disable synchronization of data with Microsoft synchronization services (system-wide) (set by W10Privacy.de)
@@ -216,7 +223,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQMClient\Windows" /v "C
 # Windows Customer Experience Improvement Program (set by WPD.app)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQMClient\Windows" /v "CEIPEnable" /t REG_SZ /d "0" /f
 
-# Turn off application telemetry (Application Impact Telemetry) (set by Rohan, Debotnet, DWS, PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla)
+# Turn off application telemetry (Application Impact Telemetry) (set by Rohan, Debotnet, DWS, PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "AITEnable" /t REG_DWORD /d "0" /f
 # Turn off application telemetry (Application Impact Telemetry) (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "AITEnable" /t REG_DWORD /d "0" /f /reg:32
@@ -225,26 +232,28 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "A
 
 # Microsoft Inventory Service (set by Ashampoo AntiSpy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableInventory" /t REG_DWORD /d "0" /f /reg:64
-# Turn off the Application Compatibility Inventory Collector (set by Rohan, WPD.app, Debotnet, DWS, PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla)
+# Turn off the Application Compatibility Inventory Collector (set by Rohan, WPD.app, Debotnet, DWS, PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableInventory" /t REG_DWORD /d "1" /f
 # Turn off the Application Compatibility Inventory Collector (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableInventory" /t REG_DWORD /d "1" /f /reg:32
 
-# Turn off Windows telemetry by policy (set by Rohan, WPD.app, Chemo, DWS, DisableWinTracking, PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla)
+# Turn off Windows telemetry by policy (set by Rohan, WPD.app, Chemo, DWS, DisableWinTracking, PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "AllowTelemetry" /t REG_DWORD /d "0" /f
 # Turn off Windows telemetry by policy (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "AllowTelemetry" /t REG_DWORD /d "0" /f /reg:32
 # Reduce Diagnostic Data (set by Bloatynosy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "AllowTelemetry" /t REG_DWORD /d "1" /f
 
-# Stop sharing updates and apps with other computers (Delivery Optimization) (set by privacy.sexy, Bloatynosy, Privatezilla)
+# Stop sharing updates and apps with other computers (Delivery Optimization) (set by privacy.sexy, Bloatynosy, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization" /v "DODownloadMode" /t REG_DWORD /d "0" /f
 # Disable Delivery Optimizations (set by PrivateWin10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization" /v "DODownloadMode" /t REG_SZ /d "100" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: PrivateWin10 writes 100 here as text (REG_SZ), though Delivery Optimization reads DODownloadMode as a number (REG_DWORD)
 
-# Disable the automatic driver search on the internet (set by W10Privacy.de)
+# Stop Windows from searching the Internet for drivers (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DriverSearching" /v "SearchOrderConfig" /t REG_DWORD /d "0" /f /reg:64
+# Stop Windows from searching the Internet for drivers (set by O^&O ShutUp10)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DriverSearching" /v "SearchOrderConfig" /t REG_DWORD /d "0" /f
 # Disable Windows Update driver search (set by privacy.sexy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DriverSearching" /v "SearchOrderConfig" /t REG_DWORD /d "2" /f
 
@@ -255,7 +264,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "Sh
 
 # Turn off Xbox Game Bar and Game DVR recording (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v "AllowGameDVR" /t REG_DWORD /d "0" /f /reg:32
-# Turn off Xbox Game Bar and Game DVR recording (set by DisableWinTracking, privacy.sexy, Bloatynosy, Privatezilla)
+# Turn off Xbox Game Bar and Game DVR recording (set by DisableWinTracking, privacy.sexy, Bloatynosy, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v "AllowGameDVR" /t REG_DWORD /d "0" /f
 # Disable Game Bar features (set by Debotnet)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v "AllowgameDVR" /t REG_SZ /d "0" /f
@@ -265,19 +274,29 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v "Di
 # OneDrive file sync, under Microsoft One Drive and Uninstall OneDrive (set by DisableWinTracking)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v "DisableFileSyncNGSC" /t REG_DWORD /d "0" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DisableWinTracking writes 0 here, which leaves OneDrive file sync allowed, and 1 when it reverts, the wrong way round
-# Prevent OneDrive from being used for file storage (set by Rohan, WPD.app, Chemo, PrivateWin10, DoNotSpy11, privacy.sexy)
+# Prevent OneDrive from being used for file storage (set by Rohan, WPD.app, Chemo, PrivateWin10, DoNotSpy11, privacy.sexy, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v "DisableFileSyncNGSC" /t REG_DWORD /d "1" /f
 # Prevent OneDrive from being used for file storage (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Onedrive" /v "DisableFileSyncNGSC" /t REG_DWORD /d "1" /f /reg:64
 # Prevent OneDrive from being used for file storage (set by Privatezilla)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\OneDrive" /v "DisableFileSyncNGSC" /t REG_DWORD /d "1" /f
 
-# Turn off Cortana and the data Microsoft collects through it for suggestions, reminders and alerts (set by Rohan, WPD.app, Debotnet, DWS, PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla)
+# Turn off Cortana and the data Microsoft collects through it for suggestions, reminders and alerts (set by Rohan, WPD.app, Debotnet, DWS, PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowCortana" /t REG_DWORD /d "0" /f
 # Turn off Cortana and the data Microsoft collects through it for suggestions, reminders and alerts (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowCortana" /t REG_DWORD /d "0" /f /reg:32
 # Cortana (set by Ashampoo AntiSpy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowCortana" /t REG_DWORD /d "1" /f /reg:64
+
+# Activate deferring of upgrades (set by O^&O ShutUp10)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferUpdatePeriod" /t REG_DWORD /d "0" /f
+# Maximize update duration on older Windows versions (set by privacy.sexy)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferUpdatePeriod" /t REG_DWORD /d "4" /f
+
+# Activate deferring of upgrades (set by O^&O ShutUp10)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferUpgradePeriod" /t REG_DWORD /d "1" /f
+# Maximize update duration on older Windows versions (set by privacy.sexy)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferUpgradePeriod" /t REG_DWORD /d "8" /f
 
 # Ask before downloading and installing Windows updates (set by Debotnet, privacy.sexy, Privatezilla)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AUOptions" /t REG_DWORD /d "2" /f
@@ -288,7 +307,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d "0" /f
 # Turn off automatic Windows updates (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d "1" /f /reg:64
-# Turn off automatic Windows updates (set by PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla)
+# Turn off automatic Windows updates (set by PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d "1" /f
 
 # Disable automatic daily installation of Windows updates (set by privacy.sexy)
@@ -303,7 +322,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
 
 # Disable Windows Media DRM Internet Access (set by Debotnet)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\WMDRM" /v "DisableOnline" /t REG_DWORD /d "0" /f
-# Block Internet access for Windows Media DRM, stopping its online data collection (set by Rohan, DoNotSpy11, privacy.sexy, Privatezilla)
+# Block Internet access for Windows Media DRM, stopping its online data collection (set by Rohan, DoNotSpy11, privacy.sexy, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\WMDRM" /v "DisableOnline" /t REG_DWORD /d "1" /f
 # Block Internet access for Windows Media DRM, stopping its online data collection (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\WMDRM" /v "DisableOnline" /t REG_DWORD /d "1" /f /reg:32
@@ -323,7 +342,7 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Storage\EnabledDeny
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "3" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DisableWinTracking writes 3 (start by hand) here when it turns the service off and 4 (disabled) when it reverts, the wrong way round
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DisableWinTracking reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
-# Turn off Connected User Experiences and Telemetry, the DiagTrack service (set by Rohan, W10Privacy.de, WPD.app, Chemo, Debotnet, DWS, DisableWinTracking, Windows 10 Dominator, PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla)
+# Turn off Connected User Experiences and Telemetry, the DiagTrack service (set by Rohan, W10Privacy.de, WPD.app, Chemo, Debotnet, DWS, DisableWinTracking, Windows 10 Dominator, PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "4" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DisableWinTracking reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
 # Turn off Connected User Experiences and Telemetry, the DiagTrack service (set by Debotnet, Privatezilla)
@@ -331,7 +350,7 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Services\DiagTrack" /v "Start" 
 
 # Run Windows10Debloater (Community) (set by Privatezilla)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushservice" /v "Start" /t REG_DWORD /d "2" /f
-# Turn off the WAP Push Message Routing Service (dmwappushservice) (set by Rohan, W10Privacy.de, WPD.app, DWS, Windows 10 Dominator, PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla)
+# Turn off the WAP Push Message Routing Service (dmwappushservice) (set by Rohan, W10Privacy.de, WPD.app, DWS, Windows 10 Dominator, PrivateWin10, DoNotSpy11, privacy.sexy, Privatezilla, O^&O ShutUp10)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushservice" /v "Start" /t REG_DWORD /d "4" /f
 # Turn off the WAP Push Message Routing Service (dmwappushservice) (set by Privatezilla)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Services\dmwappushservice" /v "Start" /t REG_DWORD /d "4" /f

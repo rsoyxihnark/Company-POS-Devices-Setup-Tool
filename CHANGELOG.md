@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.18.0
+
+- swisstool now recognises O&O ShutUp10 as client 15 and writes oo_shutup10.bat from OOSU10.exe.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the O&O ShutUp10 settings.
+
 ## 1.17.0
 
 - swisstool now recognises Privatezilla as client 14 and writes privatezilla.bat from its settings and its scripts.
