@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.24.0
+
+- swisstool now recognises Windows10Debloater as client 20 and writes windows10debloater.bat from its buttons and Individual Scripts.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows10Debloater settings.
+
 ## 1.23.0
 
 - PosCompliance-Conflicts.bat now says how many clients set each value, such as (set by 3 clients), instead of naming them.
