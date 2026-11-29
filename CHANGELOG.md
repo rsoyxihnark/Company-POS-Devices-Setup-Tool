@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.19.0
+
+- swisstool now recognises WinUtil as client 16 and writes winutil.bat from winutil.ps1.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the WinUtil settings.
+
 ## 1.18.0
 
 - swisstool now recognises O&O ShutUp10 as client 15 and writes oo_shutup10.bat from OOSU10.exe.
