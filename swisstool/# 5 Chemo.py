@@ -162,7 +162,7 @@ def lines_for(owner, args):
     if owner in ("AppPackagesRemoved", "StoreAppsDeprovisioned", "NotRunning", "Uninstalled", "LeftoversDeleted", "OnlyFileExplorerPinned", "ConnectedNetworksPrivate", "ShortcutOff", "AppAnimationsOff", "NothingPinned"):
         return []
     if owner == "AllIconsPromoted":
-        return ["""for /f "delims=" %%K in ('reg query "HKEY_CURRENT_USER\\Control Panel\\NotifyIconSettings" 2^>nul ^| findstr /b /i "HKEY_"') do reg add "%%K" /v "IsPromoted" /t REG_DWORD /d "1" /f"""]
+        return ["""for /f "delims=" %%K in ('reg query "HKEY_CURRENT_USER\\Control Panel\\NotifyIconSettings" /k /f "*" 2^>nul ^| findstr /b /i "HKEY_"') do reg add "%%K" /v "IsPromoted" /t REG_DWORD /d "1" /f"""]
     if owner == "StoreDatabaseLocked":
         folder = "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalState"
         return ['if exist "%s" if not exist "%s\\store.db" type nul >"%s\\store.db"' % (folder, folder, folder), 'if exist "%s\\store.db" icacls "%s\\store.db" /deny *S-1-1-0:F' % (folder, folder)]

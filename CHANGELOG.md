@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.21.0
+
+- swisstool now recognises windows10-debloat as client 18 and writes windows10_debloat.bat from its 2.3 scripts.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the windows10-debloat settings.
+- Fixed chemo.bat also setting IsPromoted on the NotifyIconSettings key itself instead of only on each tray icon.
+
 ## 1.20.0
 
 - swisstool now recognises Win10BloatRemover as client 17 and writes win10bloatremover.bat from its 5.0 source.
