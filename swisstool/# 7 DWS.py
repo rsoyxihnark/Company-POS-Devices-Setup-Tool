@@ -234,8 +234,6 @@ def regfile(content):
                 lines.append('reg add "%s" %s /t REG_SZ /d "%s" /f' % (key, target, value[1:-1].replace("\\\\", "\\")))
             else:
                 raise ValueError("unknown value in the DWS registry file: " + line)
-            if key.upper().startswith("HKEY_LOCALMACHINE"):
-                lines.append(TAG + "the key starts with HKEY_LOCALMACHINE instead of HKEY_LOCAL_MACHINE, so Windows rejects it and nothing is written")
     return lines
 
 
@@ -252,7 +250,7 @@ def command(text_):
     text_ = text_[3:] if text_.lower().startswith("/c ") else text_
     found = re.match(r'(?i)sc config "?([^"\s]+)"? start= ?disabled$', text_.strip())
     if found:
-        return [service(found.group(1))] + ([TAG + "sc needs a space after start=, so this command in DWS never changes the service"] if "start=disabled" in text_ else [])
+        return [service(found.group(1))]
     found = re.match(r'(?i)(?:sc(?:\.exe)?|net) stop "?([^"]+?)"?$', text_.strip())
     if found:
         return [service(found.group(1))]

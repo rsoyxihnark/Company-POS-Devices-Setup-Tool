@@ -37,6 +37,9 @@ BROKEN = [
     'sc config x start= disabled',
     'reg add HKLM\\SOFTWARE\\x /v y /t REG_DWORD /d 0 /f',
     'for /f %%I in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE" /k /f "x"\') do (reg delete %%I /f)',
+    'reg add "HKEY_LOCALMACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\\\x" /v "y" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "Tele' + chr(0xAD) + 'metry" /t REG_DWORD /d "0" /f',
 ]
 MISORDERED = [
     ['reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f', 'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /f'],
@@ -71,11 +74,11 @@ def merging():
     merged, conflicts = files[merge.MERGED].decode("utf-8"), files[merge.CONFLICTS].decode("utf-8")
     if "\\x" in merged or (MERGE_KEY % 0) not in conflicts or (MERGE_KEY % 1) not in conflicts:
         problems.append("merge.py lets a command the programs disagree on into PosCompliance-MERGED.bat")
-    if "# Switch x off\r\n# Set by: A, B\r\n" not in conflicts or "# No x\r\n# Set by: C\r\n" not in conflicts:
+    if "# Switch x off (set by A, B)\r\n" not in conflicts or "# No x (set by C)\r\n" not in conflicts:
         problems.append("merge.py does not write each conflicting value under its own merged name and the programs behind it")
     if merged.count("\\z\"") != 1 or "# Shared z\r\nreg add" not in merged:
         problems.append("merge.py does not write a command two programs share once, under one name")
-    if "# Also w\r\n# Only w\r\n" not in merged:
+    if "# Also w; Only w\r\n" not in merged:
         problems.append("merge.py does not keep the names one program gives a command as they are")
     try:
         merge.build(MERGE_ROWS, {}, ["A", "B", "C"])
@@ -102,8 +105,11 @@ def rules():
         if not swisstool.breaches(sample(commands, ["# Sample"] * len(commands))):
             problems.append("the rules in swisstool.py let these lines through in this order: " + " then ".join(command[:60] for command in commands))
     shared = swisstool.enforce(sample([SOUND[1], SOUND[1]])).decode("utf-8")
-    if shared.count(SOUND[1]) != 1 or "# Sample 0\r\n# Sample 1\r\n" + SOUND[1] not in shared:
+    if shared.count(SOUND[1]) != 1 or "# Sample 0; Sample 1\r\n" + SOUND[1] not in shared:
         problems.append("the rules in swisstool.py do not write a command shared by two settings once, under both setting names")
+    renamed = swisstool.enforce(sample([SOUND[1]], ["# Delete Keylogger and Thelemetry"])).decode("utf-8")
+    if "# Delete Keylogger and Telemetry\r\n" not in renamed:
+        problems.append("the rules in swisstool.py do not fix a certain spelling mistake in a setting name")
     written = swisstool.enforce(sample(list(reversed(SOUND)))).decode("utf-8")
     spots = [written.find(command) for command in SOUND]
     if -1 in spots or spots != sorted(spots) or swisstool.breaches(written.encode("utf-8")):

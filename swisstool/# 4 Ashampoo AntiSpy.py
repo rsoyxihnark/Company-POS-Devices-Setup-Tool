@@ -155,7 +155,7 @@ def items(data, loaded):
                 elif owner == "AntiSpyGroupItem":
                     shown, best = args[-3], args[-2]
                     for child in children:
-                        child["names"] = [shown] + child["names"]
+                        child["names"] = [shown]
                         if "off" in child:
                             child["best"] = best
                     found += children

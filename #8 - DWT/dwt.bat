@@ -1,11 +1,8 @@
 chcp 65001 >nul
-# Clear DiagTrack log
-# Delete
-# Services
+# Clear DiagTrack log; Services
 reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /f
 # Clear DiagTrack log
 reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushservice" /f
-# Delete
 # Services
 reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushsvc" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the service is named dmwappushservice, so no service called dmwappushsvc exists
@@ -35,23 +32,19 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v "All
 # Uninstall OneDrive
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v "DisableFileSyncNGSC" /t REG_DWORD /d "0" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT writes 0 here, which leaves OneDrive file sync allowed, and 1 when it reverts, the wrong way round
-# Disable
-# Services
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\\CurrentControlSet\\Services\\DiagTrack" /v "Start" /t REG_DWORD /d "3" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT writes 3 (start by hand) here when it turns the service off and 4 (disabled) when it reverts, the wrong way round
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
-# Disable
-# Services
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\\CurrentControlSet\\Services\\dmwappushsvc" /v "Start" /t REG_DWORD /d "3" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the service is named dmwappushservice, so no service called dmwappushsvc exists
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT writes 3 (start by hand) here when it turns the service off and 4 (disabled) when it reverts, the wrong way round
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
-# Disable
 # Services
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "4" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
-# Disable
+# Services
+reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "3" /f
+# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT writes 3 (start by hand) here when it turns the service off and 4 (disabled) when it reverts, the wrong way round
+# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
 # Services
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushsvc" /v "Start" /t REG_DWORD /d "4" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the service is named dmwappushservice, so no service called dmwappushsvc exists
+# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
+# Services
+reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushsvc" /v "Start" /t REG_DWORD /d "3" /f
+# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the service is named dmwappushservice, so no service called dmwappushsvc exists
+# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT writes 3 (start by hand) here when it turns the service off and 4 (disabled) when it reverts, the wrong way round
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line

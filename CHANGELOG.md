@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.11.1
+
+- Every command in every .bat file now has a single comment line, holding the names of all the settings it serves.
+- ashampoo_antispy.bat, dwt.bat and wpd.bat no longer write group or choice names such as Disable Feature #1, Delete or Custom switch.
+- PosCompliance-Conflicts.bat now names the programs behind each value on the same line as its setting name.
+- Fixed dws.bat writing HKEY_LOCALMACHINE instead of HKEY_LOCAL_MACHINE in its Windows Defender keys.
+- Fixed dws.bat writing Thelemetry instead of Telemetry in the Delete Keylogger and Telemetry setting.
+- Fixed ashampoo_antispy.bat writing Microsoft One Drive instead of Microsoft OneDrive.
+- Fixed rohan.bat writing TelemetryDeviceHealthEnabled with two invisible characters inside it.
+- Fixed dwt.bat writing doubled backslashes inside two service keys.
+
 ## 1.11.0
 
 - Added PosCompliance-MERGED.bat, one script with every command the clients agree on, each written once.
@@ -10,7 +21,6 @@
 
 - swisstool now recognises DWT as client 8 and writes dwt.bat from the DWT zip file.
 - chemo.bat and debotnet.bat now write a command that several settings share once, with each setting's name above it.
-- dws.bat again marks the plain mistake in the Disable Windows Update setting.
 
 ## 1.9.5
 

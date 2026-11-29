@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-VERSION = "1.11.0"
+VERSION = "1.11.1"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -55,6 +55,18 @@ LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
     "file permissions": r"\b(icacls|cacls|takeown)(\.exe)?\s",
     "an icon file": r"\\Shell Icons\b",
 }.items()}
+JOIN = "; "
+INVISIBLE = "[" + "".join(chr(code) for code in (0xAD, 0x200B, 0x200C, 0x200D, 0xFEFF)) + "]"
+TYPOS = {
+    r"\bHKEY_LOCALMACHINE\b": "HKEY_LOCAL_MACHINE",
+    r"\bHKEY_CURRENTUSER\b": "HKEY_CURRENT_USER",
+    r"\bHKEY_CLASSESROOT\b": "HKEY_CLASSES_ROOT",
+    r"\bHKEY_CURRENTCONFIG\b": "HKEY_CURRENT_CONFIG",
+}
+NAME_TYPOS = {
+    r"\bThelemetry\b": "Telemetry",
+    r"\bOne Drive\b": "OneDrive",
+}
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause|query|qc)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend|Restart)-Service\b)')
 COMMAND = re.compile(r'(?i)\breg(?:\.exe)?\s+(add|delete)\s+"([^"]+)"(.*)$')
 QUERY = re.compile(r'(?i)\breg\s+query\s+"([^"]+)"(?:.*?\s/f\s+"([^"]+)")?')
@@ -66,6 +78,9 @@ def quoted(text):
 
 
 def standard(line):
+    line = re.sub(INVISIBLE, "", line)
+    for wrong, right in TYPOS.items():
+        line = re.sub("(?i)" + wrong, right, line)
     line = re.sub(r"(?i)(?<![A-Za-z0-9_])(HKLM|HKCU|HKCR|HKU|HKCC):\\", lambda found: "Registry::" + HIVES[found.group(1).lower()] + "\\", line)
     line = re.sub(r"(?i)(?<![A-Za-z0-9_:])(HKLM|HKCU|HKCR|HKU|HKCC)(?=\\)", lambda found: HIVES[found.group(1).lower()], line)
     found = re.search(r"(?i)\breg(\.exe)?\s+(add|delete)\s", line)
@@ -73,6 +88,7 @@ def standard(line):
         head, tail = line[:found.start()], line[found.start():]
         tail = re.sub(r'(?i)^(reg(?:\.exe)?\s+(?:add|delete)\s+)([^\s"()]+)', lambda part: part.group(1) + quoted(part.group(2)), tail)
         tail = re.sub(r'(?i)(\s/[vd]\s+)(?!/)([^\s"()]+)', lambda part: part.group(1) + quoted(part.group(2)), tail)
+        tail = re.sub(r'(?i)^(reg(?:\.exe)?\s+(?:add|delete)\s+)"([^"]*)"', lambda part: part.group(1) + '"' + re.sub(r"\\{2,}", r"\\", part.group(2)).rstrip("\\") + '"', tail)
         line = head + tail
     return line
 
@@ -129,6 +145,17 @@ def units(content):
     return found
 
 
+def names(labels):
+    found = []
+    for label in labels:
+        for name in label[2:].split(JOIN):
+            for wrong, right in NAME_TYPOS.items():
+                name = re.sub(wrong, right, name)
+            if name not in found:
+                found.append(name)
+    return sorted(found, key=str.lower)
+
+
 def enforce(content):
     kept = []
     for labels, command, notes in units(content):
@@ -138,7 +165,7 @@ def enforce(content):
         command = standard(command)
         if any(rule.search(command) for rule in LEFT_OUT.values()):
             continue
-        kept.append([sorted(set(labels), key=str.lower), command, notes])
+        kept.append([names(labels), command, notes])
     touched = {}
     for labels, command, notes in kept:
         spot = place(command)
@@ -173,7 +200,10 @@ def enforce(content):
         if number:
             lines.append("")
         for labels, command, notes in block:
-            lines += labels + [command] + notes
+            label = "# " + JOIN.join(labels)
+            if len(label) > 248:
+                raise ValueError("the setting names of one command do not fit on one line: " + label[:120])
+            lines += [label, command] + notes
     return ("\r\n".join(lines) + "\r\n").encode("utf-8")
 
 

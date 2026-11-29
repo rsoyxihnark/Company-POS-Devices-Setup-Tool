@@ -9,7 +9,7 @@ NAMES = {
     ): "Turn off Microsoft clipboard history",
     (
         "Allow Cortana",
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Disable Cortana (Current Cortana app)",
         "Do not let Microsoft collect and use information to give you suggestions, ideas, reminders, alerts and more",
         "Microsoft Cortana",
@@ -46,8 +46,7 @@ NAMES = {
     ): "Stop recommended apps from installing automatically",
     (
         "Clear DiagTrack log",
-        "Delete",
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Removing Telemetry (Advanced)",
         "Services",
     ): "Delete the DiagTrack telemetry service",
@@ -61,8 +60,7 @@ NAMES = {
     ): "Turn off the Connected Devices Platform User Service (CDPUserSvc)",
     (
         "Connected User Experiences and Telemetry",
-        "Delete Keylogger and Thelemetry",
-        "Disable",
+        "Delete Keylogger and Telemetry",
         "Disable Connected User Experiences and Telemetry (DiagTrack)",
         "Disable Diagnostics Tracking Service",
         "Disable Telemetry",
@@ -72,121 +70,109 @@ NAMES = {
         "Windows Telemetry",
     ): "Turn off Connected User Experiences and Telemetry, the DiagTrack service",
     (
-        "Custom switch: Let Windows track app launches to improve Start and search results",
-        "Let Windows track app launches to improve Start and search results",
-        "Turn off telemetry",
-        "Windows Application Suggestions and Auto-Installation",
-    ): "Stop Windows from tracking app launches to tune Start and search results",
-    (
         "Customer Experience Improvement Program",
         "Microsoft Office 16 (2016)",
     ): "Leave the Customer Experience Improvement Program in Microsoft Office 2016",
     (
         "DataCollectionPublishingService",
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
     ): "Turn off the Data Collection Publishing Service (DcpSvc)",
     (
-        "Delete",
-        "Delete Keylogger and Thelemetry",
-        "Services",
-    ): "Delete the dmwappushsvc telemetry service",
-    (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Device Management Wireless Application Protocol (WAP) Push message Routing Service",
         "Disable the WAP Push Message Routing Service (dmwappushservice)",
         "Windows Telemetry",
     ): "Turn off the WAP Push Message Routing Service (dmwappushservice)",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Disable Downloaded Maps Manager (MapsBroker)",
     ): "Turn off the Downloaded Maps Manager (MapsBroker)",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Disable Microsoft Diagnostics Hub Standard Collector Service (diagnosticshub.standardcollector.service)",
         "Microsoft (R) Diagnostics Hub Standard Collector Service",
         "Windows Telemetry",
     ): "Turn off the Microsoft Diagnostics Hub Standard Collector Service",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Disable private settings",
         "Microsoft Software Inventory and Usage Framework (SIUF)",
         "Removing Telemetry (Advanced)",
         "Turn off telemetry",
     ): "Stop Windows from asking for feedback (SIUF)",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Disable Telemetry",
         "Disable the application telemetry",
         "Removing Telemetry (Advanced)",
         "Windows Application Impact Telemetry",
     ): "Turn off application telemetry (Application Impact Telemetry)",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Disable Telemetry",
         "Turn off telemetry",
         "Windows Telemetry",
     ): "Turn off Windows telemetry",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Disable the Geolocation service (lfsvc)",
         "Turn off location tracking",
     ): "Turn off location tracking and the Geolocation service (lfsvc)",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Disable the Windows Biometric service (WbioSrvc)",
     ): "Turn off the Windows Biometric service (WbioSrvc)",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Disable the Windows Customer Experience Improvement program",
         "Windows Customer Experience Improvement Program",
         "Windows Customer Experience Improvement Program (CEIP)",
         "Windows Customer Experience Improvement program logging",
     ): "Turn off the Windows Customer Experience Improvement Program (CEIP)",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Disable Windows Error Reporting Service (WerSvc)",
         "Windows Error Reporting",
     ): "Turn off the Windows Error Reporting Service (WerSvc)",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Microsoft OneDrive",
         "Sync Host",
     ): "Turn off the Sync Host service (OneSyncSvc), part of the OneDrive and sync settings",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Remove Windows Defender (Advanced)",
     ): "Stop Windows Update from offering the Malicious Software Removal Tool",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Removing Telemetry (Advanced)",
     ): "Turn off the DiagTrack AutoLogger as part of removing telemetry",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Removing Telemetry (Advanced)",
         "Steps Recorder",
         "Windows Steps Recorder",
     ): "Turn off the Windows Steps Recorder",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Removing Telemetry (Advanced)",
         "Turn off telemetry",
     ): "Turn off telemetry by removing the Windows feedback period",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
+        "Services",
+    ): "Delete the dmwappushsvc telemetry service",
+    (
+        "Delete Keylogger and Telemetry",
         "Telemetry",
         "Turn off telemetry",
         "Windows Telemetry",
     ): "Turn off Windows telemetry by policy",
     (
-        "Delete Keylogger and Thelemetry",
+        "Delete Keylogger and Telemetry",
         "Windows Media Player Network Sharing Service",
         "WMPNetworkSvc",
     ): "Turn off the Windows Media Player Network Sharing Service (WMPNetworkSvc)",
-    (
-        "Disable",
-        "Disable Telemetry",
-        "Services",
-    ): "Turn off the dmwappushsvc telemetry service",
     (
         "Disable asking for Feedback",
         "Disable private settings",
@@ -196,18 +182,6 @@ NAMES = {
         "Disable Cortana (Current Cortana app)",
         "Windows Bing Search",
     ): "Turn off Bing search in Windows search and Cortana",
-    (
-        "Disable Feature #1",
-        "Microsoft One Drive",
-        "Uninstall OneDrive",
-    ): "OneDrive file sync, under Microsoft One Drive and Uninstall OneDrive",
-    (
-        "Disable Feature #2",
-        "Turn off distributing updates to other computers",
-        "Updates and apps will no longer be distributed to other clients (disables the other two distribution options)",
-        "Windows Defender collection",
-        "Windows update sharing",
-    ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
     (
         "Disable Input Personalization and reporting",
         "Disable private settings",
@@ -315,6 +289,10 @@ NAMES = {
         "Sync your settings",
     ): "Turn off syncing of your settings",
     (
+        "Disable Telemetry",
+        "Services",
+    ): "Turn off the dmwappushsvc telemetry service",
+    (
         "Disable Timeline history",
         "Enables Activity Feed",
         "Windows User Activities",
@@ -327,6 +305,11 @@ NAMES = {
         "Disable User Data Storage service (UnistoreSvc)",
         "User Data Storage",
     ): "Turn off the User Data Storage service (UnistoreSvc)",
+    (
+        "Disable Windows Defender",
+        "Microsoft Active Protection Service (previously SpyNet)",
+        "Remove Windows Defender (Advanced)",
+    ): "Turn off Windows Defender reporting to Microsoft Active Protection Service (SpyNet)",
     (
         "Disable Windows Defender",
         "Remove Windows Defender (Advanced)",
@@ -357,9 +340,10 @@ NAMES = {
         "Lock screen camera",
     ): "Turn off the camera on the lock screen",
     (
-        "Microsoft Active Protection Service (previously SpyNet)",
-        "Remove Windows Defender (Advanced)",
-    ): "Turn off Microsoft Active Protection Service reporting (SpyNet)",
+        "Let Windows track app launches to improve Start and search results",
+        "Turn off telemetry",
+        "Windows Application Suggestions and Auto-Installation",
+    ): "Stop Windows from tracking app launches to tune Start and search results",
     (
         "Microsoft consumer experiences",
         "No Windows Tips",
@@ -384,6 +368,10 @@ NAMES = {
         "Remove OneDrive",
         "Use OneDrive for file storage",
     ): "Prevent OneDrive from being used for file storage",
+    (
+        "Microsoft OneDrive",
+        "Uninstall OneDrive",
+    ): "OneDrive file sync, under Microsoft One Drive and Uninstall OneDrive",
     (
         "Microsoft Windows License Telemetry",
         "No License checking",
@@ -426,6 +414,12 @@ NAMES = {
         "Turn off app recommendations",
         "Windows Application Suggestions and Auto-Installation",
     ): "Turn off app recommendations and automatic app installs",
+    (
+        "Turn off distributing updates to other computers",
+        "Updates and apps will no longer be distributed to other clients (disables the other two distribution options)",
+        "Windows Defender collection",
+        "Windows update sharing",
+    ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
     (
         "Turn off lock screen tips",
         "Turn off Windows spotlight features",

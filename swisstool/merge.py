@@ -10,7 +10,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MERGED = "PosCompliance-MERGED.bat"
 CONFLICTS = "PosCompliance-Conflicts.bat"
-SET_BY = "# Set by: "
 DATA = re.compile(r'(?i)\s/t\s+(\S+)\s+/d\s+"([^"]*)"')
 SETX = re.compile(r'(?i)^\s*setx\s+"?([^"\s]+)"?\s*(.*)$')
 Row = namedtuple("Row", "program names command notes")
@@ -67,7 +66,7 @@ def rows():
             raise ValueError("%s must hold one .bat file, not %d" % (swisstool.folder(client), len(scripts)))
         with open(os.path.join(place, scripts[0]), "rb") as source:
             for labels, command, notes in swisstool.units(source.read()):
-                found.append(Row(client.NAME, [plain(label) for label in labels], command, notes))
+                found.append(Row(client.NAME, [part for label in labels for part in plain(label).split(swisstool.JOIN)], command, notes))
     return found
 
 
@@ -81,10 +80,10 @@ def names(group, order, table, missing, used):
         key = tuple(found)
         if key not in table:
             missing.add(key)
-            return [written("(merged name missing)")]
+            return "(merged name missing)"
         used.add(key)
-        return [written(table[key])]
-    return [written(name) for name in found]
+        return table[key]
+    return swisstool.JOIN.join(found)
 
 
 def commands(group):
@@ -116,13 +115,13 @@ def build(found=None, table=None, order=None):
             effects.setdefault(effect(row.command), []).append(row)
         if len(effects) == 1:
             for command, same in commands(group):
-                merged += names(same, order, table, missing, used) + [command] + notes(same)
+                merged += [written(names(same, order, table, missing, used)), command] + notes(same)
             continue
         conflicts.append("")
         for kind in sorted(effects, key=lambda key: (key[0] != "delete",) + key):
-            conflicts += names(effects[kind], order, table, missing, used)
+            name = names(effects[kind], order, table, missing, used)
             for command, same in commands(effects[kind]):
-                conflicts += [SET_BY + ", ".join(programs(same, order)), command] + notes(same)
+                conflicts += [written("%s (set by %s)" % (name, ", ".join(programs(same, order)))), command] + notes(same)
     if missing:
         raise ValueError("these setting names from several programs need one merged name in merged_names.py:\n" + "\n".join("    %r: \"\"," % (key,) for key in sorted(missing)))
     stale = sorted(set(table) - used)

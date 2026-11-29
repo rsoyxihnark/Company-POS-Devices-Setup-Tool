@@ -177,7 +177,7 @@ def extract(data):
             store[key][1].append(name)
 
     for item in found:
-        name = english.get(item["Id"]) or item.get("Header") or item["Name"]
+        name = re.sub(r"^Custom switch:\s*", "", english.get(item["Id"]) or item.get("Header") or item["Name"])
         if item["Type"] in ("Gp", "Registry"):
             key = safe(HIVES[item["Section"]] + "\\" + item["Path"].strip("\\"))
             for value, data in ((item.get("Name"), item.get("ValueOff")), (item.get("Name2"), item.get("ValueOff2"))):

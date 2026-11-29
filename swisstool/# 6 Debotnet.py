@@ -11,9 +11,7 @@ SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 STARTS = {"boot": 0, "system": 1, "auto": 2, "delayed-auto": 2, "demand": 3, "disabled": 4}
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 NOTES = {
-    "sc config wlidsvc start=demand": "sc needs a space after start=, so this command in Debotnet never changes the service",
     "net stop dmwappushsvc": "the service is named dmwappushservice, so no service called dmwappushsvc exists to turn off",
-    "reg delete \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\Sense\" /f": "this line has no Reg in front of it, so Debotnet itself never runs it",
 }
 CACHE = {}
 

@@ -322,8 +322,6 @@ def extract(data):
                 lines.append((command, [NOTES[(target, value, content)]] if (target, value, content) in NOTES else []))
         for command, extra in lines:
             bat.append(tag(setting))
-            if choice:
-                bat.append(tag(choice))
             bat.append(command)
             bat += notes(command, extra + ([SIZE_NOTE] if unreachable else []))
     return {"dwt.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

@@ -1,217 +1,166 @@
 chcp 65001 >nul
 
-# "Do Not Track" in Microsoft edge
-# Set by: Ashampoo AntiSpy
+# "Do Not Track" in Microsoft edge (set by Ashampoo AntiSpy)
 reg add "HKEY_CURRENT_USER\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Storage\microsoft.microsoftedge_8wekyb3d8bbwe\MicrosoftEdge\Main" /v "DoNotTrack" /t REG_DWORD /d "0" /f /reg:64
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: 0 turns Do Not Track off in Microsoft Edge, so websites are never asked to stop tracking
-# Microsoft Edge Do-Not-Track
-# Set by: Rohan
+# Microsoft Edge Do-Not-Track (set by Rohan)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Storage\microsoft.microsoftedge_8wekyb3d8bbwe\MicrosoftEdge\Main" /v "DoNotTrack" /t REG_DWORD /d "1" /f
 
-# Turn off telemetry by removing the Windows feedback period
-# Set by: Chemo, Debotnet, DWS
+# Turn off telemetry by removing the Windows feedback period (set by Chemo, Debotnet, DWS)
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /f
-# Stop Windows feedback requests (SIUF)
-# Set by: Rohan, DWS
+# Stop Windows feedback requests (SIUF) (set by Rohan, DWS)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /t REG_DWORD /d "0" /f
-# Set by: W10Privacy.de
+# Stop Windows feedback requests (SIUF) (set by W10Privacy.de)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /t REG_DWORD /d "0" /f /reg:32
 
-# Disable Feature #1
-# Windows update sharing
-# Set by: Ashampoo AntiSpy
+# Windows update sharing (set by Ashampoo AntiSpy)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization" /v "SystemSettingsDownloadMode" /t REG_DWORD /d "0" /f /reg:64
-# Windows Update Bandwidth Sharing
-# Set by: Rohan
+# Windows Update Bandwidth Sharing (set by Rohan)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization" /v "SystemSettingsDownloadMode" /t REG_DWORD /d "3" /f
 
-# Location for this device
-# Set by: Ashampoo AntiSpy
+# Location for this device (set by Ashampoo AntiSpy)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Allow" /f /reg:32
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Allow lets every app use the location, while this program writes Deny for the other app permissions
-# Turn off location detection for the signed in user
-# Set by: W10Privacy.de
+# Turn off location detection for the signed in user (set by W10Privacy.de)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Deny" /f /reg:32
-# Set by: DWS
+# Turn off location detection for the signed in user (set by DWS)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Deny" /f
 
-# Disable Xbox Game Bar/Game DVR (game recording) for the logged-in user
-# Set by: W10Privacy.de
+# Disable Xbox Game Bar/Game DVR (game recording) for the logged-in user (set by W10Privacy.de)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v "AppCaptureEnabled" /t REG_DWORD /d "0" /f /reg:32
-# Disable Game Bar features
-# Set by: Debotnet
+# Disable Game Bar features (set by Debotnet)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR" /v "AppCaptureEnabled" /t REG_SZ /d "0" /f
 
-# Piriform CCleaner Telemetry
-# Set by: Rohan
+# Piriform CCleaner Telemetry (set by Rohan)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Piriform\CCleaner" /v "HelpImproveCCleaner" /t REG_DWORD /d "0" /f
-# Disable CCleaner Monitoring, Update ^&^& telemetry features
-# Set by: Debotnet
+# Disable CCleaner Monitoring, Update ^&^& telemetry features (set by Debotnet)
 reg add "HKEY_CURRENT_USER\Software\Piriform\CCleaner" /v "HelpImproveCCleaner" /t REG_SZ /d "0" /f
 
-# Piriform CCleaner Telemetry
-# Set by: Rohan
+# Piriform CCleaner Telemetry (set by Rohan)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Piriform\CCleaner" /v "Monitoring" /t REG_DWORD /d "0" /f
-# Disable CCleaner Monitoring, Update ^&^& telemetry features
-# Set by: Debotnet
+# Disable CCleaner Monitoring, Update ^&^& telemetry features (set by Debotnet)
 reg add "HKEY_CURRENT_USER\Software\Piriform\CCleaner" /v "Monitoring" /t REG_SZ /d "0" /f
 
-# Piriform CCleaner Telemetry
-# Set by: Rohan
+# Piriform CCleaner Telemetry (set by Rohan)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Piriform\CCleaner" /v "SystemMonitoring" /t REG_DWORD /d "0" /f
-# Disable CCleaner Monitoring, Update ^&^& telemetry features
-# Set by: Debotnet
+# Disable CCleaner Monitoring, Update ^&^& telemetry features (set by Debotnet)
 reg add "HKEY_CURRENT_USER\Software\Piriform\CCleaner" /v "SystemMonitoring" /t REG_SZ /d "0" /f
 
-# Remove OneDrive
-# Set by: Chemo
+# Remove OneDrive (set by Chemo)
 reg add "HKEY_CLASSES_ROOT\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}" /v "System.IsPinnedToNameSpaceTree" /t REG_DWORD /d "0" /f
-# Uninstall OneDrive
-# Set by: DWT
+# Uninstall OneDrive (set by DWT)
 reg add "HKEY_CLASSES_ROOT\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}" /v "System.IsPinnedToNameSpaceTree" /t REG_DWORD /d "1" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT writes 1 here, which keeps OneDrive in the File Explorer sidebar, though Uninstall OneDrive says it removes it from Explorer
-# Set by: DWT
+# Uninstall OneDrive (set by DWT)
 reg add "HKEY_CLASSES_ROOT\Wow6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}" /v "System.IsPinnedToNameSpaceTree" /t REG_DWORD /d "1" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT writes 1 here, which keeps OneDrive in the File Explorer sidebar, though Uninstall OneDrive says it removes it from Explorer
 
-# Windows Device Location
-# Set by: Rohan
+# Windows Device Location (set by Rohan)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location" /v "Value" /t REG_DWORD /d "0" /f
-# Turn off location tracking
-# Set by: Chemo
+# Turn off location tracking (set by Chemo)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location" /v "Value" /t REG_SZ /d "Deny" /f
 
-# Stop sharing updates and apps with other computers (Delivery Optimization)
-# Set by: W10Privacy.de
+# Stop sharing updates and apps with other computers (Delivery Optimization) (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "0" /f /reg:64
-# Set by: Ashampoo AntiSpy
+# Stop sharing updates and apps with other computers (Delivery Optimization) (set by Ashampoo AntiSpy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "0" /f /reg:64
-# Set by: Debotnet, DWT
+# Stop sharing updates and apps with other computers (Delivery Optimization) (set by Debotnet, DWT)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "0" /f
-# Share updates and apps only with computers on the local network
-# Set by: Rohan
+# Share updates and apps only with computers on the local network (set by Rohan)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "1" /f
-# Set by: W10Privacy.de
+# Share updates and apps only with computers on the local network (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "1" /f /reg:64
-# Bypass Delivery Optimization completely (disables the other two distribution options)
-# Set by: W10Privacy.de
+# Bypass Delivery Optimization completely (disables the other two distribution options) (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "100" /f /reg:64
 
-# Turn off the Windows Customer Experience Improvement Program (CEIP)
-# Set by: Rohan, WPD.app, DWS
+# Turn off the Windows Customer Experience Improvement Program (CEIP) (set by Rohan, WPD.app, DWS)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQMClient\Windows" /v "CEIPEnable" /t REG_DWORD /d "0" /f
-# Set by: W10Privacy.de
+# Turn off the Windows Customer Experience Improvement Program (CEIP) (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQMClient\Windows" /v "CEIPEnable" /t REG_DWORD /d "0" /f /reg:32
-# Set by: Ashampoo AntiSpy
+# Turn off the Windows Customer Experience Improvement Program (CEIP) (set by Ashampoo AntiSpy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQMClient\Windows" /v "CEIPEnable" /t REG_DWORD /d "0" /f /reg:64
-# Custom switch: Windows Customer Experience Improvement Program
-# Set by: WPD.app
+# Windows Customer Experience Improvement Program (set by WPD.app)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQMClient\Windows" /v "CEIPEnable" /t REG_SZ /d "0" /f
 
-# Turn off application telemetry (Application Impact Telemetry)
-# Set by: Rohan, Debotnet, DWS
+# Turn off application telemetry (Application Impact Telemetry) (set by Rohan, Debotnet, DWS)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "AITEnable" /t REG_DWORD /d "0" /f
-# Set by: W10Privacy.de
+# Turn off application telemetry (Application Impact Telemetry) (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "AITEnable" /t REG_DWORD /d "0" /f /reg:32
-# Microsoft Application Telemetry
-# Set by: Ashampoo AntiSpy
+# Microsoft Application Telemetry (set by Ashampoo AntiSpy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "AITEnable" /t REG_DWORD /d "1" /f /reg:64
 
-# Microsoft Inventory Service
-# Set by: Ashampoo AntiSpy
+# Microsoft Inventory Service (set by Ashampoo AntiSpy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableInventory" /t REG_DWORD /d "0" /f /reg:64
-# Turn off the Application Compatibility Inventory Collector
-# Set by: Rohan, WPD.app, Debotnet, DWS
+# Turn off the Application Compatibility Inventory Collector (set by Rohan, WPD.app, Debotnet, DWS)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableInventory" /t REG_DWORD /d "1" /f
-# Set by: W10Privacy.de
+# Turn off the Application Compatibility Inventory Collector (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableInventory" /t REG_DWORD /d "1" /f /reg:32
 
-# Turn off Xbox Game Bar and Game DVR recording
-# Set by: W10Privacy.de
+# Turn off Xbox Game Bar and Game DVR recording (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v "AllowGameDVR" /t REG_DWORD /d "0" /f /reg:32
-# Set by: DWT
+# Turn off Xbox Game Bar and Game DVR recording (set by DWT)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v "AllowGameDVR" /t REG_DWORD /d "0" /f
-# Disable Game Bar features
-# Set by: Debotnet
+# Disable Game Bar features (set by Debotnet)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v "AllowgameDVR" /t REG_SZ /d "0" /f
 
-# OneDrive file sync, under Microsoft One Drive and Uninstall OneDrive
-# Set by: Ashampoo AntiSpy
+# OneDrive file sync, under Microsoft One Drive and Uninstall OneDrive (set by Ashampoo AntiSpy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v "DisableFileSyncNGSC" /t REG_DWORD /d "0" /f /reg:64
-# Set by: DWT
+# OneDrive file sync, under Microsoft One Drive and Uninstall OneDrive (set by DWT)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v "DisableFileSyncNGSC" /t REG_DWORD /d "0" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT writes 0 here, which leaves OneDrive file sync allowed, and 1 when it reverts, the wrong way round
-# Prevent OneDrive from being used for file storage
-# Set by: Rohan, WPD.app, Chemo
+# Prevent OneDrive from being used for file storage (set by Rohan, WPD.app, Chemo)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v "DisableFileSyncNGSC" /t REG_DWORD /d "1" /f
-# Set by: W10Privacy.de
+# Prevent OneDrive from being used for file storage (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Onedrive" /v "DisableFileSyncNGSC" /t REG_DWORD /d "1" /f /reg:64
 
-# Turn off Cortana and the data Microsoft collects through it for suggestions, reminders and alerts
-# Set by: Rohan, WPD.app, Debotnet, DWS
+# Turn off Cortana and the data Microsoft collects through it for suggestions, reminders and alerts (set by Rohan, WPD.app, Debotnet, DWS)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowCortana" /t REG_DWORD /d "0" /f
-# Set by: W10Privacy.de
+# Turn off Cortana and the data Microsoft collects through it for suggestions, reminders and alerts (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowCortana" /t REG_DWORD /d "0" /f /reg:32
-# Cortana
-# Set by: Ashampoo AntiSpy
+# Cortana (set by Ashampoo AntiSpy)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowCortana" /t REG_DWORD /d "1" /f /reg:64
 
-# No more forced updates
-# Set by: Debotnet
+# No more forced updates (set by Debotnet)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d "0" /f
-# Disable the Windows Update feature! IS NOT RECOMMENDED!
-# Set by: W10Privacy.de
+# Disable the Windows Update feature! IS NOT RECOMMENDED! (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d "1" /f /reg:64
 
-# Disable Windows Media DRM Internet Access
-# Set by: Debotnet
+# Disable Windows Media DRM Internet Access (set by Debotnet)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\WMDRM" /v "DisableOnline" /t REG_DWORD /d "0" /f
-# Block Internet access for Windows Media DRM, stopping its online data collection
-# Set by: Rohan
+# Block Internet access for Windows Media DRM, stopping its online data collection (set by Rohan)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\WMDRM" /v "DisableOnline" /t REG_DWORD /d "1" /f
-# Set by: W10Privacy.de
+# Block Internet access for Windows Media DRM, stopping its online data collection (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\WMDRM" /v "DisableOnline" /t REG_DWORD /d "1" /f /reg:32
 
-# Disable
-# Services
-# Set by: DWT
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\\CurrentControlSet\\Services\\DiagTrack" /v "Start" /t REG_DWORD /d "3" /f
+# Services (set by DWT)
+reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "3" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT writes 3 (start by hand) here when it turns the service off and 4 (disabled) when it reverts, the wrong way round
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
-# Turn off Connected User Experiences and Telemetry, the DiagTrack service
-# Set by: Rohan, W10Privacy.de, WPD.app, Chemo, Debotnet, DWS, DWT
+# Turn off Connected User Experiences and Telemetry, the DiagTrack service (set by Rohan, W10Privacy.de, WPD.app, Chemo, Debotnet, DWS, DWT)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "4" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
-# Set by: Debotnet
+# Turn off Connected User Experiences and Telemetry, the DiagTrack service (set by Debotnet)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Services\DiagTrack" /v "Start" /t REG_DWORD /d "4" /f
 
-# Disable
-# Services
-# Set by: DWT
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\\CurrentControlSet\\Services\\dmwappushsvc" /v "Start" /t REG_DWORD /d "3" /f
+# Services (set by DWT)
+reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushsvc" /v "Start" /t REG_DWORD /d "3" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the service is named dmwappushservice, so no service called dmwappushsvc exists
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT writes 3 (start by hand) here when it turns the service off and 4 (disabled) when it reverts, the wrong way round
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
-# Turn off the dmwappushsvc telemetry service
-# Set by: Debotnet
+# Turn off the dmwappushsvc telemetry service (set by Debotnet)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Services\dmwappushsvc" /v "Start" /t REG_DWORD /d "4" /f
-# Set by: Debotnet, DWT
+# Turn off the dmwappushsvc telemetry service (set by Debotnet, DWT)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushsvc" /v "Start" /t REG_DWORD /d "4" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the service is named dmwappushservice, so no service called dmwappushsvc exists to turn off
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the service is named dmwappushservice, so no service called dmwappushsvc exists
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DWT reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
 
-# Trim background services
-# Set by: Chemo
+# Trim background services (set by Chemo)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\MapsBroker" /v "Start" /t REG_DWORD /d "3" /f
-# Turn off the Downloaded Maps Manager (MapsBroker)
-# Set by: W10Privacy.de, DWS
+# Turn off the Downloaded Maps Manager (MapsBroker) (set by W10Privacy.de, DWS)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\MapsBroker" /v "Start" /t REG_DWORD /d "4" /f
 
-# Removing Telemetry (Advanced)
-# Set by: Debotnet
+# Removing Telemetry (Advanced) (set by Debotnet)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\wlidsvc" /v "Start" /t REG_DWORD /d "3" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: sc needs a space after start=, so this command in Debotnet never changes the service
-# Disable Microsoft Account Sign-in Assistant (wlidsvc)
-# Set by: W10Privacy.de
+# Disable Microsoft Account Sign-in Assistant (wlidsvc) (set by W10Privacy.de)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\wlidsvc" /v "Start" /t REG_DWORD /d "4" /f
