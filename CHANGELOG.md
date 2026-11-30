@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.33.0
+
+- swisstool now recognises private-secure-windows as client 28 and writes private_secure_windows.bat from its group policies.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the private-secure-windows settings.
+- T2-MERGED.bat and T2-Conflicts.bat now drop the commands that the private-secure-windows settings move to PosCompliance-Conflicts.bat.
+
 ## 1.32.0
 
 - Tier2-Originals now holds the Tier 2 script exactly as the company sent it.
