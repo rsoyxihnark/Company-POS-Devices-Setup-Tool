@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.31.0
+
+- swisstool now recognises Windows-Optimize-Debloat as client 27 and writes windows_optimize_debloat.bat from its script and group policies.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows-Optimize-Debloat settings.
+
 ## 1.30.0
 
 - swisstool now recognises the Windows 10 Privacy and Shit script from Pastebin as client 26 and writes windows_10_privacy_and_shit.bat.
