@@ -118,7 +118,7 @@ def merging():
         problems.append("merge.py does not write every way a value is set into PosCompliance-Conflicts.bat")
     if "# Also w; Only w\r\n" not in merged:
         problems.append("merge.py does not keep the names one program gives a command as they are")
-    for first, second in (("bcdedit /set {current} nx OptIn", "bcdedit /set {current} nx OptOut"), ("bcdedit /set {current} x y", "bcdedit /deletevalue {current} x"), ("reagentc /enable", "reagentc /disable"), ("fsutil behavior set x 1", BUILT + "GEQ 1 fsutil behavior set x 2")):
+    for first, second in (("bcdedit /set {current} nx OptIn", "bcdedit /set {current} nx OptOut"), ("bcdedit /set {current} x y", "bcdedit /deletevalue {current} x"), ("reagentc /enable", "reagentc /disable"), ('auditpol /set /subcategory:"{X}" /success:enable /failure:enable', 'auditpol /set /subcategory:"{X}" /success:disable /failure:disable'), ("fsutil behavior set x 1", BUILT + "GEQ 1 fsutil behavior set x 2")):
         try:
             apart = merge.build([merge.Row("A", ["One"], first, []), merge.Row("B", ["Two"], second, [])], {}, ["A", "B"])
         except ValueError as error:
@@ -126,6 +126,13 @@ def merging():
             continue
         if first in apart[merge.MERGED].decode("utf-8") or second in apart[merge.MERGED].decode("utf-8"):
             problems.append("merge.py lets two commands that set the same thing in different ways into PosCompliance-MERGED.bat: " + first)
+    lengthy = 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\l" /v "l" /t REG_DWORD /d "1" /f'
+    try:
+        text = merge.build([merge.Row("A", ["a" * 150, "b" * 150], lengthy, [])], {}, ["A"])[merge.MERGED].decode("utf-8")
+        if text.count(lengthy) != 2 or any(len(line) > LIMIT for line in text.split("\r\n")):
+            problems.append("merge.py does not write a command again under a second comment line when its setting names do not fit on one")
+    except ValueError as error:
+        problems.append("merge.py fails on a sample whose setting names do not fit on one line: " + str(error)[:160])
     unset = 'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment" /v "E" /f'
     try:
         apart = merge.build([merge.Row("A", ["Set e"], 'setx E "1" /M', []), merge.Row("B", ["Unset e"], unset, [])], {}, ["A", "B"])
@@ -160,6 +167,10 @@ def rules():
     shared = swisstool.enforce(sample([SOUND[1], SOUND[1]])).decode("utf-8")
     if shared.count(SOUND[1]) != 1 or "# Sample 0; Sample 1\r\n" + SOUND[1] not in shared:
         problems.append("the rules in swisstool.py do not write a command shared by two settings once, under both setting names")
+    lengthy = ["# " + "a" * 150, "# " + "b" * 150]
+    repeated = swisstool.enforce(sample([SOUND[1], SOUND[1]], lengthy)).decode("utf-8")
+    if repeated.count(SOUND[1]) != 2 or any(name + "\r\n" + SOUND[1] not in repeated for name in lengthy) or swisstool.breaches(repeated.encode("utf-8")):
+        problems.append("the rules in swisstool.py do not write a command again under a second comment line when its setting names do not fit on one")
     renamed = swisstool.enforce(sample([SOUND[1]], ["# Delete Keylogger and Thelemetry"])).decode("utf-8")
     if "# Delete Keylogger and Telemetry\r\n" not in renamed:
         problems.append("the rules in swisstool.py do not fix a certain spelling mistake in a setting name")

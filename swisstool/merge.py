@@ -19,6 +19,7 @@ NATIVE = (
     (re.compile(r"(?i)\bbcdedit(?:\.exe)?\s+/deletevalue\s+(\S+)\s+(\S+)\s*$"), lambda found: (("bcdedit", found.group(1).lower() + " " + found.group(2).lower()), ("delete",))),
     (re.compile(r"(?i)\breagentc(?:\.exe)?\s+/(enable|disable)\s*$"), lambda found: (("reagentc", "/enable or /disable"), (found.group(1).lower(),))),
     (re.compile(r"(?i)\bfsutil(?:\.exe)?\s+behavior\s+set\s+(\S+)\s+(\S+)\s*$"), lambda found: (("fsutil", found.group(1).lower()), ("set", found.group(2)))),
+    (re.compile(r'(?i)\bauditpol(?:\.exe)?\s+/set\s+/subcategory:"?([^"]+?)"?\s+(/.+?)\s*$'), lambda found: (("auditpol", found.group(1).lower()), ("set", found.group(2).lower()))),
 )
 Row = namedtuple("Row", "program names command notes")
 
@@ -27,11 +28,11 @@ def plain(label):
     return re.sub(r"\^(.)", r"\1", label[2:]).replace("%%", "%").strip()
 
 
-def written(name):
-    line = "# " + re.sub(r"([&|<>^])", r"^\1", name).replace("%", "%%")
-    if len(line) > 248 or re.search(r"[\r\n]", line):
-        raise ValueError("setting name cannot be written as a comment: " + line[:120])
-    return line
+def written(name, tail=""):
+    parts = [re.sub(r"([&|<>^])", r"^\1", part).replace("%", "%%") for part in name.split(swisstool.JOIN)]
+    if any(re.search(r"[\r\n]", part) for part in parts):
+        raise ValueError("setting name cannot be written as a comment: " + name[:120])
+    return swisstool.labelled(parts, tail)
 
 
 def native(command):
@@ -141,13 +142,15 @@ def build(found=None, table=None, order=None):
             effects.setdefault(effect(row.command), []).append(row)
         if len(effects) == 1 and not any(swisstool.undecided(row.notes) for row in group):
             for command, same in commands(group):
-                merged += [written(names(same, order, table, missing, used)), command] + notes(same)
+                for line in written(names(same, order, table, missing, used)):
+                    merged += [line, command] + notes(same)
             continue
         conflicts.append("")
         for kind in sorted(effects, key=lambda key: (key[0] != "delete",) + key):
             name = names(effects[kind], order, table, missing, used)
             for command, same in commands(effects[kind]):
-                conflicts += [written("%s (set by %s)" % (name, clients(len(programs(same, order))))), command] + notes(same)
+                for line in written(name, " (set by %s)" % clients(len(programs(same, order)))):
+                    conflicts += [line, command] + notes(same)
     if missing:
         raise ValueError("these setting names from several programs need one merged name in merged_names.py:\n" + "\n".join("    %r: \"\"," % (key,) for key in sorted(missing)))
     stale = sorted(set(table) - used)

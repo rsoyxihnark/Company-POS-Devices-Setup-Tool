@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.28.0"
+VERSION = "1.29.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -223,6 +223,19 @@ def names(labels):
     return sorted(found, key=str.lower)
 
 
+def labelled(names, tail=""):
+    groups = [[]]
+    for name in names:
+        if groups[-1] and len("# " + JOIN.join(groups[-1] + [name]) + tail) > 248:
+            groups.append([])
+        groups[-1].append(name)
+    lines = ["# " + JOIN.join(group) + tail for group in groups]
+    for line in lines:
+        if len(line) > 248:
+            raise ValueError("a setting name does not fit on one comment line: " + line[:120])
+    return lines
+
+
 def enforce(content):
     kept = []
     for labels, command, notes in units(content):
@@ -267,10 +280,8 @@ def enforce(content):
         if number:
             lines.append("")
         for labels, command, notes in block:
-            label = "# " + JOIN.join(labels)
-            if len(label) > 248:
-                raise ValueError("the setting names of one command do not fit on one line: " + label[:120])
-            lines += [label, command] + notes
+            for label in labelled(labels):
+                lines += [label, command] + notes
     return ("\r\n".join(lines) + "\r\n").encode("utf-8")
 
 

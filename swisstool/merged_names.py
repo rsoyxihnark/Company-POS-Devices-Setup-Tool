@@ -37,9 +37,15 @@ NAMES = {
     ): "Turn off uploading of user activities",
     (
         "Add End task to the taskbar",
+        "Enable end task in taskbar by right click",
         "Enable End Task on Taskbar",
         "End Task With Right Click - Enable",
     ): "Add End task to the taskbar right-click menu",
+    (
+        "Add the \"- Shortcut\" suffix to the file name of created shortcuts (default value)",
+        "Do not add the \"- Shortcut\" suffix to the file name of created shortcuts",
+        "EnableShortcutInName",
+    ): "Remove the old value that leaves the \"- Shortcut\" suffix off new shortcuts",
     (
         "AddPhotoViewerOpenWith",
         "Use Windows Photo Viewer to open photo files",
@@ -65,6 +71,7 @@ NAMES = {
     (
         "Align Taskbar Left",
         "Move taskbar icons to the left",
+        "Set taskbar alignment to the left",
     ): "Align taskbar icons to the left",
     (
         "Allow apps and services to request your location?",
@@ -127,6 +134,11 @@ NAMES = {
         "Windows Web Search",
     ): "Stop Windows search and Cortana from using location",
     (
+        "Allow the computer to turn off the network adapters to save power (default value)",
+        "Do not allow the computer to turn off the network adapters to save power. Not recommended for laptops",
+        "EnableLocation",
+    ): "Remove the policy that turns off location",
+    (
         "Allow user control of local AI features",
         "Disable Edge AI Features",
         "Disable GenAI Local Foundational Model",
@@ -145,11 +157,26 @@ NAMES = {
         "Windows Wi-Fi Sense Hotspot Sharing",
     ): "Turn off Wi-Fi Sense, so Windows does not connect to suggested, shared or paid hotspots on its own",
     (
+        "Always show all icons in the notification area",
+        "Always Show All Tray Icons",
+    ): "Always show all icons in the notification area",
+    (
+        "Always show all icons in the notification area",
+        "Hide all icons in the notification area (default value)",
+        "HideTrayIcons",
+    ): "Remove the policy that always shows all icons in the notification area",
+    (
         "appaddins",
         "Disable Office telemetry",
         "Disable Telemetry Dashboard (Application-specific add-ins)",
         "Privacy - Disable data collection and telemetry in Office.",
     ): "Keep application-specific add-ins out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
+        "Apply Recommended",
+        "Automatically adjust active hours for me based on daily usage",
+        "Manually adjust active hours (default value)",
+        "Restore Defaults",
+    ): "Remove the policy that stops Windows Update from restarting while a user is signed in",
     (
         "Apply Recommended",
         "Disable Automatic Driver Update",
@@ -193,6 +220,11 @@ NAMES = {
     ): "Download updates automatically but ask before installing them",
     (
         "Apply Recommended",
+        "Install optional features. Internet connection required",
+        "Uninstall optional features",
+    ): "Remove the policies that block Windows Update or point it at a WSUS server",
+    (
+        "Apply Recommended",
         "Maximize feature update duration (disables resuming updates from settings)",
     ): "Defer Windows feature updates for the longest period",
     (
@@ -201,6 +233,7 @@ NAMES = {
     ): "Defer Windows quality updates",
     (
         "Ask for feedback?",
+        "Change the feedback frequency to \"Never\"",
         "Delete Keylogger and Telemetry",
         "Disable asking for Feedback",
         "Disable feedback reminders",
@@ -218,6 +251,29 @@ NAMES = {
         "Telemetry - Disable",
         "Turn off telemetry",
     ): "Stop Windows from asking for feedback (SIUF)",
+    (
+        "Ask me before running troubleshooter (default value)",
+        "Disable services",
+        "Run troubleshooter automatically, then notify me",
+        "Turn on the Windows Error Reporting (default value)",
+    ): "Set the Windows Error Reporting service (WerSvc) to start manually",
+    (
+        "Ask me before running troubleshooter (default value)",
+        "EnableTelemetry",
+        "Run troubleshooter automatically, then notify me",
+        "Set the diagnostic data collection to default (default value)",
+    ): "Set the diagnostic data level to optional diagnostic data",
+    (
+        "Ask me before running troubleshooter (default value)",
+        "EnableTelemetry",
+        "Run troubleshooter automatically, then notify me",
+        "Set the diagnostic data collection to default (default value)",
+        "Set the diagnostic data collection to minimum",
+    ): "Remove the policy that sets the diagnostic data level",
+    (
+        "Back up the system registry to %SystemRoot%\\System32\\config\\RegBack folder when PC restarts and create RegIdleBackup task in the Task Scheduler to manage subsequent backups",
+        "Registry Backup (Daily Task 12:30am) - Enable",
+    ): "Turn on the periodic backup of the registry to the RegBack folder",
     (
         "Background Apps - Disable",
         "Disable app access to background activity (breaks Cortana, Search, live tiles, notifications)",
@@ -256,6 +312,7 @@ NAMES = {
         "Run Windows10Debloater (Community)",
         "SilentInstalledAppsEnabled (user)",
         "Turn off app recommendations",
+        "Turn off automatic installation of suggested apps",
         "Windows Store",
     ): "Stop recommended apps from installing automatically",
     (
@@ -273,6 +330,7 @@ NAMES = {
         "Disable suggestions in Start",
         "DisableAppSuggestions",
         "Do not show app suggestions (advertising) in the Start menu",
+        "Hide app suggestions on Start",
         "remove-default-apps",
         "Turn off app recommendations",
     ): "Turn off app suggestions in the Start menu",
@@ -285,6 +343,7 @@ NAMES = {
         "Disable Suggested Content in the Settings App",
         "Disable suggestions and feedback requests",
         "DisableAppSuggestions",
+        "Do not show me suggested content in the Settings app",
         "remove-default-apps",
         "Turn off ads in Settings app",
         "Windows Application Suggestions and Auto-Installation",
@@ -297,6 +356,7 @@ NAMES = {
         "Disable Suggested Content in the Settings App",
         "Disable suggestions and feedback requests",
         "DisableAppSuggestions",
+        "Do not show me suggested content in the Settings app",
         "Turn off ads in Settings app",
     ): "Turn off ads and suggested content in the Settings app",
     (
@@ -322,12 +382,50 @@ NAMES = {
     ): "Turn off Windows telemetry by policy",
     (
         "BSoD Verbose Mode",
+        "Display Stop error code when BSoD occurs",
+        "Show BSOD Details",
+        "Show detailed error code in case of a Blue Screen",
+    ): "Show the Stop error code and its details on a blue screen",
+    (
+        "BSoD Verbose Mode",
         "Show BSOD Details",
     ): "Show details on the blue screen instead of the sad face",
     (
         "Change Clock and Date formats 24H, metric (Sign out required to see changes)",
         "Use a 24-hour clock",
     ): "Use a 24-hour clock",
+    (
+        "Change the feedback frequency to \"Automatically\" (default value)",
+        "Change the feedback frequency to \"Never\"",
+        "Delete Keylogger and Telemetry",
+        "Disable Windows feedback collection",
+        "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
+        "Telemetry - Disable",
+        "Turn off telemetry",
+    ): "Turn off the Windows feedback period",
+    (
+        "Change the feedback frequency to \"Automatically\" (default value)",
+        "Change the feedback frequency to \"Never\"",
+        "EnableFeedback",
+    ): "Remove the policy that hides feedback requests",
+    (
+        "Change the feedback frequency to \"Automatically\" (default value)",
+        "EnableFeedback",
+    ): "Let Windows ask for feedback automatically",
+    (
+        "Choose when to be notified about changes to your computer: never notify",
+        "Choose when to be notified about changes to your computer: notify me only when apps try to make changes to my computer (default value)",
+        "SetUACHigh",
+    ): "Show User Account Control prompts on the secure desktop",
+    (
+        "Choose when to be notified about changes to your computer: never notify",
+        "SetUACLow",
+    ): "Elevate administrators without a User Account Control prompt",
+    (
+        "Choose when to be notified about changes to your computer: notify me only when apps try to make changes to my computer (default value)",
+        "SetUACHigh",
+    ): "Ask administrators for consent when apps other than Windows ask for elevation",
     (
         "Clear DiagTrack log",
         "Delete Keylogger and Telemetry",
@@ -360,6 +458,7 @@ NAMES = {
         "Remove Telemetry and Data Collection and Disable Cortana",
         "Run Windows10Debloater (Community)",
         "Send only basic device data to Microsoft",
+        "Set the diagnostic data collection to minimum",
         "Telemetry - Disable",
         "Turn off telemetry",
         "Windows Telemetry",
@@ -370,6 +469,15 @@ NAMES = {
         "Disable Telemetry Dashboard (COM add-ins)",
         "Privacy - Disable data collection and telemetry in Office.",
     ): "Keep COM add-ins out of the Microsoft Office 2016 Telemetry Dashboard",
+    (
+        "Combine taskbar buttons and hide labels when taskbar is full",
+        "Combine taskbar buttons only when it's full",
+        "SetTaskbarCombineWhenFull",
+    ): "Combine taskbar buttons only when the taskbar is full",
+    (
+        "Combine taskbar buttons and never hide labels",
+        "SetTaskbarCombineNever",
+    ): "Never combine taskbar buttons",
     (
         "Combine taskbar buttons only when it's full",
         "SetTaskbarCombineWhenFull",
@@ -617,6 +725,7 @@ NAMES = {
     ): "Turn off the Windows Messenger Customer Experience Improvement Program for the user",
     (
         "Configure privacy",
+        "Show \"This PC\" icon on Desktop",
         "Show a desktop icon for \"Computer\"",
         "Show Computer shortcut on desktop",
         "ShowThisPCOnDesktop",
@@ -641,6 +750,7 @@ NAMES = {
         "Disable telemetry",
         "DISABLE TELEMETRY / TASKS",
         "Disable Telemetry Service (DiagTrack-Listener)",
+        "Disable the \"Connected User Experiences and Telemetry\" service (DiagTrack), and block the connection for the Unified Telemetry Client Outbound Traffic",
         "disable-services",
         "DisableDiagTrack",
         "Privacy - Stop unneeded services.",
@@ -770,16 +880,19 @@ NAMES = {
         "dark-theme",
         "Enable Dark Mode",
         "Enable the alternative \"Dark Theme\"",
+        "Set the default app mode to dark",
         "SetAppsDarkMode",
         "Use dark mode",
     ): "Use the dark theme for apps",
     (
         "DARK THEME",
+        "Set the default app mode to light (default value)",
         "SetAppsLightMode",
     ): "Use the light theme for apps, turning the dark theme off",
     (
         "Dark Theme for Windows",
         "Enable Dark Mode",
+        "Set the default Windows mode to dark",
         "SetSystemDarkMode",
         "Use dark mode",
     ): "Turn on dark mode",
@@ -900,6 +1013,7 @@ NAMES = {
         "Disable Error Reporting Service",
         "Disable Windows Error Reporting Service (WerSvc)",
         "Telemetry - Disable",
+        "Turn off the Windows Error Reporting",
         "Windows Error Reporting",
     ): "Turn off the Windows Error Reporting Service (WerSvc)",
     (
@@ -969,14 +1083,6 @@ NAMES = {
     ): "Turn off the Sync Host service (OneSyncSvc), part of the OneDrive and sync settings",
     (
         "Delete Keylogger and Telemetry",
-        "Disable Windows feedback collection",
-        "Removing Telemetry (Advanced)",
-        "Removing Telemetry and other unnecessary services",
-        "Telemetry - Disable",
-        "Turn off telemetry",
-    ): "Turn off the Windows feedback period",
-    (
-        "Delete Keylogger and Telemetry",
         "Removing Telemetry (Advanced)",
         "Removing Telemetry and other unnecessary services",
     ): "Turn off the DiagTrack AutoLogger as part of removing telemetry",
@@ -1036,6 +1142,24 @@ NAMES = {
         "Deny app access to presence sensing",
         "Disable app access to human presence",
     ): "Stop apps from using presence sensing",
+    (
+        "Deny apps access to localization",
+        "Disable app access to device location",
+        "Disable Location tracking",
+    ): "Stop Windows apps from accessing location",
+    (
+        "Deny Microsoft to use diagnosis data",
+        "Disable diagnostic data from customizing user experiences",
+        "Disable Tailored Experience using Diagnostic Data",
+        "Disable Tailored Experiences",
+        "Don't let Microsoft use your diagnostic data for personalized tips, ads, and recommendations",
+        "Prevent using diagnostic data",
+        "Privacy - Disable tailored experiences with diagnostic data.",
+        "Tailored experiences",
+        "Telemetry - Disable",
+        "Turn off telemetry",
+        "Windows Tailored Experience",
+    ): "Turn off tailored experiences that use diagnostic data",
     (
         "Deny Windows to trace app starts",
         "Tweak settings for privacy",
@@ -1114,8 +1238,13 @@ NAMES = {
     ): "Hide the Meet Now button on the taskbar",
     (
         "Disable \"Meet now\" in the task bar",
+        "Hide \"Meet now\" button on the taskbar (system-wide)",
         "Remove \"Meet Now\" icon from taskbar",
     ): "Hide the Meet Now button on the taskbar for all users",
+    (
+        "Disable \"News and Interests\" on the taskbar",
+        "Disable news and interests in the task bar",
+    ): "Turn off news and interests on the taskbar",
     (
         "Disable \"Nvidia Telemetry Container\" service",
         "NVidia Telemetry System Service",
@@ -1145,6 +1274,7 @@ NAMES = {
     (
         "Disable \"Search Highlights\" in the taskbar search box",
         "Disable search with AI in search box",
+        "Hide search highlights",
     ): "Turn off search highlights in the taskbar search box",
     (
         "Disable \"Start Layout\" setting synchronization",
@@ -1233,6 +1363,7 @@ NAMES = {
         "Disable Policies",
         "Disable Website Access of Language List",
         "DisableWebLangList",
+        "Do not let websites provide locally relevant content by accessing language list",
         "Do not let websites provide locally relevant content by accessing my language list",
         "Don't Share Lang List",
         "fix-privacy-settings",
@@ -1317,6 +1448,7 @@ NAMES = {
         "Disable Personalized Ads",
         "Disable Policies",
         "Disable private settings",
+        "Do not let apps show me personalized ads by using my advertising ID",
         "Do not let apps use my advertising ID for experiences across apps (turning this off will reset your ID, setting for logged in users)",
         "fix-privacy-settings",
         "Let apps use my advertising ID for experiences across apps",
@@ -1356,6 +1488,7 @@ NAMES = {
         "Disable Tips and Suggestions",
         "Disable tips, tricks, and suggestions when using Windows",
         "DisableAppSuggestions",
+        "Do not get tips and suggestions when I use Windows",
         "remove-default-apps",
         "Windows Application Suggestions and Auto-Installation",
     ): "Turn off tips and hints when using Windows",
@@ -1371,6 +1504,7 @@ NAMES = {
         "Disable advertising in Windows Explorer",
         "Disable File Explorer Ads",
         "Disable sync provider notifications",
+        "Hide sync provider notification within File Explorer",
         "HideSyncNotifications",
         "optimize-user-interface",
         "Show sync provider notifications",
@@ -1501,10 +1635,6 @@ NAMES = {
         "Location Tracking - Disable",
         "Turn off location tracking",
         "Tweak settings for privacy",
-    ): "Stop Windows apps from accessing location",
-    (
-        "Disable app access to device location",
-        "Disable Location tracking",
     ): "Stop Windows apps from accessing location",
     (
         "Disable app access to diagnostics",
@@ -1654,6 +1784,14 @@ NAMES = {
         "Privacy - Prevent data collection in Edge, and generally improve privacy.",
     ): "Turn off app usage tracking",
     (
+        "Disable apps and files checking within Microsoft Defender SmartScreen",
+        "Disable SmartScreen checks for apps and files",
+        "Disable Windows Defender",
+        "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
+        "Turn off Windows SmartScreen",
+    ): "Turn off Windows Defender features, such as SmartScreen",
+    (
         "Disable asking for Feedback",
         "Disable feedback reminders",
         "Disable private settings",
@@ -1792,8 +1930,11 @@ NAMES = {
     ): "Hide Copilot on the Microsoft Edge new tab page",
     (
         "Disable Bing in Windows Search",
+        "Disable Bing search in Start Menu",
+        "Disable consumer features",
         "Disable extension of Windows search with Bing",
         "Disable Search Box Suggestions",
+        "Disable the retrieve of Bing search suggestions and web results (applies only for the actual user)",
     ): "Turn off search box suggestions in File Explorer and Windows search",
     (
         "Disable Bing search and recent search suggestions (breaks search history)",
@@ -1929,6 +2070,19 @@ NAMES = {
     ): "Turn off cloud optimized content",
     (
         "Disable consumer features",
+        "Disable Highlights",
+        "Disable the search highlights in the taskbar",
+        "Disable Windows search highlights",
+    ): "Turn off search highlights in Windows search",
+    (
+        "Disable consumer features",
+        "Disable News and Interests",
+        "Disable news and interests in the task bar",
+        "Hide \"News and interests\" button on the taskbar (system-wide)",
+        "Microsoft Windows Feeds Diagnostics",
+    ): "Turn off news and interests on the taskbar",
+    (
+        "Disable consumer features",
         "Disable private settings",
         "DISABLE TELEMETRY / TASKS",
         "Disable Web Search",
@@ -1956,16 +2110,8 @@ NAMES = {
     ): "Stop Windows from using diagnostic data for tailored experiences",
     (
         "Disable consumer features",
-        "Disable the retrieve of Bing search suggestions and web results (applies only for the actual user)",
-    ): "Turn off Bing search suggestions in the Windows search box for the user",
-    (
-        "Disable consumer features",
         "Do not search online and do not include web results",
     ): "Turn off web search and web results in Windows search",
-    (
-        "Disable consumer features",
-        "Hide \"News and interests\" button on the taskbar (system-wide)",
-    ): "Turn off news and interests on the taskbar",
     (
         "Disable content on new tab page",
         "Disable Microsoft News Content on the New Tab Page",
@@ -1979,6 +2125,7 @@ NAMES = {
         "Disable Copilot feature",
         "Disable Copilot on Taskbar",
         "Disable the Windows Copilot",
+        "Disable Windows Copilot (for logged-in user)",
         "Remove Copilot and Windows AI",
         "Windows CoPilot",
     ): "Turn off Windows Copilot",
@@ -1995,11 +2142,13 @@ NAMES = {
     (
         "Disable Copilot feature",
         "Disable the Windows Copilot",
+        "Disable Windows Copilot (system-wide)",
         "Windows CoPilot",
     ): "Turn off Windows Copilot",
     (
         "Disable Cortana",
         "DisableCortana",
+        "Hide Cortana button on the taskbar",
         "Remove \"Cortana\" icon from taskbar",
         "Remove UWP apps",
     ): "Hide the Cortana button on the taskbar",
@@ -2124,16 +2273,6 @@ NAMES = {
         "Disable Tailored Experience using Diagnostic Data",
         "Limit Tailored Experiences",
     ): "Stop Windows from using diagnostic data for tailored experiences",
-    (
-        "Disable diagnostic data from customizing user experiences",
-        "Disable Tailored Experiences",
-        "Prevent using diagnostic data",
-        "Privacy - Disable tailored experiences with diagnostic data.",
-        "Tailored experiences",
-        "Telemetry - Disable",
-        "Turn off telemetry",
-        "Windows Tailored Experience",
-    ): "Turn off tailored experiences that use diagnostic data",
     (
         "Disable diagnostic data submission",
         "Disable Telemetry (2/2)",
@@ -2417,6 +2556,7 @@ NAMES = {
         "Disable the option of proposing to finalise the device setup",
         "Disable the possibility of suggesting to finish the setup of the device",
         "DisableAppSuggestions",
+        "Do not suggest ways to get the most out of Windows and finish setting up this device",
     ): "Turn off suggestions to finish setting up Windows",
     (
         "Disable Firefox default browser and system data reporting",
@@ -2446,6 +2586,10 @@ NAMES = {
         "Enable AutoFill for addresses",
     ): "Turn off address AutoFill in Microsoft Edge for the user",
     (
+        "Disable Game Bar",
+        "Disable XBOX Game Bar tips",
+    ): "Turn off the Xbox Game Bar startup tips",
+    (
         "Disable Game Bar features",
         "Disable Game DVR",
         "Disable game screen recording",
@@ -2461,6 +2605,7 @@ NAMES = {
         "Disable Game DVR",
         "Disable game screen recording",
         "Disable Xbox DVR",
+        "Disable XBOX Game Bar",
         "Disable Xbox Game Bar and Game DVR",
         "Disable Xbox Game Bar/Game DVR (game recording) for the logged-in user",
         "DisableXboxFeatures",
@@ -2468,6 +2613,7 @@ NAMES = {
     ): "Turn off Xbox Game Bar and Game DVR recording",
     (
         "Disable Game DVR",
+        "Disable XBOX Game Bar",
         "Disable Xbox Game Bar and Game DVR",
         "Disable Xbox Game Bar/Game DVR (game recording) for the logged-in user",
     ): "Turn off Xbox Game Bar and Game DVR recording",
@@ -2512,6 +2658,10 @@ NAMES = {
         "ptwoptin",
     ): "Stop Microsoft Office 2016 proofing tools from sending reports to Microsoft",
     (
+        "Disable help lookup via F1",
+        "DisableF1HelpKey",
+    ): "Turn off help lookup with the F1 key",
+    (
         "Disable Hibernation",
         "Disable Policies",
         "DisableFastStartup",
@@ -2527,11 +2677,6 @@ NAMES = {
         "Disable hidden remote file access via administrative shares (breaks remote system management software)",
         "DisableAdminShares",
     ): "Turn off the hidden administrative shares, which some remote management software needs",
-    (
-        "Disable Highlights",
-        "Disable the search highlights in the taskbar",
-        "Disable Windows search highlights",
-    ): "Turn off search highlights in Windows search",
     (
         "Disable history of recently opened documents",
         "DisableRecentFiles",
@@ -2724,21 +2869,19 @@ NAMES = {
     ): "Turn off Microsoft Search in Bing suggestions in the Microsoft Edge address bar for the user",
     (
         "Disable MRU lists (jump lists) of XAML apps in Start Menu",
+        "Do Not Show Recently Opened Files",
         "Do not show recently opened items in Jump Lists on \"Start\" or the taskbar",
         "Hide recent items in Start",
+        "Hide Recommended section on Start",
     ): "Stop tracking recently opened documents in Start and Jump Lists",
     (
         "Disable Network Throttling",
         "lower-ram-usage",
     ): "Turn off network throttling for multimedia",
     (
-        "Disable News and Interests",
-        "Disable news and interests in the task bar",
-        "Microsoft Windows Feeds Diagnostics",
-    ): "Turn off news and interests on the taskbar",
-    (
         "Disable news and interests in the task bar",
         "Disable Widgets",
+        "Disable/block Windows 11 widgets",
     ): "Turn off news and interests (widgets) on the taskbar",
     (
         "Disable Notification Center Completely in Windows 10.reg",
@@ -2966,6 +3109,7 @@ NAMES = {
         "Disable People icon in the taskbar",
         "DISABLE TELEMETRY / TASKS",
         "Hide \"contacts\" button on the taskbar",
+        "Hide People on the taskbar",
         "HideTaskbarPeopleIcon",
         "Protect Privacy",
         "Run Windows10Debloater (Community)",
@@ -2991,6 +3135,7 @@ NAMES = {
     ): "Turn off Windows Defender SmartScreen",
     (
         "Disable Policies",
+        "Disable suggestions and feedback requests",
         "Disable Windows Tips",
         "Don't show Windows Tips",
         "Microsoft Windows Tips",
@@ -3041,6 +3186,10 @@ NAMES = {
         "Security option - Do not allow users and apps to connect to malicious websites.",
     ): "Turn on Windows Defender Network Protection against dangerous websites",
     (
+        "Disable Print Screen keyboard shortcut for Snipping Tool",
+        "Do not use the Print screen button to open screen snipping (default value)",
+    ): "Do not open screen snipping with the Print Screen key",
+    (
         "Disable private settings",
         "Disable sending of information on writing behavior",
         "Disable Sending Writing Info",
@@ -3089,12 +3238,14 @@ NAMES = {
         "Disable Recall",
         "Disable Recall (Snapshots)",
         "Disable Windows Copilot+ Recall",
+        "Disable Windows Recall (system-wide)",
         "Microsoft Windows Recall",
         "Remove Copilot and Windows AI",
     ): "Turn off Windows Recall and its AI data analysis",
     (
         "Disable Recall",
         "Disable the provision of Recall functionality to all users",
+        "Disable Windows Recall (system-wide)",
         "Remove Copilot and Windows AI",
     ): "Turn off Windows Recall",
     (
@@ -3105,6 +3256,8 @@ NAMES = {
         "Disable Recommendations for Tips, Shortcuts, New Apps",
         "Disable Start Menu Ads",
         "Disable Start menu recommendations for tips, shortcuts and new apps",
+        "Hide recommendations for tips, shortcuts, new apps, and more on Start",
+        "Hide Recommended section on Start",
         "Turn off app recommendations",
     ): "Turn off recommendations for tips, shortcuts and new apps in Start",
     (
@@ -3151,6 +3304,7 @@ NAMES = {
         "Hide Search from Taskbar",
         "Hide the search box and Task View",
         "Hide the search box from taskbar",
+        "Hide the search on the taskbar",
         "HideTaskbarSearch",
         "Remove Search Box",
         "Remove search option on the taskbar (searching by Windows key + Q still possible )",
@@ -3242,16 +3396,14 @@ NAMES = {
         "Privacy - Disable saving/login to OneDrive in Office.",
     ): "Stop signing in to Microsoft Office 2016 with online accounts",
     (
-        "Disable SmartScreen checks for apps and files",
-        "Disable Windows Defender",
-        "Remove Windows Defender (Advanced)",
-        "Removing Windows defender",
-    ): "Turn off Windows Defender features, such as SmartScreen",
-    (
         "Disable SmartScreen for IE",
         "Do not help protect me from malicious sites and downloads with SmartScreen Filter",
         "Privacy option - Disable Internet Explorer phishing filter.",
     ): "Turn off the SmartScreen phishing filter in Internet Explorer",
+    (
+        "Disable Snap Suggestions",
+        "When I snap a window, do not show what I can snap next to it",
+    ): "Do not show what can be snapped next to a snapped window",
     (
         "Disable Software Keyboard Word Suggestions",
         "Disable text suggestions when typing on the software keyboard",
@@ -3263,11 +3415,13 @@ NAMES = {
     (
         "Disable Start menu account notifications",
         "Do Not Show Account-Related Notifications",
+        "Hide Microsoft account-related notifications on Start",
     ): "Turn off account notifications in the Start menu",
     (
         "Disable Sticky Keys Shortcut",
         "DisableAccessibilityKeys",
         "optimize-user-interface",
+        "Turn off pressing the Shift key 5 times to turn on Sticky keys",
         "Turn OFF Sticky Keys when SHIFT is pressed 5 times",
     ): "Turn off the Sticky Keys shortcut",
     (
@@ -3288,6 +3442,7 @@ NAMES = {
         "Disable Welcome Experience Ads",
         "Disable Windows Welcome Experience",
         "DisableAppSuggestions",
+        "Hide the Windows welcome experiences after updates and occasionally when I sign in to highlight what's new and suggested",
     ): "Turn off the Windows welcome experience",
     (
         "Disable suggestions and feedback requests",
@@ -3376,12 +3531,23 @@ NAMES = {
         "DisableSearchAppInStore",
     ): "Turn off the Look for an app in the Store option for unknown file types",
     (
+        "Disable the \"Recent Documents\" history list",
+        "Prevent from creating LNK files in the Recents folder",
+        "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
+    ): "Stop keeping a history of recently opened documents for the user",
+    (
+        "Disable the Attachment Manager marking files that have been downloaded from the Internet as unsafe",
+        "DisableDownloadBlocking",
+    ): "Stop marking downloaded files as coming from the Internet",
+    (
         "Disable the creation of thumbnails for different file formats",
         "DisableThumbnails",
     ): "Show icons instead of thumbnails in File Explorer",
     (
         "Disable the display of recently used files in Quick Access",
         "Do not show frequently used files in Quick access",
+        "Hide recently used files in Quick access",
         "HideRecentShortcuts",
         "Privacy - Do not show recently or frequently accessed files in Quick access (Explorer).",
     ): "Do not show recently used files in Quick Access",
@@ -3424,12 +3590,13 @@ NAMES = {
     (
         "Disable update and app peer downloads",
         "Disable Windows Update Sharing",
+        "Disable Windows Update via peer-to-peer",
+        "Windows update sharing",
     ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
     (
         "Disable update and app peer downloads",
         "Disable Windows Update Sharing",
-        "Disable Windows Update via peer-to-peer",
-        "Windows update sharing",
+        "Turn off Delivery Optimization",
     ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
     (
         "Disable User Data Access",
@@ -3468,10 +3635,12 @@ NAMES = {
     ): "Turn off web results in Windows search on metered connections",
     (
         "Disable widgets in Windows Explorer",
+        "Hide widgets icon on the taskbar",
         "Remove \"Widgets\" from taskbar",
     ): "Hide the Widgets button on the taskbar",
     (
         "Disable Windows Copilot+ Recall",
+        "Disable Windows Recall (for logged-in user)",
         "Microsoft Windows Recall",
     ): "Turn off Windows Recall and its AI data analysis for the user",
     (
@@ -3497,9 +3666,22 @@ NAMES = {
         "MRT - Disable the transmission of potentially determined malicious software",
     ): "Stop the Malicious Software Removal Tool from reporting infections to Microsoft",
     (
+        "Disable Windows Error Reporting",
+        "Do not Report Errors",
+        "Privacy - Disable and configure Windows Error Reporting.",
+    ): "Stop Windows from reporting errors (PCHealth policy)",
+    (
+        "Disable Windows long paths support which is limited to 260 characters by default (default value)",
+        "DisableNTFSLongPaths",
+    ): "Turn off Windows long paths support",
+    (
         "Disable Windows Push Notifications",
         "Windows Push Notifications User Service",
     ): "Turn off the Windows Push Notifications User Service",
+    (
+        "Disable Windows search highlights",
+        "Show search highlights (default value)",
+    ): "Show search highlights in Windows search",
     (
         "Disable Windows Spotlight (shows random wallpapers on lock screen)",
         "Disable Windows Spotlight on Lock Screen",
@@ -3522,11 +3704,17 @@ NAMES = {
     (
         "DisableAeroShake",
         "optimize-user-interface",
+        "When I grab a window's title bar and shake it, don't minimize all other windows",
+        "When I grab a window's title bar and shake it, don't minimize all other windows (default value)",
     ): "Turn off Aero Shake, which minimizes the other windows when you shake one",
     (
         "DisableAppSuggestions",
         "remove-default-apps",
     ): "Turn off suggested content that Windows delivers (SubscribedContent-314559)",
+    (
+        "DisableAutoplay",
+        "Don't use AutoPlay for all media and devices",
+    ): "Turn off AutoPlay for all media and devices",
     (
         "DisableAutoRestartSignOn",
         "Tweak settings for privacy",
@@ -3535,6 +3723,15 @@ NAMES = {
         "DisableEdgeShortcutCreation",
         "optimize-user-interface",
     ): "Stop Microsoft Edge from creating a desktop shortcut",
+    (
+        "DisableFileDeleteConfirm",
+        "Display the recycle bin files delete confirmation dialog",
+        "Do not display the recycle bin files delete confirmation dialog (default value)",
+    ): "Remove the policy that sets the delete confirmation dialog",
+    (
+        "DisableFldrSeparateProcess",
+        "Do not launch folder windows in a separate process (default value)",
+    ): "Open folder windows in the same process",
     (
         "DisableFullscreenOptims",
         "Honour Fullscreen Exclusive Mode",
@@ -3551,6 +3748,7 @@ NAMES = {
     ): "Turn off automatic map updates",
     (
         "DisableNewAppPrompt",
+        "Hide the \"New App Installed\" indicator",
         "No prompting if default shortcuts should be changed when a new app is installed",
     ): "Do not ask which app to use after a new app is installed",
     (
@@ -3592,31 +3790,64 @@ NAMES = {
         "Lock screen camera",
     ): "Turn off the camera on the lock screen",
     (
+        "Do not get the latest updates as soon as they're available (default value)",
+        "Do Not Install Updates Early",
+    ): "Do not get the latest updates as soon as they are available",
+    (
+        "Do not let apps show me personalized ads by using my advertising ID",
+        "EnableAdvertisingID",
+        "Let apps show me personalized ads by using my advertising ID (default value)",
+    ): "Remove the policy that turns off the advertising ID",
+    (
         "Do not let Cortana use location services",
         "Tweak settings for privacy",
     ): "Stop Windows search from using location",
-    (
-        "Do not Report Errors",
-        "Privacy - Disable and configure Windows Error Reporting.",
-    ): "Stop Windows from reporting errors (PCHealth policy)",
     (
         "Do not send browsing history to Microsoft (system-wide)",
         "Tweak settings for privacy",
     ): "Stop Microsoft Edge from using browsing data to personalize ads, search and news",
     (
         "Do not show frequently used folders in Quick access",
+        "Hide frequently used folders in Quick access",
         "HideRecentShortcuts",
         "Privacy - Do not show recently or frequently accessed files in Quick access (Explorer).",
     ): "Do not show frequently used folders in Quick Access",
+    (
+        "Do not show hidden files, folders, and drives (default value)",
+        "HideHiddenFiles",
+    ): "Do not show hidden files, folders and drives",
+    (
+        "Do Not Show Recently Added Apps",
+        "Hide Recommended section on Start",
+    ): "Hide recently added apps on Start",
+    (
+        "Do not use item check boxes",
+        "HideSelectCheckboxes",
+    ): "Turn off item check boxes in File Explorer",
+    (
+        "Do not use sign-in info to automatically finish setting up device after an update",
+        "EnableAutoRestartSignOn",
+        "Use sign-in info to automatically finish setting up device after an update (default value)",
+    ): "Remove the policy that stops Windows from using sign-in info to finish setting up after an update",
     (
         "Don't allow SpyNet",
         "fix-privacy-settings",
         "Windows Defender collection",
     ): "Stop Windows Defender from sending file samples to Microsoft",
     (
+        "Don't let Microsoft use your diagnostic data for personalized tips, ads, and recommendations",
+        "EnableTailoredExperiences",
+        "Let Microsoft use your diagnostic data for personalized tips, ads, and recommendations (default value)",
+    ): "Remove the policy that turns off tailored experiences that use diagnostic data",
+    (
         "Don't Sync Messages (user)",
         "Messaging cloud sync",
     ): "Turn off cloud sync of text messages",
+    (
+        "Don't use AutoPlay for all media and devices",
+        "EnableAutorun",
+        "Use AutoPlay for all media and devices (default value)",
+    ): "Remove the policy that turns off AutoRun for drive types",
     (
         "Edit with 3D Paint / 3D Print",
         "Remove Paint 3D",
@@ -3639,7 +3870,12 @@ NAMES = {
         "Game Mode",
     ): "Turn on Game Mode",
     (
+        "Enable Hardware Accelerated GPU Scheduling",
+        "Turn on hardware-accelerated GPU scheduling. Restart needed",
+    ): "Turn on hardware-accelerated GPU scheduling",
+    (
         "Enable Long Paths",
+        "Enable Windows long paths support which is limited to 260 characters by default",
         "EnableNTFSLongPaths",
     ): "Allow file paths longer than 260 characters",
     (
@@ -3647,23 +3883,79 @@ NAMES = {
         "Security option - Enable SmartScreen.",
     ): "Let users dismiss SmartScreen warnings for apps",
     (
+        "Enable the \"Connected User Experiences and Telemetry\" service (DiagTrack), and allow the connection for the Unified Telemetry Client Outbound Traffic (default value)",
+        "EnableDiagTrack",
+        "Revert Changes",
+        "REVERT REGISTRY CHANGES",
+    ): "Start the Connected User Experiences and Telemetry service (DiagTrack) automatically again",
+    (
+        "Enable the Attachment Manager marking files that have been downloaded from the Internet as unsafe (default value)",
+        "EnableDownloadBlocking",
+    ): "Remove the policy on marking downloaded files as coming from the Internet",
+    (
+        "Enable XBOX Game Bar (default value)",
+        "Enable XBOX Game Bar tips (default value)",
+        "EnableXboxFeatures",
+    ): "Turn on Game DVR for the Xbox Game Bar",
+    (
         "enable-photo-viewer",
         "Set default photo viewer",
     ): "Open pictures with Windows Photo Viewer",
+    (
+        "EnableAccessibilityKeys",
+        "Turn on pressing the Shift key 5 times to turn on Sticky keys (default value)",
+    ): "Turn on Sticky Keys by pressing Shift five times",
+    (
+        "EnableActionCenter",
+        "Post actions",
+    ): "Remove the settings that turn off notifications and the notification center",
+    (
+        "EnableAppSuggestions",
+        "Get tips and suggestions when I use Windows (default value)",
+    ): "Turn on tips and suggestions when using Windows",
     (
         "EnableAppSuggestions",
         "Revert Changes",
         "REVERT REGISTRY CHANGES",
     ): "Turn app suggestions in the Start menu back on",
     (
-        "EnableDiagTrack",
-        "Revert Changes",
-        "REVERT REGISTRY CHANGES",
-    ): "Start the Connected User Experiences and Telemetry service (DiagTrack) automatically again",
+        "EnableAppSuggestions",
+        "Show app suggestions on Start (default value)",
+    ): "Turn on app suggestions on Start",
+    (
+        "EnableAppSuggestions",
+        "Show me suggested content in the Settings app (default value)",
+    ): "Turn on suggested content in the Settings app",
+    (
+        "EnableAppSuggestions",
+        "Turn on automatic installation of suggested apps (default value)",
+    ): "Turn on automatic installation of suggested apps",
+    (
+        "EnableAutoplay",
+        "Use AutoPlay for all media and devices (default value)",
+    ): "Use AutoPlay for all media and devices",
+    (
+        "EnableCortana",
+        "Hide Cortana button on the taskbar",
+        "Show Cortana button on the taskbar (default value)",
+    ): "Remove the policy that turns off Cortana",
+    (
+        "EnableCortana",
+        "Show Cortana button on the taskbar (default value)",
+    ): "Show the Cortana button on the taskbar",
     (
         "EnableEnhPointerPrecision",
         "Mouse Acceleration",
     ): "Turn on mouse acceleration (Enhance pointer precision)",
+    (
+        "EnableFirstLogonAnimation",
+        "Hide first sign-in animation after the upgrade",
+        "Show first sign-in animation after the upgrade (default value)",
+    ): "Remove the policy that sets the first sign-in animation",
+    (
+        "EnableFldrSeparateProcess",
+        "Launch folder windows in a separate process",
+    ): "Open folder windows in a separate process",
     (
         "EnableFullscreenOptims",
         "lower-ram-usage",
@@ -3672,6 +3964,40 @@ NAMES = {
         "EnableMaintenanceWakeUp",
         "Restore Defaults",
     ): "Let Windows Update wake the computer to install updates again",
+    (
+        "EnableNavPaneExpand",
+        "Expand to open folder on navigation pane",
+    ): "Expand the navigation pane to the open folder",
+    (
+        "EnableNewAppPrompt",
+        "Show the \"New App Installed\" indicator (default value)",
+    ): "Remove the policy that hides the \"New App Installed\" indicator",
+    (
+        "EnableOneDrive",
+        "Install OneDrive (default value)",
+        "Install OneDrive for all users to %ProgramFiles% depending on which installer is triggered",
+        "Uninstall OneDrive. OneDrive user folder won't be removed if any file found there",
+    ): "Remove the policy that stops OneDrive from syncing files",
+    (
+        "EnableRecentFiles",
+        "Hide recently used files in Quick access",
+        "Hide Recommended section on Start",
+        "Show recently used files in Quick access (default value)",
+        "Show Recommended section on Start (default value)",
+    ): "Remove the policy that stops keeping a history of recently opened documents",
+    (
+        "EnableRestoreFldrWindows",
+        "Restore previous folder windows at logon",
+    ): "Restore previous folder windows at sign-in",
+    (
+        "EnableSearchAppInStore",
+        "Hide the \"Look for an app in the Microsoft Store\" item in the \"Open with\" dialog",
+        "Show the \"Look for an app in the Microsoft Store\" item in the \"Open with\" dialog (default value)",
+    ): "Remove the policy that hides \"Look for an app in the Microsoft Store\" in the Open with dialog",
+    (
+        "EnableStorageSense",
+        "Turn on Storage Sense",
+    ): "Turn on Storage Sense",
     (
         "EnableUpdateAutoDownload",
         "Restore Defaults",
@@ -3693,6 +4019,14 @@ NAMES = {
         "Run Windows10Debloater (Community)",
     ): "Start the WAP Push Message Routing Service (dmwappushservice) automatically",
     (
+        "EnableWebLangList",
+        "Let websites provide locally relevant content by accessing language list (default value)",
+    ): "Let websites provide locally relevant content by accessing the language list",
+    (
+        "EnableWebSearch",
+        "Show search highlights (default value)",
+    ): "Remove the setting that turns off Bing in Windows search",
+    (
         "File Explorer Automatic Folder Discovery - Disable",
         "Use the same view for every folder",
     ): "Use the same view for every folder in File Explorer",
@@ -3704,6 +4038,7 @@ NAMES = {
         "Show File Extensions",
         "Show file extensions",
         "Show file extensions, hidden files, and more",
+        "Show file name extensions",
         "ShowKnownExtensions",
     ): "Show file extensions",
     (
@@ -3712,12 +4047,14 @@ NAMES = {
         "Show file extensions, hidden files, and more",
         "Show Hidden Files and Folders",
         "Show hidden files, folders or drives in File Explorer",
+        "Show hidden files, folders, and drives",
         "ShowHiddenFiles",
     ): "Show hidden files and folders",
     (
         "File Explorer Home and Gallery - Disable",
         "File Explorer opens at \"This PC\" instead of \"Quick Access\"",
         "Open File Explorer in This PC",
+        "Open File Explorer to \"This PC\"",
         "optimize-user-interface",
         "Remove Home and Gallery",
         "Set Explorers LaunchTo Computer",
@@ -3744,8 +4081,18 @@ NAMES = {
         "Hide \"task view\" button on the taskbar",
         "Hide Task View Button",
         "Hide the search box and Task View",
+        "Hide the Task view button from the taskbar",
+        "Hide the Task View button on the taskbar",
         "HideTaskView",
     ): "Hide the Task View button on the taskbar",
+    (
+        "Hide \"This PC\" icon on Desktop (default value)",
+        "HideThisPCFromDesktop",
+    ): "Hide the \"This PC\" icon on the desktop",
+    (
+        "Hide file name extensions (default value)",
+        "HideKnownExtensions",
+    ): "Hide file name extensions",
     (
         "Hide OneDrive from Navigation Pane",
         "Remove \"OneDrive\" from Explorer Navigation Pane",
@@ -3756,9 +4103,58 @@ NAMES = {
         "HideRecentlyAddedApps",
     ): "Hide the recently added apps list in Start",
     (
+        "Hide Recommended section on Start",
+        "Show most used apps on Start",
+        "Show Recommended section on Start (default value)",
+        "ShowMostUsedApps",
+    ): "Remove the policy that hides most used apps on Start",
+    (
+        "Hide Recommended section on Start",
+        "Show recently added apps on Start (default value)",
+        "Show Recommended section on Start (default value)",
+        "ShowRecentlyAddedApps",
+    ): "Remove the policy that hides recently added apps on Start",
+    (
+        "Hide user folders in \"This PC\"",
         "Hide3DObjectsFromExplorer",
         "Remove outdated \"3D Objects\" folder from This PC in File Explorer",
     ): "Hide the 3D Objects folder from This PC in File Explorer",
+    (
+        "Hide user folders in \"This PC\"",
+        "HideDesktopFromExplorer",
+        "Remove \"Desktop\" folder from This PC in File Explorer",
+        "Remove from MyComputer menu Desktop",
+    ): "Hide the Desktop folder from This PC in File Explorer",
+    (
+        "Hide user folders in \"This PC\"",
+        "HideDocumentsFromExplorer",
+        "Remove \"Documents\" folder from This PC in File Explorer",
+        "Remove from MyComputer menu Documents",
+    ): "Hide the Documents folder from This PC in File Explorer",
+    (
+        "Hide user folders in \"This PC\"",
+        "HideDownloadsFromExplorer",
+        "Remove \"Downloads\" folder from This PC in File Explorer",
+        "Remove from MyComputer menu Downloads",
+    ): "Hide the Downloads folder from This PC in File Explorer",
+    (
+        "Hide user folders in \"This PC\"",
+        "HideMusicFromExplorer",
+        "Remove \"Music\" folder from This PC in File Explorer",
+        "Remove from MyComputer menu Music",
+    ): "Hide the Music folder from This PC in File Explorer",
+    (
+        "Hide user folders in \"This PC\"",
+        "HidePicturesFromExplorer",
+        "Remove \"Pictures\" folder from This PC in File Explorer",
+        "Remove from MyComputer menu Pictures",
+    ): "Hide the Pictures folder from This PC in File Explorer",
+    (
+        "Hide user folders in \"This PC\"",
+        "HideVideosFromExplorer",
+        "Remove \"Videos\" folder from This PC in File Explorer",
+        "Remove from MyComputer menu Videos",
+    ): "Hide the Videos folder from This PC in File Explorer",
     (
         "Hide3DObjectsFromThisPC",
         "optimize-user-interface",
@@ -3771,22 +4167,12 @@ NAMES = {
         "Remove \"Windows Security\" system tray icon",
     ): "Hide the Windows Security icon in the notification area",
     (
-        "HideDesktopFromExplorer",
-        "Remove \"Desktop\" folder from This PC in File Explorer",
-        "Remove from MyComputer menu Desktop",
-    ): "Hide the Desktop folder from This PC in File Explorer",
-    (
         "HideDesktopFromThisPC",
         "optimize-user-interface",
         "Remove \"Desktop\" folder from This PC in File Explorer",
         "Remove from MyComputer menu Desktop",
     ): "Remove the Desktop folder from This PC in File Explorer",
     (
-        "HideDocumentsFromExplorer",
-        "Remove \"Documents\" folder from This PC in File Explorer",
-        "Remove from MyComputer menu Documents",
-    ): "Hide the Documents folder from This PC in File Explorer",
-    (
         "HideDocumentsFromThisPC",
         "optimize-user-interface",
         "Remove \"Documents\" folder from This PC in File Explorer",
@@ -3797,11 +4183,6 @@ NAMES = {
         "Remove \"Documents\" folder from This PC in File Explorer",
         "Remove from MyComputer menu Documents",
     ): "Remove the Documents folder from This PC in File Explorer",
-    (
-        "HideDownloadsFromExplorer",
-        "Remove \"Downloads\" folder from This PC in File Explorer",
-        "Remove from MyComputer menu Downloads",
-    ): "Hide the Downloads folder from This PC in File Explorer",
     (
         "HideDownloadsFromThisPC",
         "optimize-user-interface",
@@ -3822,11 +4203,6 @@ NAMES = {
         "Remove Include in Library from Context Menu",
     ): "Remove Include in library from the context menu",
     (
-        "HideMusicFromExplorer",
-        "Remove \"Music\" folder from This PC in File Explorer",
-        "Remove from MyComputer menu Music",
-    ): "Hide the Music folder from This PC in File Explorer",
-    (
         "HideMusicFromThisPC",
         "optimize-user-interface",
         "Remove \"Music\" folder from This PC in File Explorer",
@@ -3838,11 +4214,6 @@ NAMES = {
         "Remove from MyComputer menu Music",
     ): "Remove the Music folder from This PC in File Explorer",
     (
-        "HidePicturesFromExplorer",
-        "Remove \"Pictures\" folder from This PC in File Explorer",
-        "Remove from MyComputer menu Pictures",
-    ): "Hide the Pictures folder from This PC in File Explorer",
-    (
         "HidePicturesFromThisPC",
         "optimize-user-interface",
         "Remove \"Pictures\" folder from This PC in File Explorer",
@@ -3853,11 +4224,6 @@ NAMES = {
         "Remove \"Pictures\" folder from This PC in File Explorer",
         "Remove from MyComputer menu Pictures",
     ): "Remove the Pictures folder from This PC in File Explorer",
-    (
-        "HideVideosFromExplorer",
-        "Remove \"Videos\" folder from This PC in File Explorer",
-        "Remove from MyComputer menu Videos",
-    ): "Hide the Videos folder from This PC in File Explorer",
     (
         "HideVideosFromThisPC",
         "optimize-user-interface",
@@ -3932,11 +4298,6 @@ NAMES = {
         "ShowEmptyDrives",
     ): "Show empty drives in File Explorer",
     (
-        "Prevent from creating LNK files in the Recents folder",
-        "Removing Telemetry (Advanced)",
-        "Removing Telemetry and other unnecessary services",
-    ): "Stop keeping a history of recently opened documents for the user",
-    (
         "Privacy - Disable and configure Windows Spotlight for privacy.",
         "Turn off Windows Spotlight",
     ): "Turn off all Windows Spotlight features",
@@ -3968,6 +4329,7 @@ NAMES = {
         "Reduce Diagnostic Data",
         "Revert Changes",
         "REVERT REGISTRY CHANGES",
+        "Set the diagnostic data collection to minimum",
     ): "Set Windows telemetry to the Basic level",
     (
         "Remove 3D Objects",
@@ -4003,6 +4365,11 @@ NAMES = {
         "Removing Telemetry and other unnecessary services",
     ): "Remove telemetry and other unneeded services",
     (
+        "Revert Changes",
+        "REVERT REGISTRY CHANGES",
+        "Show People on the taskbar (default value)",
+    ): "Show People on the taskbar",
+    (
         "Run Windows10Debloater (Community)",
         "Stop Edge PDF",
         "stop-edge-pdf",
@@ -4015,6 +4382,39 @@ NAMES = {
         "Services - Set to Manual",
         "Trim background services",
     ): "Trim background services by setting them to manual or disabled",
+    (
+        "Set Start Menu to More Pins Layout",
+        "Show more pins on Start",
+    ): "Show more pins on Start",
+    (
+        "Set taskbar alignment to the center (default value)",
+        "Taskbar Centered Icons",
+    ): "Center the taskbar icons",
+    (
+        "Set the default Windows mode to light (default value)",
+        "SetSystemLightMode",
+    ): "Use the light Windows mode",
+    (
+        "SetControlPanelLargeIcons",
+        "SetControlPanelSmallIcons",
+        "View the Control Panel icons by large icons",
+        "View the Control Panel icons by small icons",
+    ): "Open Control Panel in an icon view instead of by category",
+    (
+        "SetControlPanelLargeIcons",
+        "View the Control Panel icons by category (default value)",
+        "View the Control Panel icons by large icons",
+    ): "Show Control Panel icons as large icons",
+    (
+        "SetControlPanelSmallIcons",
+        "View the Control Panel icons by small icons",
+    ): "Show Control Panel icons as small icons",
+    (
+        "SetP2PUpdateInternet",
+        "SetP2PUpdateLocal",
+        "Turn off Delivery Optimization",
+        "Turn on Delivery Optimization (default value)",
+    ): "Remove the policy that sets the Delivery Optimization download mode",
     (
         "SetSoundSchemeNone",
         "Turn off system sounds",
@@ -4032,16 +4432,54 @@ NAMES = {
         "ShowExplorerTitleFullPath",
     ): "Show the full folder path in the File Explorer title bar",
     (
+        "Show folder merge conflicts",
+        "ShowFolderMergeConflicts",
+    ): "Show folder merge conflicts",
+    (
         "Show protected operating system files in File Explorer",
         "ShowSuperHiddenFiles",
     ): "Show protected operating system files in File Explorer",
     (
         "Show Search Icon Only",
+        "Show the search icon on the taskbar",
         "ShowTaskbarSearchIcon",
         "Taskbar Search Icon",
     ): "Show only the search icon on the taskbar",
     (
+        "Show seconds on the taskbar clock",
+        "ShowSecondsInTaskbar",
+    ): "Show seconds on the taskbar clock",
+    (
+        "Show sync provider notification within File Explorer (default value)",
+        "ShowSyncNotifications",
+    ): "Show sync provider notifications in File Explorer",
+    (
+        "Show the file transfer dialog box in the detailed mode",
+        "ShowFileOperationsDetails",
+    ): "Show the file transfer dialog in detailed mode",
+    (
+        "Show the search box on the taskbar (default value)",
+        "ShowTaskbarSearchBox",
+    ): "Show the search box on the taskbar",
+    (
+        "Show the Task View button on the taskbar (default value)",
+        "Show the Task view button on the taskbar (default value)",
+        "Taskbar Task View Icon",
+    ): "Show the Task View button on the taskbar",
+    (
+        "Show user folders in \"This PC\" (default value)",
+        "Show3DObjectsInExplorer",
+    ): "Show the 3D Objects folder in This PC",
+    (
+        "ShowSelectCheckboxes",
+        "Use item check boxes (default value)",
+    ): "Use item check boxes in File Explorer",
+    (
         "ShowSmallTaskbarIcons",
         "Use Small Taskbar Icons",
     ): "Use small taskbar icons",
+    (
+        "Storage Sense - Disable",
+        "Turn off Storage Sense (default value)",
+    ): "Turn off Storage Sense",
 }

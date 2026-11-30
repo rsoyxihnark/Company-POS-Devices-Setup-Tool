@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.29.0
+
+- swisstool now recognises the Sophia Script for Windows archive as client 25 and writes sophia_script_for_windows.bat from its ten editions.
+- swisstool now writes a command again under a second comment line when all of its setting names do not fit on one.
+- PosCompliance-Conflicts.bat now gets every auditpol command for an audit subcategory that settings set in different ways.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Sophia Script for Windows settings.
+
 ## 1.28.0
 
 - swisstool now recognises the Windows 10 Privacy Guide web page as client 24 and writes windows_10_privacy_guide.bat from its commands.
