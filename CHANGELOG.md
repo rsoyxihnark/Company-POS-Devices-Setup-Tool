@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.34.0
+
+- swisstool now recognises Optimize-Offline as client 29 and writes optimize_offline.bat from its scripts and registry template.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Optimize-Offline settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the Optimize-Offline settings in PosCompliance-MERGED.bat.
+
 ## 1.33.0
 
 - swisstool now recognises private-secure-windows as client 28 and writes private_secure_windows.bat from its group policies.
