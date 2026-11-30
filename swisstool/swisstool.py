@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.35.0"
+VERSION = "1.36.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -53,7 +53,7 @@ LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
     "certutil": r"\bcertutil\b",
     "writing a file": r">>?\s*\"[^\"]+\"\s*echo\b|\btype\s+nul\s*>|\becho\b[^&|]*>>?\s*(?!nul\b)[^\s>&|]",
     "copying files": r"(^|[&|(]\s*|\bdo\s+|^if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)(copy|xcopy|robocopy)(\.exe)?\s|Copy-Item",
-    "downloading": r"\b(curl|wget|bitsadmin)(\.exe)?\s|Invoke-WebRequest|Start-BitsTransfer",
+    "downloading": r"\b(curl|wget|bitsadmin)(\.exe)?\s|Invoke-WebRequest|Start-BitsTransfer|\bwinget(\.exe)?\s+(install|upgrade)\b",
     "starting a program or a page": r"(^|[&|(]\s*|\bdo\s+)start\s",
     "restore points and shadow copies": r"\bvssadmin(\.exe)?\s|\bwmic(\.exe)?\s+shadowcopy|\bdiskshadow(\.exe)?\b|\\Services\\(VSS|swprv)\"|\bCreateRestorePoint\b|Checkpoint-Computer\b",
     "dism": r"(^|[\s&|(;\"])dism(\.exe)?\s",

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.36.0
+
+- swisstool now recognises WinSlap as client 31 and writes winslap.bat from its settings, scripts and start layout file.
+- swisstool now also leaves out every winget command that installs or upgrades a program.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the WinSlap settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the WinSlap settings in PosCompliance-MERGED.bat.
+
 ## 1.35.0
 
 - swisstool now recognises Windows10Tools as client 30 and writes windows10tools.bat from its scripts and registry files.

@@ -40,6 +40,7 @@ BROKEN = [
     'echo "" > "C:\\x"',
     'copy /y x "C:\\x"',
     'curl.exe -L -o "x.zip" "https://example.com/x.zip"',
+    'winget install --silent --accept-package-agreements --accept-source-agreements --id x.x',
     'start "" "x.exe"',
     'vssadmin delete shadows /all /Quiet',
     'Wmic.exe /Namespace:\\\\root\\default Path SystemRestore Call CreateRestorePoint "x", 100, 12',
