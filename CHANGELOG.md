@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.30.0
+
+- swisstool now recognises the Windows 10 Privacy and Shit script from Pastebin as client 26 and writes windows_10_privacy_and_shit.bat.
+- swisstool now also fixes Removeing to Removing in a setting name.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows 10 Privacy and Shit settings.
+
 ## 1.29.0
 
 - swisstool now recognises the Sophia Script for Windows archive as client 25 and writes sophia_script_for_windows.bat from its ten editions.

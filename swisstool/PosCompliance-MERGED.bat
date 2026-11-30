@@ -9,10 +9,14 @@ reg delete "HKEY_CLASSES_ROOT\*\shellex\ContextMenuHandlers\ModernSharing" /f
 reg delete "HKEY_CLASSES_ROOT\*\shellex\ContextMenuHandlers\Sharing" /f
 # RemovePhotoViewerOpenWith
 reg delete "HKEY_CLASSES_ROOT\Applications\photoviewer.dll\shell\open" /f
+# Setup Windows Explorer View
+reg delete "HKEY_CLASSES_ROOT\CABFolder\CLSID" /f
 # Hide the "Install" item from the Cabinet (.cab) file context menu (default value)
 reg delete "HKEY_CLASSES_ROOT\CABFolder\Shell\runas" /f
-# Disable OneDrive everywhere
+# Remove OneDrive from the File Explorer navigation pane
 reg delete "HKEY_CLASSES_ROOT\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}" /f
+# Setup Windows Explorer View
+reg delete "HKEY_CLASSES_ROOT\CompressedFolder\CLSID" /f
 # remove-MultiPrompt
 reg delete "HKEY_CLASSES_ROOT\Directory\background\shell\00MenuMultiPrompt" /f
 # Remove Give access to from the context menu
@@ -43,6 +47,10 @@ reg delete "HKEY_CLASSES_ROOT\Msi.Package\shell\Extract" /f
 reg delete "HKEY_CLASSES_ROOT\Paint.Picture\shell\open" /f
 # UnsetPhotoViewerAssociation
 reg delete "HKEY_CLASSES_ROOT\pngfile\shell\open" /f
+# Setup Windows Explorer View
+reg delete "HKEY_CLASSES_ROOT\SystemFileAssociations\.cab\CLSID" /f
+# Setup Windows Explorer View
+reg delete "HKEY_CLASSES_ROOT\SystemFileAssociations\.zip\CLSID" /f
 # Remove Edit with Paint 3D and 3D Print from the context menu
 for /f "tokens=1* delims=" %%I in (' reg query "HKEY_CLASSES_ROOT\SystemFileAssociations" /s /k /f "3D Edit" ^| find /i "3D Edit" ') do (reg delete "%%I" /f )
 # Remove Edit with Paint 3D and 3D Print from the context menu
