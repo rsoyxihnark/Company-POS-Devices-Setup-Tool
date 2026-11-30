@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.34.0"
+VERSION = "1.35.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -44,9 +44,10 @@ LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
     "app package removal": r"Remove-AppxPackage|Remove-AppxProvisionedPackage|Remove-ProvisionedAppxPackage",
     "an uninstall": r"/uninstall\b|--uninstall\b|--force-uninstall\b|msiexec(\.exe)?\s+/x|Uninstall-Package|geekuninstaller|install_wim_tweak|OneDriveSetup\.exe|,UninstallPackage\b|/v\s+\"?AllowUninstall\b",
     "closing a process": r"(^|[\s&|(;\"])(taskkill|tskill)(\.exe)?\s+/|Stop-Process|\.Kill\(\)",
-    "renaming files": r"(^|[\s&|(;])(ren|rename)\s|Rename-Item",
+    "renaming files": r"(^|[\s&|(;])(ren|rename)\s|Rename-Item|(^|[&|(]\s*|\bdo\s+)move(\.exe)?\s|Move-Item",
     "a scheduled task": r"(^|[\s&|(;\"])schtasks(\.exe)?\s|ScheduledTask|\\(System32|SysNative)\\Tasks\\",
-    "deleting files or folders": r"(^|[&|(]\s*|\bdo\s+|^if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)(del|erase|rd|rmdir)\s",
+    "deleting files or folders": r"(^|[&|(]\s*|\bdo\s+|^if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)(del|erase|rd|rmdir)\s|"
+                                 r"(^|[&|(]\s*|\bdo\s+)if\s+(/i\s+)?(not\s+)?\S+\s+(equ|neq|lss|leq|gtr|geq)\s+\S+\s+(del|erase|rd|rmdir)\s",
     "PowerShell": r"\b(powershell|pwsh)(\.exe)?\b|\.ps1\b",
     "the temporary folder": r"%te?mp%|\$env:te?mp\b|\\Windows\\Temp\\",
     "certutil": r"\bcertutil\b",
@@ -54,7 +55,7 @@ LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
     "copying files": r"(^|[&|(]\s*|\bdo\s+|^if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)(copy|xcopy|robocopy)(\.exe)?\s|Copy-Item",
     "downloading": r"\b(curl|wget|bitsadmin)(\.exe)?\s|Invoke-WebRequest|Start-BitsTransfer",
     "starting a program or a page": r"(^|[&|(]\s*|\bdo\s+)start\s",
-    "restore points and shadow copies": r"\bvssadmin(\.exe)?\s|\bwmic(\.exe)?\s+shadowcopy|\bdiskshadow(\.exe)?\b|\\Services\\(VSS|swprv)\"",
+    "restore points and shadow copies": r"\bvssadmin(\.exe)?\s|\bwmic(\.exe)?\s+shadowcopy|\bdiskshadow(\.exe)?\b|\\Services\\(VSS|swprv)\"|\bCreateRestorePoint\b|Checkpoint-Computer\b",
     "dism": r"(^|[\s&|(;\"])dism(\.exe)?\s",
     "power settings": r"(^|[\s&|(;\"])powercfg(\.exe)?\s",
     "file permissions": r"\b(icacls|cacls|takeown)(\.exe)?\s",
@@ -165,10 +166,11 @@ def place(line):
     if not found or line.startswith("#"):
         return None
     key = found.group(2)
-    if key.startswith("%%"):
+    loop = re.match(r"%%?[A-Za-z](?![^\\])", key)
+    if loop:
         query = QUERY.search(line)
         if query:
-            key = query.group(1) + ("\\" + query.group(2) if query.group(2) else "") + key[3:]
+            key = query.group(1) + ("\\" + query.group(2) if query.group(2) else "") + key[loop.end():]
     value = VALUE.search(found.group(3))
     if value:
         value = value.group(1).lower()

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.35.0
+
+- swisstool now recognises Windows10Tools as client 30 and writes windows10tools.bat from its scripts and registry files.
+- swisstool now also leaves out every command that moves a file or folder.
+- swisstool now also leaves out every command that creates a restore point.
+- swisstool now also leaves out a del command that runs only when an if test passes.
+- swisstool now reads which service a for loop deletes when its loop variable has one percent sign instead of two.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows10Tools settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the Windows10Tools settings in PosCompliance-MERGED.bat.
+
 ## 1.34.0
 
 - swisstool now recognises Optimize-Offline as client 29 and writes optimize_offline.bat from its scripts and registry template.
