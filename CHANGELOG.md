@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.32.0
+
+- Tier2-Originals now holds the Tier 2 script exactly as the company sent it.
+- swisstool now writes T2-MERGED.bat: the Tier 2 script unchanged, with every PosCompliance-MERGED.bat command that agrees with it below.
+- swisstool now writes T2-Conflicts.bat with every PosCompliance-MERGED.bat command that would overrule the Tier 2 script.
+- T2-Conflicts.bat stops as soon as it starts, so running it by mistake changes nothing.
+- T2-MERGED.bat does not repeat a PosCompliance-MERGED.bat command the Tier 2 script already gives.
+- T2-MERGED.bat leaves out every PosCompliance-MERGED.bat command that touches a setting the Tier 2 script has commented out.
+
 ## 1.31.0
 
 - swisstool now recognises Windows-Optimize-Debloat as client 27 and writes windows_optimize_debloat.bat from its script and group policies.

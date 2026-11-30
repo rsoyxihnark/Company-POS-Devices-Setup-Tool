@@ -10,6 +10,7 @@ import unicodedata
 
 import merge
 import swisstool
+import tier2
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DASHES = (chr(0x2013), chr(0x2014))
@@ -148,6 +149,80 @@ def merging():
     return problems
 
 
+
+T2_KEY = 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\t" /v "%s" /t REG_DWORD /d "%s" /f'
+TIER2_SCRIPT = [
+    "# A note of their own above a command",
+    T2_KEY % ("same", 1),
+    T2_KEY % ("theirs", 1),
+    "#" + T2_KEY % ("shut", 1),
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\gone" /f',
+    'reg add "HKEY_USERS\\S-1-5-21-1-2-3-1001\\SOFTWARE\\t" /v "user" /t REG_DWORD /d "1" /f',
+    'sc config "held" start= demand',
+    "sc stop halt",
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\kept\\inner" /v "x" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop\\my.app" /v "Off" /t REG_DWORD /d "0" /f',
+    "bcdedit -set TESTSIGNING OFF",
+    "pause",
+]
+TIER2_KEPT = [
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\halt" /v "Start" /t REG_DWORD /d "4" /f',
+    T2_KEY % ("new", 1),
+]
+TIER2_AGAINST = [
+    T2_KEY % ("theirs", 0),
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\gone\\deep" /v "x" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\t" /v "user" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\held" /v "Start" /t REG_DWORD /d "4" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\kept" /f',
+    'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f',
+]
+TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF"]
+
+
+def tiering():
+    problems = []
+    theirs = "\r\n".join(TIER2_SCRIPT).encode("utf-8")
+    try:
+        files = tier2.build(swisstool.enforce(sample(TIER2_KEPT + TIER2_AGAINST + TIER2_DROPPED)), ("sample.bat", theirs))
+    except ValueError as error:
+        return ["tier2.py fails on its own sample: " + str(error)[:160]]
+    merged, conflicts = files[tier2.MERGED], files[tier2.CONFLICTS].decode("utf-8")
+    if not merged.startswith(theirs + b"\r\n"):
+        problems.append("tier2.py does not open T2-MERGED.bat with the Tier 2 script byte for byte")
+    part = merged[len(theirs):].decode("utf-8")
+    for command in TIER2_KEPT:
+        if command not in part or command in conflicts:
+            problems.append("tier2.py leaves a command that agrees with the Tier 2 script out of T2-MERGED.bat: " + command[:120])
+    for command in TIER2_AGAINST:
+        if command in part or command not in conflicts:
+            problems.append("tier2.py does not send a command that overrules the Tier 2 script to T2-Conflicts.bat: " + command[:120])
+    for command in TIER2_DROPPED:
+        if command in part or command in conflicts:
+            problems.append("tier2.py writes a command the Tier 2 script already gives or has commented out: " + command[:120])
+    if conflicts.split("\r\n")[:3] != [swisstool.CODE_PAGE] + tier2.STOP:
+        problems.append("tier2.py does not stop T2-Conflicts.bat at its start, under one comment line saying why")
+    return problems
+
+
+def tiered(original):
+    problems = []
+    head = tier2.joined(original)
+    merged = read(os.path.join(tier2.HERE, tier2.MERGED))
+    if not merged.startswith(head):
+        return ["swisstool/%s does not open with the Tier 2 script byte for byte" % tier2.MERGED]
+    part = merged[len(head):]
+    problems += ["swisstool/%s %s" % (tier2.MERGED, problem) for problem in swisstool.breaches(part)]
+    lines = {line.strip() for line in tier2.text_of(original).splitlines()}
+    for labels, command, notes in swisstool.units(part):
+        if command.strip() in lines:
+            problems.append("swisstool/%s repeats a line the Tier 2 script already has: %s" % (tier2.MERGED, command[:120]))
+    conflicts = read(os.path.join(tier2.HERE, tier2.CONFLICTS)).decode("utf-8")
+    if conflicts.split("\r\n")[:3] != [swisstool.CODE_PAGE] + tier2.STOP:
+        problems.append("swisstool/%s does not stop at its start, under one comment line saying why" % tier2.CONFLICTS)
+    return problems
+
+
 def sample(commands, names=None):
     names = names or ["# Sample %d" % number for number in range(len(commands))]
     lines = [swisstool.CODE_PAGE]
@@ -276,6 +351,10 @@ def writing():
     names = tracked()
     if not names:
         return problems + ["check.py cannot list the files git tracks, so the writing rules went unchecked"]
+    try:
+        head = decoded(tier2.joined(tier2.load()[1]))
+    except ValueError as error:
+        return problems + [str(error)]
     scanned = 0
     for name in names:
         path = os.path.join(ROOT, name)
@@ -285,9 +364,13 @@ def writing():
         if text is None:
             continue
         scanned += 1
-        problems += dashes(name, text)
         if name != RULES:
             problems += contacts(name, text)
+        if name.startswith(tier2.ORIGINALS + "/"):
+            continue
+        if name == "swisstool/" + tier2.MERGED and head is not None and text.startswith(head):
+            text = text[len(head):]
+        problems += dashes(name, text)
         if name.startswith("swisstool/") and name.endswith(".py"):
             problems += code(name, text)
         if name.endswith(".bat"):
@@ -301,7 +384,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--exe")
     args = parser.parse_args()
-    problems = rules() + merging() + writing()
+    problems = rules() + merging() + tiering() + writing()
 
     ids = [client.ID for client in swisstool.CLIENTS]
     names = [client.NAME.lower() for client in swisstool.CLIENTS]
@@ -344,11 +427,14 @@ def main():
                         problems.append("%s wrote a different %s from %s" % (args.exe, name, client.SOURCE))
 
     try:
-        for name, content in merge.build().items():
+        built = merge.build()
+        built.update(tier2.build(built[merge.MERGED]))
+        for name, content in built.items():
             path = os.path.join(merge.HERE, name)
             if not os.path.isfile(path) or read(path) != content:
                 problems.append("swisstool/%s is out of date, run merge.py" % name)
         problems += ["swisstool/%s %s" % (merge.MERGED, problem) for problem in swisstool.breaches(read(os.path.join(merge.HERE, merge.MERGED)))]
+        problems += tiered(tier2.load()[1])
     except ValueError as error:
         problems.append(str(error))
 

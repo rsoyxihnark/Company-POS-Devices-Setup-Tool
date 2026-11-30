@@ -163,8 +163,10 @@ def build(found=None, table=None, order=None):
 
 
 def main():
+    import tier2
     try:
         files = build()
+        files.update(tier2.build(files[MERGED]))
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1
@@ -172,6 +174,7 @@ def main():
         with open(os.path.join(HERE, name), "wb") as target_file:
             target_file.write(content)
         print("Wrote " + os.path.join(HERE, name))
+    print("Tier 2: " + ", ".join("%d %s" % (count, verdict) for verdict, count in sorted(tier2.counts(files[MERGED]).items())))
     return 0
 
 

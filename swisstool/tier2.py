@@ -1,0 +1,388 @@
+import os
+import re
+import sys
+from collections import namedtuple
+
+import merge
+import swisstool
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+ORIGINALS = "Tier2-Originals"
+MERGED = "T2-MERGED.bat"
+CONFLICTS = "T2-Conflicts.bat"
+STOP = ["# Every command below would overrule a value the Tier 2 script sets, so this file stops here until each one is settled by hand", "exit /b 1"]
+COMMENT = re.compile(r"(?i)^(?:#+|::|rem(?=\s|$))\s*")
+REGISTRY = re.compile(r"(?i)^reg(?:\.exe)?\s+(?:add|delete|copy)\s")
+WHOLE = re.compile(r'(?i)^reg(?:\.exe)?\s+(?:add|delete|copy)\s+"?HKEY_\S.*\s/f\b')
+USER = re.compile(r"(?i)\bHKEY_USERS\\S-1-5-21-\d+-\d+-\d+-100\d(_Classes)?(?=[\\\"\s]|$)")
+SWITCH = re.compile(r"(?i)^(bcdedit(?:\.exe)?\s+)-(?=\w)")
+ENTRY = re.compile(r"(?i)^(bcdedit(?:\.exe)?\s+/(?:set|deletevalue)\s+)(?!\{)")
+NATIVE = ("bcdedit", "fsutil", "reagentc", "auditpol")
+COPY = re.compile(r'(?i)^reg(?:\.exe)?\s+copy\s+("[^"]+"|\S+)\s+("[^"]+"|\S+)')
+ASSOC = re.compile(r"(?i)^assoc\s+(\.[^=\s]+)\s*=\s*(.*)$")
+FTYPE = re.compile(r"(?i)^ftype\s+([^=\s]+)\s*=\s*(.*)$")
+STOPPED = re.compile(r'(?i)^(?:sc(?:\.exe)?|net)\s+stop\s+"?([^"]+?)"?$')
+CONFIGURED = re.compile(r'(?i)^sc(?:\.exe)?\s+config\s+"?\s*([^"\s]+)')
+QUIET = re.compile(r"(?:\s+\d?>(?:&\d|\s*nul))+$")
+ALL_VALUES = re.compile(r"(?i)\s/va\b")
+VIEW_32 = re.compile(r"(?i)\s/reg:32\b")
+VARIABLE = re.compile(r"^%%~?(\w)$")
+LOOP = re.compile(r"(?i)%%~?(\w)\s+in\s+\(\s*'\s*reg(?:\.exe)?\s+query\s+\"([^\"]+)\"([^']*)'")
+FILTER = re.compile(r'(?i)\s/f\s+"([^"]*)"')
+DEEP = re.compile(r"(?i)\s/s\b")
+Item = namedtuple("Item", "key value effect view kind")
+Dynamic = namedtuple("Dynamic", "pattern value effect kind")
+KEPT, DUPLICATE, CONFLICT, COMMENTED = "kept", "duplicate", "conflict", "commented"
+
+
+def unify(key):
+    return merge.target('reg add "%s" /f' % key.rstrip("\\"))[0]
+
+
+def view(command, key):
+    key = key.lower()
+    if "\\wow6432node\\" in key + "\\":
+        return "32"
+    if VIEW_32.search(command) and key.startswith("hkey_local_machine\\software"):
+        return "32"
+    return "64"
+
+
+def normal(line):
+    line = swisstool.standard(line.strip())
+    line = USER.sub(lambda found: "HKEY_CURRENT_USER" + ("\\Software\\Classes" if found.group(1) else ""), line)
+    line = SWITCH.sub(r"\1/", line)
+    return ENTRY.sub(r"\1{current} ", line)
+
+
+def kind(spot, value, text):
+    if spot[0] == "delete" and value is None:
+        return "values" if ALL_VALUES.search(text) else "key"
+    return "value"
+
+
+def items(line):
+    text = normal(line)
+    found = COPY.match(text)
+    if found:
+        target = found.group(2).strip('"')
+        return [Item(unify(target), None, ("copy",), view(text, target), "key")]
+    found = ASSOC.match(text)
+    if found:
+        return [Item(unify("HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\" + found.group(1)), "", ("assoc", found.group(2).strip().lower()), "64", "value")]
+    found = FTYPE.match(text)
+    if found:
+        return [Item(unify("HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\" + found.group(1) + "\\shell\\open\\command"), "", ("ftype", found.group(2).strip()), "64", "value")]
+    found = STOPPED.match(text)
+    if found:
+        return [Item(unify(swisstool.SERVICES + found.group(1).strip()), "start", ("stop",), "64", "value")]
+    try:
+        text = swisstool.service(text)
+    except ValueError:
+        found = CONFIGURED.match(text)
+        return [Item(unify(swisstool.SERVICES + found.group(1)), "start", ("service", text.lower()), "64", "value")] if found else []
+    if text is None:
+        return []
+    spot = swisstool.place(text)
+    target = merge.target(text)
+    effect = merge.effect(text)
+    if spot is None or not target[0].startswith("hkey_"):
+        if target[0] == "command":
+            target = ("command", QUIET.sub("", target[1]))
+        elif target[0] in NATIVE:
+            effect = tuple(part.lower() for part in effect)
+        return [Item(target[0], target[1], effect, "", "other")]
+    return [Item(target[0], target[1], effect, view(text, spot[1]), kind(spot, target[1], text))]
+
+
+def components(key, loops, depth=0):
+    parts = key.split("\\")
+    index = 0
+    while index < len(parts) and "%%" not in parts[index]:
+        index += 1
+    found = [("lit", part) for part in unify("\\".join(parts[:index])).split("\\")] if index else []
+    for part in parts[index:]:
+        variable = VARIABLE.match(part)
+        if variable and variable.group(1) in loops and depth < 4:
+            base, options = loops[variable.group(1)]
+            found += components(base, loops, depth + 1)
+            wanted = FILTER.search(options)
+            wanted = wanted.group(1).lower() if wanted and wanted.group(1) not in ("", "*") else None
+            found.append(("many" if DEEP.search(options) else "one", wanted))
+        elif "%%" in part:
+            found.append(("one", None))
+        elif part:
+            found.append(("lit", part.lower()))
+    return found
+
+
+def ours(command):
+    text = normal(command)
+    found = swisstool.COMMAND.search(text)
+    if found and "%%" in found.group(2):
+        loops = {match.group(1): (match.group(2), match.group(3)) for match in LOOP.finditer(text)}
+        spot = swisstool.place(text)
+        return Dynamic(components(found.group(2), loops), spot[2], merge.effect(text), kind(spot, spot[2], text))
+    found = items(text)
+    return found[0] if found else None
+
+
+def walk(pattern, parts):
+    seen = {(0, 0)}
+    frontier = [(0, 0)]
+    while frontier:
+        step, place = frontier.pop()
+        if step == len(pattern) or place == len(parts):
+            continue
+        sort, text = pattern[step]
+        part = parts[place]
+        moves = []
+        if sort == "lit":
+            if part == text:
+                moves.append((step + 1, place + 1))
+        else:
+            if text is None or text in part:
+                moves.append((step + 1, place + 1))
+            if sort == "many":
+                moves.append((step, place + 1))
+        for move in moves:
+            if move not in seen:
+                seen.add(move)
+                frontier.append(move)
+    return seen
+
+
+def exact(pattern, parts):
+    return (len(pattern), len(parts)) in walk(pattern, parts)
+
+
+def covers(pattern, parts):
+    return any(step == len(pattern) for step, place in walk(pattern, parts))
+
+
+def within(pattern, parts):
+    return any(place == len(parts) for step, place in walk(pattern, parts))
+
+
+def ancestors(key):
+    parts = key.split("\\")
+    return ["\\".join(parts[:count]) for count in range(1, len(parts) + 1)]
+
+
+def writes(item):
+    return (item.kind == "value" and item.effect[0] != "delete") or (item.kind == "key" and item.effect == ("copy",))
+
+
+def compatible(theirs, mine):
+    return theirs.effect == ("stop",) and mine.effect == ("add", "REG_DWORD", "4")
+
+
+def agrees(final, mine):
+    if final.kind == "key":
+        return final.effect != ("copy",) and mine.effect[0] == "delete"
+    if final.kind == "values":
+        return mine.effect[0] == "delete"
+    return final.effect == mine.effect or compatible(final, mine)
+
+
+class Script:
+    def __init__(self, found):
+        self.values, self.keys, self.under, self.other, self.registry = {}, {}, {}, {}, []
+        for position, item in enumerate(found):
+            event = (position, item)
+            if item.kind == "other":
+                self.other.setdefault((item.key, item.value), []).append(event)
+                continue
+            self.registry.append(event)
+            if item.kind == "value":
+                self.values.setdefault((item.key, item.value), []).append(event)
+            else:
+                self.keys.setdefault(item.key, []).append(event)
+            for parent in ancestors(item.key):
+                self.under.setdefault(parent, []).append(event)
+
+    def last(self, key, value, side=None):
+        events = list(self.values.get((key, value), []))
+        for parent in ancestors(key):
+            events += [event for event in self.keys.get(parent, []) if event[1].kind == "key"]
+        if value is not None:
+            events += [event for event in self.keys.get(key, []) if event[1].kind == "values"]
+        events = [event for event in events if side is None or event[1].view == side]
+        return max(events)[1] if events else None
+
+    def finals(self, key, value):
+        return [final for final in (self.last(key, value, side) for side in ("32", "64")) if final is not None]
+
+    def touches(self, mine):
+        if isinstance(mine, Dynamic):
+            return any(self.near(mine, item) for position, item in self.registry)
+        if mine.kind == "other":
+            return (mine.key, mine.value) in self.other
+        if (mine.key, mine.value) in self.values or any(parent in self.keys for parent in ancestors(mine.key)):
+            return True
+        if mine.kind == "key":
+            return mine.key in self.under
+        if mine.kind == "values":
+            return any(item.kind == "value" and item.key == mine.key and item.value is not None for position, item in self.under.get(mine.key, []))
+        return False
+
+    def near(self, mine, item):
+        parts = item.key.split("\\")
+        if mine.kind == "value":
+            if item.kind == "value":
+                return item.value == mine.value and exact(mine.pattern, parts)
+            if item.kind == "key":
+                return within(mine.pattern, parts)
+            return mine.value is not None and exact(mine.pattern, parts)
+        if mine.kind == "key":
+            return covers(mine.pattern, parts)
+        return item.kind == "value" and item.value is not None and exact(mine.pattern, parts)
+
+    def judge(self, mine):
+        if isinstance(mine, Dynamic):
+            return self.judge_dynamic(mine)
+        if mine.kind == "other":
+            events = self.other.get((mine.key, mine.value))
+            if not events:
+                return None
+            return DUPLICATE if max(events)[1].effect == mine.effect else CONFLICT
+        if mine.kind == "key":
+            return self.judge_key(mine)
+        if mine.kind == "values":
+            spots = {(item.key, item.value, item.view) for position, item in self.under.get(mine.key, []) if item.kind == "value" and item.key == mine.key and item.value is not None}
+            if any(writes(self.last(*spot)) for spot in spots):
+                return CONFLICT
+            return DUPLICATE if self.gone(mine) else None
+        finals = self.finals(mine.key, mine.value)
+        if not finals:
+            return None
+        if not all(agrees(final, mine) for final in finals):
+            return CONFLICT
+        same = self.last(mine.key, mine.value, mine.view)
+        return DUPLICATE if same is not None and not compatible(same, mine) else None
+
+    def gone(self, mine):
+        events = [event for parent in ancestors(mine.key) for event in self.keys.get(parent, []) if event[1].view == mine.view and (event[1].kind == "key" or event[1].key == mine.key)]
+        return bool(events) and max(events)[1].effect == ("delete",) and (mine.kind == "values" or max(events)[1].kind == "key")
+
+    def judge_key(self, mine):
+        below = self.under.get(mine.key, [])
+        if any(item.kind == "key" and item.effect == ("copy",) for position, item in below):
+            return CONFLICT
+        spots = {(item.key, item.value, item.view) for position, item in below if item.kind == "value"}
+        if any(writes(self.last(*spot)) for spot in spots):
+            return CONFLICT
+        return DUPLICATE if self.gone(mine) else None
+
+    def judge_dynamic(self, mine):
+        for position, item in self.registry:
+            if not self.near(mine, item):
+                continue
+            if mine.kind == "value" and item.kind == "value":
+                if item.effect != mine.effect and not compatible(item, mine):
+                    return CONFLICT
+            elif mine.kind == "value" and item.kind == "key":
+                if mine.effect[0] != "delete" or item.effect == ("copy",):
+                    return CONFLICT
+            elif mine.kind == "value":
+                if mine.effect[0] != "delete":
+                    return CONFLICT
+            elif writes(item):
+                return CONFLICT
+        return None
+
+
+def text_of(raw):
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode("utf-16")
+    return raw.decode("utf-8-sig", errors="replace")
+
+
+def parse(raw):
+    active, commented = [], []
+    for line in text_of(raw).splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        found = COMMENT.match(line)
+        if found is None:
+            active += items(line)
+            continue
+        body = line[found.end():].strip()
+        if body and (WHOLE.match(body) or not REGISTRY.match(body)):
+            commented += items(body)
+    return Script(active), Script(commented)
+
+
+def classify(merged, original):
+    active, commented = parse(original)
+    found = []
+    for labels, command, notes in swisstool.units(merged):
+        mine = ours(command)
+        verdict = None if mine is None else active.judge(mine)
+        if verdict is None:
+            verdict = COMMENTED if mine is not None and commented.touches(mine) else KEPT
+        found.append((labels, command, notes, verdict))
+    return found
+
+
+def written(units):
+    lines = [swisstool.CODE_PAGE]
+    for labels, command, notes in units:
+        lines += labels + [command] + notes
+    return swisstool.enforce(("\r\n".join(lines) + "\r\n").encode("utf-8"))
+
+
+def joined(original):
+    return original if original.endswith(b"\n") or not original else original + b"\r\n"
+
+
+def build(merged, source=None):
+    name, original = source if source is not None else load()
+    found = classify(merged, original)
+    mine = written([unit[:3] for unit in found if unit[3] == KEPT])
+    against = [unit[:3] for unit in found if unit[3] == CONFLICT]
+    lines = [swisstool.CODE_PAGE] + STOP
+    if against:
+        lines += [""] + written(against).decode("utf-8").split("\r\n")[1:-1]
+    return {
+        MERGED: joined(original) + mine,
+        CONFLICTS: ("\r\n".join(lines) + "\r\n").encode("utf-8"),
+    }
+
+
+def load():
+    place = os.path.join(ROOT, ORIGINALS)
+    found = sorted(name for name in os.listdir(place) if name.lower().endswith(".bat")) if os.path.isdir(place) else []
+    if len(found) != 1:
+        raise ValueError("%s must hold one .bat file, not %d" % (ORIGINALS, len(found)))
+    with open(os.path.join(place, found[0]), "rb") as source:
+        return found[0], source.read()
+
+
+def counts(merged):
+    found = {}
+    for unit in classify(merged, load()[1]):
+        found[unit[3]] = found.get(unit[3], 0) + 1
+    return found
+
+
+def main():
+    with open(os.path.join(HERE, merge.MERGED), "rb") as source:
+        merged = source.read()
+    try:
+        files = build(merged)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
+    for name, content in files.items():
+        with open(os.path.join(HERE, name), "wb") as target:
+            target.write(content)
+        print("Wrote " + os.path.join(HERE, name))
+    print(", ".join("%d %s" % (count, verdict) for verdict, count in sorted(counts(merged).items())))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
