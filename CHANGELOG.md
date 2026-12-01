@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.38.0
+
+- swisstool now recognises WindowsSpyBlocker as client 33 and writes windowsspyblocker.bat from its menus and settings.
+- PosCompliance-Conflicts.bat now holds the WindowsSpyBlocker settings.
+
 ## 1.37.0
 
 - swisstool now recognises BetterPrivacy as client 32 and writes betterprivacy.bat from its script and conf.json.
