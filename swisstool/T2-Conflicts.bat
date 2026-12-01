@@ -2,10 +2,6 @@ chcp 65001 >nul
 # Every command below would overrule a value the Tier 2 script sets, so this file stops here until each one is settled by hand
 exit /b 1
 
-# Remove OneDrive from the File Explorer navigation pane
-reg delete "HKEY_CLASSES_ROOT\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}" /f
-# Remove OneDrive from File Explorer everywhere
-reg delete "HKEY_CLASSES_ROOT\Wow6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}" /f
 # Override for default input method: use language list (default value)
 reg delete "HKEY_CURRENT_USER\Control Panel\International\User Profile" /v "InputMethodOverride" /f
 # Enable help lookup via F1 (default value)

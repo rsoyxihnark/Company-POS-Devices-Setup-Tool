@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.37.0
+
+- swisstool now recognises BetterPrivacy as client 32 and writes betterprivacy.bat from its script and conf.json.
+- swisstool now also fixes one drive to onedrive in a setting name.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the BetterPrivacy settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the BetterPrivacy settings in PosCompliance-MERGED.bat.
+
 ## 1.36.0
 
 - swisstool now recognises WinSlap as client 31 and writes winslap.bat from its settings, scripts and start layout file.
