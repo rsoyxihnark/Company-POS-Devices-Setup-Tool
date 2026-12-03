@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.49.0
+
+- swisstool now recognises Abelssoft Win10PrivacyFix as client 44 and writes abelssoft_win10privacyfix.bat from the Win10PrivacyFix setup file.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Abelssoft Win10PrivacyFix settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the Abelssoft Win10PrivacyFix settings in PosCompliance-MERGED.bat.
+
 ## 1.48.0
 
 - swisstool now recognises XP-AntiSpy as client 43 and writes xp_antispy.bat from the program in its English download.
