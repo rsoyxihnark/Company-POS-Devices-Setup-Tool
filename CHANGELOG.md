@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.51.0
+
+- swisstool now recognises WinPurify as client 46 and writes winpurify.bat from the program in its download.
+- swisstool now also fixes DontUserPowerShellOnWinx to DontUsePowerShellOnWinX in a registry value name.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the WinPurify settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the WinPurify settings in PosCompliance-MERGED.bat.
+
 ## 1.50.0
 
 - swisstool now recognises Windows Privacy Tweaker as client 45 and writes windows_privacy_tweaker.bat from the program in its download.

@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.50.0"
+VERSION = "1.51.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -69,6 +69,7 @@ TYPOS = {
     r"\bHKEY_CLASSESROOT\b": "HKEY_CLASSES_ROOT",
     r"\bHKEY_CURRENTCONFIG\b": "HKEY_CURRENT_CONFIG",
     r"\bDisbale(?=[A-Z])": "Disable",
+    r"\bDontUserPowerShellOnWinx\b": "DontUsePowerShellOnWinX",
 }
 NAME_TYPOS = {
     r"\bThelemetry\b": "Telemetry",
