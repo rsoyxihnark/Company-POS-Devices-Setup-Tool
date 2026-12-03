@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.48.0
+
+- swisstool now recognises XP-AntiSpy as client 43 and writes xp_antispy.bat from the program in its English download.
+- swisstool now also fixes Dont to Don't in a setting name.
+- swisstool now also fixes authentification to authentication in a setting name.
+- swisstool now also fixes Java Script to JavaScript in a setting name.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the XP-AntiSpy settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the XP-AntiSpy settings in PosCompliance-MERGED.bat.
+
 ## 1.47.0
 
 - swisstool now recognises Debloat-Windows10 as client 42 and writes debloat_windows10.bat from its PowerShell script.

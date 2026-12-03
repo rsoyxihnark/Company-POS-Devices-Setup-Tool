@@ -435,11 +435,7 @@ NAMES = {
     ): "Stop websites from reading your language list",
     (
         "Adding privacy respecting user defaults...",
-        "Always show all icons in the notification area",
-        "Always Show All Tray Icons",
-    ): "Always show all icons in the notification area",
-    (
-        "Adding privacy respecting user defaults...",
+        "Also show suffixes of known files",
         "Always show file name extensions",
         "Debloatx",
         "File Explorer > Folder Options > View > Hide extensions for known file types => Off",
@@ -457,6 +453,11 @@ NAMES = {
         "ShowKnownExtensions",
         "Tweaking registry for customization",
     ): "Show file extensions",
+    (
+        "Adding privacy respecting user defaults...",
+        "Always show all icons in the notification area",
+        "Always Show All Tray Icons",
+    ): "Always show all icons in the notification area",
     (
         "Adding privacy respecting user defaults...",
         "Applying GPO: .\\GPOs\\BasicPrivacy\\Version 21H2_Win10\\Enterprise\\GPO",
@@ -1051,6 +1052,12 @@ NAMES = {
     ): "Turn off tips and suggestions on the lock screen",
     (
         "Adding privacy respecting user defaults...",
+        "Disable File Association Web Service",
+        "Disable Internet OpenWith (user)",
+        "Importing SOS - Telemetry and Security GPOs...",
+    ): "Turn off looking up an app on the Internet for unknown file types",
+    (
+        "Adding privacy respecting user defaults...",
         "Disable Finish Setup Ads",
         "Disable Get Even More Out of Windows",
         "Disable Get even more out of Windows screen",
@@ -1084,11 +1091,6 @@ NAMES = {
         "Disable help lookup via F1",
         "DisableF1HelpKey",
     ): "Turn off help lookup with the F1 key",
-    (
-        "Adding privacy respecting user defaults...",
-        "Disable Internet OpenWith (user)",
-        "Importing SOS - Telemetry and Security GPOs...",
-    ): "Turn off looking up an app on the Internet for unknown file types",
     (
         "Adding privacy respecting user defaults...",
         "Disable Live Tiles push notifications",
@@ -1387,6 +1389,7 @@ NAMES = {
         "Adding privacy respecting user defaults...",
         "Disable the thumbnail cache for pictures ( 2 / 2 )",
         "DisableThumbnailCache",
+        "Do not cache thumbnails",
     ): "Turn off the thumbnail cache",
     (
         "Adding privacy respecting user defaults...",
@@ -1420,6 +1423,7 @@ NAMES = {
         "DisableAutoplay",
         "Disabling Connected Drive Autoplay and Autorun.",
         "Don't use AutoPlay for all media and devices",
+        "No AutoPlay",
     ): "Turn off AutoPlay for all media and devices",
     (
         "Adding privacy respecting user defaults...",
@@ -1477,6 +1481,11 @@ NAMES = {
     ): "Do not show frequently used folders in Quick Access",
     (
         "Adding privacy respecting user defaults...",
+        "Enable fast shutdown",
+        "lower-ram-usage",
+    ): "Automatically close applications that stop responding when Windows shuts down",
+    (
+        "Adding privacy respecting user defaults...",
         "EnableFileDeleteConfirm",
     ): "Ask for confirmation before deleting files",
     (
@@ -1511,10 +1520,6 @@ NAMES = {
         "Hide the Task View button on the taskbar",
         "HideTaskView",
     ): "Hide the Task View button on the taskbar",
-    (
-        "Adding privacy respecting user defaults...",
-        "lower-ram-usage",
-    ): "Automatically close applications that stop responding when Windows shuts down",
     (
         "Adding privacy respecting user defaults...",
         "lower-ram-usage",
@@ -2098,6 +2103,12 @@ NAMES = {
     ): "Use the dark theme for apps",
     (
         "Adding privacy settings in registry...",
+        "Deactivate Scripting Host.",
+        "Disable Windows Scripting Host",
+        "DisableScriptHost",
+    ): "Turn off Windows Script Host",
+    (
+        "Adding privacy settings in registry...",
         "Debloatx",
         "Delete Keylogger and Telemetry",
         "Delete services",
@@ -2307,6 +2318,7 @@ NAMES = {
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "do not report infection information",
         "Don't Report Infections",
+        "Don't report to Microsoft if your system was infected by malware",
         "Enabling Privacy and Security Focused",
         "Importing SOS - Telemetry and Security GPOs...",
         "Kill Windows Defender",
@@ -2619,6 +2631,7 @@ NAMES = {
     (
         "Adding privacy settings in registry...",
         "Disable automatic restart, the user is instead asked to plan a restart",
+        "Do not force a reboot after Windows Update",
         "Never Restart While Signed In",
     ): "Do not restart automatically for updates while a user is signed in",
     (
@@ -2637,6 +2650,7 @@ NAMES = {
         "Disabling Connected Drive Autoplay and Autorun.",
         "Enabling Privacy and Security Focused",
         "Importing SOS - Telemetry and Security GPOs...",
+        "No AutoPlay",
         "Security - Disable Autorun.",
         "Turn off Autoplay",
     ): "Turn off AutoPlay and AutoRun for every kind of drive",
@@ -3462,11 +3476,6 @@ NAMES = {
     ): "Remove Windows Defender from the programs that start at sign-in, hiding its tray icon",
     (
         "Adding privacy settings in registry...",
-        "Disable Windows Scripting Host",
-        "DisableScriptHost",
-    ): "Turn off Windows Script Host",
-    (
-        "Adding privacy settings in registry...",
         "Disable Windows Spotlight (shows random wallpapers on lock screen)",
         "Disable Windows Spotlight on Lock Screen",
         "Disable Windows Tips",
@@ -4015,6 +4024,7 @@ NAMES = {
         "Disable the automatic driver search on the internet",
         "Disable Windows Update fallback driver search",
         "Disabling Windows Update driver search",
+        "Don't Search Windows Update for device drivers",
         "Importing SOS - Telemetry and Security GPOs...",
     ): "Stop Windows from searching Windows Update for drivers",
     (
@@ -4088,6 +4098,16 @@ NAMES = {
         "Run troubleshooter automatically, then notify me",
         "Set the diagnostic data collection to default (default value)",
     ): "Set the diagnostic data level to optional diagnostic data",
+    (
+        "Avoid automatic links in the network neighbourhood",
+        "Clean history of recently used documents.",
+        "Disable File Association Web Service",
+        "Do not keep history of recently opened documents",
+        "No AutoPlay",
+        "Some Settings Are Managed Fix",
+        "Some Settings are Managed Fix",
+        "Tweaking registry for customization",
+    ): "Create the current user's Explorer policy key",
     (
         "Back up the system registry to %SystemRoot%\\System32\\config\\RegBack folder when PC restarts and create RegIdleBackup task in the Task Scheduler to manage subsequent backups",
         "Registry Backup (Daily Task 12:30am) - Enable",
@@ -4171,6 +4191,7 @@ NAMES = {
     ): "User Account Control: virtualize file and registry write failures to per-user locations",
     (
         "Choose when to be notified about changes to your computer: never notify",
+        "Disable UAC",
         "SetUACLow",
     ): "Elevate administrators without a User Account Control prompt",
     (
@@ -4757,6 +4778,7 @@ NAMES = {
         "Delete Keylogger and Telemetry",
         "Disable error reporting",
         "Disable Error Reporting Service",
+        "Disable error-report service",
         "Disable Windows Error Reporting Service (WerSvc)",
         "Disabling un-needed Services...",
         "Enabling Privacy and Security Focused",
@@ -4766,6 +4788,10 @@ NAMES = {
         "Windows Error Reporting",
         "Windows Error Reporting Service",
     ): "Turn off the Windows Error Reporting Service (WerSvc)",
+    (
+        "Delete Keylogger and Telemetry",
+        "Disable error-report service",
+    ): "Turn off the Error Reporting Service (ERSvc)",
     (
         "Delete Keylogger and Telemetry",
         "Disable Game DVR and Game Bar",
@@ -4821,15 +4847,16 @@ NAMES = {
     ): "Turn off the Sync Host service (OneSyncSvc)",
     (
         "Delete Keylogger and Telemetry",
+        "Disable UPNP Service (Universal Plug and Play)",
+        "Disabling un-needed Services...",
+        "Setting Additional Privacy Settings...",
+    ): "Turn off network discovery and proxy auto-detect services (SSDPSRV, upnphost, WinHttpAutoProxySvc)",
+    (
+        "Delete Keylogger and Telemetry",
         "Disabling SSDP Discovery",
         "Disabling un-needed Services...",
         "Setting Additional Privacy Settings...",
     ): "Turn off the SSDP Discovery service (SSDPSRV)",
-    (
-        "Delete Keylogger and Telemetry",
-        "Disabling un-needed Services...",
-        "Setting Additional Privacy Settings...",
-    ): "Turn off network discovery and proxy auto-detect services (SSDPSRV, upnphost, WinHttpAutoProxySvc)",
     (
         "Delete Keylogger and Telemetry",
         "Disabling WPAD service",
@@ -4891,6 +4918,11 @@ NAMES = {
         "Show file extensions, hidden files, and more",
         "ShowExplorerTitleFullPath",
     ): "Show the full folder path in the File Explorer title bar",
+    (
+        "Deny access to 16-Bit-Applications",
+        "Disable NTVDM Subsystem",
+        "Importing SOS - Telemetry and Security GPOs...",
+    ): "Turn off the 16-bit application subsystem (NTVDM)",
     (
         "Deny app access to generative AI",
         "Disable Access to Text and Image Generation Features",
@@ -5142,6 +5174,7 @@ NAMES = {
     ): "Turn off the Windows Update Medic Service (WaaSMedicSvc)",
     (
         "Disable \"Windows Update\" (`wuauserv`) service",
+        "Disable auto-updates service",
         "Disable automatic Windows Updates",
         "Disable Updates",
         "Disable Windows Update",
@@ -5168,6 +5201,10 @@ NAMES = {
         "Importing SOS - Telemetry and Security GPOs...",
         "Privacy - Disable setting sync for each item.",
     ): "Turn off syncing of Windows settings and stop users from turning it back on",
+    (
+        "Disable 'Suggested Sites'.",
+        "Internet Explorer > Internet Options > Advanced > Browsing\\Enable Suggested Sites => Off",
+    ): "Turn off Suggested Sites in Internet Explorer",
     (
         "Disable Access to Account Info",
         "Disable app access to account information, name, and picture",
@@ -5575,7 +5612,12 @@ NAMES = {
         "Turn off unsolicited network traffic on the Offline Maps settings page",
     ): "Turn off unsolicited map downloads",
     (
+        "Disable automatic reboot on system crashes",
+        "DisableAutoRebootOnCrash",
+    ): "Do not restart automatically after a system crash",
+    (
         "Disable Automatic Root Certificates Updates",
+        "Disable automatic update of the root certificates",
         "Disable Certificate Auto Update",
     ): "Turn off automatic root certificate updates",
     (
@@ -6366,6 +6408,10 @@ NAMES = {
         "Privacy - Disable Internet Explorer InPrivate logging.",
     ): "Turn off InPrivate logging in Internet Explorer",
     (
+        "Disable Intra-Site Automatic Tunnel Addressing Protocol",
+        "Disable ISATAP adapter",
+    ): "Turn off the ISATAP tunnel adapter",
+    (
         "Disable Kernel Crash Dumps",
         "Disabling Memory Dump",
     ): "Turn off memory dumps when Windows crashes",
@@ -6545,10 +6591,6 @@ NAMES = {
         "Disabling Microsoft Toast and Lockscreen Notifications.",
         "Notifications on Lockscreen",
     ): "Turn off notifications on the lock screen",
-    (
-        "Disable NTVDM Subsystem",
-        "Importing SOS - Telemetry and Security GPOs...",
-    ): "Turn off the 16-bit application subsystem (NTVDM)",
     (
         "Disable Office telemetry",
         "Disable Small Updates to Improve Reliability",
@@ -6840,6 +6882,7 @@ NAMES = {
     (
         "Disable remote connections to this computer",
         "DisableRemoteDesktop",
+        "Explorer: Turn off remotedesktop support",
     ): "Turn off Remote Desktop connections to this computer",
     (
         "Disable Reserved Storage",
@@ -6878,6 +6921,14 @@ NAMES = {
         "Removing Windows defender",
     ): "Turn off Security and Maintenance notifications",
     (
+        "Disable Security Center",
+        "Disable Services",
+        "disable services",
+        "Disable Windows Security service",
+        "Disabling un-needed Services...",
+        "Disabling Windows Security Center Service",
+    ): "Turn off the Windows Security Center service (wscsvc)",
+    (
         "Disable security questions for local accounts",
         "Importing SOS - Telemetry and Security GPOs...",
     ): "Turn off security questions for local accounts",
@@ -6894,13 +6945,6 @@ NAMES = {
         "Disable typing feedback (sends typing data)",
         "Settings > Privacy > Diagnostics & feedback > Send inking and typing data to Microsoft... => Off",
     ): "Stop sending Microsoft info about how you write",
-    (
-        "Disable Services",
-        "disable services",
-        "Disable Windows Security service",
-        "Disabling un-needed Services...",
-        "Disabling Windows Security Center Service",
-    ): "Turn off the Windows Security Center service (wscsvc)",
     (
         "Disable Services",
         "disable services",
@@ -7020,6 +7064,7 @@ NAMES = {
     ): "Turn off the Windows startup sound",
     (
         "Disable storage of the LAN Manager password hashes",
+        "Do not generate Lan Manager Hashes",
         "Network security: Do not store LAN Manager hash value on next password change",
         "Restrict Anonymous Users Access",
     ): "Do not store LAN Manager password hashes",
@@ -7101,6 +7146,7 @@ NAMES = {
     (
         "Disable the \"Recent Documents\" history list",
         "Disabling Recent docs history",
+        "Do not keep history of recently opened documents",
         "Prevent from creating LNK files in the Recents folder",
         "Remove Everything",
         "Remove Telemetry Etc",
@@ -7123,6 +7169,10 @@ NAMES = {
         "Microsoft Edge > Profile > Sign in => Disabled",
         "Microsoft Edge > Settings > Profiles > Sign in => Disabled",
     ): "Turn off signing in to Microsoft Edge",
+    (
+        "Disable the RPC Locator Service",
+        "Setting Additional Privacy Settings...",
+    ): "Turn off the Remote Procedure Call (RPC) Locator service",
     (
         "Disable Third Party Suggestions",
         "Disabling third-party suggestions",
@@ -7327,6 +7377,7 @@ NAMES = {
     ): "Turn off hibernation",
     (
         "DisableMediaSharing",
+        "Prevent sharing of media library",
         "Windows Media Player related",
     ): "Stop Windows Media Player from sharing its media library",
     (
@@ -7365,6 +7416,10 @@ NAMES = {
         "Disabling ActiveX Installer",
         "Disabling un-needed Services...",
     ): "Turn off the ActiveX Installer service",
+    (
+        "Disabling AutoPlay",
+        "No AutoPlay",
+    ): "Turn off AutoRun for every kind of drive for the current user",
     (
         "Disabling Cortana and Search Bar Web Connectivity.",
         "Turn off web results in search",
@@ -7582,6 +7637,10 @@ NAMES = {
         "Enable Edge PDF",
         "enable-edge-pdf",
     ): "Let Microsoft Edge open PDF files again",
+    (
+        "Enable fast shutdown",
+        "lower-ram-usage",
+    ): "Wait 2 seconds for services to stop when Windows shuts down",
     (
         "Enable full image rebasing (ResetBase)",
         "Minimize DISM \"Reset Base\" update data",
@@ -8223,6 +8282,11 @@ NAMES = {
         "Remove Edge",
         "Remove Everything",
     ): "Stop Microsoft Edge from starting",
+    (
+        "No AutoPlay",
+        "Some Settings Are Managed Fix",
+        "Some Settings are Managed Fix",
+    ): "Create the Explorer policy key for the whole computer",
     (
         "No Web/Bing Search",
         "Safe Search On",
