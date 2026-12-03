@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.47.0
+
+- swisstool now recognises Debloat-Windows10 as client 42 and writes debloat_windows10.bat from its PowerShell script.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Debloat-Windows10 settings.
+- T2-MERGED.bat now follows the Debloat-Windows10 settings in PosCompliance-MERGED.bat.
+
 ## 1.46.0
 
 - swisstool now recognises CrapFixer as client 41 and writes crapfixer.bat from its Windows tweak database.

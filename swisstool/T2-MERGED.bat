@@ -6789,6 +6789,8 @@ reg delete "HKEY_CLASSES_ROOT\*\shell\runas" /f
 reg delete "HKEY_CLASSES_ROOT\*\shell\TakeOwnership" /f
 # Remove New Zip from Context Menu
 reg delete "HKEY_CLASSES_ROOT\.zip\CompressedFolder\ShellNew" /f
+# Tweaking registry for customization
+reg delete "HKEY_CLASSES_ROOT\AllFilesystemObjects\shellex\ContextMenuHandlers\SendTo" /f
 # RemovePhotoViewerOpenWith
 reg delete "HKEY_CLASSES_ROOT\Applications\photoviewer.dll\shell\open" /f
 # Setup Windows Explorer View
@@ -6815,8 +6817,6 @@ reg delete "HKEY_CLASSES_ROOT\Directory\Background\shellex\ContextMenuHandlers\N
 reg delete "HKEY_CLASSES_ROOT\Directory\ContextMenus\MenuMultiPrompt" /f
 # remove-MultiPrompt
 reg delete "HKEY_CLASSES_ROOT\Directory\shell\00MenuMultiPrompt" /f
-# remove-total-access
-reg delete "HKEY_CLASSES_ROOT\Directory\shell\runas" /f
 # remove-total-access
 reg delete "HKEY_CLASSES_ROOT\Directory\shell\TakeOwnership" /f
 # remove-total-access
@@ -6845,6 +6845,8 @@ reg delete "HKEY_CURRENT_USER\Software\Classes\Local Settings\Software\Microsoft
 reg delete "HKEY_CURRENT_USER\Software\Gabest\Media Player Classic\Recent File List" /va /f
 # Clear the DirectX recent application history
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Direct3D\MostRecentApplication" /va /f
+# Tweaking settings app
+reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Internet Explorer\International" /v "AcceptLanguage" /f
 # Clear the Internet Explorer typed URLs
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Internet Explorer\TypedURLsTime" /va /f
 # Clear the Windows Media Player recent files and URLs
@@ -7751,10 +7753,8 @@ reg add "HKEY_CLASSES_ROOT\*\shell\Open with Notepad" /v "Icon" /t REG_SZ /d "\"
 # Add Open with Notepad to Context Menu
 reg add "HKEY_CLASSES_ROOT\*\shell\Open with Notepad\command" /ve /t REG_SZ /d "notepad.exe %%1" /f
 # Add "Take Ownership" in context menu
-reg add "HKEY_CLASSES_ROOT\*\shell\runas" /ve /t REG_SZ /d "Take ownership" /f
-# Add "Take Ownership" in context menu
 reg add "HKEY_CLASSES_ROOT\*\shell\runas" /v "HasLUAShield" /t REG_SZ /d "" /f
-# Add "Take Ownership" in context menu
+# Add Take Ownership to the right-click menu
 reg add "HKEY_CLASSES_ROOT\*\shell\runas" /v "NoWorkingDirectory" /t REG_SZ /d "" /f
 # Add Copy To Folder to Context Menu
 reg add "HKEY_CLASSES_ROOT\AllFilesystemObjects\shellex\ContextMenuHandlers\{C2FBB630-2971-11D1-A18C-00C04FD75D13}" /f
@@ -7815,11 +7815,9 @@ reg query "HKEY_CLASSES_ROOT\Directory\shell\cmdprompt" >nul 2>&1 && reg add "HK
 # Adding privacy settings in registry...
 reg query "HKEY_CLASSES_ROOT\Directory\shell\cmdprompt\command" >nul 2>&1 && reg add "HKEY_CLASSES_ROOT\Directory\shell\cmdprompt\command" /ve /t REG_SZ /d "cmd.exe /s /k pushd \"%%V\"" /f
 # Add "Take Ownership" in context menu
-reg add "HKEY_CLASSES_ROOT\Directory\shell\runas" /ve /t REG_SZ /d "Take ownership" /f
-# Add "Take Ownership" in context menu
 reg add "HKEY_CLASSES_ROOT\Directory\shell\runas" /v "HasLUAShield" /t REG_SZ /d "" /f
-# Add "Take Ownership" in context menu
-reg add "HKEY_CLASSES_ROOT\Directory\shell\runas" /v "NoWorkingDirectory" /t REG_SZ /d "" /f
+# Tweaking registry
+reg add "HKEY_CLASSES_ROOT\Directory\shell\runas\command" /f
 # Adding privacy settings in registry...
 reg query "HKEY_CLASSES_ROOT\Drive\shell\cmdprompt" >nul 2>&1 && reg add "HKEY_CLASSES_ROOT\Drive\shell\cmdprompt" /ve /t REG_SZ /d "@shell32.dll,-8506" /f
 # Adding privacy settings in registry...
@@ -7954,6 +7952,8 @@ reg add "HKEY_CLASSES_ROOT\pngfile\shell\open\command" /ve /t REG_EXPAND_SZ /d "
 reg add "HKEY_CLASSES_ROOT\pngfile\shell\open\command" /ve /t REG_EXPAND_SZ /d "%%SystemRoot%%\System32\rundll32.exe \"%%ProgramFiles%%\Windows Photo Viewer\PhotoViewer.dll\", ImageView_Fullscreen %%1" /f /reg:32
 # Enable Windows Photo Viewer
 reg add "HKEY_CLASSES_ROOT\pngfile\shell\open\command" /f /reg:32
+# Tweaking registry for customization
+reg query "HKEY_CLASSES_ROOT\Wow6432Node\CLSID\{B4FB3F98-C1EA-428d-A78A-D1F5659CBA93}\ShellFolder" >nul 2>&1 && reg add "HKEY_CLASSES_ROOT\Wow6432Node\CLSID\{B4FB3F98-C1EA-428d-A78A-D1F5659CBA93}\ShellFolder" /v "Attributes" /t REG_DWORD /d "2962489612" /f
 # SetSoundSchemeDefault; SetSoundSchemeNone
 for /f "delims=" %%K in ('reg query "HKEY_CURRENT_USER\AppEvents\Schemes\Apps" /k /f "*" 2^>nul ^| findstr /b /i "HKEY_"') do (for /f "delims=" %%L in ('reg query "%%K" /k /f "*" 2^>nul ^| findstr /b /i "HKEY_"') do (reg query "%%L\.Current" >nul 2>&1 || reg add "%%L\.Current" /f))
 # SetSoundSchemeDefault
@@ -7964,6 +7964,10 @@ for /f "delims=" %%K in ('reg query "HKEY_CURRENT_USER\AppEvents\Schemes\Apps" /
 reg add "HKEY_CURRENT_USER\Console\%%Startup" /v "DelegationConsole" /t REG_SZ /d "{B23D10C0-E52E-411E-9D5B-C09FDF709C7D}" /f
 # Set Windows Console Host as default terminal app to host the user interface for command-line applications (default value)
 reg add "HKEY_CURRENT_USER\Console\%%Startup" /v "DelegationTerminal" /t REG_SZ /d "{B23D10C0-E52E-411E-9D5B-C09FDF709C7D}" /f
+# Tweaking registry
+reg query "HKEY_CURRENT_USER\Control Panel\Desktop" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Control Panel\Desktop" /v "DpiScalingVer" /t REG_DWORD /d "0x00001018" /f
+# Tweaking registry
+reg query "HKEY_CURRENT_USER\Control Panel\Desktop" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Control Panel\Desktop" /v "Win8DpiScaling" /t REG_DWORD /d "0x00000001" /f
 # Change Clock and Date formats 24H, metric (Sign out required to see changes)
 reg add "HKEY_CURRENT_USER\Control Panel\International" /v "iNegCurr" /t REG_SZ /d "1" /f
 # Adobe Acrobat Reader DC Telemetry
@@ -7972,20 +7976,20 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Adobe\Acrobat Reader\DC\UsageMeasurement" /v
 reg add "HKEY_CURRENT_USER\Software\Adobe\Adobe ARM\1.0\ARM" /v "iCheck" /t REG_SZ /d "0" /f
 # Disabling Telemetry and Related Services
 reg query "HKEY_CURRENT_USER\Software\Adobe\Adobe ARM\1.0\ARM" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Adobe\Adobe ARM\1.0\ARM" /v "iCheck" /t REG_SZ /d "0" /f
-# Open pictures with Windows Photo Viewer
-reg add "HKEY_CURRENT_USER\Software\Classes\.bmp" /ve /t REG_SZ /d "PhotoViewer.FileAssoc.Tiff" /f
-# Open pictures with Windows Photo Viewer
-reg add "HKEY_CURRENT_USER\Software\Classes\.gif" /ve /t REG_SZ /d "PhotoViewer.FileAssoc.Tiff" /f
-# Open pictures with Windows Photo Viewer
-reg add "HKEY_CURRENT_USER\Software\Classes\.ico" /ve /t REG_SZ /d "PhotoViewer.FileAssoc.Tiff" /f
-# Open pictures with Windows Photo Viewer
-reg add "HKEY_CURRENT_USER\Software\Classes\.jpeg" /ve /t REG_SZ /d "PhotoViewer.FileAssoc.Tiff" /f
-# Open pictures with Windows Photo Viewer
-reg add "HKEY_CURRENT_USER\Software\Classes\.jpg" /ve /t REG_SZ /d "PhotoViewer.FileAssoc.Tiff" /f
-# Open pictures with Windows Photo Viewer
-reg add "HKEY_CURRENT_USER\Software\Classes\.png" /ve /t REG_SZ /d "PhotoViewer.FileAssoc.Tiff" /f
-# Open pictures with Windows Photo Viewer
-reg add "HKEY_CURRENT_USER\Software\Classes\.tiff" /ve /t REG_SZ /d "PhotoViewer.FileAssoc.Tiff" /f
+# Tweaking registry
+reg add "HKEY_CURRENT_USER\Software\Classes\.bmp" /f
+# Tweaking registry
+reg add "HKEY_CURRENT_USER\Software\Classes\.gif" /f
+# Tweaking registry
+reg add "HKEY_CURRENT_USER\Software\Classes\.ico" /f
+# Tweaking registry
+reg add "HKEY_CURRENT_USER\Software\Classes\.jpeg" /f
+# Tweaking registry
+reg add "HKEY_CURRENT_USER\Software\Classes\.jpg" /f
+# Tweaking registry
+reg add "HKEY_CURRENT_USER\Software\Classes\.png" /f
+# Tweaking registry
+reg add "HKEY_CURRENT_USER\Software\Classes\.tiff" /f
 # Remove Home from the File Explorer navigation pane
 reg add "HKEY_CURRENT_USER\Software\Classes\CLSID\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}" /v "System.IsPinnedToNameSpaceTree" /t REG_DWORD /d "0" /f
 # Disable Edge (Legacy) Books telemetry
@@ -8440,12 +8444,6 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeliveryO
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DesktopSpotlight\Settings" /v "EnabledState" /t REG_DWORD /d "0" /f
 # Do not let apps use my microphone
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{2EEF81BE-33FA-4800-9670-1CD474972C3F}" /v "" /t REG_SZ /d "Deny" /f /reg:64
-# Let apps use my microphone
-reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{2EEF81BE-33FA-4800-9670-1CD474972C3F}" /v "Value" /t REG_SZ /d "Deny" /f /reg:32
-# Stop Windows apps from accessing the microphone
-reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{2EEF81BE-33FA-4800-9670-1CD474972C3F}" /v "Value" /t REG_SZ /d "Deny" /f
-# Disable Access to Microphone
-reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{2EEF81BE-33FA-4800-9670-1CD474972C3F}" /v "Value" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{2EEF81BE-33FA-4800-9670-1CD474972C3F}" /v "Value" /t REG_SZ /d "Deny" /f
 # Let apps use Cruzer Force
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{6ac27878-a6fa-4155-ba85-f98f491d4f33}" /v "Value" /t REG_SZ /d "Deny" /f /reg:32
 # Disable private settings
@@ -8558,8 +8556,10 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Notificatio
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\ActiveDesktop" /f
 # Stop Microsoft Edge data from being sent as diagnostic data
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection" /v "MicrosoftEdgeDataOptin" /t REG_DWORD /d "0" /f
-# Some Settings Are Managed Fix; Some Settings are Managed Fix
+# Create the Explorer policy keys (Some settings are managed fix)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer" /f
+# Tweaking registry for customization
+reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v "NoCustomizeThisFolder" /t REG_DWORD /d "1" /f
 # Settings Home Page
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v "SettingsPageVisibility" /t REG_SZ /d "show:home" /f
 # Some Settings Are Managed Fix; Some Settings are Managed Fix
@@ -8708,8 +8708,6 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Internet Explorer\Main" /
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Internet Explorer\Main" /v "RunOnceComplete" /t REG_DWORD /d "1" /f
 # Configure privacy
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Internet Explorer\Main" /v "RunOnceHasShown" /t REG_DWORD /d "1" /f
-# Privacy - Disable Internet Explorer InPrivate logging.
-reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Internet Explorer\Safety\PrivacIE" /v "DisableLogging" /t REG_DWORD /d "1" /f
 # Turn off the Internet Explorer Customer Experience Improvement Program
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Internet Explorer\SQM" /v "DisableCustomerImprovementProgram" /t REG_DWORD /d "0" /f
 # Group Policy ^> User Configuration\Administrative Templates\Windows Components\Internet Explorer\Turn on Suggested Sites =^> Disabled
@@ -8784,7 +8782,7 @@ reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\CredUI" /v "Disab
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications" /v "NoCloudApplicationNotification" /t REG_DWORD /d "1" /f
 # Turn off switching back through recent apps (backtracking)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\EdgeUI" /v "TurnOffBackstack" /t REG_DWORD /d "1" /f
-# Some Settings Are Managed Fix; Some Settings are Managed Fix
+# Create the Explorer policy keys (Some settings are managed fix)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\Explorer" /f
 # Hide Edge Tabs in Alt Tab
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\Explorer" /v "MultiTaskingAltTabFilter" /t REG_DWORD /d "4" /f
@@ -9326,8 +9324,6 @@ reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\ContentDel
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-338389Enabled" /t REG_DWORD /d "0" /f
 # Turn off app suggestions in the Start menu
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SystemPaneSuggestionsEnabled" /t REG_DWORD /d "0" /f
-# Configure privacy
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DownloadMode" /t REG_DWORD /d "0" /f
 # Stop devices installing extra vendor software such as Razer apps automatically
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Installer" /v "DisableCoInstallers" /t REG_DWORD /d "1" /f
 # Disable Windows Update hardware information collection
@@ -9588,6 +9584,8 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UpdatePolicy\Policy
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UpdatePolicy\Settings" /v "PausedFeatureStatus" /t REG_DWORD /d "1" /f
 # Maximize quality update duration (disables resuming updates from settings)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UpdatePolicy\Settings" /v "PausedQualityStatus" /t REG_DWORD /d "1" /f
+# Tweaking registry for customization
+reg query "HKEY_LOCAL_MACHINE\Software\Microsoft\WindowsUpdate\UX" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\WindowsUpdate\UX" /v "IsConvergedUpdateStackEnabled" /t REG_DWORD /d "0" /f
 # Delay / postpone upgrades (new features) for "several months"
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "DeferUpgrade" /t REG_DWORD /d "1" /f /reg:64
 # Defer Windows Upgrades
@@ -9796,8 +9794,6 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Internet Explorer" /v "A
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Internet Explorer\BrowserEmulation" /v "DisableSiteListEditing" /t REG_DWORD /d "1" /f
 # Privacy - Disable continuous browsing.
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Internet Explorer\ContinuousBrowsing" /v "Enabled" /t REG_DWORD /d "0" /f
-# Disable browser geolocation
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Internet Explorer\Geolocation" /v "PolicyDisableGeolocation" /t REG_DWORD /d "1" /f /reg:32
 # Security - Enable DEP and isolation in Internet Explorer.
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Internet Explorer\Main" /v "DEPOff" /t REG_DWORD /d "0" /f
 # Privacy/Security - Disable the password reveal button.
@@ -10054,8 +10050,6 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppCompat" /v "D
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableInstallTracing" /t REG_DWORD /d "1" /f
 # Remove "Program Compatibility" tab from file properties (context menu)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppCompat" /v "DisablePropPage" /t REG_DWORD /d "1" /f
-# Disable Steps Recorder
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableUAR" /t REG_DWORD /d "1" /f /reg:32
 # Disable Compatibility Scan for Backed Up Applications
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableWin32AppBackup" /t REG_DWORD /d "1" /f
 # Stop Windows apps from taking screenshots
