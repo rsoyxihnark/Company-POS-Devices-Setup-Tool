@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.43.0
+
+- swisstool now recognises Windows10Fixup as client 38 and writes windows10fixup.bat from its Fixup.ps1 script.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows10Fixup settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the Windows10Fixup settings in PosCompliance-MERGED.bat.
+
 ## 1.42.0
 
 - swisstool now recognises windows-10-enhance-2 as client 37 and writes windows_10_enhance_2.bat from its PowerShell script.
