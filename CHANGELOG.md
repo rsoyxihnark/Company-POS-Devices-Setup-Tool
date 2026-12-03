@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.53.0
+
+- swisstool now recognises Windows 10 Privacy Fixer as client 48 and writes windows_10_privacy_fixer.bat from its AutoIt script.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows 10 Privacy Fixer settings.
+- T2-Conflicts.bat now follows the Windows 10 Privacy Fixer settings in PosCompliance-MERGED.bat.
+
 ## 1.52.0
 
 - swisstool now recognises Remove Windows 10 Spying Features as client 47 and writes remove_windows_10_spying_features.bat from the program in its download.

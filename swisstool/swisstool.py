@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.52.0"
+VERSION = "1.53.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
