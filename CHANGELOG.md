@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.39.0
+
+- swisstool now recognises Windows-On-Reins as client 34 and writes windows_on_reins.bat from its wor.ps1 script.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows-On-Reins settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the Windows-On-Reins settings in PosCompliance-MERGED.bat.
+
 ## 1.38.0
 
 - swisstool now recognises WindowsSpyBlocker as client 33 and writes windowsspyblocker.bat from its menus and settings.
