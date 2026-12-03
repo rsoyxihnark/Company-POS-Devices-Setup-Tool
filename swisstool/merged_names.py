@@ -266,6 +266,7 @@ NAMES = {
         "AllowTelemetry False",
         "Block Telemetry IPs via Hosts file",
         "block-telemetry",
+        "Configure telemetry",
         "Debloatx",
         "Delete Keylogger and Telemetry",
         "Disable application telemetry",
@@ -560,16 +561,17 @@ NAMES = {
     (
         "Ask me before running troubleshooter (default value)",
         "EnableTelemetry",
+        "Restore telemetry",
         "Run troubleshooter automatically, then notify me",
         "Set the diagnostic data collection to default (default value)",
-    ): "Set the diagnostic data level to optional diagnostic data",
+        "Set the diagnostic data collection to minimum",
+    ): "Remove the policy that sets the diagnostic data level",
     (
         "Ask me before running troubleshooter (default value)",
         "EnableTelemetry",
         "Run troubleshooter automatically, then notify me",
         "Set the diagnostic data collection to default (default value)",
-        "Set the diagnostic data collection to minimum",
-    ): "Remove the policy that sets the diagnostic data level",
+    ): "Set the diagnostic data level to optional diagnostic data",
     (
         "Back up the system registry to %SystemRoot%\\System32\\config\\RegBack folder when PC restarts and create RegIdleBackup task in the Task Scheduler to manage subsequent backups",
         "Registry Backup (Daily Task 12:30am) - Enable",
@@ -901,6 +903,17 @@ NAMES = {
         "Configure App Install Control",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
     ): "Let apps be installed from anywhere (App Install Control)",
+    (
+        "Configure delivery optimization",
+        "Delivery Optimization - Disable",
+        "Disable update and app peer downloads",
+        "Disable Windows Update via peer-to-peer",
+        "Disable Windows updates sharing",
+        "Disabling Telemetry via Group Policies",
+        "Download Updates Only From Microsoft",
+        "optimize-windows-update",
+        "Windows Update - only directly from Microsoft",
+    ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
     (
         "Configure enhanced anti-spoofing",
         "Security - Enable enhanced face spoofing protection.",
@@ -1242,6 +1255,11 @@ NAMES = {
         "Importing SOS - Telemetry and Security GPOs...",
     ): "Clear the Solicited Remote Assistance options when Remote Assistance is turned off",
     (
+        "Configure telemetry",
+        "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
+        "Reduce Diagnostic Data",
+    ): "Set Windows telemetry to the Basic level",
+    (
         "Configure web-to-app linking with app URI handlers",
         "Disable App Uri Handlers",
     ): "Turn off web-to-app linking with app URI handlers",
@@ -1278,6 +1296,7 @@ NAMES = {
         "Disable \"Connected User Experiences and Telemetry\" (`DiagTrack`) service",
         "Disable Connected User Experiences and Telemetry (DiagTrack)",
         "Disable Diagnostics Tracking Service",
+        "Disable service 'diagtrack'",
         "Disable Services",
         "disable services",
         "Disable Telemetry",
@@ -1423,6 +1442,7 @@ NAMES = {
         "Delete services",
         "Device Management Wireless Application Protocol (WAP) Push message Routing Service",
         "Disable Push Service",
+        "Disable service 'dmwappushservice'",
         "Disable Services",
         "disable services",
         "Disable Telemetry",
@@ -1850,16 +1870,6 @@ NAMES = {
         "Show file extensions, hidden files, and more",
         "ShowExplorerTitleFullPath",
     ): "Show the full folder path in the File Explorer title bar",
-    (
-        "Delivery Optimization - Disable",
-        "Disable update and app peer downloads",
-        "Disable Windows Update via peer-to-peer",
-        "Disable Windows updates sharing",
-        "Disabling Telemetry via Group Policies",
-        "Download Updates Only From Microsoft",
-        "optimize-windows-update",
-        "Windows Update - only directly from Microsoft",
-    ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
     (
         "Deny app access to generative AI",
         "Disable Access to Text and Image Generation Features",
@@ -5562,10 +5572,6 @@ NAMES = {
     (
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "Reduce Diagnostic Data",
-    ): "Set Windows telemetry to the Basic level",
-    (
-        "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
-        "Reduce Diagnostic Data",
         "Revert Changes",
         "REVERT REGISTRY CHANGES",
         "Set the diagnostic data collection to minimum",
@@ -5757,6 +5763,21 @@ NAMES = {
         "Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs...",
     ): "Turn on online certificate revocation checks in Microsoft Edge",
     (
+        "Enable service 'diagtrack'",
+        "Enable the \"Connected User Experiences and Telemetry\" service (DiagTrack), and allow the connection for the Unified Telemetry Client Outbound Traffic (default value)",
+        "EnableDiagTrack",
+        "Revert Changes",
+        "REVERT REGISTRY CHANGES",
+    ): "Start the Connected User Experiences and Telemetry service (DiagTrack) automatically again",
+    (
+        "Enable service 'dmwappushservice'",
+        "EnableWAPPush",
+        "removing skype App",
+        "Revert Changes",
+        "REVERT REGISTRY CHANGES",
+        "Run Windows10Debloater (Community)",
+    ): "Start the WAP Push Message Routing Service (dmwappushservice) automatically",
+    (
         "Enable SmartScreen warning dismissal for apps",
         "Security option - Enable SmartScreen.",
     ): "Let users dismiss SmartScreen warnings for apps",
@@ -5764,12 +5785,6 @@ NAMES = {
         "Enable Structured Exception Handling Overwrite Protection (SEHOP)",
         "Importing SOS - Telemetry and Security GPOs...",
     ): "Turn on Structured Exception Handling Overwrite Protection (SEHOP)",
-    (
-        "Enable the \"Connected User Experiences and Telemetry\" service (DiagTrack), and allow the connection for the Unified Telemetry Client Outbound Traffic (default value)",
-        "EnableDiagTrack",
-        "Revert Changes",
-        "REVERT REGISTRY CHANGES",
-    ): "Start the Connected User Experiences and Telemetry service (DiagTrack) automatically again",
     (
         "Enable the Attachment Manager marking files that have been downloaded from the Internet as unsafe (default value)",
         "EnableDownloadBlocking",
@@ -5876,6 +5891,7 @@ NAMES = {
         "EnableOneDrive",
         "Install OneDrive (default value)",
         "Install OneDrive for all users to %ProgramFiles% depending on which installer is triggered",
+        "Restore OneDrive for file sync",
         "Uninstall OneDrive. OneDrive user folder won't be removed if any file found there",
     ): "Remove the policy that stops OneDrive from syncing files",
     (
@@ -5916,13 +5932,6 @@ NAMES = {
         "Show detailed status messages at startup / shutdown / restart",
         "Show Verbose Status Messages",
     ): "Show detailed status messages at sign-in and shutdown",
-    (
-        "EnableWAPPush",
-        "removing skype App",
-        "Revert Changes",
-        "REVERT REGISTRY CHANGES",
-        "Run Windows10Debloater (Community)",
-    ): "Start the WAP Push Message Routing Service (dmwappushservice) automatically",
     (
         "EnableWebLangList",
         "Let websites provide locally relevant content by accessing language list (default value)",
@@ -6525,6 +6534,13 @@ NAMES = {
         "Windows Store",
     ): "Turn off the Microsoft Store and delete its Push To Install service",
     (
+        "Restore delivery optimization",
+        "SetP2PUpdateInternet",
+        "SetP2PUpdateLocal",
+        "Turn off Delivery Optimization",
+        "Turn on Delivery Optimization (default value)",
+    ): "Remove the policy that sets the Delivery Optimization download mode",
+    (
         "Revert Changes",
         "REVERT REGISTRY CHANGES",
         "Show People on the taskbar (default value)",
@@ -6567,12 +6583,6 @@ NAMES = {
         "View the Control Panel icons by category (default value)",
         "View the Control Panel icons by large icons",
     ): "Show Control Panel icons as large icons",
-    (
-        "SetP2PUpdateInternet",
-        "SetP2PUpdateLocal",
-        "Turn off Delivery Optimization",
-        "Turn on Delivery Optimization (default value)",
-    ): "Remove the policy that sets the Delivery Optimization download mode",
     (
         "SetSoundSchemeNone",
         "Turn off system sounds",

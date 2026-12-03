@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.40.0
+
+- swisstool now recognises Windows10-Privacy as client 35 and writes windows10_privacy.bat from its privacy and cleanup scripts.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows10-Privacy settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the Windows10-Privacy settings in PosCompliance-MERGED.bat.
+
 ## 1.39.0
 
 - swisstool now recognises Windows-On-Reins as client 34 and writes windows_on_reins.bat from its wor.ps1 script.
