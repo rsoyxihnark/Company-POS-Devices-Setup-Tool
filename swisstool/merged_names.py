@@ -611,6 +611,7 @@ NAMES = {
         "Dark Theme for Windows",
         "dark-theme",
         "Enable Dark Mode",
+        "Enable Dark Theme",
         "Enable the alternative \"Dark Theme\"",
         "Enabling dark theme for apps",
         "Set the default app mode to dark",
@@ -1248,6 +1249,7 @@ NAMES = {
         "Adding privacy respecting user defaults...",
         "Disable search box in task bar",
         "Hide search bar in taskbar",
+        "Hide Search Box",
         "Hide Search from Taskbar",
         "Hide the search box and Task View",
         "Hide the search box from taskbar",
@@ -1506,6 +1508,13 @@ NAMES = {
     (
         "Adding privacy respecting user defaults...",
         "Optimize Visual Effects for Performance",
+        "SetVisualFXAppearance",
+        "SetVisualFXPerformance",
+        "Visual Effects - Set to Best Performance",
+    ): "Use custom visual effects tuned for appearance or for best performance",
+    (
+        "Adding privacy respecting user defaults...",
+        "Optimize Visual Effects for Performance",
         "SetVisualFXPerformance",
         "Turn off animations",
         "Visual Effects - Set to Best Performance",
@@ -1522,11 +1531,6 @@ NAMES = {
         "View the Control Panel icons by category (default value)",
         "View the Control Panel icons by large icons",
     ): "Show Control Panel icons as large icons",
-    (
-        "Adding privacy respecting user defaults...",
-        "SetVisualFXAppearance",
-        "SetVisualFXPerformance",
-    ): "Use custom visual effects tuned for appearance or performance",
     (
         "Adding privacy respecting user defaults...",
         "SetVisualFXPerformance",
@@ -3796,6 +3800,7 @@ NAMES = {
     ): "Keep apps for Office out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Align Taskbar Left",
+        "Left-align Taskbar",
         "Move taskbar icons to the left",
         "Set taskbar alignment to the left",
     ): "Align taskbar icons to the left",
@@ -4564,6 +4569,7 @@ NAMES = {
     (
         "Dark Theme for Windows",
         "Enable Dark Mode",
+        "Enable Dark Theme",
         "Enabling dark theme for system",
         "Set the default Windows mode to dark",
         "SetSystemDarkMode",
@@ -7865,6 +7871,10 @@ NAMES = {
         "HideRecentlyAddedApps",
     ): "Hide the recently added apps list in Start",
     (
+        "Hide recent items in Start",
+        "Show Most Used Apps in Start Menu",
+    ): "Show or hide the most used apps list in Start",
+    (
         "Hide Recommended section on Start",
         "Show most used apps on Start",
         "Show Recommended section on Start (default value)",
@@ -8096,10 +8106,6 @@ NAMES = {
         "Open File Explorer to Quick access (default value)",
         "Set Explorer Home to \"Quick Access\"",
     ): "Open File Explorer to Quick Access",
-    (
-        "Optimize Visual Effects for Performance",
-        "Visual Effects - Set to Best Performance",
-    ): "Set visual effects for best performance",
     (
         "optimize-user-interface",
         "Show file extensions, hidden files, and more",

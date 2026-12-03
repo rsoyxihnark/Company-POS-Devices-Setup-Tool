@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.46.0
+
+- swisstool now recognises CrapFixer as client 41 and writes crapfixer.bat from its Windows tweak database.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the CrapFixer settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the CrapFixer settings in PosCompliance-MERGED.bat.
+
 ## 1.45.1
 
 - Client 1 Rohan is now called Spybot Anti-Beacon, and swisstool writes spybot_anti_beacon.bat for it instead of rohan.bat.
