@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.43.0"
+VERSION = "1.44.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -68,6 +68,7 @@ TYPOS = {
     r"\bHKEY_CURRENTUSER\b": "HKEY_CURRENT_USER",
     r"\bHKEY_CLASSESROOT\b": "HKEY_CLASSES_ROOT",
     r"\bHKEY_CURRENTCONFIG\b": "HKEY_CURRENT_CONFIG",
+    r"\bDisbale(?=[A-Z])": "Disable",
 }
 NAME_TYPOS = {
     r"\bThelemetry\b": "Telemetry",
@@ -93,6 +94,7 @@ NAME_TYPOS = {
     r"\bAuthenticacion\b": "Authentication",
     r"\bone drive\b": "onedrive",
     r"(?<=\S)  +(?=\S)": " ",
+    r"\binstallation or DevHome\b": "installation of DevHome",
 }
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause|query|qc)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend|Restart)-Service\b)')
 DATA = re.compile(r'(?i)(\s/d\s+)("(?:[^"\\]|\\.)*"|[^\s"]+)')
@@ -126,6 +128,10 @@ def undecided(notes):
     return any(note.startswith(GUESS) or note.startswith(NOTE) for note in notes)
 
 
+def switches(text):
+    return re.sub(r'(?i)(\s/[vd]\s+)(?!/)([^\s"()]+)', lambda part: part.group(1) + quoted(part.group(2)), text)
+
+
 def standard(line):
     start, end = data(line)
     line = re.sub(INVISIBLE, "", line[:start]) + line[start:end] + re.sub(INVISIBLE, "", line[end:])
@@ -137,7 +143,11 @@ def standard(line):
     if found:
         head, tail = line[:found.start()], line[found.start():]
         tail = re.sub(r'(?i)^(reg(?:\.exe)?\s+(?:add|delete)\s+)([^\s"()]+)', lambda part: part.group(1) + quoted(part.group(2)), tail)
-        tail = re.sub(r'(?i)(\s/[vd]\s+)(?!/)([^\s"()]+)', lambda part: part.group(1) + quoted(part.group(2)), tail)
+        start, end = data(tail)
+        if tail[start:end].startswith('"'):
+            tail = switches(tail[:start]) + tail[start:end] + switches(tail[end:])
+        else:
+            tail = switches(tail)
         tail = re.sub(r'(?i)(\s/v\s+")([^"]*)"', lambda part: part.group(1) + part.group(2).strip() + '"', tail)
         tail = re.sub(r'(?i)^(reg(?:\.exe)?\s+(?:add|delete)\s+)"([^"]*)"', lambda part: part.group(1) + '"' + re.sub(r"\\{2,}", r"\\", part.group(2)).rstrip("\\") + '"', tail)
         line = head + tail

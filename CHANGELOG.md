@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.44.0
+
+- swisstool now recognises tiny11builder as client 39 and writes tiny11builder.bat from its app, tiny11maker.ps1 and tiny11Coremaker.ps1.
+- swisstool now also fixes a misspelt Disable in a registry value name.
+- swisstool now also fixes a misspelt word in a setting name.
+- Fixed swisstool adding quotes inside a registry value that holds a reg command of its own.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the tiny11builder settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the tiny11builder settings in PosCompliance-MERGED.bat.
+
 ## 1.43.0
 
 - swisstool now recognises Windows10Fixup as client 38 and writes windows10fixup.bat from its Fixup.ps1 script.
