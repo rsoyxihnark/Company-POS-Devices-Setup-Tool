@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.41.0
+
+- swisstool now recognises windows-settings as client 36 and writes windows_settings.bat from its windows10.ps1 script and registry files.
+- swisstool now also fixes Authenticacion to Authentication in a setting name.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the windows-settings settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the windows-settings settings in PosCompliance-MERGED.bat.
+
 ## 1.40.0
 
 - swisstool now recognises Windows10-Privacy as client 35 and writes windows10_privacy.bat from its privacy and cleanup scripts.
