@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.54.0
+
+- swisstool now recognises AntiTrack for Windows 10 as client 49 and writes antitrack_for_windows_10.bat from the program in its setup.
+- swisstool now also fixes resert to reset and funcionality to functionality in a setting name.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the AntiTrack for Windows 10 settings.
+- T2-MERGED.bat now follows the AntiTrack for Windows 10 settings in PosCompliance-MERGED.bat.
+
 ## 1.53.0
 
 - swisstool now recognises Windows 10 Privacy Fixer as client 48 and writes windows_10_privacy_fixer.bat from its AutoIt script.
