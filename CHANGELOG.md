@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.45.0
+
+- swisstool now recognises Windows10Privacy as client 40 and writes windows10privacy.bat from its Keep Minimal settings and its Tools tab.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows10Privacy settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the Windows10Privacy settings in PosCompliance-MERGED.bat.
+
 ## 1.44.0
 
 - swisstool now recognises tiny11builder as client 39 and writes tiny11builder.bat from its app, tiny11maker.ps1 and tiny11Coremaker.ps1.
