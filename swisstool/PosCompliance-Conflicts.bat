@@ -5789,7 +5789,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Google\Chrome" /v "CloudPrintSubmi
 
 # Google Chrome: Default Browser Check (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome" /v "DefaultBrowserSettingEnabled" /t REG_DWORD /d "0" /f
-# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Rohan rule set gives a yes or no here without a registry type, so REG_DWORD 1 or 0 is not the rule set's own choice
+# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Spybot Anti-Beacon rule set gives a yes or no here without a registry type, so REG_DWORD 1 or 0 is not the rule set's own choice
 
 # Block insecure content (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome" /v "DefaultInsecureContentSetting" /t REG_DWORD /d "2" /f
@@ -6017,7 +6017,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Google\Chrome\ExtensionInstallForc
 
 # LibreOffice Telemetry (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\LibreOffice\org.openoffice.Office.Common\Misc\CollectUsageInformation" /v "Value" /t REG_SZ /d "false" /f
-# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Rohan rule set gives no registry type for this LibreOffice value, so REG_SZ is not the rule set's own choice
+# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Spybot Anti-Beacon rule set gives no registry type for this LibreOffice value, so REG_SZ is not the rule set's own choice
 
 # Importing SOS - Telemetry and Security GPOs... (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\LogMeIn" /v "AllowFileTransfer" /t REG_DWORD /d "0" /f

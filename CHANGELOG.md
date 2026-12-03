@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.45.1
+
+- Client 1 Rohan is now called Spybot Anti-Beacon, and swisstool writes spybot_anti_beacon.bat for it instead of rohan.bat.
+- The notes in PosCompliance-Conflicts.bat now name the Spybot Anti-Beacon rule set instead of the Rohan rule set.
+
 ## 1.45.0
 
 - swisstool now recognises Windows10Privacy as client 40 and writes windows10privacy.bat from its Keep Minimal settings and its Tools tab.

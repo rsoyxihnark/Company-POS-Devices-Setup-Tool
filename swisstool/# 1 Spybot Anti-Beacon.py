@@ -4,13 +4,13 @@ import zlib
 import xml.etree.ElementTree as ET
 
 ID = 1
-NAME = "Rohan"
+NAME = "Spybot Anti-Beacon"
 SOURCE = "rohan.bin"
 
 TAG = "EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 GUESS = "# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: "
-BOOLEAN = GUESS + "the Rohan rule set gives a yes or no here without a registry type, so REG_DWORD 1 or 0 is not the rule set's own choice"
-LIBRE = GUESS + "the Rohan rule set gives no registry type for this LibreOffice value, so REG_SZ is not the rule set's own choice"
+BOOLEAN = GUESS + "the Spybot Anti-Beacon rule set gives a yes or no here without a registry type, so REG_DWORD 1 or 0 is not the rule set's own choice"
+LIBRE = GUESS + "the Spybot Anti-Beacon rule set gives no registry type for this LibreOffice value, so REG_SZ is not the rule set's own choice"
 NOTES = {
     ("reg", "dontcheckdefaultbrowser", 0): "0 means Firefox still checks whether it is the default browser, the opposite of what this rule and its own macOS and Linux twin ask for",
     ("reg", "disablefirefoxstudies", 0): "0 leaves Firefox studies turned on, the opposite of what this rule and its own macOS and Linux twin ask for",
@@ -119,5 +119,5 @@ def extract(data):
         bat.pop()
 
     return {
-        "rohan.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8"),
+        "spybot_anti_beacon.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8"),
     }
