@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.51.0"
+VERSION = "1.52.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -99,6 +99,7 @@ NAME_TYPOS = {
     r"\bDont\b": "Don't",
     r"\bauthentification\b": "authentication",
     r"\bJava Script\b": "JavaScript",
+    r"\bKelogger\b": "Keylogger",
 }
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause|query|qc)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend|Restart)-Service\b)')
 DATA = re.compile(r'(?i)(\s/d\s+)("(?:[^"\\]|\\.)*"|[^\s"]+)')

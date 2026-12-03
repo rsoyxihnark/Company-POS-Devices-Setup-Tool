@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.52.0
+
+- swisstool now recognises Remove Windows 10 Spying Features as client 47 and writes remove_windows_10_spying_features.bat from the program in its download.
+- swisstool now also fixes Kelogger to Keylogger in a setting name.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Remove Windows 10 Spying Features settings.
+- T2-Conflicts.bat now follows the Remove Windows 10 Spying Features settings in PosCompliance-MERGED.bat.
+
 ## 1.51.0
 
 - swisstool now recognises WinPurify as client 46 and writes winpurify.bat from the program in its download.
