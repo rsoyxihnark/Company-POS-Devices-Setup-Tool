@@ -509,7 +509,7 @@ reg add "HKEY_CURRENT_USER\Control Panel\International" /v "sTimeFormat" /t REG_
 reg delete "HKEY_CURRENT_USER\Control Panel\International\User Profile" /v "HttpAcceptLanguageOptOut" /f
 # Stop websites from reading your language list (set by 3 clients)
 reg add "HKEY_CURRENT_USER\Control Panel\International\User Profile" /v "HttpAcceptLanguageOptOut" /t REG_DWORD /d "1" /f /reg:32
-# Stop websites from reading your language list (set by 12 clients)
+# Stop websites from reading your language list (set by 13 clients)
 reg add "HKEY_CURRENT_USER\Control Panel\International\User Profile" /v "HttpAcceptLanguageOptOut" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
@@ -728,7 +728,7 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Classes\Local Settings\Software\Microsoft\Wi
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Clipboard" /v "EnableClipboardHistory" /f
 # Turn off clipboard history (set by 1 client)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Clipboard" /v "EnableClipboardHistory" /t REG_DWORD /d "0" /f /reg:32
-# Turn off clipboard history (set by 5 clients)
+# Turn off clipboard history (set by 6 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Clipboard" /v "EnableClipboardHistory" /t REG_DWORD /d "0" /f
 # Turn off clipboard history (set by 1 client)
 for /f "tokens=3" %%B in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion" /v "CurrentBuild" 2^>nul ^| findstr "REG_SZ"') do if %%B GEQ 17763 reg add "HKEY_CURRENT_USER\Software\Microsoft\Clipboard" /v "EnableClipboardHistory" /t REG_DWORD /d "0" /f
@@ -776,7 +776,7 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\GameBar" /v "UseNexusForGameBarEna
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Input\TIPC" /v "Enabled" /t REG_DWORD /d "0" /f /reg:32
 # Stop sending Microsoft info about how you write (set by 1 client)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Input\TIPC" /v "Enabled" /t REG_DWORD /d "0" /f /reg:64
-# Stop sending Microsoft info about how you write (set by 9 clients)
+# Stop sending Microsoft info about how you write (set by 10 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Input\TIPC" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
@@ -841,7 +841,7 @@ reg delete "HKEY_CURRENT_USER\Software\Microsoft\InputPersonalization\TrainedDat
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\InputPersonalization\TrainedDataStore" /v "HarvestContacts" /t REG_DWORD /d "0" /f /reg:32
 # Turn off text and handwriting data collection (set by 1 client)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\InputPersonalization\TrainedDataStore" /v "HarvestContacts" /t REG_DWORD /d "0" /f /reg:64
-# Turn off text and handwriting data collection (set by 13 clients)
+# Turn off text and handwriting data collection (set by 14 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\InputPersonalization\TrainedDataStore" /v "HarvestContacts" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -855,7 +855,7 @@ reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\InputPersonalization\TrainedData
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\InputPersonalization\TrainedDataStore" /v "HarvestContacts" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Turn off cloud sync of text messages (set by 4 clients)
+# Turn off cloud sync of text messages (set by 5 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Messaging" /v "CloudServiceSyncEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -865,7 +865,7 @@ reg delete "HKEY_CURRENT_USER\Software\Microsoft\Personalization\Settings" /v "A
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Personalization\Settings" /v "AcceptedPrivacyPolicy" /t REG_DWORD /d "0" /f /reg:32
 # Opt out of the Windows privacy policy consent (set by 1 client)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Personalization\Settings" /v "AcceptedPrivacyPolicy" /t REG_DWORD /d "0" /f /reg:64
-# Opt out of the Windows privacy policy consent (set by 12 clients)
+# Opt out of the Windows privacy policy consent (set by 13 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Personalization\Settings" /v "AcceptedPrivacyPolicy" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -893,7 +893,7 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules" /f
 
 # Let Windows ask for feedback automatically (set by 2 clients)
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules" /v "NumberOfSIUFInPeriod" /f
-# Stop Windows from asking for feedback (SIUF) (set by 19 clients)
+# Stop Windows from asking for feedback (SIUF) (set by 20 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" /v "NumberOfSIUFInPeriod" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -915,6 +915,8 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules" >nul 2>&1 && reg add
 # Revert Changes; REVERT REGISTRY CHANGES (set by 1 client)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
+# Settings ^> Privacy ^> Diagnostics ^& feedback ^> Windows should ask for my feedback =^> Never (set by 1 client)
+reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /t REG_QWORD /d "0" /f
 
 # Stopping the Windows Feedback Experience program (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules\PeriodInNanoSeconds" >nul 2>&1 || reg add "HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules\PeriodInNanoSeconds" /v "PeriodInNanoSeconds" /t REG_DWORD /d "0" /f
@@ -924,7 +926,7 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules\PeriodInNanoSeconds" 
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Sensor\Permissions\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Sensor\Permissions\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "SensorPermissionState" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: this collection leaves out the lib folder the W4RH4WK scripts import, so the key is never made and the value is only written where the key exists
-# Turn off the location sensor (set by 3 clients)
+# Turn off the location sensor (set by 4 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Sensor\Permissions\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "SensorPermissionState" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -957,7 +959,7 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\windows\CurrentVersion" /v "Advert
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads Enabled from the AdvertisingInfo key under this one, not a value named AdvertisingInfo in this key
 
-# Turn off the advertising ID (set by 16 clients)
+# Turn off the advertising ID (set by 17 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -1030,8 +1032,14 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CDP" /v "Cd
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 # Turn off sharing across devices (Shared Experiences) (set by 1 client)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CDP" /v "CdpSessionUserAuthzPolicy" /t REG_DWORD /d "0" /f /reg:32
+# Settings ^> System ^> Shared experiences ^> I can share or receive content from =^> My devices only; Settings ^> System ^> Shared experiences ^> I can share or receive from =^> My devices only (set by 1 client)
+reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\CDP" /v "CdpSessionUserAuthzPolicy" /t REG_DWORD /d "1" /f
+# Settings ^> System ^> Shared experiences ^> Let apps on other devices (including linked phones and tablets) open and message... =^> Off (set by 1 client)
+reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\CDP" /v "CdpSessionUserAuthzPolicy" /t REG_DWORD /d "1" /f
+# Settings ^> System ^> Shared experiences ^> Share content with a nearby device by using Bluetooth and Wi-Fi =^> Off (set by 1 client)
+reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\CDP" /v "CdpSessionUserAuthzPolicy" /t REG_DWORD /d "1" /f
 
-# Turn off sharing across devices (Shared Experiences) (set by 3 clients)
+# Turn off sharing across devices (Shared Experiences) (set by 4 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CDP" /v "RomeSdkChannelUserAuthzPolicy" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 # Turn off sharing across devices (Shared Experiences) (set by 1 client)
@@ -1139,13 +1147,13 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDe
 
 # Turn off Windows Spotlight on the lock screen (set by 3 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "RotatingLockScreenEnabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off Windows Spotlight on the lock screen (set by 5 clients)
+# Turn off Windows Spotlight on the lock screen (set by 6 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "RotatingLockScreenEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 
 # Turn off fun facts, tips and tricks on the lock screen (set by 3 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "RotatingLockScreenOverlayEnabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off fun facts, tips and tricks on the lock screen (set by 7 clients)
+# Turn off fun facts, tips and tricks on the lock screen (set by 8 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "RotatingLockScreenOverlayEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 
@@ -1170,7 +1178,7 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDe
 
 # Turn off tips, tricks and suggestions while using Windows (set by 2 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SoftLandingEnabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off tips, tricks and suggestions while using Windows (set by 4 clients)
+# Turn off tips, tricks and suggestions while using Windows (set by 5 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SoftLandingEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 
@@ -1224,7 +1232,7 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeli
 
 # EnableAppSuggestions (set by 1 client)
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-310093Enabled" /f
-# Turn off the Windows welcome experience (set by 6 clients)
+# Turn off the Windows welcome experience (set by 7 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-310093Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 # Turn off the Windows welcome experience (set by 2 clients)
@@ -1258,7 +1266,7 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeli
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-314562Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 
-# Turn off suggested content in Windows (SubscribedContent-314563) (set by 2 clients)
+# Turn off suggested content in Windows (SubscribedContent-314563) (set by 3 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-314563Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 
@@ -1288,7 +1296,7 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeli
 
 # EnableAppSuggestions (set by 1 client)
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-338387Enabled" /f
-# Turn off tips and suggestions on the lock screen (set by 8 clients)
+# Turn off tips and suggestions on the lock screen (set by 9 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-338387Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -1302,7 +1310,7 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDe
 
 # Turn off app suggestions in the Start menu (set by 3 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-338388Enabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off app suggestions in the Start menu (set by 8 clients)
+# Turn off app suggestions in the Start menu (set by 9 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-338388Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -1314,7 +1322,7 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDe
 # Turn on app suggestions on Start (set by 2 clients)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-338388Enabled" /t REG_DWORD /d "1" /f
 
-# Turn off tips and hints when using Windows (set by 8 clients)
+# Turn off tips and hints when using Windows (set by 9 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-338389Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -1332,7 +1340,7 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDe
 
 # EnableAppSuggestions (set by 1 client)
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-338393Enabled" /f
-# Turn off ads and suggested content in the Settings app (set by 11 clients)
+# Turn off ads and suggested content in the Settings app (set by 12 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-338393Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -1354,7 +1362,7 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeli
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-346481Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 
-# Turn off suggested content in the Settings app (set by 9 clients)
+# Turn off suggested content in the Settings app (set by 10 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-353694Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 # Turn off suggested content in the Settings app (set by 2 clients)
@@ -1386,7 +1394,7 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeli
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-353698Enabled" /f
 # Turn off suggestions in the Timeline (set by 2 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-353698Enabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off suggestions in the Timeline (set by 4 clients)
+# Turn off suggestions in the Timeline (set by 5 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SubscribedContent-353698Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 # Turn off suggestions in the Timeline (set by 1 client)
@@ -1446,7 +1454,7 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeli
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 
-# Turn off app suggestions in the Start menu (set by 9 clients)
+# Turn off app suggestions in the Start menu (set by 10 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v "SystemPaneSuggestionsEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -1498,7 +1506,7 @@ reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAcc
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_SZ when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_SZ when the value does not exist yet
 
-# Turn off sharing and syncing with wireless devices (set by 4 clients)
+# Turn off sharing and syncing with wireless devices (set by 5 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\LooselyCoupled" /v "value" /t REG_SZ /d "Deny" /f
 # Turn off sharing and syncing with wireless devices (set by 1 client)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\LooselyCoupled" /v "Value" /t REG_SZ /d "Deny" /f /reg:32
@@ -1511,19 +1519,19 @@ reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAcc
 
 # Enabling Privacy and Security Focused (set by 1 client)
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{21157C1F-2651-4CC1-90CA-1F28B02263F6}" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{21157C1F-2651-4CC1-90CA-1F28B02263F6}" /v "Value" /t REG_SZ /d "DENY" /f
-# Stop Windows apps from accessing messaging (set by 2 clients)
+# Stop Windows apps from accessing messaging (set by 3 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{21157C1F-2651-4CC1-90CA-1F28B02263F6}" /v "Value" /t REG_SZ /d "Deny" /f
 
 # Enabling Privacy and Security Focused (set by 1 client)
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{52079E78-A92B-413F-B213-E8FE35712E72}" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{52079E78-A92B-413F-B213-E8FE35712E72}" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing notifications (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{52079E78-A92B-413F-B213-E8FE35712E72}" /v "Value" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{52079E78-A92B-413F-B213-E8FE35712E72}" /v "Value" /t REG_SZ /d "Deny" /f
-# Stop Windows apps from accessing notifications (set by 2 clients)
+# Stop Windows apps from accessing notifications (set by 3 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{52079E78-A92B-413F-B213-E8FE35712E72}" /v "Value" /t REG_SZ /d "Deny" /f
 
 # Enabling Privacy and Security Focused (set by 1 client)
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{7D7E8402-7C54-4821-A34E-AEEFD62DED93}" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{7D7E8402-7C54-4821-A34E-AEEFD62DED93}" /v "Value" /t REG_SZ /d "DENY" /f
-# Stop Windows apps from accessing contacts (set by 3 clients)
+# Stop Windows apps from accessing contacts (set by 4 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{7D7E8402-7C54-4821-A34E-AEEFD62DED93}" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from accessing contacts (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{7D7E8402-7C54-4821-A34E-AEEFD62DED93}" /v "Value" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{7D7E8402-7C54-4821-A34E-AEEFD62DED93}" /v "Value" /t REG_SZ /d "Deny" /f
@@ -1532,21 +1540,21 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAcc
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{8BC668CF-7728-45BD-93F8-CF2B3B41D7AB}" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{8BC668CF-7728-45BD-93F8-CF2B3B41D7AB}" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing the call history (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{8BC668CF-7728-45BD-93F8-CF2B3B41D7AB}" /v "Value" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{8BC668CF-7728-45BD-93F8-CF2B3B41D7AB}" /v "Value" /t REG_SZ /d "Deny" /f
-# Stop Windows apps from accessing the call history (set by 2 clients)
+# Stop Windows apps from accessing the call history (set by 3 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{8BC668CF-7728-45BD-93F8-CF2B3B41D7AB}" /v "Value" /t REG_SZ /d "Deny" /f
 
 # Enabling Privacy and Security Focused (set by 1 client)
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{9231CB4C-BF57-4AF3-8C55-FDA7BFCC04C5}" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{9231CB4C-BF57-4AF3-8C55-FDA7BFCC04C5}" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing email (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{9231CB4C-BF57-4AF3-8C55-FDA7BFCC04C5}" /v "Value" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{9231CB4C-BF57-4AF3-8C55-FDA7BFCC04C5}" /v "Value" /t REG_SZ /d "Deny" /f
-# Stop Windows apps from accessing email (set by 2 clients)
+# Stop Windows apps from accessing email (set by 3 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{9231CB4C-BF57-4AF3-8C55-FDA7BFCC04C5}" /v "Value" /t REG_SZ /d "Deny" /f
 
 # Enabling Privacy and Security Focused (set by 1 client)
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{992AFA70-6F47-4148-B3E9-3003349C1548}" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{992AFA70-6F47-4148-B3E9-3003349C1548}" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing messaging (set by 1 client)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{992AFA70-6F47-4148-B3E9-3003349C1548}" /v "Value" /t REG_SZ /d "Deny" /f /reg:32
-# Stop Windows apps from accessing messaging (set by 3 clients)
+# Stop Windows apps from accessing messaging (set by 4 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{992AFA70-6F47-4148-B3E9-3003349C1548}" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from accessing messaging (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{992AFA70-6F47-4148-B3E9-3003349C1548}" /v "Value" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{992AFA70-6F47-4148-B3E9-3003349C1548}" /v "Value" /t REG_SZ /d "Deny" /f
@@ -1555,7 +1563,7 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAcc
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{A8804298-2D5F-42E3-9531-9C8C39EB29CE}" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{A8804298-2D5F-42E3-9531-9C8C39EB29CE}" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from controlling radios (set by 1 client)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{A8804298-2D5F-42E3-9531-9C8C39EB29CE}" /v "Value" /t REG_SZ /d "Deny" /f /reg:32
-# Stop Windows apps from controlling radios (set by 3 clients)
+# Stop Windows apps from controlling radios (set by 4 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{A8804298-2D5F-42E3-9531-9C8C39EB29CE}" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from controlling radios (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{A8804298-2D5F-42E3-9531-9C8C39EB29CE}" /v "Value" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{A8804298-2D5F-42E3-9531-9C8C39EB29CE}" /v "Value" /t REG_SZ /d "Deny" /f
@@ -1565,7 +1573,7 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAcces
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Allow lets every app use the location, while this program writes Deny for the other app permissions
 # Stop Windows apps from accessing location (set by 1 client)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Deny" /f /reg:32
-# Stop Windows apps from accessing location (set by 4 clients)
+# Stop Windows apps from accessing location (set by 5 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from accessing location (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Deny" /f
@@ -1576,7 +1584,7 @@ reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAcc
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{C1D23ACC-752B-43E5-8448-8D0E519CD6D6}" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{C1D23ACC-752B-43E5-8448-8D0E519CD6D6}" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing account information (set by 1 client)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{C1D23ACC-752B-43E5-8448-8D0E519CD6D6}" /v "Value" /t REG_SZ /d "Deny" /f /reg:32
-# Stop Windows apps from accessing account information (set by 3 clients)
+# Stop Windows apps from accessing account information (set by 4 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{C1D23ACC-752B-43E5-8448-8D0E519CD6D6}" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from accessing account information (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{C1D23ACC-752B-43E5-8448-8D0E519CD6D6}" /v "Value" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{C1D23ACC-752B-43E5-8448-8D0E519CD6D6}" /v "Value" /t REG_SZ /d "Deny" /f
@@ -1585,7 +1593,7 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAcc
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{D89823BA-7180-4B81-B50C-7E471E6121A3}" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{D89823BA-7180-4B81-B50C-7E471E6121A3}" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing the calendar (set by 1 client)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{D89823BA-7180-4B81-B50C-7E471E6121A3}" /v "Value" /t REG_SZ /d "Deny" /f /reg:32
-# Stop Windows apps from accessing the calendar (set by 3 clients)
+# Stop Windows apps from accessing the calendar (set by 4 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{D89823BA-7180-4B81-B50C-7E471E6121A3}" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from accessing the calendar (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{D89823BA-7180-4B81-B50C-7E471E6121A3}" /v "Value" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\DeviceAccess\Global\{D89823BA-7180-4B81-B50C-7E471E6121A3}" /v "Value" /t REG_SZ /d "Deny" /f
@@ -1697,7 +1705,7 @@ reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\
 
 # Show file extensions (set by 2 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "HideFileExt" /t REG_DWORD /d "0" /f /reg:32
-# Show file extensions (set by 8 clients)
+# Show file extensions (set by 9 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "HideFileExt" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 # Show file extensions (set by 3 clients)
@@ -1834,10 +1842,12 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "ShowSuperHidden" /t REG_DWORD /d "1" /f /reg:32
 # Show protected operating system files in File Explorer (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "ShowSuperHidden" /t REG_DWORD /d "1" /f
+# Show protected operating system files in File Explorer (set by 1 client)
+reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "ShowSuperHidden" /t REG_DWORD /d "1" /f
 
 # Turn off sync provider notifications (ads) in File Explorer (set by 2 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "ShowSyncProviderNotifications" /t REG_DWORD /d "0" /f /reg:32
-# Turn off sync provider notifications (ads) in File Explorer (set by 6 clients)
+# Turn off sync provider notifications (ads) in File Explorer (set by 7 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "ShowSyncProviderNotifications" /t REG_DWORD /d "0" /f
 # Turn off sync provider notifications (ads) in File Explorer (set by 4 clients)
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "ShowSyncProviderNotifications" /t REG_DWORD /d "0" /f
@@ -1907,7 +1917,7 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\
 reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "Start_TrackDocs" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the computer comes out a certain way
 
-# Stop Windows from tracking app launches to tune Start and search results (set by 10 clients)
+# Stop Windows from tracking app launches to tune Start and search results (set by 11 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "Start_TrackProgs" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows from tracking app launches to tune Start and search results (set by 2 clients)
@@ -2289,7 +2299,7 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Wi
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\WindowsUpdate" /v "DisableWindowsUpdateAccessMode" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its LGPO text file
 
-# Turn off tailored experiences that use diagnostic data (set by 11 clients)
+# Turn off tailored experiences that use diagnostic data (set by 12 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Privacy" /v "TailoredExperiencesWithDiagnosticDataEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 # Turn off tailored experiences that use diagnostic data (set by 2 clients)
@@ -2387,7 +2397,7 @@ for /f "tokens=3" %%B in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Wind
 
 # Turn off search history on this device (set by 1 client)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SearchSettings" /v "IsDeviceSearchHistoryEnabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off search history on this device (set by 2 clients)
+# Turn off search history on this device (set by 3 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SearchSettings" /v "IsDeviceSearchHistoryEnabled" /t REG_DWORD /d "0" /f
 # Disable local search history (breaks recent suggestions) (set by 1 client)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SearchSettings" /v "IsDeviceSearchHistoryEnabled" /t REG_DWORD /d "1" /f
@@ -2434,7 +2444,7 @@ reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSy
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync" /v "PriorLogons" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Turn off syncing of accessibility settings (set by 5 clients)
+# Turn off syncing of accessibility settings (set by 6 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Accessibility" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -2449,14 +2459,14 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SettingSync
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\AppSync" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\AppSync" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: this collection leaves out the lib folder the W4RH4WK scripts import, so the key is never made and the value is only written where the key exists
-# Turn off syncing of your settings (set by 3 clients)
+# Turn off syncing of your settings (set by 4 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\AppSync" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # Turn off syncing of your settings (set by 1 client)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SettingSync\Groups\AppSync" /v "Enabled" /t REG_DWORD /d "0" /f /reg:32
 
-# Turn off syncing of browser settings (set by 5 clients)
+# Turn off syncing of browser settings (set by 6 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\BrowserSettings" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -2467,7 +2477,7 @@ reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSy
 # Turn off syncing of browser settings (set by 1 client)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SettingSync\Groups\BrowserSettings" /v "Enabled" /t REG_DWORD /d "0" /f /reg:32
 
-# Turn off syncing of credentials (set by 6 clients)
+# Turn off syncing of credentials (set by 7 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Credentials" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -2482,14 +2492,14 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SettingSync
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\DesktopTheme" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\DesktopTheme" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: this collection leaves out the lib folder the W4RH4WK scripts import, so the key is never made and the value is only written where the key exists
-# Turn off syncing of your settings (set by 3 clients)
+# Turn off syncing of your settings (set by 4 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\DesktopTheme" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
 # Turn off syncing of language preferences (set by 1 client)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Language" /v "Enabled" /t REG_DWORD /d "0" /f /reg:64
-# Turn off syncing of language preferences (set by 6 clients)
+# Turn off syncing of language preferences (set by 7 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Language" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -2504,12 +2514,12 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SettingSync
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\PackageState" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\PackageState" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: this collection leaves out the lib folder the W4RH4WK scripts import, so the key is never made and the value is only written where the key exists
-# Turn off syncing of your settings (set by 3 clients)
+# Turn off syncing of your settings (set by 4 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\PackageState" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Turn off syncing of personalization settings (set by 5 clients)
+# Turn off syncing of personalization settings (set by 6 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Personalization" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -2524,12 +2534,12 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SettingSync
 reg query "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\StartLayout" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\StartLayout" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: this collection leaves out the lib folder the W4RH4WK scripts import, so the key is never made and the value is only written where the key exists
-# Turn off syncing of your settings (set by 3 clients)
+# Turn off syncing of your settings (set by 4 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\StartLayout" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Turn off syncing of other Windows settings (set by 5 clients)
+# Turn off syncing of other Windows settings (set by 6 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Windows" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -2622,7 +2632,7 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Pe
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement" /v "ScoobeSystemSettingEnabled" /f
 # Turn off suggestions to finish setting up Windows (set by 3 clients)
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement" /v "ScoobeSystemSettingEnabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off suggestions to finish setting up Windows (set by 6 clients)
+# Turn off suggestions to finish setting up Windows (set by 7 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\UserProfileEngagement" /v "ScoobeSystemSettingEnabled" /t REG_DWORD /d "0" /f
 # Turn off suggestions to finish setting up Windows (set by 1 client)
 for /f "tokens=3" %%B in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion" /v "CurrentBuild" 2^>nul ^| findstr "REG_SZ"') do if %%B GEQ 18362 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement" /v "ScoobeSystemSettingEnabled" /t REG_DWORD /d "0" /f
@@ -2694,13 +2704,23 @@ reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Assistance\Client\1.0" /v
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 
-# Turn off Microsoft Help feedback and online help (set by 2 clients)
+# Turn off the Help Experience Improvement Program (set by 3 clients)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Assistance\Client\1.0" /v "NoImplicitFeedback" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
 # Turn off Microsoft Help feedback and online help (set by 2 clients)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Assistance\Client\1.0" /v "NoOnlineAssist" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
+
+# Group Policy ^> User Configuration\Administrative Templates\Microsoft Edge\Control communication with the Experimentation and Configuration Service =^> RestrictedMode (set by 1 client)
+reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Edge" /v "ExperimentationAndConfigurationServiceControl" /t REG_DWORD /d "0" /f
+# Group Policy ^> User Configuration\Administrative Templates\Microsoft Edge\Control communication with the Experimentation and Configuration Service =^> ConfigurationsOnlyMode (set by 1 client)
+reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Edge" /v "ExperimentationAndConfigurationServiceControl" /t REG_DWORD /d "1" /f
+
+# Disable synchronization of data with Microsoft synchronization services (for logged in user) (set by 1 client)
+reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Edge" /v "SyncDisabled" /t REG_DWORD /d "0" /f /reg:32
+# Group Policy ^> User Configuration\Administrative Templates\Microsoft Edge\Disable synchronization of data using Microsoft sync services =^> Enabled (set by 1 client)
+reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Edge" /v "SyncDisabled" /t REG_DWORD /d "1" /f
 
 # Importing SOS - Telemetry and Security GPOs... (set by 1 client)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge" /v "WebRtcLocalhostIpHandling" /t REG_SZ /d "default_public_interface_only" /f
@@ -2715,7 +2735,7 @@ reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Internet Explorer\Phishin
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\InternetManagement" /v "RestrictCommunication" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off the Windows Messenger Customer Experience Improvement Program for the user (set by 4 clients)
+# Turn off the Windows Messenger Customer Experience Improvement Program for the user (set by 5 clients)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Messenger\Client" /v "CEIP" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
@@ -2725,7 +2745,7 @@ reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Microsoft\Windows\Current
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the key repeats Microsoft, so Windows never reads this value
 
-# Disabling Microsoft Edge Desktop Shortcut Creation and Pre-Launching.; Integrating the Microsoft Edge Administrative Policy Templates. (set by 1 client)
+# Stop Microsoft Edge (Legacy) from pre-launching at Windows startup and when idle (set by 2 clients)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\MicrosoftEdge\Main" /v "AllowPrelaunch" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the Windows image or the computer comes out a certain way
@@ -2801,18 +2821,18 @@ reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\AdvertisingInfo" 
 
 # Remove the policy that turns off tailored experiences that use diagnostic data (set by 2 clients)
 reg delete "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\CloudContent" /v "DisableTailoredExperiencesWithDiagnosticData" /f
-# Stop Windows from using diagnostic data for tailored experiences (set by 8 clients)
+# Stop Windows from using diagnostic data for tailored experiences (set by 9 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "DisableTailoredExperiencesWithDiagnosticData" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 # Stop Windows from using diagnostic data for tailored experiences (set by 1 client)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\CloudContent" /v "DisableTailoredExperiencesWithDiagnosticData" /t REG_DWORD /d "1" /f /reg:32
 
-# Do not suggest third-party content in Windows Spotlight (set by 2 clients)
+# Do not suggest third-party content in Windows Spotlight (set by 3 clients)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\CloudContent" /v "DisableThirdPartySuggestions" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off all Windows Spotlight features (set by 3 clients)
+# Turn off all Windows Spotlight features (set by 4 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "DisableWindowsSpotlightFeatures" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off all Windows Spotlight features (set by 1 client)
@@ -2846,7 +2866,7 @@ reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\CurrentVersion\Pu
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
 
-# Turn off Windows telemetry by user policy (set by 2 clients)
+# Turn off Windows telemetry by user policy (set by 3 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "AllowTelemetry" /t REG_DWORD /d "0" /f
 # Turn off Windows telemetry by user policy (set by 1 client)
 reg query "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "AllowTelemetry" >nul 2>&1 && reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "AllowTelemetry" /t REG_DWORD /d "0" /f
@@ -2899,11 +2919,11 @@ reg delete "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\Explorer" /v "
 # Hide the "Look for an app in the Microsoft Store" item in the "Open with" dialog (set by 1 client)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\Explorer" /v "NoUseStoreOpenWith" /t REG_DWORD /d "1" /f
 
-# Turn off handwriting error reports and handwriting data sharing (set by 2 clients)
+# Turn off handwriting error reports and handwriting data sharing (set by 3 clients)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\HandwritingErrorReports" /v "PreventHandwritingErrorReports" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off handwriting error reports and handwriting data sharing (set by 2 clients)
+# Turn off handwriting error reports and handwriting data sharing (set by 3 clients)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\TabletPC" /v "PreventHandwritingDataSharing" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -2913,7 +2933,7 @@ reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\WCN\UI" /v "Disab
 
 # Ask me before running troubleshooter (default value); Run troubleshooter automatically, then notify me; Turn off the Windows Error Reporting; Turn on the Windows Error Reporting (default value) (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WerSvc" >nul 2>&1 && reg delete "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\Windows Error Reporting" /v "Disabled" /f
-# Privacy - Disable and configure Windows Error Reporting. (set by 1 client)
+# Turn off Windows Error Reporting and stop it sending extra data or driver reports (set by 2 clients)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\Windows Error Reporting" /v "Disabled" /t REG_DWORD /d "1" /f
 
 # Disable Windows AI functions; Enable Windows AI functions (default value) (set by 1 client)
@@ -2932,14 +2952,14 @@ reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\WindowsCopilot" /
 
 # EnableMediaOnlineAccess (set by 1 client)
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\WindowsMediaPlayer" /v "PreventCDDVDMetadataRetrieval" /f
-# Stop Windows Media Player from retrieving media information online (set by 6 clients)
+# Stop Windows Media Player from retrieving media information online (set by 7 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\WindowsMediaPlayer" /v "PreventCDDVDMetadataRetrieval" /t REG_DWORD /d "1" /f
 # Stop Windows Media Player from retrieving media information online (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Policies\Microsoft\WindowsMediaPlayer" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\WindowsMediaPlayer" /v "PreventCDDVDMetadataRetrieval" /t REG_DWORD /d "1" /f
 
 # EnableMediaOnlineAccess (set by 1 client)
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\WindowsMediaPlayer" /v "PreventMusicFileMetadataRetrieval" /f
-# Stop Windows Media Player from retrieving music file information online (set by 7 clients)
+# Stop Windows Media Player from retrieving music file information online (set by 8 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\WindowsMediaPlayer" /v "PreventMusicFileMetadataRetrieval" /t REG_DWORD /d "1" /f
 # Stop Windows Media Player from retrieving music file information online (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Policies\Microsoft\WindowsMediaPlayer" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\WindowsMediaPlayer" /v "PreventMusicFileMetadataRetrieval" /t REG_DWORD /d "1" /f
@@ -2948,7 +2968,7 @@ reg query "HKEY_CURRENT_USER\Software\Policies\Microsoft\WindowsMediaPlayer" >nu
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\WindowsMediaPlayer" /v "PreventRadioPresetsRetrieval" /f
 # Telemetry of third-party apps (Template) (set by 1 client)
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\WindowsMediaPlayer" /v "PreventRadioPresetsRetrieval" /t REG_DWORD /d "0" /f
-# Stop Windows Media Player from retrieving media information online (set by 5 clients)
+# Stop Windows Media Player from retrieving media information online (set by 6 clients)
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\WindowsMediaPlayer" /v "PreventRadioPresetsRetrieval" /t REG_DWORD /d "1" /f
 # Stop Windows Media Player from retrieving media information online (set by 1 client)
 reg query "HKEY_CURRENT_USER\Software\Policies\Microsoft\WindowsMediaPlayer" >nul 2>&1 && reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\WindowsMediaPlayer" /v "PreventRadioPresetsRetrieval" /t REG_DWORD /d "1" /f
@@ -3671,7 +3691,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Wow6432Node\Microsoft\Office\Common\COM Com
 
 # Stop OneDrive network traffic before a user signs in (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\OneDrive" /v "PreventNetworkTrafficPreUserSignIn" /t REG_DWORD /d "1" /f /reg:32
-# Stop OneDrive network traffic before a user signs in (set by 5 clients)
+# Stop OneDrive network traffic before a user signs in (set by 6 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\OneDrive" /v "PreventNetworkTrafficPreUserSignIn" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop OneDrive network traffic before a user signs in (set by 1 client)
@@ -3721,7 +3741,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\default\Experienc
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\default\NewsAndInterests\AllowNewsAndInterests" /v "value" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the computer comes out a certain way
 
-# Turn off Wi-Fi Sense hotspot sharing and automatic connection to shared hotspots (set by 8 clients)
+# Turn off Wi-Fi Sense hotspot sharing and automatic connection to shared hotspots (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowAutoConnectToWiFiSenseHotspots" /v "value" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -3733,7 +3753,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowA
 # EnableWiFiSense (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowAutoConnectToWiFiSenseHotspots" /v "Value" /t REG_DWORD /d "1" /f
 
-# Turn off Wi-Fi Sense hotspot sharing and hotspot reporting (set by 11 clients)
+# Turn off Wi-Fi Sense hotspot sharing and hotspot reporting (set by 12 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowWiFiHotSpotReporting" /v "value" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -3742,7 +3762,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowW
 # EnableWiFiSense (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\default\WiFi\AllowWiFiHotSpotReporting" /v "Value" /t REG_DWORD /d "1" /f
 
-# Turn off downloads of speech recognition and speech synthesis models (set by 3 clients)
+# Turn off downloads of speech recognition and speech synthesis models (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech_OneCore\Preferences" /v "ModelDownloadAllowed" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # Turn off downloads of speech recognition and speech synthesis models (set by 1 client)
@@ -3754,7 +3774,7 @@ for /f "tokens=3" %%B in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Wind
 
 # EnableWiFiSense (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WcmSvc\wifinetworkmanager\config" /v "AutoConnectAllowedOEM" /f
-# Turn off Wi-Fi Sense, so Windows does not connect to suggested, shared or paid hotspots on its own (set by 14 clients)
+# Turn off Wi-Fi Sense, so Windows does not connect to suggested, shared or paid hotspots on its own (set by 15 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WcmSvc\wifinetworkmanager\config" /v "AutoConnectAllowedOEM" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
@@ -3920,7 +3940,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Script Host\Settings" /v 
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo" /v "Enabled" /t REG_DWORD /d "0" /f /reg:32
 # Turn off the advertising ID (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\AdvertisingInfo" /v "Enabled" /t REG_DWORD /d "0" /f
-# Turn off the advertising ID (set by 5 clients)
+# Turn off the advertising ID (set by 6 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo" /v "Enabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # Turn off the advertising ID (set by 2 clients)
@@ -3974,7 +3994,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Capabili
 reg query "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing the calendar (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments" /v "Value" /t REG_SZ /d "Deny" /f /reg:64
-# Stop Windows apps from accessing the calendar (set by 3 clients)
+# Stop Windows apps from accessing the calendar (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from accessing the calendar (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appointments" /v "Value" /t REG_SZ /d "Deny" /f
@@ -4006,7 +4026,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Capabili
 reg query "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing messaging (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat" /v "Value" /t REG_SZ /d "Deny" /f /reg:64
-# Stop Windows apps from accessing messaging (set by 3 clients)
+# Stop Windows apps from accessing messaging (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from accessing messaging (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\chat" /v "Value" /t REG_SZ /d "Deny" /f
@@ -4015,7 +4035,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Capabili
 reg query "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing contacts (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts" /v "Value" /t REG_SZ /d "Deny" /f /reg:64
-# Stop Windows apps from accessing contacts (set by 3 clients)
+# Stop Windows apps from accessing contacts (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from accessing contacts (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\contacts" /v "Value" /t REG_SZ /d "Deny" /f
@@ -4035,7 +4055,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Capabili
 reg query "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing email (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email" /v "Value" /t REG_SZ /d "Deny" /f /reg:64
-# Stop Windows apps from accessing email (set by 3 clients)
+# Stop Windows apps from accessing email (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from accessing email (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email" /v "Value" /t REG_SZ /d "Deny" /f
@@ -4065,7 +4085,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Capability
 reg query "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing the call history (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory" /v "Value" /t REG_SZ /d "Deny" /f /reg:64
-# Stop Windows apps from accessing the call history (set by 3 clients)
+# Stop Windows apps from accessing the call history (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from accessing the call history (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\phoneCallHistory" /v "Value" /t REG_SZ /d "Deny" /f
@@ -4094,7 +4114,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Capabili
 reg query "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing account information (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation" /v "Value" /t REG_SZ /d "Deny" /f /reg:64
-# Stop Windows apps from accessing account information (set by 3 clients)
+# Stop Windows apps from accessing account information (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from accessing account information (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation" /v "Value" /t REG_SZ /d "Deny" /f
@@ -4104,7 +4124,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Capabili
 reg query "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks" /v "Value" /t REG_SZ /d "DENY" /f
 # Stop Windows apps from accessing tasks (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks" /v "Value" /t REG_SZ /d "Deny" /f /reg:64
-# Stop Windows apps from accessing tasks (set by 3 clients)
+# Stop Windows apps from accessing tasks (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks" /v "Value" /t REG_SZ /d "Deny" /f
 # Stop Windows apps from accessing tasks (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userDataTasks" /v "Value" /t REG_SZ /d "Deny" /f
@@ -4140,7 +4160,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOp
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DisableWinTracking greys out Windows Defender collection and leaves it out of -silent, so the program never writes this line
 # Stop sharing updates and apps with other computers (Delivery Optimization) (set by 1 client)
 for /f "tokens=3" %%B in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion" /v "CurrentBuild" 2^>nul ^| findstr "REG_SZ"') do if %%B EQU 10240 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "0" /f
-# Share updates and apps only with computers on the local network (set by 1 client)
+# Share updates and apps only with computers on the local network (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "1" /f
 # Share updates and apps only with computers on the local network (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "1" /f /reg:64
@@ -4150,6 +4170,16 @@ for /f "tokens=3" %%B in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Wind
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "100" /f /reg:64
 # SetP2PUpdateInternet (set by 1 client)
 for /f "tokens=3" %%B in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion" /v "CurrentBuild" 2^>nul ^| findstr "REG_SZ"') do if %%B EQU 10240 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v "DODownloadMode" /t REG_DWORD /d "3" /f
+
+# Disable Windows Update Sharing (set by 1 client)
+reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Settings" /v "DownloadMode" /t REG_DWORD /d "0" /f
+# Settings ^> Update ^& Security ^> Windows Update ^> Advanced options ^> Delivery Optimization ^> Allow downloads from other PCs =^> On, PCs on my local network (set by 1 client)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Settings" /v "DownloadMode" /t REG_SZ /d "1" /f
+
+# Registry (set by 1 client)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack" /v "DiagTrackAuthorization" /t REG_DWORD /d "0" /f
+# Send only basic device data to Microsoft (set by 1 client)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack" /v "DiagTrackAuthorization" /t REG_DWORD /d "7" /f /reg:32
 
 # EnableEdgeShortcutCreation (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer" /v "DisableEdgeDesktopShortcutCreation" /f
@@ -4428,7 +4458,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\A
 reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\CredUI" /v "EnumerateAdministrators" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off Windows telemetry (set by 16 clients)
+# Turn off Windows telemetry (set by 17 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection" /v "AllowTelemetry" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the computer comes out a certain way
@@ -4470,11 +4500,11 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\D
 # Ask me before running troubleshooter (default value); Run troubleshooter automatically, then notify me; Set the diagnostic data collection to default (default value) (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WerSvc" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection" /v "MaxTelemetryAllowed" /t REG_DWORD /d "3" /f
 
-# Stop Microsoft Edge data from being sent as diagnostic data (set by 2 clients)
+# Stop Microsoft Edge data from being sent as diagnostic data (set by 3 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection" /v "MicrosoftEdgeDataOptin" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off online tips in Settings (set by 4 clients)
+# Turn off online tips in Settings (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v "AllowOnlineTips" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off online tips in Settings (set by 1 client)
@@ -4593,7 +4623,7 @@ reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policie
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v "DisableAutomaticRestartSignOn" /t REG_DWORD /d "1" /f /reg:32
 # Stop Windows from signing in on its own to finish updates after a restart (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v "DisableAutomaticRestartSignOn" /t REG_DWORD /d "1" /f
-# Stop Windows from signing in on its own to finish updates after a restart (set by 2 clients)
+# Stop Windows from signing in on its own to finish updates after a restart (set by 3 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\System" /v "DisableAutomaticRestartSignOn" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -4660,7 +4690,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\S
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v "LocalAccountTokenFilterPolicy" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Allow Microsoft accounts to be optional for apps (set by 1 client)
+# Allow Microsoft accounts to be optional for apps (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\System" /v "MSAOptional" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Allow Microsoft accounts to be optional for apps (set by 1 client)
@@ -4702,7 +4732,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\S
 
 # EnableTelemetry (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\TextInput" /v "AllowLinguisticDataCollection" /f
-# Stop sending inking and typing data to Microsoft (set by 6 clients)
+# Stop sending inking and typing data to Microsoft (set by 7 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\TextInput" /v "AllowLinguisticDataCollection" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -4725,7 +4755,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\W
 reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\Windows\Sidebar" /v "TurnOffUserInstalledGadgets" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Stop Windows from using diagnostic data for tailored experiences (set by 3 clients)
+# Stop Windows from using diagnostic data for tailored experiences (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Privacy" /v "TailoredExperiencesWithDiagnosticDataEnabled" /t REG_DWORD /d "0" /f
 # Stop Windows from using diagnostic data for tailored experiences (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Privacy" /v "TailoredExperiencesWithDiagnosticDataEnabled" /t REG_DWORD /d "0" /f /reg:32
@@ -4808,6 +4838,11 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" >nul
 # Get updates for other apps and services together with Windows updates (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "AllowMUUpdateService" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the computer comes out a certain way
+
+# Apply Recommended; Restore Defaults (set by 1 client)
+reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "BranchReadinessLevel" /f
+# Settings ^> Update ^& Security ^> Windows Update ^> Advanced options ^> Choose the branch readiness level... =^> Semi-Annual Channel (set by 1 client)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "BranchReadinessLevel" /t REG_DWORD /d "16" /f
 
 # Do not get the latest updates as soon as they are available (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "IsContinuousInnovationOptedIn" /t REG_DWORD /d "0" /f
@@ -5652,7 +5687,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\AGPM" /v "TraceLevel" /t
 
 # EnableTelemetry (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\AppV\CEIP" /v "CEIPEnable" /f
-# Turn off the App-V Customer Experience Improvement Program (set by 4 clients)
+# Turn off the App-V Customer Experience Improvement Program (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\AppV\CEIP" /v "CEIPEnable" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
@@ -5691,11 +5726,11 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Dsh" /v "AllowNewsAndInt
 
 # Turn off Microsoft Search in Bing suggestions in the Microsoft Edge address bar (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "AddressBarMicrosoftSearchInBingProviderEnabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off Microsoft Search in Bing suggestions in the Microsoft Edge address bar (set by 3 clients)
+# Turn off Microsoft Search in Bing suggestions in the Microsoft Edge address bar (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "AddressBarMicrosoftSearchInBingProviderEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs... (set by 1 client)
+# Block ads on sites with intrusive ads in Microsoft Edge (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "AdsSettingForIntrusiveAdsSites" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -5762,12 +5797,12 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "ClearBrowsingD
 
 # Send Do Not Track requests from Microsoft Edge (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "ConfigureDoNotTrack" /t REG_DWORD /d "1" /f /reg:32
-# Send Do Not Track requests from Microsoft Edge (set by 6 clients)
+# Send Do Not Track requests from Microsoft Edge (set by 7 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "ConfigureDoNotTrack" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs... (set by 1 client)
+# Turn off online text to speech in Microsoft Edge (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "ConfigureOnlineTextToSpeech" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -5810,11 +5845,11 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "EdgeDiscoverEn
 
 # Turn off the shopping assistant in Microsoft Edge (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "EdgeShoppingAssistantEnabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off the shopping assistant in Microsoft Edge (set by 6 clients)
+# Turn off the shopping assistant in Microsoft Edge (set by 7 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "EdgeShoppingAssistantEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs... (set by 1 client)
+# Turn off Google Cast in Microsoft Edge (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "EnableMediaRouter" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -5829,6 +5864,11 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "EncryptedClien
 # Enable 'Enhanced Security Mode' (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "EnhanceSecurityMode" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
+
+# Restrict Microsoft Edge communication with the Experimentation and Configuration Service (set by 2 clients)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "ExperimentationAndConfigurationServiceControl" /t REG_DWORD /d "0" /f
+# Group Policy ^> Computer Configuration\Administrative Templates\Microsoft Edge\Control communication with the Experimentation and Configuration Service =^> ConfigurationsOnlyMode (set by 1 client)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "ExperimentationAndConfigurationServiceControl" /t REG_DWORD /d "1" /f
 
 # Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs... (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "FavoritesBarEnabled" /t REG_DWORD /d "1" /f
@@ -5864,11 +5904,11 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "InternetExplor
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "InternetExplorerModeToolbarButtonEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs... (set by 1 client)
+# Stop Google Cast in Microsoft Edge from connecting to devices on all IP addresses (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "MediaRouterCastAllowAllIPs" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off metrics reporting in Microsoft Edge (set by 4 clients)
+# Turn off metrics reporting in Microsoft Edge (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "MetricsReportingEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off metrics reporting in Microsoft Edge (set by 1 client)
@@ -5899,7 +5939,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "NewTabPageAllo
 
 # Disable Edge top sites and sponsored links on new tab page (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "NewTabPageHideDefaultTopSites" /t REG_DWORD /d "0" /f
-# Hide default top sites on the Microsoft Edge new tab page (set by 3 clients)
+# Hide default top sites on the Microsoft Edge new tab page (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "NewTabPageHideDefaultTopSites" /t REG_DWORD /d "1" /f
 
 # Turn off saving passwords in Microsoft Edge (set by 2 clients)
@@ -5912,11 +5952,11 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "PDFSecureMode"
 
 # Stop Microsoft Edge from using browsing data to personalize ads, search and news (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "PersonalizationReportingEnabled" /t REG_DWORD /d "0" /f /reg:32
-# Stop Microsoft Edge from using browsing data to personalize ads, search and news (set by 5 clients)
+# Stop Microsoft Edge from using browsing data to personalize ads, search and news (set by 6 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "PersonalizationReportingEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Turn off full-tab promotions in Microsoft Edge (set by 2 clients)
+# Turn off full-tab promotions in Microsoft Edge (set by 3 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "PromotionalTabsEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
@@ -5937,7 +5977,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "RendererCodeIn
 
 # Stop Microsoft Edge from using a web service to resolve navigation errors (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "ResolveNavigationErrorsUseWebService" /t REG_DWORD /d "0" /f /reg:32
-# Stop Microsoft Edge from using a web service to resolve navigation errors (set by 4 clients)
+# Stop Microsoft Edge from using a web service to resolve navigation errors (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "ResolveNavigationErrorsUseWebService" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
@@ -5947,7 +5987,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "SavingBrowserH
 
 # Turn off search and site suggestions in Microsoft Edge (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "SearchSuggestEnabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off search and site suggestions in Microsoft Edge (set by 4 clients)
+# Turn off search and site suggestions in Microsoft Edge (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "SearchSuggestEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -5957,17 +5997,17 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "SendIntranetTo
 
 # REMOVED / DEPRECATED (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "SendSiteInfoToImproveServices" /f
-# Stop Microsoft Edge from sending site information (set by 4 clients)
+# Stop Microsoft Edge from sending site information (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "SendSiteInfoToImproveServices" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Microsoft Edge from sending site information (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "SendSiteInfoToImproveServices" /t REG_DWORD /d "0" /f /reg:32
 
-# Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs... (set by 1 client)
+# Hide the cast icon in the Microsoft Edge toolbar (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "ShowCastIconInToolbar" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Hide Microsoft Rewards in Microsoft Edge (set by 5 clients)
+# Hide Microsoft Rewards in Microsoft Edge (set by 6 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "ShowMicrosoftRewards" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
@@ -6006,7 +6046,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "SmartScreenPua
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "SpellcheckEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off Spotlight recommendations in Microsoft Edge (set by 4 clients)
+# Turn off Spotlight recommendations in Microsoft Edge (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "SpotlightExperiencesAndRecommendationsEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # Turn off Spotlight recommendations in Microsoft Edge (set by 1 client)
@@ -6023,7 +6063,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "StricterMixedC
 
 # Disable synchronization of data with Microsoft synchronization services (system-wide) (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "SyncDisabled" /t REG_DWORD /d "0" /f /reg:32
-# Turn off data sync in Microsoft Edge (set by 3 clients)
+# Turn off data sync in Microsoft Edge (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "SyncDisabled" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off data sync in Microsoft Edge (set by 1 client)
@@ -6039,11 +6079,11 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "TLS13Hardening
 
 # Set tracking prevention in Microsoft Edge to strict (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "TrackingPrevention" /t REG_DWORD /d "3" /f /reg:32
-# Set tracking prevention in Microsoft Edge to strict (set by 2 clients)
+# Set tracking prevention in Microsoft Edge to strict (set by 3 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "TrackingPrevention" /t REG_DWORD /d "3" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs... (set by 1 client)
+# Turn off Translate in Microsoft Edge (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge" /v "TranslateEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -6059,7 +6099,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "UserAgentReduc
 
 # Turn off user feedback in Microsoft Edge (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "UserFeedbackAllowed" /t REG_DWORD /d "0" /f /reg:32
-# Turn off user feedback in Microsoft Edge (set by 6 clients)
+# Turn off user feedback in Microsoft Edge (set by 7 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge" /v "UserFeedbackAllowed" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -6181,7 +6221,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\EdgeUpdate" /v "Install{
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\FIDO" /v "AllowExternalDeviceSignon" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off Find My Device (set by 6 clients)
+# Turn off Find My Device (set by 7 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\FindMyDevice" /v "AllowFindMyDevice" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off Find My Device (set by 1 client)
@@ -6197,7 +6237,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\FVE" /v "UseEnhancedPin"
 
 # EnableCortana (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\InputPersonalization" /v "AllowInputPersonalization" /f
-# Turn off input personalization and online speech recognition (set by 13 clients)
+# Turn off input personalization and online speech recognition (set by 14 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\InputPersonalization" /v "AllowInputPersonalization" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # Turn off input personalization and online speech recognition (set by 2 clients)
@@ -6207,7 +6247,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\InputPersonalization" /v
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\InputPersonalization" /v "RestrictImplicitInkCollection" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: 0 lets Windows collect your handwriting to learn from it, though Disable Handwriting Data Sharing means to stop it, which 1 would do
-# Stop Windows from collecting handwriting (ink) to learn from (set by 7 clients)
+# Stop Windows from collecting handwriting (ink) to learn from (set by 8 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\InputPersonalization" /v "RestrictImplicitInkCollection" /t REG_DWORD /d "1" /f
 # Stop Windows from collecting handwriting (ink) to learn from (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\InputPersonalization" /v "RestrictImplicitInkCollection" /t REG_DWORD /d "1" /f /reg:32
@@ -6216,7 +6256,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\InputPersonalization" /v
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\InputPersonalization" /v "RestrictImplicitTextCollection" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: 0 lets Windows collect what you type to learn from it, though Disable Handwriting Data Sharing means to stop it, which 1 would do
-# Turn off automatic learning from handwriting and other input (set by 8 clients)
+# Turn off automatic learning from handwriting and other input (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\InputPersonalization" /v "RestrictImplicitTextCollection" /t REG_DWORD /d "1" /f
 # Turn off automatic learning from handwriting and other input (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\InputPersonalization" /v "RestrictImplicitTextCollection" /t REG_DWORD /d "1" /f /reg:32
@@ -6230,7 +6270,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Internet Explorer" /v "D
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Internet Explorer\Feeds" /v "AllowBasicAuthInClear" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off background sync of Internet Explorer feeds (set by 2 clients)
+# Turn off background sync of Internet Explorer feeds (set by 3 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Internet Explorer\Feeds" /v "BackgroundSyncStatus" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off background sync of Internet Explorer feeds (set by 1 client)
@@ -6245,7 +6285,7 @@ reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Internet Explorer\Mai
 # Skip the Internet Explorer first run wizard (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Internet Explorer\Main" /v "DisableFirstRunCustomize" /t REG_DWORD /d "1" /f
 
-# Send Do Not Track requests from Internet Explorer (set by 2 clients)
+# Send Do Not Track requests from Internet Explorer (set by 3 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Internet Explorer\Main" /v "DoNotTrack" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
@@ -6262,11 +6302,11 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Internet Explorer\Phishi
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Internet Explorer\Restrictions" /v "NoCrashDetection" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off the Internet Explorer Customer Experience Improvement Program (set by 7 clients)
+# Turn off the Internet Explorer Customer Experience Improvement Program (set by 8 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Internet Explorer\SQM" /v "DisableCustomerImprovementProgram" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Turn off the Windows Messenger Customer Experience Improvement Program (set by 7 clients)
+# Turn off the Windows Messenger Customer Experience Improvement Program (set by 8 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Messenger\Client" /v "CEIP" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -6294,7 +6334,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Addons" /v
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\MicrosoftEdge\Addons" /v "FlashPlayerEnabled" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the Windows image or the computer comes out a certain way
 
-# Turn off Edge (Legacy) Books telemetry (set by 3 clients)
+# Turn off Edge (Legacy) Books telemetry (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\BooksLibrary" /v "EnableExtendedBooksTelemetry" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the Windows image or the computer comes out a certain way
 # Turn off Edge (Legacy) Books telemetry (set by 1 client)
@@ -6305,7 +6345,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\MicrosoftEdg
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main" /v "AllowPrelaunch" /f
 # Stop Microsoft Edge (Legacy) from starting in the background (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main" /v "AllowPrelaunch" /t REG_DWORD /d "0" /f /reg:32
-# Stop Microsoft Edge (Legacy) from starting in the background (set by 5 clients)
+# Stop Microsoft Edge (Legacy) from starting in the background (set by 6 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main" /v "AllowPrelaunch" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the Windows image or the computer comes out a certain way
 # Stop Microsoft Edge (Legacy) from starting in the background (set by 1 client)
@@ -6322,7 +6362,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\MicrosoftEdge\Main" /v "
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\MicrosoftEdge\Main" /v "ConfigureFavoritesBar" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Send Do Not Track requests from Microsoft Edge (set by 5 clients)
+# Send Do Not Track requests from Microsoft Edge (set by 6 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main" /v "DoNotTrack" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the Windows image or the computer comes out a certain way
@@ -6340,7 +6380,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main" /v "
 # Turn off the first run page in Microsoft Edge (Legacy) (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main" /v "PreventFirstRunPage" /t REG_DWORD /d "1" /f /reg:32
 
-# Stop Microsoft Edge (Legacy) from collecting Live Tile data (set by 2 clients)
+# Stop Microsoft Edge (Legacy) from collecting Live Tile data (set by 3 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\Main" /v "PreventLiveTileDataCollection" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -6372,7 +6412,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\PhishingFi
 
 # EnableEdgePreload (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\TabPreloader" /v "AllowTabPreloading" /f
-# Stop Microsoft Edge (Legacy) from preloading the start and new tab pages (set by 6 clients)
+# Stop Microsoft Edge (Legacy) from preloading the start and new tab pages (set by 7 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\TabPreloader" /v "AllowTabPreloading" /t REG_DWORD /d "0" /f
 # Stop Microsoft Edge (Legacy) from preloading the start and new tab pages (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MicrosoftEdge\TabPreloader" /v "AllowTabPreloading" /t REG_DWORD /d "0" /f /reg:32
@@ -6393,7 +6433,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MRT" /v "DontOfferThroug
 
 # Stop the Malicious Software Removal Tool from reporting infections to Microsoft (set by 3 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MRT" /v "DontReportInfectionInformation" /t REG_DWORD /d "1" /f /reg:32
-# Stop the Malicious Software Removal Tool from reporting infections to Microsoft (set by 11 clients)
+# Stop the Malicious Software Removal Tool from reporting infections to Microsoft (set by 12 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MRT" /v "DontReportInfectionInformation" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -6424,7 +6464,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\policies\microsoft\office\16.0\common" /v "
 
 # Ask me before running troubleshooter (default value); Run troubleshooter automatically, then notify me; Turn off the Windows Error Reporting; Turn on the Windows Error Reporting (default value) (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WerSvc" >nul 2>&1 && reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\PCHealth\ErrorReporting" /v "DoReport" /f
-# Stop Windows from reporting errors (PCHealth policy) (set by 3 clients)
+# Stop Windows from reporting errors (PCHealth policy) (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\PCHealth\ErrorReporting" /v "DoReport" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows from reporting errors (PCHealth policy) (set by 1 client)
@@ -6496,7 +6536,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Speech" /v "AllowSpeechM
 
 # EnableTelemetry (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQMClient\Windows" /v "CEIPEnable" /f
-# Turn off the Windows Customer Experience Improvement Program (CEIP) (set by 13 clients)
+# Turn off the Windows Customer Experience Improvement Program (CEIP) (set by 14 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQMClient\Windows" /v "CEIPEnable" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -6658,7 +6698,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\SmartSc
 # Let apps be installed from anywhere (App Install Control) (set by 1 client)
 for /f "tokens=3" %%B in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion" /v "CurrentBuild" 2^>nul ^| findstr "REG_SZ"') do if %%B GEQ 17763 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\SmartScreen" /v "ConfigureAppInstallControlEnabled" /t REG_DWORD /d "1" /f
 
-# Stop local settings from overriding Windows Defender cloud protection reporting (set by 3 clients)
+# Stop local settings from overriding Windows Defender cloud protection reporting (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet" /v "LocalSettingOverrideSpynetReporting" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop local settings from overriding Windows Defender cloud protection reporting (set by 1 client)
@@ -6666,7 +6706,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Spyne
 
 # EnableDefenderCloud (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet" /v "SpynetReporting" /f
-# Turn off Windows Defender reporting to Microsoft Active Protection Service (SpyNet) (set by 17 clients)
+# Turn off Windows Defender reporting to Microsoft Active Protection Service (SpyNet) (set by 18 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\SpyNet" /v "SpyNetReporting" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -6682,7 +6722,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Windows Defe
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet" /v "SubmitSamplesConsent" /f
 # Stop Windows Defender from sending file samples to Microsoft (set by 3 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet" /v "SubmitSamplesConsent" /t REG_DWORD /d "2" /f /reg:32
-# Stop Windows Defender from sending file samples to Microsoft (set by 15 clients)
+# Stop Windows Defender from sending file samples to Microsoft (set by 16 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet" /v "SubmitSamplesConsent" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -6778,7 +6818,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\CurrentVersio
 
 # EnableTelemetry (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform" /v "NoGenTicket" /f
-# Turn off Windows license checking and its telemetry (set by 12 clients)
+# Turn off Windows license checking and its telemetry (set by 13 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform" /v "NoGenTicket" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off Windows license checking and its telemetry (set by 1 client)
@@ -6949,7 +6989,7 @@ reg delete "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows NT\Terminal S
 
 # Remove the policy that turns off the advertising ID (set by 2 clients)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo" /v "DisabledByGroupPolicy" /f
-# Turn off the Windows advertising ID and personalized ads (set by 11 clients)
+# Turn off the Windows advertising ID and personalized ads (set by 12 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo" /v "DisabledByGroupPolicy" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -6960,7 +7000,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInf
 
 # EnableTelemetry (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "AITEnable" /f
-# Turn off application telemetry (Application Impact Telemetry) (set by 15 clients)
+# Turn off application telemetry (Application Impact Telemetry) (set by 16 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "AITEnable" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # Turn off application telemetry (Application Impact Telemetry) (set by 3 clients)
@@ -6974,7 +7014,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "A
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableInventory" /f
 # Microsoft Inventory Service (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableInventory" /t REG_DWORD /d "0" /f /reg:64
-# Turn off the Application Compatibility Inventory Collector (set by 16 clients)
+# Turn off the Application Compatibility Inventory Collector (set by 17 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableInventory" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # Turn off the Application Compatibility Inventory Collector (set by 3 clients)
@@ -6995,7 +7035,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppCompat" /v "V
 
 # EnableUWPAccountInfo (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessAccountInfo" /f
-# Stop Windows apps from accessing account information (set by 9 clients)
+# Stop Windows apps from accessing account information (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessAccountInfo" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -7017,7 +7057,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "
 # Disable app access to account information, name, and picture (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessAccountInfo_UserInControlOfTheseApps" /t REG_MULTI_SZ /d "\0" /f
 
-# Stop Windows apps from reading your movements in the background (set by 3 clients)
+# Stop Windows apps from reading your movements in the background (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessBackgroundSpatialPerception" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -7041,7 +7081,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 
 # EnableUWPCalendar (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessCalendar" /f
-# Stop Windows apps from accessing the calendar (set by 9 clients)
+# Stop Windows apps from accessing the calendar (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessCalendar" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from accessing the calendar (set by 1 client)
@@ -7067,7 +7107,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 
 # EnableUWPCallHistory (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessCallHistory" /f
-# Stop Windows apps from accessing call history (set by 9 clients)
+# Stop Windows apps from accessing call history (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessCallHistory" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from accessing call history (set by 1 client)
@@ -7096,7 +7136,7 @@ reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /
 # Let the user decide whether Windows apps can access the camera (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessCamera" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
-# Stop Windows apps from accessing the camera (set by 8 clients)
+# Stop Windows apps from accessing the camera (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessCamera" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its LGPO text file
 
@@ -7120,7 +7160,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 
 # EnableUWPContacts (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessContacts" /f
-# Stop Windows apps from accessing contacts (set by 9 clients)
+# Stop Windows apps from accessing contacts (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessContacts" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from accessing contacts (set by 1 client)
@@ -7146,7 +7186,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 
 # EnableUWPEmail (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessEmail" /f
-# Stop Windows apps from accessing email (set by 9 clients)
+# Stop Windows apps from accessing email (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessEmail" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from accessing email (set by 1 client)
@@ -7173,7 +7213,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 # Importing SOS - Telemetry and Security GPOs... (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessGazeInput" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
-# Stop Windows apps from accessing an eye tracker (set by 3 clients)
+# Stop Windows apps from accessing an eye tracker (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessGazeInput" /t REG_DWORD /d "2" /f
 
 # Importing SOS - Telemetry and Security GPOs... (set by 1 client)
@@ -7196,7 +7236,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 
 # Allow the computer to turn off the network adapters to save power (default value); Do not allow the computer to turn off the network adapters to save power. Not recommended for laptops (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessLocation" /f
-# Stop Windows apps from accessing location (set by 8 clients)
+# Stop Windows apps from accessing location (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessLocation" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from accessing location (set by 1 client)
@@ -7222,7 +7262,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 
 # EnableUWPMessaging (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessMessaging" /f
-# Stop Windows apps from accessing messaging (set by 9 clients)
+# Stop Windows apps from accessing messaging (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessMessaging" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from accessing messaging (set by 1 client)
@@ -7254,7 +7294,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "
 # Configure privacy (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessMicrophone" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program takes this value from its ACCESSMICROPHONE option, which you are meant to set before running it, and ships it set to 1
-# Stop Windows apps from accessing the microphone (set by 7 clients)
+# Stop Windows apps from accessing the microphone (set by 8 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessMicrophone" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its LGPO text file
 
@@ -7276,7 +7316,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "
 # Disable app access to microphone (breaks Sound Recorder) (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessMicrophone_UserInControlOfTheseApps" /t REG_MULTI_SZ /d "\0" /f
 
-# Stop Windows apps from accessing motion data (set by 8 clients)
+# Stop Windows apps from accessing motion data (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessMotion" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from accessing motion data (set by 1 client)
@@ -7302,7 +7342,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 
 # EnableUWPNotifications (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessNotifications" /f
-# Stop Windows apps from accessing notifications (set by 8 clients)
+# Stop Windows apps from accessing notifications (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessNotifications" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from accessing notifications (set by 1 client)
@@ -7328,7 +7368,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 
 # EnableUWPPhoneCalls (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessPhone" /f
-# Stop Windows apps from making phone calls (set by 7 clients)
+# Stop Windows apps from making phone calls (set by 8 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessPhone" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from making phone calls (set by 1 client)
@@ -7354,7 +7394,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 
 # EnableUWPRadios (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessRadios" /f
-# Stop Windows apps from controlling radios (set by 9 clients)
+# Stop Windows apps from controlling radios (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessRadios" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from controlling radios (set by 1 client)
@@ -7380,7 +7420,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 
 # EnableUWPTasks (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessTasks" /f
-# Stop Windows apps from accessing tasks (set by 8 clients)
+# Stop Windows apps from accessing tasks (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsAccessTasks" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from accessing tasks (set by 1 client)
@@ -7432,19 +7472,19 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsActivateWithVoice" /f
 # Turn off voice activation for apps (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsActivateWithVoice" /t REG_DWORD /d "2" /f /reg:32
-# Turn off voice activation for apps (set by 5 clients)
+# Turn off voice activation for apps (set by 6 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsActivateWithVoice" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
 # EnableUWPVoiceActivation (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsActivateWithVoiceAboveLock" /f
-# Turn off voice activation for apps while the system is locked (set by 5 clients)
+# Turn off voice activation for apps while the system is locked (set by 6 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsActivateWithVoiceAboveLock" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
 # EnableUWPDiagInfo (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsGetDiagnosticInfo" /f
-# Stop Windows apps from reading diagnostic information about other apps (set by 8 clients)
+# Stop Windows apps from reading diagnostic information about other apps (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsGetDiagnosticInfo" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from reading diagnostic information about other apps (set by 1 client)
@@ -7473,7 +7513,7 @@ reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /
 # Let the user decide whether Windows apps can run in the background (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsRunInBackground" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
-# Stop Windows apps from running in the background (set by 5 clients)
+# Stop Windows apps from running in the background (set by 6 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsRunInBackground" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its LGPO text file
 # Stop Windows apps from running in the background (set by 1 client)
@@ -7503,7 +7543,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsSyncWithDevices" /f
 # Stop Windows apps from syncing with devices (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsSyncWithDevices" /t REG_DWORD /d "2" /f /reg:32
-# Stop Windows apps from syncing with devices (set by 9 clients)
+# Stop Windows apps from syncing with devices (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsSyncWithDevices" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows apps from syncing with devices (set by 1 client)
@@ -7558,7 +7598,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\CloudContent" /v
 
 # Do not get tips and suggestions when I use Windows; Get tips and suggestions when I use Windows (default value) (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "DisableSoftLanding" /f
-# Turn off Windows tips (set by 12 clients)
+# Turn off Windows tips (set by 13 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "DisableSoftLanding" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off Windows tips (set by 2 clients)
@@ -7569,7 +7609,7 @@ reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CloudContent"
 # Revert Changes; REVERT REGISTRY CHANGES (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "DisableWindowsConsumerFeatures" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
-# Turn off Microsoft consumer experiences, such as tips and app suggestions (set by 21 clients)
+# Turn off Microsoft consumer experiences, such as tips and app suggestions (set by 22 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "DisableWindowsConsumerFeatures" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -7661,7 +7701,7 @@ reg query "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\CurrentVersion
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "AllowCommercialDataPipeline" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Keep the device name out of Windows telemetry data (set by 7 clients)
+# Keep the device name out of Windows telemetry data (set by 8 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "AllowDeviceNameInTelemetry" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -7670,7 +7710,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" 
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "AllowTelemetry" /f
 # Remove the policy that sets the diagnostic data level (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WerSvc" >nul 2>&1 && reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "AllowTelemetry" /f
-# Turn off Windows telemetry by policy (set by 20 clients)
+# Turn off Windows telemetry by policy (set by 21 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "AllowTelemetry" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -7702,13 +7742,13 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\DataCollection" 
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\DataCollection" /v "DisableOneSettingsDownloads" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Disable System Telemetry and Data Collection (set by 1 client)
+# Hide the telemetry opt-in setting in Settings (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "DisableTelemetryOptInSettingsUx" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
 # Remove the policy that hides feedback requests (set by 2 clients)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "DoNotShowFeedbackNotifications" /f
-# Turn off Windows feedback notifications and tips (set by 15 clients)
+# Turn off Windows feedback notifications and tips (set by 16 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "DoNotShowFeedbackNotifications" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -7717,7 +7757,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" 
 # Turn off Windows feedback notifications and tips (set by 2 clients)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "DoNotShowFeedbackNotifications" /t REG_DWORD /d "1" /f
 
-# Do not limit enhanced diagnostic data to the minimum Windows Analytics needs (set by 4 clients)
+# Do not limit enhanced diagnostic data to the minimum Windows Analytics needs (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v "LimitEnhancedDiagnosticDataWindowsAnalytics" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Do not limit enhanced diagnostic data to the minimum Windows Analytics needs (set by 1 client)
@@ -7738,7 +7778,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimi
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: this collection leaves out the lib folder the W4RH4WK scripts import, so the key is never made and the value is only written where the key exists
 # Share updates and apps only with computers on the local network (set by 1 client)
 for /f "tokens=3" %%B in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion" /v "CurrentBuild" 2^>nul ^| findstr "REG_SZ"') do if %%B LEQ 14393 if %%B NEQ 10240 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization" /v "DODownloadMode" /t REG_DWORD /d "1" /f
-# Share updates and apps only with computers on the local network (set by 1 client)
+# Share updates and apps only with computers on the local network (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization" /v "DODownloadMode" /t REG_DWORD /d "1" /f
 # Set Delivery Optimization to bypass mode, with no peer to peer downloads (set by 1 client)
 for /f "tokens=3" %%B in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion" /v "CurrentBuild" 2^>nul ^| findstr "REG_SZ"') do if %%B NEQ 10240 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization" /v "DODownloadMode" /t REG_DWORD /d "100" /f
@@ -7763,7 +7803,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimiza
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Device Metadata" /v "PreventDeviceMetadataFromNetwork" /f
 # Stop Windows from downloading device information and apps from the internet (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Device Metadata" /v "PreventDeviceMetadataFromNetwork" /t REG_DWORD /d "1" /f /reg:64
-# Stop Windows from downloading device information and apps from the internet (set by 10 clients)
+# Stop Windows from downloading device information and apps from the internet (set by 11 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Device Metadata" /v "PreventDeviceMetadataFromNetwork" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows from downloading device information and apps from the internet (set by 1 client)
@@ -7956,7 +7996,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Group Policy\{35
 
 # Turn off handwriting error reports (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\HandwritingErrorReports" /v "PreventHandwritingErrorReports" /t REG_DWORD /d "1" /f /reg:32
-# Turn off handwriting error reports (set by 9 clients)
+# Turn off handwriting error reports (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\HandwritingErrorReports" /v "PreventHandwritingErrorReports" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -7991,7 +8031,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\LanmanWorkstatio
 
 # Remove the policy that turns off location (set by 2 clients)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" /v "DisableLocation" /f
-# Turn off Windows location services (set by 11 clients)
+# Turn off Windows location services (set by 12 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" /v "DisableLocation" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off Windows location services (set by 1 client)
@@ -8022,7 +8062,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\LocationAndSenso
 # Turn off sensors and their telemetry (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" /v "DisableSensors" /t REG_DWORD /d "1" /f /reg:64
 
-# Turn off Windows location services (set by 7 clients)
+# Turn off Windows location services (set by 8 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" /v "DisableWindowsLocationProvider" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off Windows location services (set by 2 clients)
@@ -8034,7 +8074,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Windows\Loca
 
 # Turn off unsolicited map downloads (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Maps" /v "AllowUntriggeredNetworkTrafficOnSettingsPage" /t REG_DWORD /d "0" /f /reg:32
-# Turn off unsolicited map downloads (set by 6 clients)
+# Turn off unsolicited map downloads (set by 7 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Maps" /v "AllowUntriggeredNetworkTrafficOnSettingsPage" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off unsolicited map downloads (set by 1 client)
@@ -8042,7 +8082,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Maps" >nul 2>&
 
 # Turn off automatic map downloads and updates (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Maps" /v "AutoDownloadAndUpdateMapData" /t REG_DWORD /d "0" /f /reg:32
-# Turn off automatic map downloads and updates (set by 8 clients)
+# Turn off automatic map downloads and updates (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Maps" /v "AutoDownloadAndUpdateMapData" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off automatic map downloads and updates (set by 1 client)
@@ -8050,7 +8090,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Maps" >nul 2>&
 # Turn off automatic map downloads and updates (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Windows\Maps" /v "AutoDownloadAndUpdateMapData" /t REG_DWORD /d "0" /f /reg:32
 
-# Turn off cloud sync of text messages (set by 8 clients)
+# Turn off cloud sync of text messages (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Messaging" /v "AllowMessageSync" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -8102,7 +8142,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v "Di
 # OneDrive file sync, under Microsoft One Drive and Uninstall OneDrive (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v "DisableFileSyncNGSC" /t REG_DWORD /d "0" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DisableWinTracking writes 0 here, which leaves OneDrive file sync allowed, and 1 when it reverts, the wrong way round
-# Prevent OneDrive from being used for file storage (set by 12 clients)
+# Prevent OneDrive from being used for file storage (set by 13 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v "DisableFileSyncNGSC" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -8156,7 +8196,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Personalization"
 # Set LockScreen Image (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Personalization" /v "LockScreenImage" /t REG_SZ /d "C:\windows\web\screen\lockscreen.jpg" /f
 
-# Turn off fun facts, tips and tricks on a forced lock screen image (set by 2 clients)
+# Turn off fun facts, tips and tricks on a forced lock screen image (set by 3 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Personalization" /v "LockScreenOverlaysDisabled" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -8189,13 +8229,20 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Personalization"
 
 # EnableTelemetry (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds" /v "AllowBuildPreview" /f
-# Stop this computer from receiving Windows preview builds (set by 6 clients)
+# Stop this computer from receiving Windows preview builds (set by 7 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds" /v "AllowBuildPreview" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop this computer from receiving Windows preview builds (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds" /v "AllowBuildPreview" /t REG_DWORD /d "0" /f
 # Stop this computer from receiving Windows preview builds (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds" /v "AllowBuildPreview" /t REG_DWORD /d "0" /f /reg:32
+
+# Disable pre-release features or settings =^> Disabled (set by 1 client)
+reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds" /v "EnableExperimentation" /f
+# Turn off Microsoft experimentation with Windows features (set by 2 clients)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds" /v "EnableExperimentation" /t REG_DWORD /d "0" /f
+# Turn off Microsoft experimentation with Windows features (set by 1 client)
+reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds" /v "EnableExperimentation" /t REG_DWORD /d "0" /f
 
 # Importing SOS - Telemetry and Security GPOs... (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\PswdSync" /v "LoggingLevel" /t REG_DWORD /d "1" /f
@@ -8211,7 +8258,7 @@ reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Server\Server
 # HideServerManagerOnLogin (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Server\ServerManager" /v "DoNotOpenAtLogon" /t REG_DWORD /d "1" /f
 
-# Turn off syncing of application settings and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of application settings and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableApplicationSettingSync" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of application settings and stop users from turning it back on (set by 1 client)
@@ -8219,7 +8266,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\SettingSync" /v 
 # Turn off syncing of application settings and stop users from turning it back on (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableApplicationSettingSync" /t REG_DWORD /d "2" /f
 
-# Turn off syncing of application settings and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of application settings and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableApplicationSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of application settings and stop users from turning it back on (set by 1 client)
@@ -8227,49 +8274,49 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\SettingSync" /v 
 # Turn off syncing of application settings and stop users from turning it back on (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableApplicationSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 
-# Turn off syncing of app settings (App Sync) and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of app settings (App Sync) and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableAppSyncSettingSync" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of app settings (App Sync) and stop users from turning it back on (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableAppSyncSettingSync" /t REG_DWORD /d "2" /f
 
-# Turn off syncing of app settings (App Sync) and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of app settings (App Sync) and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableAppSyncSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of app settings (App Sync) and stop users from turning it back on (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableAppSyncSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 
-# Turn off syncing of passwords and credentials and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of passwords and credentials and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableCredentialsSettingSync" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of passwords and credentials and stop users from turning it back on (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\SettingSync" /v "DisableCredentialsSettingSync" /t REG_DWORD /d "2" /f /reg:32
 
-# Turn off syncing of passwords and credentials and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of passwords and credentials and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableCredentialsSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of passwords and credentials and stop users from turning it back on (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\SettingSync" /v "DisableCredentialsSettingSyncUserOverride" /t REG_DWORD /d "1" /f /reg:32
 
-# Turn off syncing of the desktop theme and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of the desktop theme and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableDesktopThemeSettingSync" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of the desktop theme and stop users from turning it back on (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableDesktopThemeSettingSync" /t REG_DWORD /d "2" /f
 
-# Turn off syncing of the desktop theme and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of the desktop theme and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableDesktopThemeSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of the desktop theme and stop users from turning it back on (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableDesktopThemeSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 
-# Turn off syncing of personalization settings and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of personalization settings and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisablePersonalizationSettingSync" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of personalization settings and stop users from turning it back on (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisablePersonalizationSettingSync" /t REG_DWORD /d "2" /f
 
-# Turn off syncing of personalization settings and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of personalization settings and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisablePersonalizationSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of personalization settings and stop users from turning it back on (set by 1 client)
@@ -8277,7 +8324,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >
 
 # Turn off syncing of your settings (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableSettingSync" /t REG_DWORD /d "2" /f /reg:32
-# Turn off syncing of your settings (set by 10 clients)
+# Turn off syncing of your settings (set by 11 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\SettingSync" /v "DisableSettingSync" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of your settings (set by 1 client)
@@ -8285,19 +8332,19 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >
 
 # Stop users from turning settings sync back on (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableSettingSyncUserOverride" /t REG_DWORD /d "1" /f /reg:32
-# Stop users from turning settings sync back on (set by 8 clients)
+# Stop users from turning settings sync back on (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\SettingSync" /v "DisableSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop users from turning settings sync back on (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 
-# Turn off syncing of the Start layout and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of the Start layout and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableStartLayoutSettingSync" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of the Start layout and stop users from turning it back on (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableStartLayoutSettingSync" /t REG_DWORD /d "2" /f
 
-# Turn off syncing of the Start layout and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of the Start layout and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableStartLayoutSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of the Start layout and stop users from turning it back on (set by 1 client)
@@ -8309,25 +8356,25 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v 
 # Turn off settings sync, including on metered connections (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableSyncOnPaidNetwork" /t REG_DWORD /d "1" /f
 
-# Turn off syncing of web browser settings and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of web browser settings and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableWebBrowserSettingSync" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of web browser settings and stop users from turning it back on (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableWebBrowserSettingSync" /t REG_DWORD /d "2" /f
 
-# Turn off syncing of web browser settings and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of web browser settings and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableWebBrowserSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of web browser settings and stop users from turning it back on (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableWebBrowserSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 
-# Turn off syncing of Windows settings and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of Windows settings and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableWindowsSettingSync" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of Windows settings and stop users from turning it back on (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableWindowsSettingSync" /t REG_DWORD /d "2" /f
 
-# Turn off syncing of Windows settings and stop users from turning it back on (set by 4 clients)
+# Turn off syncing of Windows settings and stop users from turning it back on (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\SettingSync" /v "DisableWindowsSettingSyncUserOverride" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off syncing of Windows settings and stop users from turning it back on (set by 1 client)
@@ -8351,7 +8398,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System" /v "Allo
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\System" /v "AllowBlockingAppsAtShutdown" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off clipboard history (set by 5 clients)
+# Turn off clipboard history (set by 6 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System" /v "AllowClipboardHistory" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # Turn off clipboard history (set by 2 clients)
@@ -8364,7 +8411,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Windows\Syst
 
 # Turn off clipboard sync to other devices through the cloud (set by 3 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System" /v "AllowCrossDeviceClipboard" /t REG_DWORD /d "0" /f /reg:32
-# Turn off clipboard sync to other devices through the cloud (set by 8 clients)
+# Turn off clipboard sync to other devices through the cloud (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\System" /v "AllowCrossDeviceClipboard" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -8435,7 +8482,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System" /v "Enab
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\System" /v "EnableAppUriHandlers" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off continuing experiences on other devices (set by 3 clients)
+# Turn off continuing experiences on other devices (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System" /v "EnableCdp" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off Let apps on my other devices open apps and continue experiences on this device (set by 1 client)
@@ -8474,7 +8521,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System" /v "NoLo
 
 # EnableActivityHistory (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System" /v "PublishUserActivities" /f
-# Turn off publishing of user activities, part of Windows telemetry (set by 12 clients)
+# Turn off publishing of user activities, part of Windows telemetry (set by 13 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System" /v "PublishUserActivities" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -8492,7 +8539,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System" /v "Shel
 
 # EnableActivityHistory (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System" /v "UploadUserActivities" /f
-# Turn off uploading of user activities (set by 9 clients)
+# Turn off uploading of user activities (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System" /v "UploadUserActivities" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -8503,7 +8550,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System" >nul 2
 
 # EnableTelemetry (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\TabletPC" /v "PreventHandwritingDataSharing" /f
-# Stop sharing handwriting data with Microsoft (set by 15 clients)
+# Stop sharing handwriting data with Microsoft (set by 16 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\TabletPC" /v "PreventHandwritingDataSharing" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -8545,11 +8592,13 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WCN\UI" /v "Disa
 # Turn off the Windows Connect Now wizard (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WCN\UI" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WCN\UI" /v "DisableWcnUi" /t REG_DWORD /d "1" /f
 
+# Error Reporting related (set by 1 client)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting" /v "BypassNetworkCostThrottling" /t REG_DWORD /d "0" /f
 # Importing SOS - Telemetry and Security GPOs... (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Windows Error Reporting" /v "BypassNetworkCostThrottling" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Importing SOS - Telemetry and Security GPOs... (set by 1 client)
+# Make Windows Error Reporting respect power saving limits (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Windows Error Reporting" /v "BypassPowerThrottling" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -8557,18 +8606,20 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Windows Error Re
 reg query "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WerSvc" >nul 2>&1 && reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting" /v "Disabled" /f
 # Turn off Windows Error Reporting (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Windows Error Reporting" /v "Disabled" /t REG_DWORD /d "1" /f /reg:32
-# Turn off Windows Error Reporting (set by 10 clients)
+# Turn off Windows Error Reporting (set by 11 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting" /v "Disabled" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Turn off Windows Error Reporting (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Windows Error Reporting" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Windows Error Reporting" /v "Disabled" /t REG_DWORD /d "1" /f
 
-# Stop Windows Error Reporting from sending additional data (set by 4 clients)
+# Stop Windows Error Reporting from sending additional data (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting" /v "DontSendAdditionalData" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # Stop Windows Error Reporting from sending additional data (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Windows Error Reporting" /v "DontSendAdditionalData" /t REG_DWORD /d "1" /f /reg:32
 
+# Error Reporting related (set by 1 client)
+reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting\Consent" /v "DefaultConsent" /t REG_DWORD /d "0" /f
 # Importing SOS - Telemetry and Security GPOs... (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Windows Error Reporting\Consent" /v "DefaultConsent" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
@@ -8586,7 +8637,7 @@ for /f "tokens=3" %%B in ('reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Wind
 
 # Turn off cloud search in Windows search (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowCloudSearch" /t REG_DWORD /d "0" /f /reg:32
-# Turn off cloud search in Windows search (set by 7 clients)
+# Turn off cloud search in Windows search (set by 8 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowCloudSearch" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -8597,7 +8648,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Policies\Microsoft\Windows\Wind
 
 # Remove the policy that turns off Cortana (set by 2 clients)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowCortana" /f
-# Turn off Cortana and the data Microsoft collects through it for suggestions, reminders and alerts (set by 18 clients)
+# Turn off Cortana and the data Microsoft collects through it for suggestions, reminders and alerts (set by 19 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowCortana" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
@@ -8636,7 +8687,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" 
 # Do not index encrypted files (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowIndexingEncryptedStoresOrItems" /t REG_DWORD /d "0" /f
 
-# Stop Windows search and Cortana from using your location (set by 9 clients)
+# Stop Windows search and Cortana from using your location (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "AllowSearchToUseLocation" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -8655,11 +8706,11 @@ reg query "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\Windows Search
 
 # Disabling Cortana (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "ConnectedSearchPrivacy" /t REG_DWORD /d "0" /f
-# Share only anonymous data from Windows search (Search Privacy) (set by 4 clients)
+# Share only anonymous data from Windows search (Search Privacy) (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "ConnectedSearchPrivacy" /t REG_DWORD /d "3" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
-# Turn off web results in Windows search (set by 13 clients)
+# Turn off web results in Windows search (set by 14 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "ConnectedSearchUseWeb" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -8680,7 +8731,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" 
 
 # EnableWebSearch (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "DisableWebSearch" /f
-# Turn off web search in Windows search (set by 16 clients)
+# Turn off web search in Windows search (set by 17 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "DisableWebSearch" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -8725,7 +8776,7 @@ reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate
 # Disable optional updates (including preview updates) (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "AllowOptionalContent" /t REG_DWORD /d "0" /f
 
-# Importing SOS - Telemetry and Security GPOs... (set by 1 client)
+# Receive feature updates from the Semi-Annual Channel (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WindowsUpdate" /v "BranchReadinessLevel" /t REG_DWORD /d "16" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -8733,7 +8784,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WindowsUpdate" /
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferFeatureUpdates" /f
 # Security - Disable Windows Update deferrals. (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferFeatureUpdates" /t REG_DWORD /d "0" /f
-# Defer feature updates (set by 3 clients)
+# Defer feature updates (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferFeatureUpdates" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 
@@ -8744,6 +8795,8 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /
 # Importing SOS - Telemetry and Security GPOs... (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferFeatureUpdatesPeriodInDays" /t REG_DWORD /d "60" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
+# Group Policy ^> Computer Configuration\Administrative Templates\Windows Components\Windows Update\Windows Update for Business\Select when Preview Builds and Feature Updates are received =^> Semi-Annual Channel (set by 1 client)
+reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferFeatureUpdatesPeriodinDays" /t REG_DWORD /d "90" /f
 
 # Restore Defaults (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DeferQualityUpdates" /f
@@ -8842,7 +8895,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AUOptions" /f
 # Disable Updates (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AUOptions" /t REG_DWORD /d "1" /f
-# Ask before downloading and installing Windows updates (set by 8 clients)
+# Ask before downloading and installing Windows updates (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AUOptions" /t REG_DWORD /d "2" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program takes this value from its AutoUpdateN option, which you are meant to set before running it, and ships it set to 2
 # Ask before downloading and installing Windows updates (set by 1 client)
@@ -8869,7 +8922,7 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
 
 # Apply Recommended; Restore Defaults (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /f
-# Keep automatic Windows updates turned on by policy (set by 5 clients)
+# Keep automatic Windows updates turned on by policy (set by 6 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d "0" /f
 # Keep automatic Windows updates turned on by policy (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\WindowsUpdate\AU" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d "0" /f
@@ -8959,7 +9012,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WwanSvc\Cellular
 
 # EnableAppSuggestions (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\WindowsInkWorkspace" /v "AllowSuggestedAppsInWindowsInkWorkspace" /f
-# Turn off suggested apps in the Windows Ink Workspace (set by 7 clients)
+# Turn off suggested apps in the Windows Ink Workspace (set by 8 clients)
 reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\WindowsInkWorkspace" /v "AllowSuggestedAppsInWindowsInkWorkspace" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -8977,7 +9030,7 @@ reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\WindowsInkWorkspace" /v 
 
 # EnableMediaSharing (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\WindowsMediaPlayer" /v "PreventLibrarySharing" /f
-# DisableMediaSharing (set by 1 client)
+# Stop Windows Media Player from sharing its media library (set by 2 clients)
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\WindowsMediaPlayer" /v "PreventLibrarySharing" /t REG_DWORD /d "1" /f
 
 # Turn off automatic updates of Store apps (set by 4 clients)
@@ -9580,7 +9633,7 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Control\WMI\AutoLogger\AutoLogg
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\AutoLogger\AutoLogger-Diagtrack-Listener" /v "Start" /t REG_DWORD /d "0" /f /reg:32
 # Turn off the AutoLogger-Diagtrack-Listener telemetry logger (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Control\WMI\AutoLogger\AutoLogger-Diagtrack-Listener" /v "Start" /t REG_DWORD /d "0" /f
-# Turn off the AutoLogger-Diagtrack-Listener telemetry logger (set by 6 clients)
+# Turn off the AutoLogger-Diagtrack-Listener telemetry logger (set by 7 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\AutoLogger\AutoLogger-Diagtrack-Listener" /v "Start" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program turns this logger off with Set-AutologgerConfig, so the registry value Windows keeps it in was worked out for it
 # Setting Additional Privacy Settings... (set by 1 client)
@@ -9635,7 +9688,7 @@ reg query "HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Control\WMI\AutoLogger\ReadyB
 reg query "HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Control\WMI\AutoLogger\SetupPlatform" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Control\WMI\AutoLogger\SetupPlatform" /v "Start" /t REG_DWORD /d "4" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 
-# Turn off the SQMLogger telemetry logger (set by 4 clients)
+# Turn off the SQMLogger telemetry logger (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\AutoLogger\SQMLogger" /v "Start" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program turns this logger off with Set-AutologgerConfig, so the registry value Windows keeps it in was worked out for it
 # Setting Additional Privacy Settings... (set by 1 client)
@@ -9744,7 +9797,7 @@ reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Diagnostics Tra
 
 # EnableDiagHub (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\diagnosticshub.standardcollector.service" /v "Start" /t REG_DWORD /d "3" /f
-# Turn off the Microsoft Diagnostics Hub Standard Collector Service (set by 15 clients)
+# Turn off the Microsoft Diagnostics Hub Standard Collector Service (set by 16 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\diagnosticshub.standardcollector.service" /v "Start" /t REG_DWORD /d "4" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program turns this service off with Set-Service, so the registry value Windows keeps its start type in was worked out for it
 # Turn off the Microsoft Diagnostics Hub Standard Collector Service (set by 1 client)
@@ -9764,7 +9817,7 @@ reg query "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" >nul 
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "3" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DisableWinTracking writes 3 (start by hand) here when it turns the service off and 4 (disabled) when it reverts, the wrong way round
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DisableWinTracking reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
-# Turn off Connected User Experiences and Telemetry, the DiagTrack service (set by 25 clients)
+# Turn off Connected User Experiences and Telemetry, the DiagTrack service (set by 26 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "4" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: DisableWinTracking reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program turns this service off with Set-Service, so the registry value Windows keeps its start type in was worked out for it
@@ -9938,7 +9991,7 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\lfsvc" /v "Start" 
 # Turn off location tracking and the Geolocation service (lfsvc) (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\lfsvc" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\lfsvc" /v "Start" /t REG_DWORD /d "4" /f
 
-# Turn off Windows location services (set by 7 clients)
+# Turn off Windows location services (set by 8 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\lfsvc\Service\Configuration" /v "Status" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the Privatezilla script gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program gives no type here, and PowerShell only writes REG_DWORD when the value does not exist yet
@@ -10504,7 +10557,7 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\wercplsupport" /v 
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WerSvc" /v "Start" /t REG_DWORD /d "3" /f
 # Set the Windows Error Reporting service (WerSvc) to start manually (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WerSvc" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WerSvc" /v "Start" /t REG_DWORD /d "3" /f
-# Turn off the Windows Error Reporting Service (WerSvc) (set by 8 clients)
+# Turn off the Windows Error Reporting Service (WerSvc) (set by 9 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\wersvc" /v "Start" /t REG_DWORD /d "4" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program turns this service off with Set-Service, so the registry value Windows keeps its start type in was worked out for it
 # Turn off the Windows Error Reporting Service (WerSvc) (set by 1 client)
@@ -10541,7 +10594,7 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WinHttpAutoProxySv
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WinRM" /v "Start" /t REG_DWORD /d "4" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program turns this service off with Set-Service, so the registry value Windows keeps its start type in was worked out for it
 
-# Turn off the Windows Insider Service (wisvc) (set by 4 clients)
+# Turn off the Windows Insider Service (wisvc) (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\wisvc" /v "Start" /t REG_DWORD /d "4" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program turns this service off with Set-Service, so the registry value Windows keeps its start type in was worked out for it
 # Turn off the Windows Insider Service (wisvc) (set by 1 client)
@@ -10555,7 +10608,7 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\wlidsvc" /v "Start
 
 # EnableMediaSharing (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WMPNetworkSvc" /v "Start" /t REG_DWORD /d "3" /f
-# Turn off the Windows Media Player Network Sharing Service (WMPNetworkSvc) (set by 13 clients)
+# Turn off the Windows Media Player Network Sharing Service (WMPNetworkSvc) (set by 14 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WMPNetworkSvc" /v "Start" /t REG_DWORD /d "4" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program turns this service off with Set-Service, so the registry value Windows keeps its start type in was worked out for it
 # Turn off the Windows Media Player Network Sharing Service (WMPNetworkSvc) (set by 1 client)
@@ -10621,7 +10674,7 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WwanSvc" /v "Start
 
 # EnableXboxFeatures (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\XblAuthManager" /v "Start" /t REG_DWORD /d "3" /f
-# Turn off the Xbox Live Auth Manager service (XblAuthManager) (set by 9 clients)
+# Turn off the Xbox Live Auth Manager service (XblAuthManager) (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\XblAuthManager" /v "Start" /t REG_DWORD /d "4" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through a security template with LGPO.exe, so the reg command was worked out from its GptTmpl.inf file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program turns this service off with Set-Service, so the registry value Windows keeps its start type in was worked out for it
@@ -10632,7 +10685,7 @@ reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\XblAuthManager" /v
 
 # EnableXboxFeatures (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\XblGameSave" /v "Start" /t REG_DWORD /d "3" /f
-# Turn off the Xbox Live Game Save service (XblGameSave) (set by 9 clients)
+# Turn off the Xbox Live Game Save service (XblGameSave) (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\XblGameSave" /v "Start" /t REG_DWORD /d "4" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through a security template with LGPO.exe, so the reg command was worked out from its GptTmpl.inf file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program turns this service off with Set-Service, so the registry value Windows keeps its start type in was worked out for it
@@ -10643,7 +10696,7 @@ reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\XblGameSave" /v "S
 
 # EnableXboxFeatures (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\XboxGipSvc" /v "Start" /t REG_DWORD /d "3" /f
-# Turn off the Xbox Accessory Management service (XboxGipSvc) (set by 3 clients)
+# Turn off the Xbox Accessory Management service (XboxGipSvc) (set by 4 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\XboxGipSvc" /v "Start" /t REG_DWORD /d "4" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through a security template with LGPO.exe, so the reg command was worked out from its GptTmpl.inf file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program turns this service off with Set-Service, so the registry value Windows keeps its start type in was worked out for it
@@ -10654,7 +10707,7 @@ reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\XboxGipSvc" /v "St
 
 # EnableXboxFeatures (set by 1 client)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\XboxNetApiSvc" /v "Start" /t REG_DWORD /d "3" /f
-# Turn off the Xbox Live Networking Service (XboxNetApiSvc) (set by 9 clients)
+# Turn off the Xbox Live Networking Service (XboxNetApiSvc) (set by 10 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\XboxNetApiSvc" /v "Start" /t REG_DWORD /d "4" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through a security template with LGPO.exe, so the reg command was worked out from its GptTmpl.inf file
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program turns this service off with Set-Service, so the registry value Windows keeps its start type in was worked out for it
@@ -10665,7 +10718,7 @@ reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\XboxNetApiSvc" /v 
 
 # EnableMapUpdates (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SYSTEM\Maps" /v "AutoUpdateEnabled" /f
-# Turn off automatic map updates (set by 4 clients)
+# Turn off automatic map updates (set by 5 clients)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\Maps" /v "AutoUpdateEnabled" /t REG_DWORD /d "0" /f
 # Turn off automatic map updates (set by 1 client)
 reg query "HKEY_LOCAL_MACHINE\SYSTEM\Maps" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\SYSTEM\Maps" /v "AutoUpdateEnabled" /t REG_DWORD /d "0" /f

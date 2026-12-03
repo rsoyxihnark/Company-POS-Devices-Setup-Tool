@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.42.0
+
+- swisstool now recognises windows-10-enhance-2 as client 37 and writes windows_10_enhance_2.bat from its PowerShell script.
+- swisstool now also fixes a doubled space in a setting name.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the windows-10-enhance-2 settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the windows-10-enhance-2 settings in PosCompliance-MERGED.bat.
+
 ## 1.41.0
 
 - swisstool now recognises windows-settings as client 36 and writes windows_settings.bat from its windows10.ps1 script and registry files.

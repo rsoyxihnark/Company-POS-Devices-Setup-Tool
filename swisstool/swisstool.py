@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.41.0"
+VERSION = "1.42.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -92,6 +92,7 @@ NAME_TYPOS = {
     r"\bRemoveing\b": "Removing",
     r"\bAuthenticacion\b": "Authentication",
     r"\bone drive\b": "onedrive",
+    r"(?<=\S)  +(?=\S)": " ",
 }
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause|query|qc)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend|Restart)-Service\b)')
 DATA = re.compile(r'(?i)(\s/d\s+)("(?:[^"\\]|\\.)*"|[^\s"]+)')
