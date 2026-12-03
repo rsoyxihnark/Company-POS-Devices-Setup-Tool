@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.50.0
+
+- swisstool now recognises Windows Privacy Tweaker as client 45 and writes windows_privacy_tweaker.bat from the program in its download.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows Privacy Tweaker settings.
+- T2-MERGED.bat and T2-Conflicts.bat now follow the Windows Privacy Tweaker settings in PosCompliance-MERGED.bat.
+
 ## 1.49.0
 
 - swisstool now recognises Abelssoft Win10PrivacyFix as client 44 and writes abelssoft_win10privacyfix.bat from the Win10PrivacyFix setup file.
