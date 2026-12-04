@@ -195,6 +195,15 @@ def tiering():
     if not merged.startswith(theirs + b"\r\n"):
         problems.append("tier2.py does not open T2-MERGED.bat with the Tier 2 script byte for byte")
     part = merged[len(theirs):].decode("utf-8")
+    additions = files[tier2.ADDITIONALS].decode("utf-8")
+    if not merged.endswith(files[tier2.ADDITIONALS]) or "\r\n".join(TIER2_SCRIPT[:3]) in additions:
+        problems.append("tier2.py does not write T2-ADDITIONALS.bat as the commands of ours below the Tier 2 script in T2-MERGED.bat")
+    for command in TIER2_KEPT:
+        if command not in additions:
+            problems.append("tier2.py leaves a command that agrees with the Tier 2 script out of T2-ADDITIONALS.bat: " + command[:120])
+    for command in TIER2_AGAINST + TIER2_DROPPED:
+        if command in additions:
+            problems.append("tier2.py writes a command into T2-ADDITIONALS.bat that the Tier 2 script gives, overrules or has commented out: " + command[:120])
     for command in TIER2_KEPT:
         if command not in part or command in conflicts:
             problems.append("tier2.py leaves a command that agrees with the Tier 2 script out of T2-MERGED.bat: " + command[:120])
@@ -221,6 +230,10 @@ def tiered(original):
     for labels, command, notes in swisstool.units(part):
         if command.strip() in lines:
             problems.append("swisstool/%s repeats a line the Tier 2 script already has: %s" % (tier2.MERGED, command[:120]))
+    additions = read(os.path.join(tier2.HERE, tier2.ADDITIONALS))
+    if additions != part:
+        problems.append("swisstool/%s is not exactly the commands below the Tier 2 script in %s" % (tier2.ADDITIONALS, tier2.MERGED))
+    problems += ["swisstool/%s %s" % (tier2.ADDITIONALS, problem) for problem in swisstool.breaches(additions)]
     conflicts = read(os.path.join(tier2.HERE, tier2.CONFLICTS)).decode("utf-8")
     if conflicts.split("\r\n")[:3] != [swisstool.CODE_PAGE] + tier2.STOP:
         problems.append("swisstool/%s does not stop at its start, under one comment line saying why" % tier2.CONFLICTS)

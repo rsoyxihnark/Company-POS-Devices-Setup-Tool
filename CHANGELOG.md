@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.55.0
+
+- swisstool now writes T2-ADDITIONALS.bat with only the commands T2-MERGED.bat adds below the Tier 2 script.
+
 ## 1.54.0
 
 - swisstool now recognises AntiTrack for Windows 10 as client 49 and writes antitrack_for_windows_10.bat from the program in its setup.

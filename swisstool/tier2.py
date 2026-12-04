@@ -11,6 +11,7 @@ ROOT = os.path.dirname(HERE)
 ORIGINALS = "Tier2-Originals"
 MERGED = "T2-MERGED.bat"
 CONFLICTS = "T2-Conflicts.bat"
+ADDITIONALS = "T2-ADDITIONALS.bat"
 STOP = ["# Every command below would overrule a value the Tier 2 script sets, so this file stops here until each one is settled by hand", "exit /b 1"]
 COMMENT = re.compile(r"(?i)^(?:#+|::|rem(?=\s|$))\s*")
 REGISTRY = re.compile(r"(?i)^reg(?:\.exe)?\s+(?:add|delete|copy)\s")
@@ -348,6 +349,7 @@ def build(merged, source=None):
         lines += [""] + written(against).decode("utf-8").split("\r\n")[1:-1]
     return {
         MERGED: joined(original) + mine,
+        ADDITIONALS: mine,
         CONFLICTS: ("\r\n".join(lines) + "\r\n").encode("utf-8"),
     }
 
