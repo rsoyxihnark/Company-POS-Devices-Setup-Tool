@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.55.1"
+VERSION = "1.55.2"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -60,6 +60,7 @@ LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
     "power settings": r"(^|[\s&|(;\"])powercfg(\.exe)?\s",
     "file permissions": r"\b(icacls|cacls|takeown)(\.exe)?\s",
     "an icon file": r"\\Shell Icons\b",
+    "a loop": r"(^|[\s&|(])for\s+/[a-z]\b",
 }.items()}
 JOIN = "; "
 INVISIBLE = "[" + "".join(chr(code) for code in (0xAD, 0x200B, 0x200C, 0x200D, 0xFEFF)) + "]"
@@ -111,6 +112,11 @@ VALUE = re.compile(r'(?i)\s/v\s+"([^"]*)"')
 BUILD = re.compile(r"""for /f "tokens=3" %%B in \('reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion" /v "CurrentBuild" 2\^>nul \^\| findstr "REG_SZ"'\) do ((?:if %%B (?:EQU|NEQ|GEQ|GTR|LEQ|LSS) \d+ )+)""")
 WORKSTATION = re.compile(r'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\ProductOptions" /v "ProductType" 2>nul \| findstr /i /e /c:"REG_SZ    WinNT" >nul (&&|\|\|) ')
 COMPARE = {"EQU": operator.eq, "NEQ": operator.ne, "GEQ": operator.ge, "GTR": operator.gt, "LEQ": operator.le, "LSS": operator.lt}
+GATE = GUESS + "%s makes this change only on %s"
+GATED = re.compile("^" + re.escape(GUESS) + "(.+?) makes this change only on (.+)$")
+WORDS = (("GEQ", "%d or later", r"(\d+) or later"), ("GTR", "later than %d", r"later than (\d+)"), ("LEQ", "%d or earlier", r"(\d+) or earlier"),
+         ("LSS", "earlier than %d", r"earlier than (\d+)"), ("NEQ", "other than %d", r"other than (\d+)"), ("EQU", "%d", r"(\d+)"))
+SERVICE_LOOP = re.compile(r"""(?i)^for /f "[^"]*" (%%?\w) in \(\s*'\s*reg(?:\.exe)? query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services"\s+/k\s+/f\s+"([^"]*[^"_])"([^']*)'\s*\) do (\(?)reg (add|delete) "\1"([^()]*?)\s*(\)?)$""")
 GUARD = re.compile(r'(?i)reg(?:\.exe)?\s+query\s+"[^"]*"(?:\s+/v\s+"[^"]*"|\s+/ve)?(?:\s+/reg:(?:32|64))?(?:\s+>nul\s+2>&1|\s+2>nul\s+\|\s+(?:findstr|find)(?:\s+/[a-z]+)*\s+(?:/c:)?"[^"]*"\s+>nul)\s+(?:&&|\|\|)\s+')
 
 
@@ -232,11 +238,59 @@ def place(line):
     return found.group(1).lower(), key.lower(), value
 
 
-def condition(command):
+def condition(command, notes=(), label=None):
     found = BUILD.search(command)
     tests = [(test, int(number)) for test, number in re.findall(r"if %%B (\w+) (\d+) ", found.group(1))] if found else []
     station = WORKSTATION.search(command)
-    return tests, (station.group(1) == "&&") if station else None
+    station = (station.group(1) == "&&") if station else None
+    for phrase in gates(notes, label):
+        for part in phrase.split(", "):
+            if part in ("Windows workstations", "Windows Server"):
+                station = part == "Windows workstations"
+            elif part.startswith("Windows build "):
+                for term in part[len("Windows build "):].split(" and "):
+                    tests += [(test, int(found.group(1))) for test, shown, read in WORDS for found in [re.fullmatch(read, term)] if found][:1]
+    return tests, station
+
+
+def ungated(command):
+    tests, station = [], None
+    while True:
+        found = BUILD.match(command)
+        if found:
+            tests += [(test, int(number)) for test, number in re.findall(r"if %%B (\w+) (\d+) ", found.group(1))]
+            command = command[found.end():]
+            continue
+        found = WORKSTATION.match(command)
+        if found:
+            station = found.group(1) == "&&"
+            command = command[found.end():]
+            continue
+        break
+    if command.startswith("(") and closing(command[1:]) == len(command) - 2:
+        command = command[1:-1]
+    parts = [] if station is None else ["Windows workstations" if station else "Windows Server"]
+    if tests:
+        parts.append("Windows build " + " and ".join(shown % number for test, number in tests for name, shown, read in WORDS if name == test))
+    return command, ", ".join(parts) if parts else None
+
+
+def gates(notes, label):
+    return [found.group(2) for found in map(GATED.match, notes) if found and found.group(1) in ("the program", label)]
+
+
+def gating(labels, phrases):
+    found = [phrases.get(label, []) for label in labels]
+    if all(one == found[0] for one in found):
+        return [GATE % ("the program", phrase) for phrase in found[0]]
+    return [GATE % (label, phrase) for label in labels for phrase in phrases.get(label, [])]
+
+
+def unlooped(command):
+    found = SERVICE_LOOP.match(command)
+    if not found or bool(found.group(4)) != bool(found.group(7)) or re.search(r"(?i)\s/v\b", found.group(3)):
+        return command
+    return 'reg %s "%s%s"%s' % (found.group(5), SERVICES, found.group(2), found.group(6).rstrip())
 
 
 def together(one, two):
@@ -298,8 +352,8 @@ def enforce(content):
         command = service(command)
         if command is None:
             continue
-        command = bare(standard(command))
-        if any(rule.search(command) for rule in LEFT_OUT.values()):
+        command = unlooped(bare(standard(command)))
+        if any(rule.search(ungated(command)[0]) for rule in LEFT_OUT.values()):
             continue
         kept.append([names(labels), command, notes])
     touched = {}
@@ -307,21 +361,30 @@ def enforce(content):
         spot = place(command)
         if spot and spot[2] is not None:
             for label in labels:
-                touched.setdefault(label, {}).setdefault(spot[1:], []).append((spot[0], condition(command)))
+                touched.setdefault(label, {}).setdefault(spot[1:], []).append((spot[0], condition(command, notes, label)))
     temporary = {label for label, values in touched.items() if any(one[0] != two[0] and together(one[1], two[1]) for ops in values.values() for one in ops for two in ops)}
     merged, unique = {}, []
     for labels, command, notes in kept:
         labels = [label for label in labels if label not in temporary]
         if not labels:
             continue
+        spot = place(command)
+        command, gate = ungated(command)
+        phrases = {}
+        for label in labels:
+            phrases[label] = gates(notes, label)
+            if gate and spot and spot[2] is not None and len({op for op, test in touched[label][spot[1:]]}) > 1:
+                phrases[label].append(gate)
+        notes = [note for note in notes if not GATED.match(note)]
         if same(command) not in merged:
-            merged[same(command)] = (labels, command, notes)
+            merged[same(command)] = (labels, command, notes, {})
             unique.append(merged[same(command)])
-            continue
-        own, first, others = merged[same(command)]
+        own, first, others, found = merged[same(command)]
         own += [label for label in labels if label not in own]
         own.sort(key=str.lower)
         others += [note for note in notes if note not in others]
+        for label, phrase in phrases.items():
+            found[label] = sorted(set(found.get(label, []) + phrase))
     blocks = []
     for op in ("delete", "add", None):
         block = [unit for unit in unique if (place(unit[1]) or (None,))[0] == op]
@@ -335,7 +398,10 @@ def enforce(content):
     for number, block in enumerate(blocks):
         if number:
             lines.append("")
-        for labels, command, notes in block:
+        for labels, command, notes, phrases in block:
+            notes = notes + gating(labels, phrases)
+            if any(len(note) > 248 for note in notes):
+                raise ValueError("a note does not fit on one comment line: " + max(notes, key=len)[:120])
             for label in labelled(labels):
                 lines += [label, command] + notes
     return ("\r\n".join(lines) + "\r\n").encode("utf-8")
@@ -357,8 +423,8 @@ def breaches(content):
             problems.append("runs a service command instead of going through the registry: " + command[:120])
         elif standard(command) != command:
             problems.append("shortens a registry hive or leaves a key, value name or value without quotes: " + command[:120])
-        elif bare(command) != command:
-            problems.append("asks reg query whether a key or value is there instead of writing it plainly: " + command[:120])
+        elif bare(command) != command or ungated(command)[0] != command or unlooped(command) != command or re.search(r"(?i)\breg(\.exe)?\s+query\b", command):
+            problems.append("asks reg query about a key, a value or the Windows build or edition instead of writing it plainly: " + command[:120])
         problems += ["touches %s: %s" % (name, command[:120]) for name, rule in LEFT_OUT.items() if rule.search(command)]
     if not problems and enforce(content) != content:
         problems.append("is not written deletes first, then adds, then the rest, each sorted, with every command once and no setting that undoes itself")

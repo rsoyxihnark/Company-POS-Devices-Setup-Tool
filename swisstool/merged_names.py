@@ -529,7 +529,6 @@ NAMES = {
     (
         "Adding privacy respecting user defaults...",
         "Applications can access to diagnostics",
-        "Deny the access to diagnosis data for apps",
         "Disable Access to Diagnostic Data",
         "Disable app access to diagnostics information",
         "Disable app access to information about other apps",
@@ -1640,17 +1639,6 @@ NAMES = {
     ): "Stop creating Thumbs.db files on network folders",
     (
         "Adding privacy respecting user defaults...",
-        "DisableUWPBackgroundApps",
-        "Disabling background app",
-    ): "Stop Windows apps from running in the background",
-    (
-        "Adding privacy respecting user defaults...",
-        "DisableUWPBackgroundApps",
-        "Disabling background app",
-        "fix-privacy-settings",
-    ): "Stop each Windows app from running in the background",
-    (
-        "Adding privacy respecting user defaults...",
         "Disabling content delivery",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling Sponsored Apps:",
@@ -1698,10 +1686,6 @@ NAMES = {
         "View the Control Panel icons by large icons",
         "View the Control Panel icons by small icons",
     ): "Open Control Panel in an icon view instead of by category",
-    (
-        "Adding privacy respecting user defaults...",
-        "fix-privacy-settings",
-    ): "Stop Windows apps from accessing every device type except loosely coupled devices",
     (
         "Adding privacy respecting user defaults...",
         "fix-privacy-settings",
@@ -4721,6 +4705,7 @@ NAMES = {
         "Clear DiagTrack log",
         "Delete Keylogger and Telemetry",
         "Delete services",
+        "Disable telemetry",
         "Privacy - Delete, or disable, unneeded services.",
         "Remove Everything",
         "Remove Telemetry Etc",
@@ -4733,10 +4718,11 @@ NAMES = {
         "Delete services",
         "Privacy - Delete, or disable, unneeded services.",
         "Remove Everything",
+        "Remove miscellaneous services",
         "Remove Telemetry Etc",
         "Removing Telemetry (Advanced)",
         "Removing Telemetry and other unnecessary services",
-    ): "Remove a telemetry service as part of clearing the DiagTrack log",
+    ): "Delete the dmwappushservice telemetry service",
     (
         "Clear recently opened document history upon exit",
         "Enabling Privacy and Security Focused",
@@ -5374,19 +5360,20 @@ NAMES = {
     (
         "Delete services",
         "Disable telemetry",
+        "Remove Everything",
+        "Remove Telemetry Etc",
+        "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
+    ): "Delete the Microsoft Diagnostics Hub Standard Collector Service",
+    (
+        "Delete services",
+        "Disable telemetry",
         "Removing Telemetry and other unnecessary services",
     ): "Delete the Diagnostic Policy Service (DPS)",
     (
         "Delete services",
         "Disabling Diagnostic Policy Service",
     ): "Turn off the Diagnostic Policy Service (DPS)",
-    (
-        "Delete services",
-        "Remove Everything",
-        "Remove Telemetry Etc",
-        "Removing Telemetry (Advanced)",
-        "Removing Telemetry and other unnecessary services",
-    ): "Delete the Microsoft Diagnostics Hub Standard Collector Service",
     (
         "Delivery Optimization",
         "Disable Bing in Windows Search",
@@ -6055,6 +6042,10 @@ NAMES = {
         "Disable automatic reboot on system crashes",
         "DisableAutoRebootOnCrash",
     ): "Do not restart automatically after a system crash",
+    (
+        "Disable automatic restart, the user is instead asked to plan a restart",
+        "No restart after update",
+    ): "Stop Windows from restarting by itself after updates",
     (
         "Disable Automatic Root Certificates Updates",
         "Disable automatic update of the root certificates",
@@ -7320,7 +7311,12 @@ NAMES = {
         "Disable Reserved Storage",
         "Disable reserved storage",
         "Disable reserved storage for updates",
+        "Disabling Reserved Storage.",
         "Disabling Reserved Storage:",
+    ): "Turn off reserved storage for updates",
+    (
+        "Disable reserved storage for updates",
+        "Disabling Reserved Storage.",
     ): "Turn off reserved storage for updates",
     (
         "Disable saving passwords for websites",
@@ -7543,6 +7539,13 @@ NAMES = {
     ): "Turn off the dmwappushsvc telemetry service",
     (
         "Disable telemetry",
+        "Remove Everything",
+        "Remove Telemetry Etc",
+        "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
+    ): "Delete telemetry and other unneeded services",
+    (
+        "Disable telemetry",
         "Removing Telemetry and other unnecessary services",
     ): "Delete the Diagnostic Service Host and Diagnostic System Host services",
     (
@@ -7564,6 +7567,10 @@ NAMES = {
         "Disable Text Prediction",
         "Disable text prediction in forms",
     ): "Turn off text prediction in Microsoft Edge",
+    (
+        "Disable the \"Hibernate\" state",
+        "Hibernate",
+    ): "Turn off hibernation",
     (
         "Disable the \"Recent Documents\" history list",
         "Disabling Recent docs history",
@@ -7704,6 +7711,12 @@ NAMES = {
     ): "Turn off Windows Defender",
     (
         "Disable Windows Defender antivirus",
+        "Kill Windows Defender",
+        "Remove Windows Defender (Advanced)",
+        "Removing Windows defender",
+    ): "Delete the Windows Defender Advanced Threat Protection service (Sense)",
+    (
+        "Disable Windows Defender antivirus",
         "Remove Everything",
         "Remove Telemetry Etc",
         "Removing Telemetry (Advanced)",
@@ -7721,6 +7734,13 @@ NAMES = {
         "Privacy - Disable and configure Windows Error Reporting.",
         "Securing local group policy for privacy (this might take a minute or two)",
     ): "Stop Windows from reporting errors (PCHealth policy)",
+    (
+        "Disable Windows Error Reporting",
+        "Remove Everything",
+        "Remove Telemetry Etc",
+        "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
+    ): "Delete the Windows Error Reporting services",
     (
         "Disable Windows feedback collection",
         "Enabling Privacy and Security Focused",
@@ -7805,10 +7825,6 @@ NAMES = {
         "Prevent sharing of media library",
         "Windows Media Player related",
     ): "Stop Windows Media Player from sharing its media library",
-    (
-        "DisableNetBIOS",
-        "Disabling NetBIOS over TCP/IP",
-    ): "Turn off NetBIOS over TCP/IP on every network adapter",
     (
         "DisableNetDevicesAutoInst",
         "Disabling automatic network device installation",
@@ -8055,11 +8071,6 @@ NAMES = {
         "EnableAutorun",
         "Use AutoPlay for all media and devices (default value)",
     ): "Remove the policy that turns off AutoRun for drive types",
-    (
-        "Edit with 3D Paint / 3D Print",
-        "Remove Paint 3D",
-        "Remove Print 3D",
-    ): "Remove Edit with Paint 3D and 3D Print from the context menu",
     (
         "Enable Classic Context Menus",
         "Enabling legacy right-click menu",
@@ -8727,6 +8738,10 @@ NAMES = {
         "Remote host allows delegation of non-exportable credentials",
     ): "Allow delegation of non-exportable credentials to remote hosts",
     (
+        "Maps",
+        "Remove UWP apps",
+    ): "Delete the location and Maps services",
+    (
         "Messaging (SMS)",
         "MMS/SMS access",
     ): "Stop Windows apps from accessing messaging",
@@ -8775,6 +8790,10 @@ NAMES = {
         "Some Settings Are Managed Fix",
         "Some Settings are Managed Fix",
     ): "Create the Explorer policy key for the whole computer",
+    (
+        "No restart after update",
+        "Prevent update installation on shutdown/reboot",
+    ): "Stop Windows from restarting by itself after updates",
     (
         "No Web/Bing Search",
         "Safe Search On",
@@ -8908,6 +8927,13 @@ NAMES = {
         "Remove Copilot and Windows AI",
         "Windows AI - Disable And Remove",
     ): "Turn off the Windows AI Fabric service (WSAIFabricSvc)",
+    (
+        "Remove Everything",
+        "Remove miscellaneous services",
+        "Remove Telemetry Etc",
+        "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
+    ): "Delete telemetry and other unneeded services",
     (
         "Remove Everything",
         "Remove Telemetry Etc",

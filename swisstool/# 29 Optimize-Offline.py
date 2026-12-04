@@ -37,7 +37,7 @@ UNTYPED = GUESS + "the program gives no type here, and PowerShell only writes %s
 FILLED = GUESS + "the program fills in the %s environment variable as it runs, so it was written here for Windows to fill in"
 LOGGER = GUESS + "the program turns this logger off with Set-AutologgerConfig, so the registry value Windows keeps it in was worked out for it"
 SERVICE = GUESS + "the program turns this service off with Set-Service, so the registry value Windows keeps its start type in was worked out for it"
-WILD = GUESS + "the program changes every service whose name holds %s, so a reg query loop finds those keys here"
+WILD = GUESS + "the program changes every service whose name holds %s, and only the %s service itself is written here"
 FSUTIL = GUESS + "the program runs this through PowerShell, so the fsutil command was written on its own"
 QUIET = (
     "reghives", "log", "start-sleep", "create", "startexe", "stop-optimize", "write-host", "write-output", "write-warning", "write-progress",
@@ -922,7 +922,7 @@ class Script:
             if str(stage[0][1]).lower() != "set-itemproperty" or not isinstance(found.get("name"), str) or not isinstance(found.get("value"), int) or "type" in found:
                 raise ValueError("Optimize-Offline changes keys by a pattern swisstool cannot read: " + text[:100])
             line = "for /f \"delims=\" %%%%K in ('%s') do reg add \"%%%%K\" /v \"%s\" /t REG_DWORD /d \"%d\" /f" % (search, found["name"], found["value"])
-            self.emit("add", parent + "\\" + match.group(1), found["name"], line, notes + [WILD % match.group(1), UNTYPED % "REG_DWORD"])
+            self.emit("add", parent + "\\" + match.group(1), found["name"], line, notes + [WILD % (match.group(1), match.group(1)), UNTYPED % "REG_DWORD"])
 
     def listed_services(self, stages, names):
         text = shown(stages[1])

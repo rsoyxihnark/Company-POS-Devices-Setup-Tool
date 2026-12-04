@@ -70,10 +70,12 @@ BROKEN = [
     'reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" >nul 2>&1 || reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f',
     'reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" >nul 2>&1 && (reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" >nul 2>&1 || reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f)',
     'reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" 2>nul | findstr /i /e /c:"REG_SZ    x" >nul && reg delete "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /f',
-]
-PLAIN = [
-    ('reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" /v "q" /t REG_DWORD /d "4" /f', 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" /v "q" /t REG_DWORD /d "4" /f'),
-    ('reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" >nul 2>&1 && (reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" >nul 2>&1 || reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f)', 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f'),
+    'for /f "tokens=3" %%B in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion" /v "CurrentBuild" 2^>nul ^| findstr "REG_SZ"\') do if %%B GEQ 17763 reg add "HKEY_CURRENT_USER\\SOFTWARE\\b" /v "b" /t REG_DWORD /d "1" /f',
+    'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\ProductOptions" /v "ProductType" 2>nul | findstr /i /e /c:"REG_SZ    WinNT" >nul && reg add "HKEY_CURRENT_USER\\SOFTWARE\\e" /v "e" /t REG_DWORD /d "1" /f',
+    'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f',
+    'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services" /k /f "WpnUserService_" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Start" /t REG_DWORD /d "4" /f',
+    'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services" /k /f "x" 2^>nul ^| findstr /b /i "HKEY_" ^| findstr /v /i "y"\') do reg add "%%K" /v "Start" /t REG_DWORD /d "4" /f',
+    'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services" /k /f "x" 2^>nul ^| findstr /b /i "HKEY_"\') do (reg add "%%K" /v "Start" /t REG_DWORD /d "4" /f & reg add "%%K" /v "x" /t REG_DWORD /d "1" /f)',
 ]
 MISORDERED = [
     ['reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f', 'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /f'],
@@ -90,6 +92,16 @@ SOUND = [
 UNDONE = ['reg add "HKEY_CURRENT_USER\\SOFTWARE\\u" /v "u" /t REG_DWORD /d "1" /f', 'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\u" /v "u" /f']
 BUILT = "for /f \"tokens=3\" %%B in ('reg query \"HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\" /v \"CurrentBuild\" 2^>nul ^| findstr \"REG_SZ\"') do if %%B "
 STATION = 'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\ProductOptions" /v "ProductType" 2>nul | findstr /i /e /c:"REG_SZ    WinNT" >nul '
+SERVICE_LOOP = 'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services" /k /f "@" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Start" /t REG_DWORD /d "4" /f'
+PLAIN = [
+    (BUILT + "GEQ 17763 " + SOUND[1], SOUND[1]),
+    (BUILT + "GEQ 10240 if %%B LSS 22000 " + SOUND[1], SOUND[1]),
+    (STATION + "&& " + SOUND[1], SOUND[1]),
+    (STATION + "|| (" + SOUND[1] + ")", SOUND[1]),
+    (SERVICE_LOOP.replace("@", "CDPUserSvc"), 'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\CDPUserSvc" /v "Start" /t REG_DWORD /d "4" /f'),
+    ('reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" /v "q" /t REG_DWORD /d "4" /f', 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" /v "q" /t REG_DWORD /d "4" /f'),
+    ('reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" >nul 2>&1 && (reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" >nul 2>&1 || reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f)', 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f'),
+]
 
 
 MERGE_KEY = 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "%s" /f'
@@ -199,9 +211,8 @@ TIER2_AGAINST = [
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\t" /v "user" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\held" /v "Start" /t REG_DWORD /d "4" /f',
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\kept" /f',
-    'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f',
 ]
-TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF"]
+TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF", 'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f']
 
 
 def tiering():
@@ -315,15 +326,20 @@ def rules():
         (STATION + "&& " + UNDONE[0], STATION + "|| " + UNDONE[1], True),
         (STATION + "&& " + UNDONE[0], STATION + "&& " + UNDONE[1], False),
     ):
-        both = swisstool.enforce(sample([first, second], ["# Sample"] * 2)).decode("utf-8")
-        if (first in both and second in both) != kept or (first in both) != (second in both):
+        written = swisstool.enforce(sample([first, second], ["# Sample"] * 2))
+        both = written.decode("utf-8")
+        if (UNDONE[0] in both and UNDONE[1] in both) != kept or (UNDONE[0] in both) != (UNDONE[1] in both):
             problems.append("the rules in swisstool.py %s a setting that writes a value and takes it out again: %s" % ("leave out" if kept else "keep", first[-60:]))
+        elif kept and (any(command + "\r\n" + swisstool.GUESS not in both for command in UNDONE) or swisstool.breaches(written)):
+            problems.append("the rules in swisstool.py do not mark which Windows build or edition each side of a setting is for: " + first[-60:])
     for guarded, plain in PLAIN:
-        if "\r\n" + plain + "\r\n" not in swisstool.enforce(sample([guarded])).decode("utf-8"):
+        if swisstool.enforce(sample([guarded])) != sample([plain]):
             problems.append("the rules in swisstool.py do not write a command plainly once its reg query is taken out: " + plain[:120])
-    for needed in (BUILT + "GEQ 17763 " + SOUND[1], STATION + "&& " + SOUND[1], TIER2_AGAINST[-1]):
-        if needed not in swisstool.enforce(sample([needed])).decode("utf-8") or swisstool.breaches(sample([needed])):
-            problems.append("the rules in swisstool.py take out a reg query that finds the Windows build, the edition or the keys a loop changes: " + needed[-80:])
+    sides = [STATION + "&& " + UNDONE[0], STATION + "|| " + UNDONE[1], STATION + "&& " + UNDONE[1], STATION + "|| " + UNDONE[0].replace('"1"', '"0"')]
+    shared = swisstool.enforce(sample(sides, ["# On", "# On", "# Off", "# Off"]))
+    owned = [swisstool.GATE % ("Off", "Windows workstations"), swisstool.GATE % ("On", "Windows Server")]
+    if "# Off; On\r\n" + UNDONE[1] + "\r\n" + "\r\n".join(owned) + "\r\n" not in shared.decode("utf-8") or swisstool.breaches(shared):
+        problems.append("the rules in swisstool.py do not say which setting each Windows build or edition note belongs to when two settings share a command")
     written = swisstool.enforce(sample(list(reversed(SOUND)))).decode("utf-8")
     spots = [written.find(command) for command in SOUND]
     if -1 in spots or spots != sorted(spots) or swisstool.breaches(written.encode("utf-8")):

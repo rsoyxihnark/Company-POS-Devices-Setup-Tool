@@ -1,8 +1,4 @@
 chcp 65001 >nul
-# Reset Start Menu to Default; Unpin all Start Menu Apps
-for /f "delims=" %%K in ('reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CloudStore\Store\Cache\DefaultAccount" /k /f "$start.tilegrid$windows.data.curatedtilecollection.tilecollection" 2^>nul ^| findstr /b /i "HKEY_"') do reg delete "%%K" /f
-# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program looks this start menu cache key up by part of its name as it runs, so the command looks it up the same way and deletes every key it finds
-
 # Restore "Windows Photo Viewer"
 reg add "HKEY_CLASSES_ROOT\Applications\photoviewer.dll\shell\open" /v "MuiVerb" /t REG_SZ /d "@photoviewer.dll,-3043" /f /reg:64
 # Restore "Windows Photo Viewer"

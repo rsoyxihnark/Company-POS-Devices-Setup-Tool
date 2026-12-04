@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.55.2
+
+- swisstool now writes a change a program makes only on some Windows builds or editions plainly, without the reg query that reads the build or edition.
+- A setting that sets a value differently on different Windows builds or editions now has each command marked, so it goes to PosCompliance-Conflicts.bat.
+- The Windows build or edition mark on a command several settings share now names the setting it belongs to.
+- swisstool now writes a loop that finds one service by its name as a plain command on that service's own key.
+- swisstool now leaves out every other for /f loop, such as one over keys whose names differ from one computer to the next.
+- PosCompliance-MERGED.bat, PosCompliance-Conflicts.bat, T2-MERGED.bat, T2-ADDITIONALS.bat and T2-Conflicts.bat no longer hold a reg query or a for /f loop.
+
 ## 1.55.1
 
 - swisstool now writes registry commands as a plain reg add or reg delete, without a reg query checking for the key or value first.
