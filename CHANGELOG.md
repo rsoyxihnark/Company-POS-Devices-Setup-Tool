@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.55.4
+
+- Fixed T2-MERGED.bat and T2-ADDITIONALS.bat keeping a command that sets a value against the Tier 2 script under another hive, such as HKEY_CURRENT_USER.
+- Fixed T2-MERGED.bat and T2-ADDITIONALS.bat keeping a command that sets a value against the Tier 2 script in its policy key or the key that policy governs.
+- Fixed T2-MERGED.bat and T2-ADDITIONALS.bat keeping a command that sets a value against the Tier 2 script in a policy's Recommended key.
+
 ## 1.55.3
 
 - swisstool now writes every registry command without /reg:32 or /reg:64.

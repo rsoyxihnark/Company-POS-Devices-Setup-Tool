@@ -241,6 +241,10 @@ These hold for the Tier 2 script, a company's own script that swisstool's merge 
 - `swisstool/T2-MERGED.bat` is the Tier 2 script exactly as it is, followed by every command of `PosCompliance-MERGED.bat` that agrees with it, so taking the Tier 2 script's lines out of `T2-MERGED.bat` leaves exactly those commands of ours and nothing else.
 - `swisstool/T2-ADDITIONALS.bat` holds exactly those commands of ours and nothing else: the part of `T2-MERGED.bat` below the Tier 2 script, without the Tier 2 script itself.
 - The Tier 2 script always wins. A command of ours that would overrule a value it sets, delete a key or value it writes, write under a key it deletes, or give a service it stops another start type, goes to `swisstool/T2-Conflicts.bat` and never to `T2-MERGED.bat`. The owner decides each one by hand.
+- That holds wherever the same setting lives under another path. A command of ours that sets a value with another type or data than the Tier 2 script gives it there goes to `T2-Conflicts.bat` too. The paths compared as one are:
+  - the same key under another hive, such as `HKEY_CURRENT_USER` where the Tier 2 script writes `HKEY_LOCAL_MACHINE` or `HKEY_USERS\.DEFAULT`;
+  - a policy key and the key it governs, such as `SOFTWARE\Policies\Microsoft\Windows\DriverSearching` and `SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching`, and `CurrentVersion\Policies\X` with `CurrentVersion\X`;
+  - a policy's `Recommended` key and the policy itself, such as `SOFTWARE\Policies\Microsoft\Edge\Recommended` and `SOFTWARE\Policies\Microsoft\Edge`.
 - A command of ours that the Tier 2 script already gives, in the same way and in the same registry view, is not written again.
 - Where the Tier 2 script has commented a command out with `#`, every command of ours that touches the same value, a key that command covers, or a key that covers it, is left out of both files, to respect that choice.
 - A comment or description the Tier 2 script writes above its own commands is left exactly where it is, and is never read as a command unless it holds one that was commented out.

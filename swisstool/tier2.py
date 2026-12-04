@@ -32,6 +32,13 @@ VARIABLE = re.compile(r"^%%~?(\w)$")
 LOOP = re.compile(r"(?i)%%~?(\w)\s+in\s+\(\s*'\s*reg(?:\.exe)?\s+query\s+\"([^\"]+)\"([^']*)'")
 FILTER = re.compile(r'(?i)\s/f\s+"([^"]*)"')
 DEEP = re.compile(r"(?i)\s/s\b")
+HIVE = re.compile(r"^(?:hkey_local_machine|hkey_current_user|hkey_current_config|hkey_users\\[^\\]+)(?=\\|$)")
+MIRROR = [
+    (re.compile(r"^(\\software\\policies\\.+?)\\recommended(?=\\|$)"), r"\1"),
+    (re.compile(r"^\\software\\policies(?=\\)"), r"\\software"),
+    (re.compile(r"^\\software\\microsoft\\windows\\currentversion\\policies(?=\\)"), r"\\software\\microsoft\\windows"),
+    (re.compile(r"^\\software\\microsoft\\windows\\currentversion(?=\\)"), r"\\software\\microsoft\\windows"),
+]
 Item = namedtuple("Item", "key value effect view kind")
 Dynamic = namedtuple("Dynamic", "pattern value effect kind")
 KEPT, DUPLICATE, CONFLICT, COMMENTED = "kept", "duplicate", "conflict", "commented"
@@ -166,6 +173,13 @@ def within(pattern, parts):
     return any(place == len(parts) for step, place in walk(pattern, parts))
 
 
+def mirror(key):
+    found = HIVE.sub("", key, count=1)
+    for pattern, replacement in MIRROR:
+        found = pattern.sub(replacement, found, count=1)
+    return found
+
+
 def ancestors(key):
     parts = key.split("\\")
     return ["\\".join(parts[:count]) for count in range(1, len(parts) + 1)]
@@ -189,7 +203,7 @@ def agrees(final, mine):
 
 class Script:
     def __init__(self, found):
-        self.values, self.keys, self.under, self.other, self.registry = {}, {}, {}, {}, []
+        self.values, self.keys, self.under, self.other, self.mirrors, self.registry = {}, {}, {}, {}, {}, []
         for position, item in enumerate(found):
             event = (position, item)
             if item.kind == "other":
@@ -198,6 +212,7 @@ class Script:
             self.registry.append(event)
             if item.kind == "value":
                 self.values.setdefault((item.key, item.value), []).append(event)
+                self.mirrors.setdefault((mirror(item.key), item.value), set()).add(item.key)
             else:
                 self.keys.setdefault(item.key, []).append(event)
             for parent in ancestors(item.key):
@@ -214,6 +229,14 @@ class Script:
 
     def finals(self, key, value):
         return [final for final in (self.last(key, value, side) for side in ("32", "64")) if final is not None]
+
+    def opposed(self, mine):
+        if not writes(mine):
+            return False
+        for key in self.mirrors.get((mirror(mine.key), mine.value), ()):
+            if key != mine.key and any(writes(final) and not agrees(final, mine) for final in self.finals(key, mine.value)):
+                return True
+        return False
 
     def touches(self, mine):
         if isinstance(mine, Dynamic):
@@ -256,12 +279,12 @@ class Script:
                 return CONFLICT
             return DUPLICATE if self.gone(mine) else None
         finals = self.finals(mine.key, mine.value)
-        if not finals:
-            return None
         if not all(agrees(final, mine) for final in finals):
             return CONFLICT
         same = self.last(mine.key, mine.value, mine.view)
-        return DUPLICATE if same is not None and not compatible(same, mine) else None
+        if same is not None and not compatible(same, mine):
+            return DUPLICATE
+        return CONFLICT if self.opposed(mine) else None
 
     def gone(self, mine):
         events = [event for parent in ancestors(mine.key) for event in self.keys.get(parent, []) if event[1].view == mine.view and (event[1].kind == "key" or event[1].key == mine.key)]

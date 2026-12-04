@@ -211,6 +211,11 @@ TIER2_SCRIPT = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\kept\\inner" /v "x" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop\\my.app" /v "Off" /t REG_DWORD /d "0" /f',
     "bcdedit -set TESTSIGNING OFF",
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Dsh" /v "AllowNewsAndInterests" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_USERS\\.DEFAULT\\Control Panel\\Keyboard" /v "InitialKeyboardIndicators" /t REG_SZ /d "2147483650" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\typed" /v "t" /t REG_SZ /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching" /v "DontSearchWindowsUpdate" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Edge" /v "TranslateEnabled" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\p" /v "p" /t REG_DWORD /d "1" /f /reg:32',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\p" /v "q" /t REG_DWORD /d "1" /f /reg:32',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\d" /v "d" /t REG_DWORD /d "1" /f',
@@ -219,6 +224,8 @@ TIER2_SCRIPT = [
 TIER2_KEPT = [
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\halt" /v "Start" /t REG_DWORD /d "4" /f',
     T2_KEY % ("new", 1),
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Dsh" /v "AllowNewsAndInterests" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Other" /v "DontSearchWindowsUpdate" /t REG_DWORD /d "1" /f',
 ]
 TIER2_AGAINST = [
     T2_KEY % ("theirs", 0),
@@ -227,6 +234,11 @@ TIER2_AGAINST = [
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\held" /v "Start" /t REG_DWORD /d "4" /f',
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\kept" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\p" /v "p" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Dsh" /v "AllowNewsAndInterests" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_CURRENT_USER\\Control Panel\\Keyboard" /v "InitialKeyboardIndicators" /t REG_SZ /d "2" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\typed" /v "t" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching" /v "DontSearchWindowsUpdate" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended" /v "TranslateEnabled" /t REG_DWORD /d "0" /f',
 ]
 TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF", TIER2_SCRIPT[-2] + " /reg:32", TIER2_SCRIPT[-3][:-len(" /reg:32")], 'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f']
 
