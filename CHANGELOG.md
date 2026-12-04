@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.55.1
+
+- swisstool now writes registry commands as a plain reg add or reg delete, without a reg query checking for the key or value first.
+- A reg query now stays in a client's .bat file only where it reads the Windows build or edition, or finds the keys a loop changes.
+- Fixed PosCompliance-MERGED.bat and T2-ADDITIONALS.bat setting the same value twice when one program checked for it with reg query first.
+- Fixed a reg query loop and a command that set a value differently under the same key both landing in PosCompliance-MERGED.bat.
+
 ## 1.55.0
 
 - swisstool now writes T2-ADDITIONALS.bat with only the commands T2-MERGED.bat adds below the Tier 2 script.

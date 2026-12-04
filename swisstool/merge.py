@@ -22,6 +22,7 @@ NATIVE = (
     (re.compile(r'(?i)\bauditpol(?:\.exe)?\s+/set\s+/subcategory:"?([^"]+?)"?\s+(/.+?)\s*$'), lambda found: (("auditpol", found.group(1).lower()), ("set", found.group(2).lower()))),
 )
 Row = namedtuple("Row", "program names command notes")
+EXCLUDE = re.compile(r'(?i)\bfindstr((?:\s+/[a-z]+)+)\s+/c:"([^"]*)"')
 
 
 def plain(label):
@@ -80,6 +81,76 @@ def effect(command):
     return ("add", kind, data)
 
 
+def looped(command):
+    import tier2
+    text = tier2.normal(command)
+    found = swisstool.COMMAND.search(text)
+    if not found or "%%" not in found.group(2):
+        return None
+    bound = {match.group(1) for match in tier2.LOOP.finditer(text)}
+    used = set(re.findall(r"%%~?(\w)", found.group(2)))
+    if not used or not used <= bound:
+        return None
+    filters = [(match.group(1).lower().split(), match.group(2)) for match in EXCLUDE.finditer(text)]
+    return tier2.ours(command), [(flags, wanted) for flags, wanted in filters if "/v" in flags and "/i" in flags]
+
+
+def dropped(filters, key):
+    for flags, wanted in filters:
+        if "/r" in flags:
+            try:
+                if re.search(wanted, key, re.I):
+                    return True
+            except re.error:
+                pass
+            continue
+        wanted = wanted.replace("\\\\", "\\").lower()
+        if ("/e" in flags and key.endswith(wanted)) or ("/b" in flags and key.startswith(wanted)) or ("/e" not in flags and "/b" not in flags and wanted in key):
+            return True
+    return False
+
+
+def covered(groups):
+    import tier2
+    loops = []
+    for spot, group in groups.items():
+        for row in group:
+            found = looped(row.command)
+            if found:
+                loops.append((spot, row, found[0], found[1]))
+    spots = {spot for spot, row, mine, filters in loops}
+    parent = {}
+
+    def root(spot):
+        while parent[spot] != spot:
+            spot = parent[spot]
+        return spot
+
+    for spot in groups:
+        if spot in spots or not spot[0].startswith("hkey_"):
+            continue
+        parts = spot[0].split("\\")
+        near = {}
+        for place, row, mine, filters in loops:
+            if mine.value == spot[1] and tier2.exact(mine.pattern, parts) and not dropped(filters, spot[0]):
+                near.setdefault(place, []).append(row)
+        for place, found in near.items():
+            both = found + groups[spot]
+            if len({effect(row.command) for row in both}) > 1 or any(swisstool.undecided(row.notes) for row in both):
+                parent.setdefault(place, place)
+                parent.setdefault(spot, spot)
+                parent[root(spot)] = root(place)
+    clusters = {}
+    for spot in parent:
+        clusters.setdefault(root(spot), []).append(spot)
+    found = {}
+    for members in clusters.values():
+        members = tuple(sorted(members, key=lambda key: (key not in spots, key[0], key[1] or "")))
+        for spot in members:
+            found[spot] = members
+    return found
+
+
 def rows():
     found = []
     for client in swisstool.CLIENTS:
@@ -135,22 +206,31 @@ def build(found=None, table=None, order=None):
     for row in found:
         groups.setdefault(target(row.command), []).append(row)
     merged, conflicts, missing, used = [swisstool.CODE_PAGE], [swisstool.CODE_PAGE] + STOP, set(), set()
+    links = covered(groups)
+    done = set()
     for spot in sorted(groups, key=lambda key: (key[0], key[1] or "")):
+        if spot in done:
+            continue
         group = groups[spot]
         effects = {}
         for row in group:
             effects.setdefault(effect(row.command), []).append(row)
-        if len(effects) == 1 and not any(swisstool.undecided(row.notes) for row in group):
+        if spot not in links and len(effects) == 1 and not any(swisstool.undecided(row.notes) for row in group):
             for command, same in commands(group):
                 for line in written(names(same, order, table, missing, used)):
                     merged += [line, command] + notes(same)
             continue
         conflicts.append("")
-        for kind in sorted(effects, key=lambda key: (key[0] != "delete",) + key):
-            name = names(effects[kind], order, table, missing, used)
-            for command, same in commands(effects[kind]):
-                for line in written(name, " (set by %s)" % clients(len(programs(same, order)))):
-                    conflicts += [line, command] + notes(same)
+        done.update(links.get(spot, (spot,)))
+        for part in links.get(spot, (spot,)):
+            effects = {}
+            for row in groups[part]:
+                effects.setdefault(effect(row.command), []).append(row)
+            for kind in sorted(effects, key=lambda key: (key[0] != "delete",) + key):
+                name = names(effects[kind], order, table, missing, used)
+                for command, same in commands(effects[kind]):
+                    for line in written(name, " (set by %s)" % clients(len(programs(same, order)))):
+                        conflicts += [line, command] + notes(same)
     if missing:
         raise ValueError("these setting names from several programs need one merged name in merged_names.py:\n" + "\n".join("    %r: \"\"," % (key,) for key in sorted(missing)))
     stale = sorted(set(table) - used)

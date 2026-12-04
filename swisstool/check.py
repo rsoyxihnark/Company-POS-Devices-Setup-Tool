@@ -65,6 +65,15 @@ BROKEN = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "Tele' + chr(0xAD) + 'metry" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v " y" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y " /t REG_DWORD /d "0" /f',
+    'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" /v "q" /t REG_DWORD /d "4" /f',
+    'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" /reg:64 >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\q\\r" /f /reg:64',
+    'reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" >nul 2>&1 || reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f',
+    'reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" >nul 2>&1 && (reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" >nul 2>&1 || reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f)',
+    'reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" 2>nul | findstr /i /e /c:"REG_SZ    x" >nul && reg delete "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /f',
+]
+PLAIN = [
+    ('reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" /v "q" /t REG_DWORD /d "4" /f', 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" /v "q" /t REG_DWORD /d "4" /f'),
+    ('reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" >nul 2>&1 && (reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" >nul 2>&1 || reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f)', 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f'),
 ]
 MISORDERED = [
     ['reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f', 'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /f'],
@@ -145,6 +154,17 @@ def merging():
             problems.append("merge.py does not treat a registry change to an environment variable and a setx of it as the same value")
     except ValueError as error:
         problems.append("merge.py fails on an environment variable sample: " + str(error)[:160])
+    loop = 'for /f "delims=" %%K in (\'reg query "HKEY_CURRENT_USER\\SOFTWARE\\g" /k /f "*" 2^>nul ^| findstr /b /i "HKEY_"@\') do reg add "%%K" /v "v" /t REG_SZ /d "Deny" /f'
+    inner = 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\g\\%s" /v "v" /t REG_SZ /d "%s" /f'
+    skip = ' ^| findstr /v /i /l /e /c:"\\Kept"'
+    for found, other, apart in ((loop.replace("@", ""), inner % ("app", "Allow"), True), (loop.replace("@", ""), inner % ("app", "Deny"), False), (loop.replace("@", skip), inner % ("Kept", "Allow"), False)):
+        try:
+            text = merge.build([merge.Row("A", ["All"], found, []), merge.Row("B", ["One"], other, [])], {}, ["A", "B"])
+        except ValueError as error:
+            problems.append("merge.py fails on a loop sample: " + str(error)[:160])
+            continue
+        if (found in text[merge.CONFLICTS].decode("utf-8") and other in text[merge.CONFLICTS].decode("utf-8")) != apart:
+            problems.append("merge.py %s a loop that sets a value under keys it finds and a command for one of them: %s" % ("lets through" if apart else "stops", other[-60:]))
     try:
         merge.build(MERGE_ROWS, {}, ["A", "B", "C"])
         problems.append("merge.py does not refuse a shared command that has no merged name")
@@ -298,6 +318,12 @@ def rules():
         both = swisstool.enforce(sample([first, second], ["# Sample"] * 2)).decode("utf-8")
         if (first in both and second in both) != kept or (first in both) != (second in both):
             problems.append("the rules in swisstool.py %s a setting that writes a value and takes it out again: %s" % ("leave out" if kept else "keep", first[-60:]))
+    for guarded, plain in PLAIN:
+        if "\r\n" + plain + "\r\n" not in swisstool.enforce(sample([guarded])).decode("utf-8"):
+            problems.append("the rules in swisstool.py do not write a command plainly once its reg query is taken out: " + plain[:120])
+    for needed in (BUILT + "GEQ 17763 " + SOUND[1], STATION + "&& " + SOUND[1], TIER2_AGAINST[-1]):
+        if needed not in swisstool.enforce(sample([needed])).decode("utf-8") or swisstool.breaches(sample([needed])):
+            problems.append("the rules in swisstool.py take out a reg query that finds the Windows build, the edition or the keys a loop changes: " + needed[-80:])
     written = swisstool.enforce(sample(list(reversed(SOUND)))).decode("utf-8")
     spots = [written.find(command) for command in SOUND]
     if -1 in spots or spots != sorted(spots) or swisstool.breaches(written.encode("utf-8")):

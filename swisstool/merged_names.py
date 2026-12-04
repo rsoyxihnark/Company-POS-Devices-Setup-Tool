@@ -452,6 +452,13 @@ NAMES = {
     ): "Stop Windows apps from accessing location",
     (
         "Adding privacy respecting user defaults...",
+        "Allow personalization of ads, search and news by sending browsing history to Microsoft",
+        "Disable personalizing advertising, search, news and other services",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Allow personalization of ads, search and news by sending browsing history to Microsoft => Disabled",
+        "Microsoft Edge > Settings > Privacy, search, and services > Improve your web experience by allowing Microsoft to use your browsing history... => Off",
+    ): "Stop Microsoft Edge from using browsing data to personalize ads, search and news",
+    (
+        "Adding privacy respecting user defaults...",
         "Allow websites to provide locally relevant content by accessing user's language list",
         "Disable Access to Language List",
         "Disable access to the browser’s language list",
@@ -519,6 +526,15 @@ NAMES = {
         "Settings > Privacy > Radios > Let apps control radios => Off",
         "Tweaking settings app",
     ): "Stop Windows apps from controlling radios",
+    (
+        "Adding privacy respecting user defaults...",
+        "Applications can access to diagnostics",
+        "Deny the access to diagnosis data for apps",
+        "Disable Access to Diagnostic Data",
+        "Disable app access to diagnostics information",
+        "Disable app access to information about other apps",
+        "Settings > Privacy > App diagnostics > Let apps access diagnostic information => Off",
+    ): "Stop Windows apps from accessing diagnostic information about other apps",
     (
         "Adding privacy respecting user defaults...",
         "Applications can access to notifications",
@@ -673,6 +689,11 @@ NAMES = {
         "Telemetry of third-party apps (Template)",
         "Windows Media Player related",
     ): "Stop Windows Media Player from retrieving music file information online",
+    (
+        "Adding privacy respecting user defaults...",
+        "Configure privacy",
+        "Internet Explorer > Internet Options > Advanced > Security\\Send Do Not Track requests to sites... => On",
+    ): "Send Do Not Track requests from Internet Explorer",
     (
         "Adding privacy respecting user defaults...",
         "Contact Sharing",
@@ -1080,6 +1101,12 @@ NAMES = {
     ): "Turn off web results in Windows search",
     (
         "Adding privacy respecting user defaults...",
+        "Disable check for saved payment methods by sites",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Allow websites to query for available payment methods => Disabled",
+        "Microsoft Edge > Settings > Privacy, search, and services > Allow sites to check if you have payment methods saved => Off",
+    ): "Stop websites from checking for saved payment methods in Microsoft Edge",
+    (
+        "Adding privacy respecting user defaults...",
         "Disable Clipboard History",
         "Disable Clipboard history",
         "Disable clipboard history",
@@ -1164,6 +1191,11 @@ NAMES = {
     ): "Turn off suggestions to finish setting up Windows",
     (
         "Adding privacy respecting user defaults...",
+        "Disable form suggestions",
+        "Enable AutoFill for addresses",
+    ): "Turn off address AutoFill in Microsoft Edge for the user",
+    (
+        "Adding privacy respecting user defaults...",
         "Disable Game DVR",
         "Disable Game DVR and Game Bar",
         "Disable game screen recording",
@@ -1244,6 +1276,12 @@ NAMES = {
     ): "Turn off logging in Microsoft Office 2013",
     (
         "Adding privacy respecting user defaults...",
+        "Disable Microsoft Search in Bing suggestions in the address bar",
+        "Enable Microsoft Search in Bing suggestions in the address bar",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Enable Microsoft Search in Bing suggestions in the address bar => Disabled",
+    ): "Turn off Microsoft Search in Bing suggestions in the Microsoft Edge address bar for the user",
+    (
+        "Adding privacy respecting user defaults...",
         "Disable Multi Desktop",
         "Hide \"task view\" button on the taskbar",
         "Hide Task View Button",
@@ -1284,6 +1322,11 @@ NAMES = {
         "Protect Privacy",
         "Run Windows10Debloater (Community)",
     ): "Hide the People icon on the taskbar",
+    (
+        "Adding privacy respecting user defaults...",
+        "Disable preload of pages for faster browsing and searching",
+        "Enable network prediction",
+    ): "Turn off network prediction (page preloading) in Microsoft Edge",
     (
         "Adding privacy respecting user defaults...",
         "Disable private settings",
@@ -1369,6 +1412,29 @@ NAMES = {
     ): "Turn off SafeSearch in Windows search",
     (
         "Adding privacy respecting user defaults...",
+        "Disable Saving Credit Card Data",
+        "Disable storing and autocompleting of credit card data on websites",
+        "Enable AutoFill for credit cards",
+    ): "Turn off credit card AutoFill in Microsoft Edge",
+    (
+        "Adding privacy respecting user defaults...",
+        "Disable search and website suggestions",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Enable search suggestions => Disabled",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Enable search suggestions => Disabled",
+        "Microsoft Edge > Settings > Privacy, search, and services > Address bar and search > Show me search and site suggestions using my typed characters => Off",
+    ): "Turn off search and site suggestions in Microsoft Edge",
+    (
+        "Adding privacy respecting user defaults...",
+        "Disable sending data about browser usage",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Enable usage and crash-related data reporting => Disabled",
+    ): "Turn off metrics reporting in Microsoft Edge",
+    (
+        "Adding privacy respecting user defaults...",
+        "Disable sending info about websites visited",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Send site information to improve Microsoft services => Disabled",
+    ): "Stop Microsoft Edge from sending site information",
+    (
+        "Adding privacy respecting user defaults...",
         "Disable sending URLs from apps to Windows Store",
         "Disable Smart Screen",
         "Disable SmartScreen filter for URLs",
@@ -1399,6 +1465,8 @@ NAMES = {
         "Adding privacy respecting user defaults...",
         "Disable sending Windows Media Player statistics",
         "Disable Windows Media Player Diagnostics",
+        "Disabling Telemetry and Related Services",
+        "Enabling Privacy and Security Focused",
         "Media Player Statistics",
         "Microsoft Media Player Statistics",
         "Telemetry of third-party apps (Template)",
@@ -1434,6 +1502,10 @@ NAMES = {
     ): "Turn off the Sharing Wizard",
     (
         "Adding privacy respecting user defaults...",
+        "Disable SmartScreen Filter",
+    ): "Turn off SmartScreen in Microsoft Edge for the user",
+    (
+        "Adding privacy respecting user defaults...",
         "Disable sticky keys prompt",
         "Disable Sticky Keys Shortcut",
         "DisableAccessibilityKeys",
@@ -1442,6 +1514,14 @@ NAMES = {
         "Turn off pressing the Shift key 5 times to turn on Sticky keys",
         "Turn OFF Sticky Keys when SHIFT is pressed 5 times",
     ): "Turn off the Sticky Keys shortcut",
+    (
+        "Adding privacy respecting user defaults...",
+        "Disable suggestion of similar sites when website cannot be found",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Suggest similar pages when a webpage can't be found => Disabled",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Suggest similar pages when a webpage can't be found => Disabled",
+        "Microsoft Edge > Settings > Privacy, search, and services > Suggest similar sites when a website can't be found => Off",
+        "Suggest similar pages when a webpage can't be found",
+    ): "Stop Microsoft Edge from suggesting similar pages when a page cannot be found",
     (
         "Adding privacy respecting user defaults...",
         "Disable suggestions in the timeline",
@@ -1501,6 +1581,26 @@ NAMES = {
         "Microsoft Edge Do-Not-Track",
         "Microsoft Edge settings",
     ): "Send Do Not Track requests from Microsoft Edge (Legacy)",
+    (
+        "Adding privacy respecting user defaults...",
+        "Disable tracking in the web",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Configure Do Not Track => Enabled",
+        "Microsoft Edge > Settings > Privacy, search, and services > Send \"Do Not Track\" requests => On",
+    ): "Send Do Not Track requests from Microsoft Edge",
+    (
+        "Adding privacy respecting user defaults...",
+        "Disable use of web service to resolve navigation errors",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Enable resolution of navigation errors using a web service => Disabled",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Enable resolution of navigation errors using a web service => Disabled",
+        "Microsoft Edge > Settings > Privacy, search, and services > Use a web service to help resolve navigation errors => Off",
+    ): "Stop Microsoft Edge from using a web service to resolve navigation errors",
+    (
+        "Adding privacy respecting user defaults...",
+        "Disable user feedback in toolbar",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Allow user feedback => Disabled",
+        "Microsoft Edge > Help and feedback > Send feedback => Disabled",
+        "Microsoft Edge > Settings > Appearance > Show feedback button => Off",
+    ): "Turn off user feedback in Microsoft Edge",
     (
         "Adding privacy respecting user defaults...",
         "DisableAccessibilityKeys",
@@ -1612,6 +1712,17 @@ NAMES = {
         "fix-privacy-settings",
         "Set general privacy options",
     ): "Set the network ID of the printer defaults to all zeros",
+    (
+        "Adding privacy respecting user defaults...",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Block tracking of users' web-browsing activity => Strict",
+        "Microsoft Edge > Settings > Privacy, search, and services > Tracking prevention => Strict",
+    ): "Set tracking prevention in Microsoft Edge to Strict",
+    (
+        "Adding privacy respecting user defaults...",
+        "Hide OneDrive from Navigation Pane",
+        "Remove \"OneDrive\" from Explorer Navigation Pane",
+        "Remove OneDrive folder from File Explorer",
+    ): "Remove OneDrive from the File Explorer navigation pane",
     (
         "Adding privacy respecting user defaults...",
         "lower-ram-usage",
@@ -3266,6 +3377,7 @@ NAMES = {
     (
         "Adding privacy settings in registry...",
         "Disable Firefox default browser and system data reporting",
+        "Disabling Telemetry and Related Services",
         "Telemetry of third-party apps (Template)",
     ): "Turn off the Mozilla Firefox default browser agent",
     (
@@ -3730,10 +3842,6 @@ NAMES = {
     (
         "Adding privacy settings in registry...",
         "Disabling Telemetry and Related Services",
-        "Telemetry of third-party apps (Template)",
-    ): "Stop Google Chrome sending usage statistics and crash reports",
-    (
-        "Adding privacy settings in registry...",
         "Disabling Telemetry via Group Policies",
         "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Continue running background apps after Microsoft Edge closes => Disabled",
         "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge\\Continue running background apps after Microsoft Edge closes => Disabled",
@@ -3741,6 +3849,11 @@ NAMES = {
         "Microsoft Edge > Settings > System > Continue running background apps when Microsoft Edge is closed => Off",
         "Prevent Edge running in background",
     ): "Stop Microsoft Edge from running in the background",
+    (
+        "Adding privacy settings in registry...",
+        "Disabling Telemetry and Related Services",
+        "Telemetry of third-party apps (Template)",
+    ): "Stop Google Chrome sending usage statistics and crash reports",
     (
         "Adding privacy settings in registry...",
         "Distribute updates and apps only on the local network (disables the other two distribution options)",
@@ -4149,12 +4262,6 @@ NAMES = {
         "Privacy - Disable online content in Explorer.",
     ): "Turn off online tips in Settings",
     (
-        "Allow personalization of ads, search and news by sending browsing history to Microsoft",
-        "Disable personalizing advertising, search, news and other services",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Allow personalization of ads, search and news by sending browsing history to Microsoft => Disabled",
-        "Microsoft Edge > Settings > Privacy, search, and services > Improve your web experience by allowing Microsoft to use your browsing history... => Off",
-    ): "Stop Microsoft Edge from using browsing data to personalize ads, search and news",
-    (
         "Allow the computer to turn off the network adapters to save power (default value)",
         "Do not allow the computer to turn off the network adapters to save power. Not recommended for laptops",
         "EnableLocation",
@@ -4280,12 +4387,6 @@ NAMES = {
         "Settings > Privacy > Contacts > Let apps access my contacts => Off",
     ): "Stop Windows apps from accessing contacts",
     (
-        "Applications can access to diagnostics",
-        "Disable app access to diagnostics information",
-        "Disable app access to information about other apps",
-        "Settings > Privacy > App diagnostics > Let apps access diagnostic information => Off",
-    ): "Stop Windows apps from accessing diagnostics information about other apps",
-    (
         "Applications can access to messages",
         "Disable Access to Messaging",
         "Disable app access to messages",
@@ -4299,6 +4400,7 @@ NAMES = {
     ): "Stop Windows apps from accessing messaging",
     (
         "Applications can access to tasks",
+        "Disable Access to Tasks",
         "Disable app access to tasks",
         "Settings > Privacy > Tasks => Off",
         "Settings > Privacy > Tasks > Allow apps to access your tasks => Off",
@@ -4923,10 +5025,6 @@ NAMES = {
     ): "Stop Windows from downloading game information",
     (
         "Configure privacy",
-        "Internet Explorer > Internet Options > Advanced > Security\\Send Do Not Track requests to sites... => On",
-    ): "Send Do Not Track requests from Internet Explorer",
-    (
-        "Configure privacy",
         "Tweaking settings app",
     ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
     (
@@ -5069,6 +5167,7 @@ NAMES = {
         "Disable automatic downloading manufacturers' apps and icons for devices",
         "Disable Windows Update hardware information collection",
         "Do Not Download Device Icons and Info",
+        "Enabling Privacy and Security Focused",
         "FullDebloat",
         "Remove Telemetry and Data Collection and Disable Cortana",
     ): "Stop Windows Update from collecting hardware information",
@@ -5434,6 +5533,7 @@ NAMES = {
     (
         "Disable \"Internet File Association\" service",
         "Disable Internet OpenWith",
+        "Enabling Privacy and Security Focused",
         "Privacy - Disable online content in Explorer.",
     ): "Stop Windows from looking up unknown file types online",
     (
@@ -5449,9 +5549,10 @@ NAMES = {
     ): "Turn off the Microsoft Defender Antivirus Network Inspection System Driver (WdNisDrv)",
     (
         "Disable \"Nvidia Telemetry Container\" service",
+        "Disabling NVIDIA Telemetry",
         "Disabling Telemetry and Related Services",
         "NVidia Telemetry System Service",
-    ): "Turn off the Nvidia Telemetry Container service",
+    ): "Turn off the NVIDIA Telemetry Container service",
     (
         "Disable \"Order Prints\" picture task",
         "Enabling Privacy and Security Focused",
@@ -5763,6 +5864,10 @@ NAMES = {
         "Privacy - Disable setting sync.",
     ): "Turn off settings sync, including on metered connections",
     (
+        "Disable and Reset Advertising ID",
+        "Disable Policies",
+    ): "Reset the advertising ID",
+    (
         "Disable anonymous access to named pipes and shares",
         "Network access: Restrict anonymous access to Named Pipes and Shares",
         "Restrict Anonymous Users Access",
@@ -5912,6 +6017,7 @@ NAMES = {
         "Disable Automatic Driver Update",
         "Disable automatic driver updates through Windows Update",
         "Disable Windows Update driver search",
+        "Enabling Privacy and Security Focused",
         "lower-ram-usage",
         "No more forced driver updates",
         "Razer Software Auto-Install - Disable",
@@ -5921,6 +6027,10 @@ NAMES = {
         "Disable the automatic driver search on the internet",
         "DisableUpdateDriver",
     ): "Stop Windows from searching the Internet for drivers",
+    (
+        "Disable automatic language detection when indexing",
+        "Enabling Privacy and Security Focused",
+    ): "Turn off automatic language detection when indexing",
     (
         "Disable automatic login after finishing updates",
         "DisableAutoRestartSignOn",
@@ -5987,6 +6097,10 @@ NAMES = {
         "Set the default behavior for AutoRun",
     ): "Turn off AutoRun",
     (
+        "Disable autostart startup delay",
+        "Disable startup delay",
+    ): "Remove the startup delay for apps that start with Windows",
+    (
         "Disable Background Applications",
         "Stop Store apps running in the background",
     ): "Stop Store apps from running in the background",
@@ -6037,11 +6151,6 @@ NAMES = {
         "Disable certificate error ignoring",
         "Security - Disable SSLv3 fallback, and the ability to ignore certificate errors, in Internet Explorer.",
     ): "Stop Internet Explorer users from ignoring certificate errors",
-    (
-        "Disable check for saved payment methods by sites",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Allow websites to query for available payment methods => Disabled",
-        "Microsoft Edge > Settings > Privacy, search, and services > Allow sites to check if you have payment methods saved => Off",
-    ): "Stop websites from checking for saved payment methods in Microsoft Edge",
     (
         "Disable Chrome AI Features",
         "Google Chrome: Designs (AI)",
@@ -6242,6 +6351,7 @@ NAMES = {
         "Disable Cortana in start menu",
         "Disable private settings",
         "Disabling Cortana",
+        "Enabling Privacy and Security Focused",
         "Remove Telemetry and Data Collection and Disable Cortana",
     ): "Turn off Cortana in the Start menu",
     (
@@ -6271,6 +6381,10 @@ NAMES = {
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\Windows Defender Antivirus\\MAPS\\Configure the 'Block at First Sight' feature => Disabled",
         "Privacy - Configure Windows Defender.",
     ): "Turn off the Windows Defender Block at First Sight feature",
+    (
+        "Disable Defender Antivirus boot driver",
+        "Disabling Windows Defender service",
+    ): "Turn off the Microsoft Defender Antivirus boot driver",
     (
         "Disable Defender Antivirus cloud protection reporting",
         "Disable submission of Windows Defender findings (w/ elevated privileges)",
@@ -6527,6 +6641,7 @@ NAMES = {
     (
         "Disable enabling of Cortana",
         "Disabling Cortana",
+        "Enabling Privacy and Security Focused",
     ): "Stop Cortana from being turned on",
     (
         "Disable Enhance Pointer Precision",
@@ -6551,6 +6666,10 @@ NAMES = {
         "Setting Additional Privacy Settings...",
         "Windows Error Reporting",
     ): "Turn off Windows Error Reporting support (wercplsupport)",
+    (
+        "Disable error reporting",
+        "Enabling Privacy and Security Focused",
+    ): "Turn off Windows Error Reporting",
     (
         "Disable Feedback",
         "Disable Microsoft Office feedback",
@@ -6589,10 +6708,6 @@ NAMES = {
         "optimize-windows-update",
         "Securing local group policy for privacy (this might take a minute or two)",
     ): "Let scheduled Windows updates install on any day of the week",
-    (
-        "Disable form suggestions",
-        "Enable AutoFill for addresses",
-    ): "Turn off address AutoFill in Microsoft Edge for the user",
     (
         "Disable Game Bar",
         "Disable Game DVR and Game Bar",
@@ -6637,6 +6752,10 @@ NAMES = {
         "Disable Game DVR and Game Bar",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
     ): "Turn off Xbox Game Bar and Game DVR features, such as audio and cursor capture",
+    (
+        "Disable GameDVR and Broadcast User Service (BcastDVRUserService)",
+        "Disabling un-needed Services...",
+    ): "Turn off the GameDVR and Broadcast User Service",
     (
         "Disable Help Experience Program",
         "Opt out of Help Experience Improvement Program (HEIP)",
@@ -6749,6 +6868,7 @@ NAMES = {
     ): "Remove the recent files and folders view from File Explorer",
     (
         "Disable legacy WCM policy calls",
+        "Enabling Privacy and Security Focused",
         "Security - Disable SSLv3 fallback, and the ability to ignore certificate errors, in Internet Explorer.",
     ): "Turn off legacy WCM policy calls in Internet Explorer",
     (
@@ -6792,6 +6912,7 @@ NAMES = {
     (
         "Disable Messaging Service",
         "Disabling Telemetry and Related Services",
+        "Disabling un-needed Services...",
         "MessagingService",
     ): "Turn off the Messaging Service",
     (
@@ -6828,6 +6949,7 @@ NAMES = {
     (
         "Disable Microsoft feature trials",
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
+        "Enabling Privacy and Security Focused",
     ): "Turn off Microsoft feature trials (experimentation)",
     (
         "Disable Microsoft Office client telemetry",
@@ -6855,11 +6977,6 @@ NAMES = {
         "Disabling Telemetry and Related Services",
         "Microsoft Office 16 (2016)",
     ): "Turn off calendar logging in Microsoft Office 2016",
-    (
-        "Disable Microsoft Search in Bing suggestions in the address bar",
-        "Enable Microsoft Search in Bing suggestions in the address bar",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Enable Microsoft Search in Bing suggestions in the address bar => Disabled",
-    ): "Turn off Microsoft Search in Bing suggestions in the Microsoft Edge address bar for the user",
     (
         "Disable Microsoft Store Apps",
         "Disable Store Apps",
@@ -7057,19 +7174,16 @@ NAMES = {
         "NVidia Telemetry Registry",
     ): "Opt out of NVIDIA telemetry",
     (
-        "Disable participation in Nvidia telemetry",
-        "NVidia Telemetry Registry",
-    ): "Turn off Nvidia telemetry",
-    (
         "Disable participation in Visual Studio Customer Experience Improvement Program (VSCEIP)",
         "Disabling Telemetry and Related Services",
         "Microsoft Visual Studio Experience Improvement Program",
     ): "Turn off the Visual Studio Customer Experience Improvement Program",
     (
         "Disable participation in Visual Studio Customer Experience Improvement Program (VSCEIP)",
+        "Disabling Telemetry and Related Services",
         "Microsoft Visual Studio Experience Improvement Program",
         "Turn off PerfWatson2.exe",
-    ): "Turn off the Visual Studio Experience Improvement Program (PerfWatson2.exe)",
+    ): "Turn off the Visual Studio Customer Experience Improvement Program",
     (
         "Disable passive connectivity tests (breaks internet connection status)",
         "Privacy - Disable the Network Connectivity Status Indicator.",
@@ -7132,10 +7246,6 @@ NAMES = {
         "Securing local group policy for privacy (this might take a minute or two)",
     ): "Turn off Microsoft experiments with pre-release features or settings",
     (
-        "Disable preload of pages for faster browsing and searching",
-        "Enable network prediction",
-    ): "Turn off network prediction (page preloading) in Microsoft Edge",
-    (
         "Disable prevention of users and apps from accessing dangerous websites",
         "Enable Network Protection (Exploit Guard)",
         "Prevent users and apps from accessing dangerous websites",
@@ -7148,6 +7258,7 @@ NAMES = {
     (
         "Disable private settings",
         "Disable synchronization of all settings",
+        "Enabling Privacy and Security Focused",
     ): "Turn off syncing of all settings",
     (
         "Disable prompts to make Edge the default browser",
@@ -7189,6 +7300,7 @@ NAMES = {
     (
         "Disable Remote Assistance",
         "Disable Windows Remote Assistance feature",
+        "Enabling Privacy and Security Focused",
     ): "Stop Remote Assistance helpers from taking control of this computer",
     (
         "Disable Remote Assistance",
@@ -7229,12 +7341,6 @@ NAMES = {
         "Integrating the Microsoft Edge Administrative Policy Templates.",
     ): "Turn off search and site suggestions in Microsoft Edge (Legacy)",
     (
-        "Disable search and website suggestions",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Enable search suggestions => Disabled",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Enable search suggestions => Disabled",
-        "Microsoft Edge > Settings > Privacy, search, and services > Address bar and search > Show me search and site suggestions using my typed characters => Off",
-    ): "Turn off search and site suggestions in Microsoft Edge",
-    (
         "Disable Security and Maintenance push notifications",
         "Kill Windows Defender",
         "Remove Windows Defender (Advanced)",
@@ -7253,22 +7359,16 @@ NAMES = {
         "Importing SOS - Telemetry and Security GPOs...",
     ): "Turn off security questions for local accounts",
     (
-        "Disable sending data about browser usage",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Enable usage and crash-related data reporting => Disabled",
-    ): "Turn off metrics reporting in Microsoft Edge",
-    (
-        "Disable sending info about websites visited",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Send site information to improve Microsoft services => Disabled",
-    ): "Stop Microsoft Edge from sending site information",
-    (
         "Disable Sending Writing Info",
         "Disable typing feedback (sends typing data)",
+        "Enabling Privacy and Security Focused",
         "Settings > Privacy > Diagnostics & feedback > Send inking and typing data to Microsoft... => Off",
     ): "Stop sending Microsoft info about how you write",
     (
         "Disable Services",
         "disable services",
         "disable-services",
+        "Disabling un-needed Services...",
     ): "Turn off Windows services that are not needed",
     (
         "Disable Services",
@@ -7288,7 +7388,9 @@ NAMES = {
     (
         "Disable Services",
         "disable-services",
-    ): "Turn off Windows services that are not needed",
+        "Disabling Network Data Usage Monitor",
+        "Disabling un-needed Services...",
+    ): "Turn off the Network Data Usage Monitor",
     (
         "disable services",
         "DisableHomeGroups",
@@ -7345,6 +7447,10 @@ NAMES = {
         "Turn off smart multi-homed name resolution",
     ): "Turn off smart multi-homed name resolution",
     (
+        "Disable SmartScreen Enhanced Phishing Protection Web background services",
+        "Disabling Windows Defender service",
+    ): "Turn off the Web Threat Defense services behind SmartScreen Enhanced Phishing Protection",
+    (
         "Disable Snap Suggestions",
         "When I snap a window, do not show what I can snap next to it",
     ): "Do not show what can be snapped next to a snapped window",
@@ -7390,22 +7496,15 @@ NAMES = {
         "Restrict Anonymous Users Access",
     ): "Do not store LAN Manager password hashes",
     (
-        "Disable storing and autocompleting of credit card data on websites",
-        "Enable AutoFill for credit cards",
-    ): "Turn off credit card AutoFill in Microsoft Edge",
+        "Disable storing sensitive data in Acrobat Reader DC",
+        "Disabling Telemetry and Related Services",
+    ): "Stop Acrobat Reader DC from storing sensitive data",
     (
         "Disable submission of Windows Defender findings (w/ elevated privileges)",
         "Don't allow SpyNet",
         "fix-privacy-settings",
         "Windows Defender collection",
     ): "Stop Windows Defender from sending file samples to Microsoft",
-    (
-        "Disable suggestion of similar sites when website cannot be found",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Suggest similar pages when a webpage can't be found => Disabled",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Suggest similar pages when a webpage can't be found => Disabled",
-        "Microsoft Edge > Settings > Privacy, search, and services > Suggest similar sites when a website can't be found => Off",
-        "Suggest similar pages when a webpage can't be found",
-    ): "Stop Microsoft Edge from suggesting similar pages when a page cannot be found",
     (
         "Disable Sync of Feeds & Slices",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\RSS Feeds\\Turn off background synchronization for feeds and Web Slices => Enabled",
@@ -7500,11 +7599,6 @@ NAMES = {
         "Disabling third-party suggestions",
     ): "Turn off third-party suggestions in Windows Spotlight",
     (
-        "Disable tracking in the web",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Configure Do Not Track => Enabled",
-        "Microsoft Edge > Settings > Privacy, search, and services > Send \"Do Not Track\" requests => On",
-    ): "Send Do Not Track requests from Microsoft Edge",
-    (
         "Disable Transparency Effects",
         "Disabling transparency effects",
         "Turn off transparency",
@@ -7536,12 +7630,6 @@ NAMES = {
         "Disabling Background Intelligent Transfer Service",
     ): "Turn off the Background Intelligent Transfer Service (BITS)",
     (
-        "Disable use of web service to resolve navigation errors",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Enable resolution of navigation errors using a web service => Disabled",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Enable resolution of navigation errors using a web service => Disabled",
-        "Microsoft Edge > Settings > Privacy, search, and services > Use a web service to help resolve navigation errors => Off",
-    ): "Stop Microsoft Edge from using a web service to resolve navigation errors",
-    (
         "Disable User Data Access",
         "Disable User Data Access service (UserDataSvc)",
         "Setting Additional Privacy Settings...",
@@ -7554,12 +7642,6 @@ NAMES = {
         "Setting Additional Privacy Settings...",
         "User Data Storage",
     ): "Turn off the User Data Storage service (UnistoreSvc)",
-    (
-        "Disable user feedback in toolbar",
-        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Allow user feedback => Disabled",
-        "Microsoft Edge > Help and feedback > Send feedback => Disabled",
-        "Microsoft Edge > Settings > Appearance > Show feedback button => Off",
-    ): "Turn off user feedback in Microsoft Edge",
     (
         "Disable virtualization-based security (VBS)",
         "DisableHVCI",
@@ -7603,11 +7685,19 @@ NAMES = {
         "Windows Web Search",
     ): "Turn off web results in Windows search on metered connections",
     (
+        "Disable Web Search",
+        "Disabling Telemetry and Related Services",
+    ): "Turn off web search in Windows Search",
+    (
         "Disable widgets in Windows Explorer",
         "Hide widgets icon on the taskbar",
         "Remove \"Widgets\" from taskbar",
         "Removing widgets button from taskbar",
     ): "Hide the Widgets button on the taskbar",
+    (
+        "Disable WiFi Direct",
+        "Disabling un-needed Services...",
+    ): "Turn off the Wi-Fi Direct Services Connection Manager service",
     (
         "Disable Windows Defender",
         "disable-windows-defender",
@@ -7632,9 +7722,17 @@ NAMES = {
         "Securing local group policy for privacy (this might take a minute or two)",
     ): "Stop Windows from reporting errors (PCHealth policy)",
     (
+        "Disable Windows feedback collection",
+        "Enabling Privacy and Security Focused",
+    ): "Stop Windows from asking for feedback",
+    (
         "Disable Windows long paths support which is limited to 260 characters by default (default value)",
         "DisableNTFSLongPaths",
     ): "Turn off Windows long paths support",
+    (
+        "Disable Windows Push Notifications",
+        "Disabling un-needed Services...",
+    ): "Turn off the Windows Push Notifications service",
     (
         "Disable Windows Push Notifications",
         "Disabling un-needed Services...",
@@ -7757,6 +7855,14 @@ NAMES = {
         "Setting Additional Privacy Settings...",
     ): "Turn off the Data Usage service (DusmSvc)",
     (
+        "Disabling Diagnostic Service Host",
+        "Disabling un-needed Services...",
+    ): "Turn off the Diagnostic Service Host",
+    (
+        "Disabling Diagnostic System Host",
+        "Disabling un-needed Services...",
+    ): "Turn off the Diagnostic System Host",
+    (
         "Disabling dynamic scrollbars",
         "Scrollbars Always Visible",
     ): "Keep scrollbars always visible",
@@ -7769,14 +7875,6 @@ NAMES = {
         "Importing SOS - Telemetry and Security GPOs...",
         "Turn off toast notifications on the lock screen",
     ): "Turn off toast notifications on the lock screen",
-    (
-        "Disabling Network Data Usage Monitor",
-        "Disabling un-needed Services...",
-    ): "Turn off the Network Data Usage Monitor",
-    (
-        "Disabling NVIDIA Telemetry",
-        "Disabling Telemetry and Related Services",
-    ): "Turn off the NVIDIA telemetry service (NvTelemetryContainer)",
     (
         "Disabling Print Spooler",
         "Disabling un-needed Services...",
@@ -8233,6 +8331,10 @@ NAMES = {
         "Privacy - Prevent data collection in Edge, and generally improve privacy.",
     ): "Stop Microsoft Edge from collecting data for Live Tiles",
     (
+        "Enabling Privacy and Security Focused",
+        "Remove \"Windows Insider Program\" from Settings",
+    ): "Remove the Windows Insider Program page from Settings",
+    (
         "Enabling TaskBar Icon Combining with Small Icons.",
         "Show XP style taskbar",
         "ShowSmallTaskbarIcons",
@@ -8409,11 +8511,6 @@ NAMES = {
         "Hide file name extensions (default value)",
         "HideKnownExtensions",
     ): "Hide file name extensions",
-    (
-        "Hide OneDrive from Navigation Pane",
-        "Remove \"OneDrive\" from Explorer Navigation Pane",
-        "Remove OneDrive folder from File Explorer",
-    ): "Remove OneDrive from the File Explorer navigation pane",
     (
         "Hide recent items in Start",
         "HideRecentlyAddedApps",
@@ -8842,6 +8939,10 @@ NAMES = {
         "Windows Store",
     ): "Turn off the Microsoft Store and delete its Push To Install service",
     (
+        "Removing CloudStore from registry if it exists",
+        "Run Windows10Debloater (Community)",
+    ): "Remove the CloudStore key from the registry",
+    (
         "Replace CMD with Powershell in Menu",
         "SetWinXMenuPowerShell",
     ): "Show PowerShell instead of Command Prompt in the Win+X menu",
@@ -8956,4 +9057,9 @@ NAMES = {
         "Storage Sense - Disable",
         "Turn off Storage Sense (default value)",
     ): "Turn off Storage Sense",
+    (
+        "When I snap a window, do not show what I can snap next to it",
+        "When I snap a window, show what I can snap next to it (default value)",
+        "Window Snapping",
+    ): "Turn on window snapping",
 }

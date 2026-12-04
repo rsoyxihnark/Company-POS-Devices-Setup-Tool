@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.55.0"
+VERSION = "1.55.1"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -111,6 +111,7 @@ VALUE = re.compile(r'(?i)\s/v\s+"([^"]*)"')
 BUILD = re.compile(r"""for /f "tokens=3" %%B in \('reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion" /v "CurrentBuild" 2\^>nul \^\| findstr "REG_SZ"'\) do ((?:if %%B (?:EQU|NEQ|GEQ|GTR|LEQ|LSS) \d+ )+)""")
 WORKSTATION = re.compile(r'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\ProductOptions" /v "ProductType" 2>nul \| findstr /i /e /c:"REG_SZ    WinNT" >nul (&&|\|\|) ')
 COMPARE = {"EQU": operator.eq, "NEQ": operator.ne, "GEQ": operator.ge, "GTR": operator.gt, "LEQ": operator.le, "LSS": operator.lt}
+GUARD = re.compile(r'(?i)reg(?:\.exe)?\s+query\s+"[^"]*"(?:\s+/v\s+"[^"]*"|\s+/ve)?(?:\s+/reg:(?:32|64))?(?:\s+>nul\s+2>&1|\s+2>nul\s+\|\s+(?:findstr|find)(?:\s+/[a-z]+)*\s+(?:/c:)?"[^"]*"\s+>nul)\s+(?:&&|\|\|)\s+')
 
 
 def quoted(text):
@@ -159,6 +160,38 @@ def standard(line):
         tail = re.sub(r'(?i)^(reg(?:\.exe)?\s+(?:add|delete)\s+)"([^"]*)"', lambda part: part.group(1) + '"' + re.sub(r"\\{2,}", r"\\", part.group(2)).rstrip("\\") + '"', tail)
         line = head + tail
     return line
+
+
+def closing(text):
+    depth, inside, index = 1, False, 0
+    while index < len(text):
+        char = text[index]
+        if char == '"':
+            inside = not inside
+        elif not inside and char == "^":
+            index += 1
+        elif not inside and char == "(":
+            depth += 1
+        elif not inside and char == ")":
+            depth -= 1
+            if not depth:
+                return index
+        elif not inside and char in "&|" and depth == 1:
+            return None
+        index += 1
+    return None
+
+
+def bare(line):
+    while True:
+        found = next((match for match in GUARD.finditer(line) if not WORKSTATION.match(line, match.start())), None)
+        if found is None:
+            return line
+        head, tail = line[:found.start()], line[found.end():]
+        end = closing(tail) if head.endswith("(") else None
+        if end is not None:
+            head, tail = head[:-1], tail[:end] + tail[end + 1:]
+        line = head + tail
 
 
 def service(line):
@@ -265,7 +298,7 @@ def enforce(content):
         command = service(command)
         if command is None:
             continue
-        command = standard(command)
+        command = bare(standard(command))
         if any(rule.search(command) for rule in LEFT_OUT.values()):
             continue
         kept.append([names(labels), command, notes])
@@ -324,6 +357,8 @@ def breaches(content):
             problems.append("runs a service command instead of going through the registry: " + command[:120])
         elif standard(command) != command:
             problems.append("shortens a registry hive or leaves a key, value name or value without quotes: " + command[:120])
+        elif bare(command) != command:
+            problems.append("asks reg query whether a key or value is there instead of writing it plainly: " + command[:120])
         problems += ["touches %s: %s" % (name, command[:120]) for name, rule in LEFT_OUT.items() if rule.search(command)]
     if not problems and enforce(content) != content:
         problems.append("is not written deletes first, then adds, then the rest, each sorted, with every command once and no setting that undoes itself")
