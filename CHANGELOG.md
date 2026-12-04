@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.55.3
+
+- swisstool now writes every registry command without /reg:32 or /reg:64.
+- A command a program runs with /reg:32 on a key Windows keeps apart for 32-bit programs is now written with WOW6432Node in its path.
+- Fixed a client's .bat file and PosCompliance-MERGED.bat writing the same value twice when one command carried /reg:32 or /reg:64 and another did not.
+- Fixed T2-ADDITIONALS.bat writing a value again that the Tier 2 script already sets, when our command named it with /reg:32 on a key Windows shares.
+
 ## 1.55.2
 
 - swisstool now writes a change a program makes only on some Windows builds or editions plainly, without the reg query that reads the build or edition.

@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.55.2"
+VERSION = "1.55.3"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -117,6 +117,68 @@ GATED = re.compile("^" + re.escape(GUESS) + "(.+?) makes this change only on (.+
 WORDS = (("GEQ", "%d or later", r"(\d+) or later"), ("GTR", "later than %d", r"later than (\d+)"), ("LEQ", "%d or earlier", r"(\d+) or earlier"),
          ("LSS", "earlier than %d", r"earlier than (\d+)"), ("NEQ", "other than %d", r"other than (\d+)"), ("EQU", "%d", r"(\d+)"))
 SERVICE_LOOP = re.compile(r"""(?i)^for /f "[^"]*" (%%?\w) in \(\s*'\s*reg(?:\.exe)? query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services"\s+/k\s+/f\s+"([^"]*[^"_])"([^']*)'\s*\) do (\(?)reg (add|delete) "\1"([^()]*?)\s*(\)?)$""")
+WOW64 = {
+    "HKEY_LOCAL_MACHINE\\SOFTWARE": True,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\Appid": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\CLSID": True,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\DirectShow": True,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\HCP": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\Interface": True,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\Media Type": True,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\MediaFoundation": True,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Clients": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\COM3": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Cryptography\\Calais\\Current": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Cryptography\\Calais\\Readers": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Cryptography\\Services": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\CTF\\SystemShared": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\CTF\\TIP": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\DFS": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Driver Signing": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\EnterpriseCertificates": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\EventSystem": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\MSMQ": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Non-Driver Signing": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Notepad\\DefaultFonts": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\OLE": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\RAS": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\RPC": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\SOFTWARE\\Microsoft\\Shared Tools\\MSInfo": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\SystemCertificates": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\TermServLicensing": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\TransactionServer": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Console": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\FontDpi": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\FontLink": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\FontMapper": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\FontSubstitutes": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Gre_Initialize": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Language Pack": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\NetworkCards": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Perflib": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Ports": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Print": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Control Panel\\Cursors\\Schemes": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\DriveIcons": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\KindMap": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PreviewHandlers": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Setup": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Telephony\\Locations": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies": False,
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\RegisteredApplications": False,
+}
+VIEW = re.compile(r"(?i)\s+/reg:(32|64)\b")
+CLASSES = re.compile(r"(?i)^(HKEY_CLASSES_ROOT|HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes|HKEY_CURRENT_USER\\SOFTWARE\\Classes|HKEY_USERS\\[^\\]+\\SOFTWARE\\Classes|HKEY_USERS\\[^\\]+_Classes)(?=\\|$)")
+SOFTWARE = re.compile(r"(?i)^HKEY_LOCAL_MACHINE\\SOFTWARE(?=\\|$)")
 GUARD = re.compile(r'(?i)reg(?:\.exe)?\s+query\s+"[^"]*"(?:\s+/v\s+"[^"]*"|\s+/ve)?(?:\s+/reg:(?:32|64))?(?:\s+>nul\s+2>&1|\s+2>nul\s+\|\s+(?:findstr|find)(?:\s+/[a-z]+)*\s+(?:/c:)?"[^"]*"\s+>nul)\s+(?:&&|\|\|)\s+')
 
 
@@ -198,6 +260,34 @@ def bare(line):
         if end is not None:
             head, tail = head[:-1], tail[:end] + tail[end + 1:]
         line = head + tail
+
+
+def redirected(key):
+    found = CLASSES.match(key)
+    if found:
+        key = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes" + key[found.end():]
+    key = key.lower().rstrip("\\")
+    rows = [name.lower() for name in WOW64 if key == name.lower() or key.startswith(name.lower() + "\\")]
+    return WOW64[next(name for name in WOW64 if name.lower() == max(rows, key=len))] if rows else False
+
+
+def viewless(line):
+    found = COMMAND.search(line)
+    if not found:
+        return line
+    start, end = data(line)
+    views = [view for view in VIEW.finditer(line, found.end(2)) if not start <= view.start() < end]
+    if not views:
+        return line
+    if len({view.group(1) for view in views}) > 1:
+        raise ValueError("a command names both registry views: " + line[:120])
+    key = found.group(2)
+    if views[0].group(1) == "32" and "\\wow6432node\\" not in key.lower() + "\\" and redirected(key):
+        place = CLASSES.match(key) or SOFTWARE.match(key)
+        key = key[:place.end()] + "\\WOW6432Node" + key[place.end():]
+    for view in reversed(views):
+        line = line[:view.start()] + line[view.end():]
+    return line[:found.start(2)] + key + line[found.end(2):]
 
 
 def service(line):
@@ -352,7 +442,7 @@ def enforce(content):
         command = service(command)
         if command is None:
             continue
-        command = unlooped(bare(standard(command)))
+        command = viewless(unlooped(bare(standard(command))))
         if any(rule.search(ungated(command)[0]) for rule in LEFT_OUT.values()):
             continue
         kept.append([names(labels), command, notes])
@@ -423,6 +513,8 @@ def breaches(content):
             problems.append("runs a service command instead of going through the registry: " + command[:120])
         elif standard(command) != command:
             problems.append("shortens a registry hive or leaves a key, value name or value without quotes: " + command[:120])
+        elif viewless(command) != command:
+            problems.append("names a registry view with /reg:32 or /reg:64 instead of writing the key it means: " + command[:120])
         elif bare(command) != command or ungated(command)[0] != command or unlooped(command) != command or re.search(r"(?i)\breg(\.exe)?\s+query\b", command):
             problems.append("asks reg query about a key, a value or the Windows build or edition instead of writing it plainly: " + command[:120])
         problems += ["touches %s: %s" % (name, command[:120]) for name, rule in LEFT_OUT.items() if rule.search(command)]

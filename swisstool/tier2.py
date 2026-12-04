@@ -45,7 +45,7 @@ def view(command, key):
     key = key.lower()
     if "\\wow6432node\\" in key + "\\":
         return "32"
-    if VIEW_32.search(command) and key.startswith("hkey_local_machine\\software"):
+    if VIEW_32.search(command) and swisstool.redirected(key):
         return "32"
     return "64"
 

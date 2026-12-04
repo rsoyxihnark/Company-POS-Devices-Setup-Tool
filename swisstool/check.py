@@ -18,6 +18,7 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 LESSON = "Valuable-Run-Lesson:"
 LIMIT = 248
 RULES = "CLAUDE.md"
+VIEWED = 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\v" /v "v" /t REG_DWORD /d "1" /f'
 BROKEN = [
     'netsh advfirewall firewall add rule name="x" dir=out action=block',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules" /v "x" /t REG_SZ /d "x" /f',
@@ -76,6 +77,9 @@ BROKEN = [
     'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services" /k /f "WpnUserService_" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Start" /t REG_DWORD /d "4" /f',
     'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services" /k /f "x" 2^>nul ^| findstr /b /i "HKEY_" ^| findstr /v /i "y"\') do reg add "%%K" /v "Start" /t REG_DWORD /d "4" /f',
     'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services" /k /f "x" 2^>nul ^| findstr /b /i "HKEY_"\') do (reg add "%%K" /v "Start" /t REG_DWORD /d "4" /f & reg add "%%K" /v "x" /t REG_DWORD /d "1" /f)',
+    VIEWED + " /reg:32",
+    VIEWED + " /reg:64",
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\v" /v "v" /t REG_DWORD /d "1" /f /reg:32',
 ]
 MISORDERED = [
     ['reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f', 'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /f'],
@@ -99,6 +103,14 @@ PLAIN = [
     (STATION + "&& " + SOUND[1], SOUND[1]),
     (STATION + "|| (" + SOUND[1] + ")", SOUND[1]),
     (SERVICE_LOOP.replace("@", "CDPUserSvc"), 'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\CDPUserSvc" /v "Start" /t REG_DWORD /d "4" /f'),
+    (VIEWED + " /reg:32", VIEWED),
+    ('reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\v" /v "v" /t REG_DWORD /d "1" /f /reg:32', 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\v" /v "v" /t REG_DWORD /d "1" /f'),
+    ('reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\v" /v "v" /t REG_DWORD /d "1" /f /reg:32', 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\v" /v "v" /t REG_DWORD /d "1" /f'),
+    ('reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\v" /v "v" /t REG_DWORD /d "1" /f /reg:64', 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\v" /v "v" /t REG_DWORD /d "1" /f'),
+    ('reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\v" /v "v" /t REG_DWORD /d "1" /f /reg:32', 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\v" /v "v" /t REG_DWORD /d "1" /f'),
+    ('reg delete "HKEY_CLASSES_ROOT\\CLSID\\{v}" /f /reg:32', 'reg delete "HKEY_CLASSES_ROOT\\WOW6432Node\\CLSID\\{v}" /f'),
+    ('reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Wow6432Node\\v" /f /reg:32', 'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Wow6432Node\\v" /f'),
+    ('reg add "HKEY_CURRENT_USER\\SOFTWARE\\v" /v "v" /t REG_SZ /d "a /reg:32" /f /reg:64', 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\v" /v "v" /t REG_SZ /d "a /reg:32" /f'),
     ('reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" /v "q" /t REG_DWORD /d "4" /f', 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" /v "q" /t REG_DWORD /d "4" /f'),
     ('reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" >nul 2>&1 && (reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" >nul 2>&1 || reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f)', 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f'),
 ]
@@ -199,6 +211,9 @@ TIER2_SCRIPT = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\kept\\inner" /v "x" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop\\my.app" /v "Off" /t REG_DWORD /d "0" /f',
     "bcdedit -set TESTSIGNING OFF",
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\p" /v "p" /t REG_DWORD /d "1" /f /reg:32',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\p" /v "q" /t REG_DWORD /d "1" /f /reg:32',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\d" /v "d" /t REG_DWORD /d "1" /f',
     "pause",
 ]
 TIER2_KEPT = [
@@ -211,8 +226,9 @@ TIER2_AGAINST = [
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\t" /v "user" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\held" /v "Start" /t REG_DWORD /d "4" /f',
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\kept" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\p" /v "p" /t REG_DWORD /d "0" /f',
 ]
-TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF", 'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f']
+TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF", TIER2_SCRIPT[-2] + " /reg:32", TIER2_SCRIPT[-3][:-len(" /reg:32")], 'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f']
 
 
 def tiering():
@@ -244,6 +260,8 @@ def tiering():
     for command in TIER2_DROPPED:
         if command in part or command in conflicts:
             problems.append("tier2.py writes a command the Tier 2 script already gives or has commented out: " + command[:120])
+    if TIER2_SCRIPT[-2] in part or TIER2_SCRIPT[-2] in conflicts:
+        problems.append("tier2.py writes a command again that the Tier 2 script gives on a key Windows shares, because ours named a registry view")
     if conflicts.split("\r\n")[:3] != [swisstool.CODE_PAGE] + tier2.STOP:
         problems.append("tier2.py does not stop T2-Conflicts.bat at its start, under one comment line saying why")
     return problems
@@ -335,6 +353,9 @@ def rules():
     for guarded, plain in PLAIN:
         if swisstool.enforce(sample([guarded])) != sample([plain]):
             problems.append("the rules in swisstool.py do not write a command plainly once its reg query is taken out: " + plain[:120])
+    views = swisstool.enforce(sample([VIEWED + " /reg:32", VIEWED, VIEWED + " /reg:64"]))
+    if views != (swisstool.CODE_PAGE + "\r\n# Sample 0; Sample 1; Sample 2\r\n" + VIEWED + "\r\n").encode("utf-8"):
+        problems.append("the rules in swisstool.py do not write a value once when commands name it with and without a registry view on a key Windows shares")
     sides = [STATION + "&& " + UNDONE[0], STATION + "|| " + UNDONE[1], STATION + "&& " + UNDONE[1], STATION + "|| " + UNDONE[0].replace('"1"', '"0"')]
     shared = swisstool.enforce(sample(sides, ["# On", "# On", "# Off", "# Off"]))
     owned = [swisstool.GATE % ("Off", "Windows workstations"), swisstool.GATE % ("On", "Windows Server")]
