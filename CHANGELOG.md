@@ -1,5 +1,100 @@
 # Changelog
 
+## 1.56.12
+
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer write commands that only create an empty registry key.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer apply Post actions, which add Sophia Script to the notification senders.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer set Google as the default search in Internet Explorer.
+- T2-Conflicts.bat no longer sets the Internet Explorer search page to Google.
+- T2-Conflicts.bat no longer creates the Microsoft Defender Policy Manager key.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Windows Spotlight in Settings or hide the Windows Spotlight desktop icon.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off suggested content, tips about Windows or app suggestions in the Start menu.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the policy that combines taskbar buttons.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the taskbar position or Task view button policies for all users.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the File Explorer ribbon or window shake policies for all users.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the Local Security Authority protection policy.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change when User Account Control notifies you about changes to your computer.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer reset the Caps Lock key setting.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change how files and folders are grouped in the Downloads folder.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer hide Extract all from the Windows Installer (.msi) context menu.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer set Windows Console Host as the default terminal app.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the DNS-over-HTTPS policies.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove the Security and Maintenance Control Panel applet or desktop features.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Security and Maintenance push notifications for all users.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove the SmartScreen or Internet Explorer SmartScreen Filter components.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Defender Application Guard remote configuration.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer hide sections, buttons or pages in Windows Security.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change or turn off Defender Antivirus scheduled scans, scan CPU usage or scan history.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change or turn off Defender security intelligence (signature) updates.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Defender Antivirus intrusion prevention, protocol recognition or auto-exclusions.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Defender Antivirus archive, email or network file scanning.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Microsoft Active Protection Service (MAPS) or sample submission.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Defender Antivirus cloud protection or behavior monitoring.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change how the Defender Antivirus service starts, including at boot and in Safe Mode.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn on the Defender Antivirus process sandbox.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Defender Antivirus interface, its settings or its notifications.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Defender Antivirus telemetry, tracing or its Windows event log.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer purge items from the Defender Antivirus quarantine folder automatically.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off SmartScreen Enhanced Phishing Protection or its notifications.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove the SmartScreen Enhanced Phishing Protection background services.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer set the SmartScreen App Install Control to allow apps from anywhere.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer let users dismiss Edge SmartScreen warnings for sites and files.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the outdated Internet Explorer SmartScreen in every security zone.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off insecure ciphers, hashes and protocols such as RC4, DES, MD5, SSL 3.0 and TLS 1.0.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn on the TLS 1.3 and DTLS 1.2 protocols.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer require strong Diffie-Hellman or RSA keys.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off insecure renegotiation.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off WDigest Negotiate.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer set Windows Update deadlines and grace periods for restarts.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop Windows Update forcing a restart while users are signed in.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer defer Windows feature upgrades or change the branch readiness level.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the feature and quality update deferral periods.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop Windows Update downloading drivers.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop updates installing on shutdown or restart.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the automatic install of minor updates.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop Windows setup (OOBE) going online.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the multimedia scheduling priorities for audio, games, playback and other tasks.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the default USB and processor power settings.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer select which items Disk Cleanup removes.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer apply Disable Windows Effects.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove the Desktop, Documents, Downloads, Music, Pictures or Videos folder from This PC.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer add Open with Notepad, Copy To Folder or Move To Folder to the context menu.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove Edit with Notepad, Edit with Paint or Edit with Photos from the context menu.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove NVIDIA Control Panel or the compatibility item from the context menu.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove the Last Used Files and Folders View from File Explorer.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer reset File Explorer to use the same view for every folder.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer always show the .lnk extension on shortcuts.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer set the NoThumbnailCache policy that turns off the thumbnail cache.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Active Desktop.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer apply Fast access for SkyDrive.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Widgets Board, widgets on the lock screen or news and interests.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Dynamic Lighting.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Notification center.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the Edge policy that forces synchronization of browser data.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the legacy Microsoft Edge compatibility list or clear its browsing history on exit.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear deprecated Brave, Chrome and Edge policies.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer apply Prevent installation of New Outlook, which stops Windows Mail running.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the outdated Snipping Tool.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer point SQM telemetry at 127.0.0.1.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Messaging cloud sync.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the Windows Error Reporting consent.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off automatic language detection when indexing.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Windows startup sound.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer use the dark theme for apps.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer set RegDone or unregister licdll.dll and regwizc.dll.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the compatibility telemetry task or the upgrade eligibility setting.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off or delete the Help and Support, Troubleshooting and Windows Insider services.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Diagnostic Service Host or Diagnostic System Host services.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Wi-Fi Direct Services Connection Manager service.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the System Events Broker, tile data or WAP push services.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the mobile media serial number or WEP host services.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the AppModel and Audio event loggers.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Teredo or ISATAP tunnel adapters.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer flush the DNS cache.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the Windows Connect Now settings.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the prompt for a new network location.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer deny 32-bit apps general access to the microphone.
+
 ## 1.56.11
 
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Security and Maintenance push and taskbar notifications.
