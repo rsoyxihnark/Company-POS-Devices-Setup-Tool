@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.56.11
+
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Security and Maintenance push and taskbar notifications.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Defender Antivirus or Windows Security taskbar notifications.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Security and Maintenance Control Panel applet or desktop features.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the outdated Windows Defender Security Center interface.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove Scan with Defender from the context menu.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Defender Antivirus remote configuration, remote commands or WMI management.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Defender Shell Service or Defender Antivirus service communication with apps.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Defender Application Guard or Defender for Endpoint remote configuration.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off SmartScreen integrations, Enhanced Phishing Protection or the outdated Internet Explorer SmartScreen Filter.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove KeePassXC, MSN Messenger or ctfmon.exe from the startup programs.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the taskbar position, File Explorer ribbon, Task view button or window shake policies.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the policy that removes the Microsoft Store.
+
 ## 1.56.10
 
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer restore Windows Photo Viewer, open pictures with it or change its file associations.
