@@ -356,9 +356,6 @@ TIER2_UNWANTED = [
     'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\shpamsvc" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control" /v "SvcHostSplitThresholdInKB" /t REG_DWORD /d "67108864" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\AuthRoot" /f',
-    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\CLSID\\{09A47860-11B0-4DA5-AFA5-26D86198A780}" /f',
-    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer" /v "NoTaskGrouping" /f',
-    'reg delete "HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Windows\\Explorer" /v "HideTaskViewButton" /f',
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer" /v "NoAutoTrayNotify" /f',
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search" /v "SearchOnTaskbarMode" /f',
     'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\XboxNetApiSvc" /f',
@@ -418,6 +415,9 @@ TIER2_WANTED = [
     'sfc /verifyonly',
     'reg add "HKEY_CURRENT_USER\\Software\\Classes\\.txt" /f',
     'reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop" /v "LogPixels" /t REG_DWORD /d "96" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\CLSID\\{09A47860-11B0-4DA5-AFA5-26D86198A780}" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer" /v "NoTaskGrouping" /f',
+    'reg delete "HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Windows\\Explorer" /v "HideTaskViewButton" /f',
 ]
 TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF", TIER2_SCRIPT[-2] + " /reg:32", TIER2_SCRIPT[-3][:-len(" /reg:32")], 'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f']
 

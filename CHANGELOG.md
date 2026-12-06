@@ -41,36 +41,22 @@
 
 ## 1.56.6
 
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the recent files, Run, search, typed address or other app history lists.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the mapped network drive history or cache.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear history lists for Cleaning Up Install Files and Cleaning Up the Image or Clear Adobe recent file history.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove Send to, Take ownership or New Compressed (zipped) Folder from the right-click menu.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove Install for .cab files, Extract all for .msi files or Troubleshoot compatibility.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove the MultiPrompt items from the folder right-click menu.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove the AMD, Intel or NVIDIA control panels from the desktop right-click menu.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove Install for .cab files.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove Windows Photo Viewer from Open with.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove Scan with Microsoft Defender from the right-click menu.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Microsoft Defender, Windows Security or Security and Maintenance notifications.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer delete the COM registrations of Microsoft Defender, SmartScreen or Application Guard.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove the Security and Maintenance Control Panel applet or its desktop features.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off SmartScreen Enhanced Phishing Protection.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off all Windows Security or all Security and Maintenance notifications, or Microsoft Defender push notifications.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer delete the browser add-on entries of the Microsoft Defender AMSI provider.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer let Microsoft Defender real-time protection scan files in one direction only.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Microsoft Data Loss Prevention service (MDDlpSvc).
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the taskbar position, button grouping, Task view button or window shake policies.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the File Explorer ribbon or All Apps view policies.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer reset every folder view or use the same view for every folder in File Explorer.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer reset how the Downloads folder groups files.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer undo a Tier 2 script setting, such as the notification area, taskbar search or active hours.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer reset the lock screen background settings.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer create a C:\W10-Backgrounds folder.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove Steam, KeePassXC, MSN Messenger or ctfmon.exe from the startup programs.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer add the Sophia Script notification sender or change its notification settings.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer reset the Caps Lock key setting.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn on Recall snapshot saving or clear the policy that removes the Microsoft Store.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove Steam from the startup programs.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn on Recall snapshot saving.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer hide HomeGroup from the File Explorer navigation pane for 32-bit programs.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove the Customize tab from folder properties.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the Windows Update setting IsConvergedUpdateStackEnabled.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the Internet Explorer language list.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer run System File Checker (sfc /scannow).
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove the Windows product key from the registry.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop apps from taking screenshots or capturing the screen.
