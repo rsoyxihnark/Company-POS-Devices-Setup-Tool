@@ -240,6 +240,17 @@ TIER2_AGAINST = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching" /v "DontSearchWindowsUpdate" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended" /v "TranslateEnabled" /t REG_DWORD /d "0" /f',
 ]
+TIER2_INSANE = [
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Schedule" /v "Start" /t REG_DWORD /d "4" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce" /v "Hidden" /t REG_SZ /d "reg add HKEY_LOCAL_MACHINE\\SOFTWARE\\h /f" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\t" /v "theirs" /t REG_DWORD /d "2" /f',
+]
+TIER2_SANE = [
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run" /v "Tray" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Schedule" /v "Start" /t REG_DWORD /d "2" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce" /v "Shown" /t REG_SZ /d "C:\\Tools\\app.exe" /f',
+]
 TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF", TIER2_SCRIPT[-2] + " /reg:32", TIER2_SCRIPT[-3][:-len(" /reg:32")], 'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f']
 
 
@@ -247,7 +258,12 @@ def tiering():
     problems = []
     theirs = "\r\n".join(TIER2_SCRIPT).encode("utf-8")
     try:
-        files = tier2.build(swisstool.enforce(sample(TIER2_KEPT + TIER2_AGAINST + TIER2_DROPPED)), ("sample.bat", theirs))
+        insane = [(re.compile(re.escape(TIER2_INSANE[-1])), "a sample reason")]
+        original, tier2.INSANE = tier2.INSANE, tier2.INSANE + insane
+        try:
+            files = tier2.build(swisstool.enforce(sample(TIER2_KEPT + TIER2_AGAINST + TIER2_DROPPED + TIER2_INSANE + TIER2_SANE)), ("sample.bat", theirs))
+        finally:
+            tier2.INSANE = original
     except ValueError as error:
         return ["tier2.py fails on its own sample: " + str(error)[:160]]
     merged, conflicts = files[tier2.MERGED], files[tier2.CONFLICTS].decode("utf-8")
@@ -272,6 +288,16 @@ def tiering():
     for command in TIER2_DROPPED:
         if command in part or command in conflicts:
             problems.append("tier2.py writes a command the Tier 2 script already gives or has commented out: " + command[:120])
+    lines = conflicts.split("\r\n")
+    for command in TIER2_INSANE:
+        below = lines[lines.index(command) + 1] if command in lines else ""
+        if command in part or not below.startswith(swisstool.INSANITY):
+            problems.append("tier2.py does not send a command marked INSANITY to T2-Conflicts.bat with its reason below it: " + command[:120])
+    for command in TIER2_SANE:
+        if command not in additions or command in conflicts:
+            problems.append("tier2.py marks a command INSANITY that only looks like one: " + command[:120])
+    if any(tier2.insanity(command) for command in TIER2_SANE) or not all(tier2.insanity(command) for command in TIER2_INSANE[:-1]):
+        problems.append("the INSANITY list in tier2.py does not tell the known insane commands from the sane ones")
     if TIER2_SCRIPT[-2] in part or TIER2_SCRIPT[-2] in conflicts:
         problems.append("tier2.py writes a command again that the Tier 2 script gives on a key Windows shares, because ours named a registry view")
     if conflicts.split("\r\n")[:3] != [swisstool.CODE_PAGE] + tier2.STOP:

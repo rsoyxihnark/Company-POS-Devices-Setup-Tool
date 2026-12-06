@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.56.0
+
+- Commands that would cripple a POS, such as turning off Task Scheduler or audio, now go to T2-Conflicts.bat instead of T2-MERGED.bat.
+- Every command T2-Conflicts.bat holds for crippling a POS has a # INSANITY : line below it saying why.
+
 ## 1.55.4
 
 - Fixed T2-MERGED.bat and T2-ADDITIONALS.bat keeping a command that sets a value against the Tier 2 script under another hive, such as HKEY_CURRENT_USER.

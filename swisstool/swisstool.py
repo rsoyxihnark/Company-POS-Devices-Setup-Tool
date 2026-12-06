@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.55.4"
+VERSION = "1.56.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -33,6 +33,7 @@ def folder(client):
 CODE_PAGE = "chcp 65001 >nul"
 NOTE = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 GUESS = "# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: "
+INSANITY = "# INSANITY : "
 HIVES = {"hklm": "HKEY_LOCAL_MACHINE", "hkcu": "HKEY_CURRENT_USER", "hkcr": "HKEY_CLASSES_ROOT", "hku": "HKEY_USERS", "hkcc": "HKEY_CURRENT_CONFIG"}
 SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 STARTS = {"boot": 0, "system": 1, "auto": 2, "demand": 3, "disabled": 4}
@@ -394,7 +395,7 @@ def together(one, two):
 def units(content):
     found, labels = [], []
     for line in content.decode("utf-8").split("\r\n"):
-        if line.startswith(NOTE) or line.startswith(GUESS):
+        if line.startswith(NOTE) or line.startswith(GUESS) or line.startswith(INSANITY):
             if labels or not found:
                 raise ValueError("an incorrection note has no command above it: " + line[:120])
             found[-1][2].append(line)

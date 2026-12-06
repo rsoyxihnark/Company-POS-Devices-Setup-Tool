@@ -12,7 +12,7 @@ ORIGINALS = "Tier2-Originals"
 MERGED = "T2-MERGED.bat"
 CONFLICTS = "T2-Conflicts.bat"
 ADDITIONALS = "T2-ADDITIONALS.bat"
-STOP = ["# Every command below would overrule a value the Tier 2 script sets, so this file stops here until each one is settled by hand", "exit /b 1"]
+STOP = ["# Every command below would overrule a value the Tier 2 script sets or is marked INSANITY, so this file stops here until each one is settled by hand", "exit /b 1"]
 COMMENT = re.compile(r"(?i)^(?:#+|::|rem(?=\s|$))\s*")
 REGISTRY = re.compile(r"(?i)^reg(?:\.exe)?\s+(?:add|delete|copy)\s")
 WHOLE = re.compile(r'(?i)^reg(?:\.exe)?\s+(?:add|delete|copy)\s+"?HKEY_\S.*\s/f\b')
@@ -42,6 +42,35 @@ MIRROR = [
 Item = namedtuple("Item", "key value effect view kind")
 Dynamic = namedtuple("Dynamic", "pattern value effect kind")
 KEPT, DUPLICATE, CONFLICT, COMMENTED = "kept", "duplicate", "conflict", "commented"
+INSANE = [
+    (re.compile(r'^reg delete "HKEY_(LOCAL_MACHINE|CURRENT_USER)\\SOFTWARE\\(WOW6432Node\\)?Microsoft\\Windows\\CurrentVersion\\(Run|RunOnce|RunOnceEx|RunServices|RunServicesOnce)" /f$', re.I), "deletes every program set to start with Windows, such as the POS software, payment device tools and remote support agents"),
+    (re.compile(r'\\Control\\TimeZoneInformation"', re.I), "sets one time zone for every POS wherever it stands, so receipts and records can carry the wrong time"),
+    (re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\(CurrentControlSet|ControlSet00\d)\\Services\\(Schedule)" /v "Start" /t REG_DWORD /d "4"', re.I), "turns off Task Scheduler, which Windows Update, maintenance and many programs need in order to run"),
+    (re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\(CurrentControlSet|ControlSet00\d)\\Services\\(AudioEndpointBuilder|Audiosrv)" /v "Start" /t REG_DWORD /d "4"', re.I), "turns off Windows audio, so the POS makes no sound at all"),
+    (re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\(CurrentControlSet|ControlSet00\d)\\Services\\(netprofm|NlaSvc)" /v "Start" /t REG_DWORD /d "4"', re.I), "turns off network awareness, so Windows and apps can lose track of the network and act as if there were no internet"),
+    (re.compile(r'^reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\NetworkList\\(Profiles|Signatures\\Managed|Signatures\\Unmanaged)" /f$', re.I), "deletes every saved network, so known networks fall back to Public and their firewall and sharing settings stop applying"),
+    (re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\(CurrentControlSet|ControlSet00\d)\\Services\\(WlanSvc)" /v "Start" /t REG_DWORD /d "4"', re.I), "turns off Wi-Fi, so a POS on a wireless network loses its connection"),
+    (re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\(CurrentControlSet|ControlSet00\d)\\Services\\(RasMan)" /v "Start" /t REG_DWORD /d "4"', re.I), "turns off the VPN service, so a POS that reaches head office over VPN loses that link"),
+    (re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\(CurrentControlSet|ControlSet00\d)\\Services\\(AssignedAccessManagerSvc)" /v "Start" /t REG_DWORD /d "4"', re.I), "turns off kiosk mode (Assigned Access), which POS devices often run in"),
+    (re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\(CurrentControlSet|ControlSet00\d)\\Services\\(TokenBroker)" /v "Start" /t REG_DWORD /d "4"', re.I), "breaks work and Microsoft account sign-in for apps such as Office, OneDrive and the Store"),
+    (re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\(CurrentControlSet|ControlSet00\d)\\Services\\(wsappx)" /v "Start" /t REG_DWORD /d "4"', re.I), "turns off the service that installs and updates Store apps, which can break built-in apps and new user profiles"),
+    (re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\(CurrentControlSet|ControlSet00\d)\\Services\\(ClipSVC)" /v "Start" /t REG_DWORD /d "4"', re.I), "turns off Store app licensing, so Store apps can stop opening"),
+    (re.compile(r'\\CapabilityAccessManager\\ConsentStore\\usb" /v "Value" /t REG_SZ /d "Deny"', re.I), "stops apps from reaching USB devices, which can cut a POS app off from its scanner or printer"),
+    (re.compile(r'/v "DisableRegistryTools" /t REG_DWORD /d "[12]"', re.I), "blocks the Registry Editor for the user, so support staff cannot fix the POS by hand"),
+    (re.compile(r'^regsvr32(\.exe)?\s.*/u\s+zipfldr\.dll|^reg delete "(HKEY_CLASSES_ROOT|HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes)\\(CABFolder|CompressedFolder|SystemFileAssociations\\\.zip|SystemFileAssociations\\\.cab)\\CLSID" /f$', re.I), "removes the ZIP and CAB folder support built into Windows, so compressed files no longer open in File Explorer"),
+    (re.compile(r'\\WMI\\Autologger\\EventLog-(Security|System|Application)" /v "(Start|Enabled)" /t REG_DWORD /d "0"', re.I), "turns off a Windows event log that PCI DSS requires a POS to keep"),
+    (re.compile(r'^reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\(Control\\Session Manager\\AppCompatCache|Enum\\USBSTOR|Control\\usbflags)" /f$', re.I), "wipes a record of what ran on or was plugged into the POS, which an investigation after an incident relies on"),
+    (re.compile(r'\\Winlogon" /v "AutoAdminLogon" /t \S+ /d "1"', re.I), "signs in to Windows automatically, so anyone at the POS is let in without a password"),
+    (re.compile(r'\\CurrentVersion\\(Run|RunOnce)" /v "[^"]*" /t REG_(EXPAND_)?SZ /d "(cmd|reg|sc|net|powershell|schtasks)(\.exe)?\s', re.I), "hides a command in a Run or RunOnce value, which runs at sign-in out of sight of every check"),
+    (re.compile(r'^reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\(CurrentControlSet|ControlSet00\d)\\Services\\(UsoSvc|wuauserv|WaaSMedicSvc|BITS)" /f$', re.I), "deletes a Windows Update service outright, so updates stop for good and cannot be turned back on"),
+    (re.compile(r'/v "(PauseUpdatesExpiryTime|PauseFeatureUpdatesEndTime|PauseQualityUpdatesEndTime)" /t REG_SZ /d "(2[1-9]\d\d|[3-9]\d\d\d)-', re.I), "pauses Windows Update for centuries, so the POS never gets security fixes"),
+    (re.compile(r'\\Image File Execution Options\\(upfc|WaaSMedicAgent)\.exe" /v "Debugger"', re.I), "stops a Windows Update repair program from ever starting, so Windows Update cannot mend itself"),
+    (re.compile(r'^reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\Microsoft\.WaaSMedic(\.1)?" /f$', re.I), "deletes the registration of the Windows Update repair service, so Windows Update cannot mend itself"),
+    (re.compile(r'\\Image File Execution Options\\MicrosoftEdgeUpdate\.exe" /v "Debugger"|\\EdgeUpdate" /v "Update(Default|\{[^}]+\})" /t REG_DWORD /d "0"', re.I), "stops Edge from ever updating, so the browser on the POS keeps every security hole it has"),
+    (re.compile(r'\\Internet Settings" /v "EnableNegotiate" /t REG_DWORD /d "0"', re.I), "turns off Windows sign-in for websites and apps that use it, which in-house systems often rely on"),
+    (re.compile(r'^w32tm(\.exe)?\s.*/syncfromflags:manual|\\W32time\\Parameters" /v "Type" /t REG_SZ /d "NTP"', re.I), "takes the clock off the domain and onto public time servers, so a POS in a domain can drift and fail to sign in"),
+    (re.compile(r'\\Image File Execution Options\\SecurityHealth(Service|Host)\.exe" /v "Debugger"|^reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsRuntime\\Server\\wscsvc" /f$', re.I), "stops the Windows Security service from ever starting, so the POS can no longer report its own security state"),
+]
 
 
 def unify(key):
@@ -339,6 +368,10 @@ def parse(raw):
     return Script(active), Script(commented)
 
 
+def insanity(command):
+    return [swisstool.INSANITY + reason for pattern, reason in INSANE if pattern.search(command)]
+
+
 def classify(merged, original):
     active, commented = parse(original)
     found = []
@@ -347,6 +380,9 @@ def classify(merged, original):
         verdict = None if mine is None else active.judge(mine)
         if verdict is None:
             verdict = COMMENTED if mine is not None and commented.touches(mine) else KEPT
+        mad = insanity(command)
+        if mad and verdict in (KEPT, CONFLICT):
+            verdict, notes = CONFLICT, notes + [note for note in mad if note not in notes]
         found.append((labels, command, notes, verdict))
     return found
 
