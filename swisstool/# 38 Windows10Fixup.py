@@ -42,6 +42,7 @@ NOTES = {
     ("HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Control\\TimeZoneInformation", "StandardName"): "a time zone name points into tzres.dll with a resource number, such as @tzres.dll,-112, and this one has none",
     ("HKEY_CLASSES_ROOT\\Software\\Wow6432Node\\CLSID\\{679f85cb-0220-4080-b29b-5540cc05aab6}\\ShellFolder", "Attributes"): WOW_CLASSES,
     ("HKEY_CLASSES_ROOT\\Software\\Wow6432Node\\CLSID\\{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}", "System.IsPinnedToNameSpaceTree"): WOW_CLASSES,
+    ("HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\TapiSvr", "Start"): "Windows has no TapiSvr service, the Telephony service is named TapiSrv, so this changes nothing",
 }
 FOREIGN_SID = re.compile(r"\\S-1-5-21-\d+-\d+-\d+-\d+(\\|$)")
 FOREIGN_SID_NOTE = "the SID in this key belongs to one user on the PC the program was written on, so no user on this PC has it"
@@ -383,7 +384,7 @@ class Script:
             if service.lower() in SKIPPED_SERVICES:
                 return
             key = SERVICES + service
-            self.emit('reg query "%s" >nul 2>&1 && reg add "%s" /v "Start" /t REG_DWORD /d "%d" /f' % (key, key, STARTS[start]))
+            self.emit('reg query "%s" >nul 2>&1 && reg add "%s" /v "Start" /t REG_DWORD /d "%d" /f' % (key, key, STARTS[start]), self.note(key, "Start"))
             return
         line = line.replace("$regpath", self.regpath())
         if line.startswith("mkdir "):

@@ -61,7 +61,8 @@ COM_LEFT_OUT = (
     "d5c88c8b-eca2-4921-a2e4-b1a390bad510", "d5f7e36b-5b38-445d-a50f-439b8fcbb87a", "d6b0d1eb-456e-48ff-a3e3-f393c74b85db",
     "dbf393fc-230c-46cc-8a85-e9c599a81efb", "e041c90b-68ba-42c9-991e-477b73a75c90", "e476e4c0-409c-43cd-bbc0-5905b4138494",
     "edae4045-cae6-4706-8973-fa69715b8c10", "f2102c37-90c3-450c-b3f6-92be1693bdf2", "f6976cf5-68a8-436c-975a-40be53616d59",
-    "f99a566c-42ae-4de2-ad4d-d297a04c5433",
+    "f99a566c-42ae-4de2-ad4d-d297a04c5433", "2781761e-28e0-4109-99fe-b9d127c57afe", "2781761e-28e1-4109-99fe-b9d127c57afe",
+    "2781761e-28e2-4109-99fe-b9d127c57afe",
 )
 
 UNWANTED = [
@@ -147,6 +148,26 @@ UNWANTED = [
     re.compile(r'^reg delete "HKEY_(CURRENT_USER|LOCAL_MACHINE)\\SOFTWARE\\Policies\\Microsoft\\Windows\\System" /v "(DisableLockScreenAppNotifications|DisableLogonBackgroundImage)" /f$', re.I),
     re.compile(r'\\Services\\WpnService" /v "Start" /t REG_DWORD /d "4" /f$', re.I),
     re.compile(r'\\ReserveManager" /v "MiscPolicyInfo" /t REG_DWORD /d "2" /f$', re.I),
+    re.compile(r'\\Windows Defender\\Threats(" /v "Threats_ThreatSeverityDefaultAction" /t REG_DWORD /d "1|\\ThreatSeverityDefaultAction" /v "[1-5]" /t REG_SZ /d "9)" /f$', re.I),
+    re.compile(r'^reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\(WOW6432Node\\)?Microsoft\\AMSI\\(Providers|UacProviders)\\\{2781761E-28E[0-2]-4109-99FE-B9D127C57AFE\}" /f$', re.I),
+    re.compile(r'^reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\(CurrentControlSet|ControlSet00\d)\\Services\\WdFilter\\Instances\\WdFilter Instance" /v "Altitude" /f$', re.I),
+    re.compile(r'^reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Defender" /v "ProductAppDataPath" /f$', re.I),
+    re.compile(r'\\Microsoft\\Windows Defender" /v "IsServiceRunning" /t REG_DWORD /d "0" /f$', re.I),
+    re.compile(r'\\Policies\\Microsoft\\Windows Defender" /v "DisableAntiSpyware" /t REG_DWORD /d "1" /f$', re.I),
+    re.compile(r'\\Windows Defender\\Policy Manager" /v "AllowRealtimeMonitoring" /t REG_DWORD /d "0" /f$', re.I),
+    re.compile(r'\\PolicyManager\\default\\Defender\\(AllowBehaviorMonitoring|AllowIOAVProtection|AllowOnAccessProtection|AllowRealtimeMonitoring|AllowScriptScanning)" /v "value" /t REG_DWORD /d "0" /f$', re.I),
+    re.compile(r'\\Windows Defender\\Real-Time Protection" /v "(DisableAntiSpywareRealtimeProtection|IOAVMaxSize)" /t REG_DWORD /d "1" /f$', re.I),
+    re.compile(r'\\Windows Defender\\Scan" /v "(ArchiveMaxDepth" /t REG_DWORD /d "0|ArchiveMaxSize" /t REG_DWORD /d "1|DisablePackedExeScanning" /t REG_DWORD /d "1)" /f$', re.I),
+    re.compile(r'\\Windows Defender\\Signature Updates" /v "(AS|AV)SignatureDue" /t REG_DWORD /d "4294967295" /f$', re.I),
+    re.compile(r'\\WINEVT\\Channels\\Microsoft-Windows-Windows Defender/Operational" /v "Enabled" /t REG_DWORD /d "0" /f$', re.I),
+    re.compile(r'\\Services\\(MsSecCore|MsSecFlt|MsSecWfp)" /v "Start" /t REG_DWORD /d "4" /f$', re.I),
+    re.compile(r'win32calc\.exe|\\Classes\\calculator(\\|")|\\Applets\\Calculator\\|\\RegisteredApplications" /v "Windows Calculator" ', re.I),
+    re.compile(r'\\WindowsFeatureCategories" /v "COMMONSTART/Programs/Accessories/Calculator\.lnk" |\\InboxApp" /v "56230F2FD0CC3EB4_Calculator_lnk_amd64\.lnk" ', re.I),
+    re.compile(r'\\WINEVT\\(Channels\\Microsoft-Windows-Calculator/|Publishers\\\{75f48521-4131-4ac3-9887-65473224fcb2\}(\\|"))', re.I),
+    re.compile(r'\\Services\\EntAppSvc" /v "Start" /t REG_DWORD /d "4" /f$', re.I),
+    re.compile(r'^reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\(CurrentControlSet|ControlSet00\d)\\Services\\shpamsvc" /f$', re.I),
+    re.compile(r'\\Control" /v "SvcHostSplitThresholdInKB" /t REG_DWORD /d "\d+" /f$', re.I),
+    re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\AuthRoot" /f$', re.I),
     *(re.compile(r'^reg delete "HKEY_(CLASSES_ROOT|LOCAL_MACHINE\\SOFTWARE\\Classes)\\(WOW6432Node\\)?CLSID\\\{%s\}" /f$' % guid, re.I) for guid in COM_LEFT_OUT),
 ]
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.56.5
+
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer tell Microsoft Defender to take no action on the threats it finds.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Microsoft Defender real-time protection, behavior monitoring or script scanning.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer delete the Microsoft Defender AMSI provider or its minifilter driver setting.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Microsoft Security drivers MsSecCore, MsSecFlt and MsSecWfp.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop Microsoft Defender scanning downloads over 1 KB, archives or packed programs.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop Microsoft Defender from ever calling its security intelligence out of date.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Microsoft Defender event log.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer point the calculator at a Win32 Calculator (win32calc.exe) that is not installed.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Enterprise App Management Service (EntAppSvc).
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer delete the Shared PC Account Manager service (shpamsvc).
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer run every service in one shared host process (SvcHostSplitThresholdInKB).
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer carry Disable automatic update of the root certificates.
+- The Windows10Fixup command for the Telephony service now notes it names TapiSvr, a service Windows does not have, and goes to PosCompliance-Conflicts.bat.
+
 ## 1.56.4
 
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer add Reboot to Recovery to This PC.
