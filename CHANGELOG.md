@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.56.10
+
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer restore Windows Photo Viewer, open pictures with it or change its file associations.
+- T2-Conflicts.bat no longer sets image preview to open in Windows Photo Viewer.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer apply Disable Windows Defender, which stops Microsoft Defender acting on threats and running scheduled scans.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Microsoft Defender network protection or potentially unwanted app (PUA) protection.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Tamper Protection.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Defender Antivirus telemetry or its remote experimentation and configurations.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Defender Antivirus Extended Cloud Check, aggressive cloud protection or Block at First Sight.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer hide Windows Defender threat history from users who are not administrators.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change whether search is shown on the taskbar.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Microsoft feature trials (experimentation).
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer leave drivers out of Windows quality updates.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer maximize the feature and quality update duration or the update duration on older Windows versions.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Windows Update hardware information collection.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer deny apps access to the downloads folder.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer disable access to the camera, microphone, location info, radios or notifications.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer disable access to contacts, calendar, call history, email, messaging, tasks or account info.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer disable access to diagnostic data or sync with devices.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the thumbnail cache for all users.
+
 ## 1.56.9
 
 - Turning off virtualization-based security (VBS) or System Guard startup verification now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.

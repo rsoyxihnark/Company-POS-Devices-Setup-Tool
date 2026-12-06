@@ -379,6 +379,11 @@ TIER2_UNWANTED = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone" /v "Value" /t REG_SZ /d "Deny" /f',
     'reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop" /v "Win8DpiScaling" /t REG_DWORD /d "0x00000001" /f',
     'reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Internet Explorer\\Main" /v "Start Page" /t REG_SZ /d "https://start.duckduckgo.com" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{E5323777-F976-4f5b-9B55-B94699C46E44}" /v "Value" /t REG_SZ /d "Deny" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Defender\\Features" /v "TamperProtectionSource" /t REG_DWORD /d "2" /f',
+    'reg add "HKEY_CLASSES_ROOT\\PhotoViewer.FileAssoc.Png\\shell\\open\\DropTarget" /v "Clsid" /t REG_SZ /d "{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}" /f',
+    'reg add "HKEY_CLASSES_ROOT\\SystemFileAssociations\\image\\shell\\Image Preview\\DropTarget" /v "{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}" /t REG_SZ /d "" /f',
+    'reg add "HKEY_CLASSES_ROOT\\giffile\\shell\\open" /v "CommandId" /t REG_SZ /d "IE.File" /f',
     T2_KEY % ("theirs", 3),
 ]
 TIER2_WANTED = [
@@ -424,6 +429,8 @@ TIER2_WANTED = [
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\CLSID\\{09A47860-11B0-4DA5-AFA5-26D86198A780}" /f',
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer" /v "NoTaskGrouping" /f',
     'reg delete "HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Windows\\Explorer" /v "HideTaskViewButton" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{E5323777-F976-4f5b-9B55-B94699C46E44}" /v "Value" /t REG_SZ /d "Allow" /f',
+    'reg add "HKEY_CLASSES_ROOT\\giffile\\shell\\edit\\command" /f',
 ]
 TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF", TIER2_SCRIPT[-2] + " /reg:32", TIER2_SCRIPT[-3][:-len(" /reg:32")], 'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f']
 
