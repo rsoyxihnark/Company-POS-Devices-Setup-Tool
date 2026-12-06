@@ -368,6 +368,12 @@ TIER2_UNWANTED = [
     'mkdir C:\\W10-Backgrounds',
     'cscript.exe //nologo "%SYSTEMROOT%\\System32\\slmgr.vbs" /cpky',
     'sfc /scannow',
+    'reg add "HKEY_CURRENT_USER\\Software\\Classes\\.bmp" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy Objects\\{7C0F6EBB-E44C-48D1-82A9-0561C4650831}Machine\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Servicing"'
+    ' /v "**del.RepairContentServerSource" /t REG_SZ /d " " /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{E5323777-F976-4f5b-9B55-B94699C46E44}" /v "" /t REG_SZ /d "Deny" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone" /v "Value" /t REG_SZ /d "Deny" /f',
     T2_KEY % ("theirs", 3),
 ]
 TIER2_WANTED = [
@@ -408,6 +414,8 @@ TIER2_WANTED = [
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\System" /v "RunAsPPL" /f',
     'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\TroubleshootingSvc" /f',
     'sfc /verifyonly',
+    'reg add "HKEY_CURRENT_USER\\Software\\Classes\\.txt" /f',
+    'reg add "HKEY_CURRENT_USER\\Control Panel\\Desktop" /v "Win8DpiScaling" /t REG_DWORD /d "0x00000001" /f',
 ]
 TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF", TIER2_SCRIPT[-2] + " /reg:32", TIER2_SCRIPT[-3][:-len(" /reg:32")], 'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f']
 

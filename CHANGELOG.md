@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.56.7
+
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Microsoft Edge sync, sign-in or saving passwords.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the Microsoft Edge work or school profile or Google Cast settings.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Windows Hello biometrics.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer defer Windows upgrades or turn off scheduled updates and automatic Microsoft Store updates.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop Windows from repairing itself from Windows Update.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Windows Update sharing (Delivery Optimization) or automatic driver updates.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer hide the number of unread mails on the sign-in screen.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the Storage Sense notification setting.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Shared experiences, Nearby sharing, Phone Link or the Start menu Phone Companion.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the location and location sensor settings.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off notifications, balloon tips or the suggestions shown in Settings.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer create the empty policy keys of Some Settings Are Managed Fix.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer bring back the Windows 7 taskbar clock and calendar.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer hide the Cortana button or change which mode Windows opens in when you sign in.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the thumbnail cache or the search assistant.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn on the File Explorer touch improvements.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer replace the Windows spotlight wallpaper or turn off the lock screen slideshow.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop apps using the microphone, camera, contacts, calendar or pictures.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop apps using passkeys, Wi-Fi information, Wi-Fi Direct or presence sensing.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop apps making phone calls or reading call history, tasks, notifications or account info.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop apps using the Windows generative AI models or custom sensors.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off SmartScreen for the current user.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Remote Desktop warnings for unsigned .rdp files.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off automatic updates of speech data.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Bluetooth advertising or Windows experimentation.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change how detailed the data usage view is.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer create empty .bmp, .gif, .ico, .jpeg, .jpg, .png and .tiff file type keys.
+
 ## 1.56.6
 
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the recent files, Run, search, typed address or other app history lists.
