@@ -251,6 +251,26 @@ TIER2_SANE = [
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Schedule" /v "Start" /t REG_DWORD /d "2" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce" /v "Shown" /t REG_SZ /d "C:\\Tools\\app.exe" /f',
 ]
+T2_NTP = 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\W32time\\TimeProviders\\NtpClient" /v "%s" /t REG_DWORD /d "%s" /f'
+TIER2_UNWANTED = [
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\NetworkList\\Nla\\Cache\\Intranet" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\PolicyManager\\default\\Update\\DeferFeatureUpdatesPeriodInDays" /v "value" /t REG_DWORD /d "365" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\EdgeUpdate" /v "Install{0D50BFEC-CD6A-4F9A-964C-C7416E3ACB10}" /t REG_DWORD /d "0" /f',
+    T2_NTP % ("CrossSiteSyncFlags", 2),
+    T2_NTP % ("EventLogFlags", 0),
+    T2_NTP % ("ResolvePeerBackoffMaxTimes", 7),
+    T2_NTP % ("ResolvePeerBackoffMinutes", 15),
+    T2_NTP % ("SpecialPollInterval", 1024),
+    "w32tm /config /update",
+    "w32tm /resync",
+    T2_KEY % ("theirs", 3),
+]
+TIER2_WANTED = [
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\EdgeUpdate" /v "Install{2CD8A007-E189-409D-A2C8-9AF4EF3C72AA}" /t REG_DWORD /d "0" /f',
+    T2_NTP % ("SpecialPollInterval", 3600),
+    T2_NTP % ("EventLogFlags", 2),
+    "w32tm /query /status",
+]
 TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF", TIER2_SCRIPT[-2] + " /reg:32", TIER2_SCRIPT[-3][:-len(" /reg:32")], 'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f']
 
 
@@ -258,12 +278,13 @@ def tiering():
     problems = []
     theirs = "\r\n".join(TIER2_SCRIPT).encode("utf-8")
     try:
-        insane = [(re.compile(re.escape(TIER2_INSANE[-1])), "a sample reason")]
+        insane = [(re.compile(re.escape(TIER2_INSANE[-1]) + "|" + re.escape(TIER2_UNWANTED[-1])), "a sample reason")]
         original, tier2.INSANE = tier2.INSANE, tier2.INSANE + insane
+        left, tier2.UNWANTED = tier2.UNWANTED, tier2.UNWANTED + [re.compile(re.escape(TIER2_UNWANTED[-1]))]
         try:
-            files = tier2.build(swisstool.enforce(sample(TIER2_KEPT + TIER2_AGAINST + TIER2_DROPPED + TIER2_INSANE + TIER2_SANE)), ("sample.bat", theirs))
+            files = tier2.build(swisstool.enforce(sample(TIER2_KEPT + TIER2_AGAINST + TIER2_DROPPED + TIER2_INSANE + TIER2_SANE + TIER2_UNWANTED + TIER2_WANTED)), ("sample.bat", theirs))
         finally:
-            tier2.INSANE = original
+            tier2.INSANE, tier2.UNWANTED = original, left
     except ValueError as error:
         return ["tier2.py fails on its own sample: " + str(error)[:160]]
     merged, conflicts = files[tier2.MERGED], files[tier2.CONFLICTS].decode("utf-8")
@@ -296,6 +317,14 @@ def tiering():
     for command in TIER2_SANE:
         if command not in additions or command in conflicts:
             problems.append("tier2.py marks a command INSANITY that only looks like one: " + command[:120])
+    for command in TIER2_UNWANTED:
+        if command in part or command in conflicts:
+            problems.append("tier2.py writes a command the owner asked to leave out of every Tier 2 file: " + command[:120])
+    for command in TIER2_WANTED:
+        if command not in additions or command in conflicts:
+            problems.append("tier2.py leaves out a command that only looks like one the owner asked to leave out: " + command[:120])
+    if any(tier2.unwanted(command) for command in TIER2_WANTED) or not all(tier2.unwanted(command) for command in TIER2_UNWANTED[:-1]):
+        problems.append("the UNWANTED list in tier2.py does not tell the commands the owner asked to leave out from the others")
     if any(tier2.insanity(command) for command in TIER2_SANE) or not all(tier2.insanity(command) for command in TIER2_INSANE[:-1]):
         problems.append("the INSANITY list in tier2.py does not tell the known insane commands from the sane ones")
     if TIER2_SCRIPT[-2] in part or TIER2_SCRIPT[-2] in conflicts:

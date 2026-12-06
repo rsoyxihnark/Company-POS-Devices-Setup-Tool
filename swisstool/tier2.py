@@ -41,7 +41,7 @@ MIRROR = [
 ]
 Item = namedtuple("Item", "key value effect view kind")
 Dynamic = namedtuple("Dynamic", "pattern value effect kind")
-KEPT, DUPLICATE, CONFLICT, COMMENTED = "kept", "duplicate", "conflict", "commented"
+KEPT, DUPLICATE, CONFLICT, COMMENTED, LEFT_OUT = "kept", "duplicate", "conflict", "commented", "left out"
 INSANE = [
     (re.compile(r'^reg delete "HKEY_(LOCAL_MACHINE|CURRENT_USER)\\SOFTWARE\\(WOW6432Node\\)?Microsoft\\Windows\\CurrentVersion\\(Run|RunOnce|RunOnceEx|RunServices|RunServicesOnce)" /f$', re.I), "deletes every program set to start with Windows, such as the POS software, payment device tools and remote support agents"),
     (re.compile(r'\\Control\\TimeZoneInformation"', re.I), "sets one time zone for every POS wherever it stands, so receipts and records can carry the wrong time"),
@@ -70,6 +70,16 @@ INSANE = [
     (re.compile(r'\\Internet Settings" /v "EnableNegotiate" /t REG_DWORD /d "0"', re.I), "turns off Windows sign-in for websites and apps that use it, which in-house systems often rely on"),
     (re.compile(r'^w32tm(\.exe)?\s.*/syncfromflags:manual|\\W32time\\Parameters" /v "Type" /t REG_SZ /d "NTP"', re.I), "takes the clock off the domain and onto public time servers, so a POS in a domain can drift and fail to sign in"),
     (re.compile(r'\\Image File Execution Options\\SecurityHealth(Service|Host)\.exe" /v "Debugger"|^reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsRuntime\\Server\\wscsvc" /f$', re.I), "stops the Windows Security service from ever starting, so the POS can no longer report its own security state"),
+]
+
+UNWANTED = [
+    re.compile(r'^reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\NetworkList\\Nla\\Cache\\Intranet" /f$', re.I),
+    re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\PolicyManager\\default\\Update\\DeferFeatureUpdatesPeriodInDays" /v "value" /t REG_DWORD /d "365" /f$', re.I),
+    re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\EdgeUpdate" /v "Install\{0D50BFEC-CD6A-4F9A-964C-C7416E3ACB10\}" /t REG_DWORD /d "0" /f$', re.I),
+    re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\W32time\\TimeProviders\\NtpClient" /v "(CrossSiteSyncFlags" /t REG_DWORD /d "2|EventLogFlags" /t REG_DWORD /d "0)" /f$', re.I),
+    re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\W32time\\TimeProviders\\NtpClient" /v "(ResolvePeerBackoffMaxTimes" /t REG_DWORD /d "7|ResolvePeerBackoffMinutes" /t REG_DWORD /d "15)" /f$', re.I),
+    re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\W32time\\TimeProviders\\NtpClient" /v "SpecialPollInterval" /t REG_DWORD /d "1024" /f$', re.I),
+    re.compile(r'^w32tm(\.exe)?\s+(/config\s+/update|/resync)$', re.I),
 ]
 
 
@@ -372,6 +382,10 @@ def insanity(command):
     return [swisstool.INSANITY + reason for pattern, reason in INSANE if pattern.search(command)]
 
 
+def unwanted(command):
+    return any(pattern.search(command) for pattern in UNWANTED)
+
+
 def classify(merged, original):
     active, commented = parse(original)
     found = []
@@ -380,6 +394,8 @@ def classify(merged, original):
         verdict = None if mine is None else active.judge(mine)
         if verdict is None:
             verdict = COMMENTED if mine is not None and commented.touches(mine) else KEPT
+        if verdict in (KEPT, CONFLICT) and unwanted(command):
+            verdict = LEFT_OUT
         mad = insanity(command)
         if mad and verdict in (KEPT, CONFLICT):
             verdict, notes = CONFLICT, notes + [note for note in mad if note not in notes]

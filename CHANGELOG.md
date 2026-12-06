@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.56.1
+
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer carry the five NtpClient values of Privacy - Change NTP server to pool.ntp.org.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer run w32tm /config /update and w32tm /resync.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer defer feature updates by 365 days through PolicyManager.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer block automatic installation of Edge Dev.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer delete the Nla\Cache\Intranet key that Windows uses to recognise networks.
+
 ## 1.56.0
 
 - Commands that would cripple a POS, such as turning off Task Scheduler or audio, now go to T2-Conflicts.bat instead of T2-MERGED.bat.
