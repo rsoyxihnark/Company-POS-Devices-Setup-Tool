@@ -62,6 +62,7 @@ BROKEN = [
     'reg add HKLM\\SOFTWARE\\x /v y /t REG_DWORD /d 0 /f',
     'for /f %%I in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE" /k /f "x"\') do (reg delete %%I /f)',
     'reg add "HKEY_LOCALMACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\HandwritingErrorReport" /v "PreventHandwritingErrorReports" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\\\x" /v "y" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "Tele' + chr(0xAD) + 'metry" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v " y" /t REG_DWORD /d "0" /f',
@@ -262,6 +263,8 @@ TIER2_INSANE = [
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Internet Explorer\\SearchScopes" /v "DefaultScope" /t REG_SZ /d "{89418666-DF74-4CAC-A2BD-B69FB4A0228A}" /f',
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Internet Explorer\\Main" /v "Search Page" /t REG_SZ /d "http://www.google.com" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching" /f',
+    'reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\email" /v "Value" /t REG_SZ /d "Deny" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Office\\16.0\\Outlook\\Preferences" /v "UseNewOutlook" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\t" /v "theirs" /t REG_DWORD /d "2" /f',
 ]
 TIER2_SANE = [

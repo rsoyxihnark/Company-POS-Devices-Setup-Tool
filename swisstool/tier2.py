@@ -51,6 +51,8 @@ INSANE_LOGGER = "turns off a Windows diagnostic logger, so less is recorded when
 INSANE_EMPTY = "only creates an empty registry key, which sets nothing on its own"
 INSANE_SEARCH = "changes the web search engine"
 INSANE_DEFAULT = "puts a setting back to its Windows default value"
+INSANE_BACKGROUND = "stops apps running in the background, which the Tier 2 script keeps on so the lock screen works"
+INSANE_HANDWRITING = "gives handwriting error reports 0, while the Tier 2 script turns them off with 1"
 INSANE_LINES = (
     (r'reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppCompat" /v "DisablePropPage" /t REG_DWORD /d "1" /f', "removes the Program Compatibility tab, which older POS programs may need to run"),
     (r'reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableWin32AppBackup" /t REG_DWORD /d "1" /f', "turns off the compatibility scan for backed up apps, so older POS programs may stop working after a Windows upgrade"),
@@ -79,6 +81,14 @@ INSANE_LINES = (
     (r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\CLSID\{3BC4EE9F-1FC1-44DB-81FA-AD94DEC7AF30}" /f', "removes the 32-bit Internet Explorer SmartScreen Filter component"),
     (r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\ShellServiceObjects\{F56F6FDD-AA9D-4618-A949-C1B91AF43B1A}" /f', "removes a Security and Maintenance component, so Windows may stop warning about problems on the POS"),
     (r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "NoWindowMinimizingShortcuts" /f', INSANE_DEFAULT),
+    (r'reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\email" /v "Value" /t REG_SZ /d "Deny" /f', "turns off email access for every app, while the Tier 2 script lets Mail and Calendar read email"),
+    (r'reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" /v "Disabled" /t REG_DWORD /d "1" /f', INSANE_BACKGROUND),
+    (r'reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" /v "DisabledByUser" /t REG_DWORD /d "1" /f', INSANE_BACKGROUND),
+    (r'reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Sensor\Overrides\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Deny" /f', "turns off location, which the Tier 2 script keeps on for Night Light and setting the time zone automatically"),
+    (r'reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\Explorer" /v "MultiTaskingAltTabFilter" /t REG_DWORD /d "4" /f', "makes Alt+Tab show open windows only, while the Tier 2 script also shows the 3 most recent Edge tabs"),
+    (r'reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Office\16.0\Outlook\Preferences" /v "UseNewOutlook" /t REG_DWORD /d "1" /f', "switches Outlook to the new Outlook, which the Tier 2 script keeps users from moving to"),
+    (r'reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows" /v "HandwritingErrorReports" /t REG_DWORD /d "0" /f', INSANE_HANDWRITING),
+    (r'reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows" /v "HandwritingErrorReports" /t REG_DWORD /d "0" /f', INSANE_HANDWRITING),
 )
 INSANE = [(re.compile("^" + re.escape(line) + "$", re.I), reason) for line, reason in INSANE_LINES] + [
     (re.compile(r'\\Internet Explorer\\(SearchScopes(\\\{[^}]+\}"|" /v "DefaultScope")|Main" /v "Search Page") ', re.I), INSANE_SEARCH),

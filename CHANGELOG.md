@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.56.14
+
+- Switching Outlook to the new Outlook now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Stopping apps from running in the background now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Stopping Windows apps from accessing email now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Hiding Edge tabs in Alt+Tab now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Turning off the location sensor now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Microsoft Handwriting Error Reports now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- swisstool now fixes HandwritingErrorReport to HandwritingErrorReports in a registry key path.
+- Disable Handwriting Error Reports from PrivateWin10 now joins the other handwriting error report commands in PosCompliance-Conflicts.bat.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer write the misspelled HandwritingErrorReport key.
+
 ## 1.56.13
 
 - Setting Google as the default search in Internet Explorer now goes to T2-Conflicts.bat instead of being left out of the T2 files.

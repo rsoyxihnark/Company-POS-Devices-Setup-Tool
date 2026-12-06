@@ -3555,6 +3555,7 @@ NAMES = {
         "Adding privacy settings in registry...",
         "Disable Handwriting Data Sharing",
         "Disable Handwriting Error Reporting",
+        "Disable Handwriting Error Reports",
         "Disable handwriting error reports",
         "Disable handwriting recognition error reporting",
         "Disable Input Personalization and reporting",
