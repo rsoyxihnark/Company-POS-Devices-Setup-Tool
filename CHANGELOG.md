@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.56.9
+
+- Turning off virtualization-based security (VBS) or System Guard startup verification now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Turning on System Guard Secure Launch now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Removing the Program Compatibility tab from file properties now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Turning off the compatibility scan for backed up applications now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Turning off wireless display (Miracast) now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Turning off the Windows Update driver download server or automatic driver installs now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Turning off the AutoLogger now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Creating the Microsoft Defender Policy Manager key now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Stopping Windows from restarting by itself after updates now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Turning off Smart Glass now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Bringing back the old Windows clock and calendar now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+
 ## 1.56.8
 
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the display scaling (DPI) settings.
