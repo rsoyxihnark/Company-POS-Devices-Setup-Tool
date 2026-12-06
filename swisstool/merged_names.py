@@ -4641,6 +4641,10 @@ NAMES = {
     ): "Create the current user's Explorer policy key",
     (
         "Back up the system registry to %SystemRoot%\\System32\\config\\RegBack folder when PC restarts and create RegIdleBackup task in the Task Scheduler to manage subsequent backups",
+        "Do not back up the system registry to %SystemRoot%\\System32\\config\\RegBack folder (default value)",
+    ): "Back up or do not back up the system registry to the RegBack folder when the PC restarts",
+    (
+        "Back up the system registry to %SystemRoot%\\System32\\config\\RegBack folder when PC restarts and create RegIdleBackup task in the Task Scheduler to manage subsequent backups",
         "Registry Backup (Daily Task 12:30am) - Enable",
     ): "Turn on the periodic backup of the registry to the RegBack folder",
     (
@@ -4753,51 +4757,51 @@ NAMES = {
         "Privacy - Disable recent documents in Explorer.",
     ): "Clear the list of recently opened documents when you sign out",
     (
-        "Cleaning Up Install Files and Cleanining Up the Image",
+        "Cleaning Up Install Files and Cleaning Up the Image",
         "Clear DirectX recent application history",
     ): "Clear the DirectX recent application history",
     (
-        "Cleaning Up Install Files and Cleanining Up the Image",
+        "Cleaning Up Install Files and Cleaning Up the Image",
         "Clear File Explorer address bar history",
     ): "Clear the File Explorer address bar history",
     (
-        "Cleaning Up Install Files and Cleanining Up the Image",
+        "Cleaning Up Install Files and Cleaning Up the Image",
         "Clear Internet Explorer typed URLs",
     ): "Clear the Internet Explorer typed URLs",
     (
-        "Cleaning Up Install Files and Cleanining Up the Image",
+        "Cleaning Up Install Files and Cleaning Up the Image",
         "Clear Microsoft Paint recent files history",
     ): "Clear the Paint recent files list",
     (
-        "Cleaning Up Install Files and Cleanining Up the Image",
+        "Cleaning Up Install Files and Cleaning Up the Image",
         "Clear network drive mapping history",
     ): "Clear the network drive mapping history",
     (
-        "Cleaning Up Install Files and Cleanining Up the Image",
+        "Cleaning Up Install Files and Cleaning Up the Image",
         "Clear recent application history",
     ): "Clear the recently visited folders history of open and save dialogs",
     (
-        "Cleaning Up Install Files and Cleanining Up the Image",
+        "Cleaning Up Install Files and Cleaning Up the Image",
         "Clear recent files and folders history",
     ): "Clear the recent files and folders history",
     (
-        "Cleaning Up Install Files and Cleanining Up the Image",
+        "Cleaning Up Install Files and Cleaning Up the Image",
         "Clear Windows Media Player recent activity history",
     ): "Clear the Windows Media Player recent files and URLs",
     (
-        "Cleaning Up Install Files and Cleanining Up the Image",
+        "Cleaning Up Install Files and Cleaning Up the Image",
         "Clear Windows Registry favorite locations",
     ): "Clear the Registry Editor favorites",
     (
-        "Cleaning Up Install Files and Cleanining Up the Image",
+        "Cleaning Up Install Files and Cleaning Up the Image",
         "Clear Windows Run command history",
     ): "Clear the Run command history",
     (
-        "Cleaning Up Install Files and Cleanining Up the Image",
+        "Cleaning Up Install Files and Cleaning Up the Image",
         "Clear Windows Search history",
     ): "Clear the search assistant history",
     (
-        "Cleaning Up Install Files and Cleanining Up the Image",
+        "Cleaning Up Install Files and Cleaning Up the Image",
         "Clear WordPad recent file history",
     ): "Clear the WordPad recent files list",
     (
@@ -8240,6 +8244,10 @@ NAMES = {
         "Use AutoPlay for all media and devices (default value)",
     ): "Remove the policy that turns off AutoRun for drive types",
     (
+        "Download and install free dark \"Windows 11 Cursors Concept\" cursors from Jepri Creations. Internet connection required",
+        "Download and install free light \"Windows 11 Cursors Concept\" cursors from Jepri Creations. Internet connection required",
+    ): "Download and install free dark or light \"Windows 11 Cursors Concept\" cursors from Jepri Creations. Internet connection required",
+    (
         "Enable Classic Context Menus",
         "Enabling legacy right-click menu",
         "Right-Click Menu Previous Layout - Enable",
@@ -8254,6 +8262,15 @@ NAMES = {
         "Importing SOS - Telemetry and Security GPOs...",
         "Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs...",
     ): "Turn on DNS over HTTPS in Mozilla Firefox",
+    (
+        "Enable DNS-over-HTTPS using AdGuard DNS",
+        "Enable DNS-over-HTTPS using Cloudflare DNS",
+        "Enable DNS-over-HTTPS using Comss.one DNS",
+        "Enable DNS-over-HTTPS using Google Public DNS",
+        "Enable DNS-over-HTTPS using OpenDNS",
+        "Enable DNS-over-HTTPS using Quad9 DNS",
+        "Set default ISP's DNS records (default value)",
+    ): "Enable DNS-over-HTTPS using AdGuard, Cloudflare, Comss.one, Google Public DNS, OpenDNS or Quad9 DNS, or set default ISP's DNS records (default value)",
     (
         "Enable Edge PDF",
         "enable-edge-pdf",
@@ -8337,6 +8354,10 @@ NAMES = {
         "Importing SOS - Telemetry and Security GPOs...",
         "Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs...",
     ): "Turn on tracking protection in Mozilla Firefox",
+    (
+        "Enable Windows Subsystem for Linux (WSL), install the latest WSL Linux kernel version, and a Linux distribution using a pop-up form. Internet connection required",
+        "Get updates for other apps and services together with Windows updates",
+    ): "Get updates for other apps and services together with Windows updates, also turned on when Windows Subsystem for Linux (WSL) is installed",
     (
         "Enable XBOX Game Bar (default value)",
         "Enable XBOX Game Bar tips (default value)",
@@ -8602,6 +8623,31 @@ NAMES = {
         "Securing local group policy for privacy",
     ): "Stop Windows Messenger from starting automatically",
     (
+        "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Continue running background apps after Microsoft Edge closes => Disabled",
+        "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge\\Continue running background apps after Microsoft Edge closes => Disabled",
+        "Microsoft Edge > Settings > System > Continue running background apps when Microsoft Edge is closed => Off",
+    ): "Turn off Continue running background apps when Microsoft Edge is closed (Computer Configuration policy, also as a default users can override)",
+    (
+        "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Enable resolution of navigation errors using a web service => Disabled",
+        "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge\\Enable resolution of navigation errors using a web service => Disabled",
+        "Microsoft Edge > Settings > Privacy, search, and services > Use a web service to help resolve navigation errors => Off",
+    ): "Turn off Use a web service to help resolve navigation errors in Microsoft Edge (Computer Configuration policy, also as a default users can override)",
+    (
+        "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Enable search suggestions => Disabled",
+        "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge\\Enable search suggestions => Disabled",
+        "Microsoft Edge > Settings > Privacy, search, and services > Address bar and search > Show me search and site suggestions using my typed characters => Off",
+    ): "Turn off Show me search and site suggestions using my typed characters in Microsoft Edge (Computer Configuration policy, also as a default users can override)",
+    (
+        "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Startup, home page and new tab page\\Enable preload of the new tab page for faster rendering => Disabled",
+        "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge\\Startup, home page and new tab page\\Enable preload of the new tab page for faster rendering => Disabled",
+        "Microsoft Edge > Settings > New tab page > Preload the new tab page for a faster experience => Off",
+    ): "Turn off Preload the new tab page for a faster experience in Microsoft Edge (Computer Configuration policy, also as a default users can override)",
+    (
+        "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Suggest similar pages when a webpage can't be found => Disabled",
+        "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge\\Suggest similar pages when a webpage can't be found => Disabled",
+        "Microsoft Edge > Settings > Privacy, search, and services > Suggest similar sites when a website can't be found => Off",
+    ): "Turn off Suggest similar sites when a website can't be found in Microsoft Edge (Computer Configuration policy, also as a default users can override)",
+    (
         "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge\\Ads setting for sites with intrusive ads => BlockAds",
         "Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs...",
     ): "Block ads on sites with intrusive ads in Microsoft Edge",
@@ -8609,6 +8655,10 @@ NAMES = {
         "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge\\Allow Google Cast to connect to Cast devices on all IP addresses => Disabled",
         "Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs...",
     ): "Stop Google Cast in Microsoft Edge from connecting to devices on all IP addresses",
+    (
+        "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge\\Block access to a specified list of services and export targets in Collections => pinterest_suggestions",
+        "Microsoft Edge > Settings > Privacy, search, and services > Show suggestions from Pinterest in Collections => Off",
+    ): "Turn off Show suggestions from Pinterest in Collections in Microsoft Edge (Computer Configuration policy)",
     (
         "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge\\Cast\\Enable Google Cast => Disabled",
         "Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs...",
@@ -8645,6 +8695,35 @@ NAMES = {
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\Windows Update\\Windows Update for Business\\Select when Preview Builds and Feature Updates are received => Semi-Annual Channel",
         "Importing SOS - Telemetry and Security GPOs...",
     ): "Receive feature updates from the Semi-Annual Channel",
+    (
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Continue running background apps after Microsoft Edge closes => Disabled",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Continue running background apps after Microsoft Edge closes => Disabled",
+        "Microsoft Edge > Settings > System > Continue running background apps when Microsoft Edge is closed => Off",
+    ): "Turn off Continue running background apps when Microsoft Edge is closed (User Configuration policy, also as a default users can override)",
+    (
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Enable resolution of navigation errors using a web service => Disabled",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Enable resolution of navigation errors using a web service => Disabled",
+        "Microsoft Edge > Settings > Privacy, search, and services > Use a web service to help resolve navigation errors => Off",
+    ): "Turn off Use a web service to help resolve navigation errors in Microsoft Edge (User Configuration policy, also as a default users can override)",
+    (
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Enable search suggestions => Disabled",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Enable search suggestions => Disabled",
+        "Microsoft Edge > Settings > Privacy, search, and services > Address bar and search > Show me search and site suggestions using my typed characters => Off",
+    ): "Turn off Show me search and site suggestions using my typed characters in Microsoft Edge (User Configuration policy, also as a default users can override)",
+    (
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Startup, home page and new tab page\\Enable preload of the new tab page for faster rendering => Disabled",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Startup, home page and new tab page\\Enable preload of the new tab page for faster rendering => Disabled",
+        "Microsoft Edge > Settings > New tab page > Preload the new tab page for a faster experience => Off",
+    ): "Turn off Preload the new tab page for a faster experience in Microsoft Edge (User Configuration policy, also as a default users can override)",
+    (
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge - Default Settings (users can override)\\Suggest similar pages when a webpage can't be found => Disabled",
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Suggest similar pages when a webpage can't be found => Disabled",
+        "Microsoft Edge > Settings > Privacy, search, and services > Suggest similar sites when a website can't be found => Off",
+    ): "Turn off Suggest similar sites when a website can't be found in Microsoft Edge (User Configuration policy, also as a default users can override)",
+    (
+        "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Block access to a specified list of services and export targets in Collections => pinterest_suggestions",
+        "Microsoft Edge > Settings > Privacy, search, and services > Show suggestions from Pinterest in Collections => Off",
+    ): "Turn off Show suggestions from Pinterest in Collections in Microsoft Edge (User Configuration policy)",
     (
         "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Show Microsoft Rewards experiences => Disabled",
         "Hide Microsoft Rewards",
@@ -8879,6 +8958,11 @@ NAMES = {
         "Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs...",
         "Security option - Enable Edge phishing filter.",
     ): "Turn on the phishing filter in Microsoft Edge (Legacy)",
+    (
+        "Install OneDrive (default value)",
+        "Install OneDrive for all users to %ProgramFiles% depending on which installer is triggered",
+        "Save screenshots in the Pictures folder when pressing Windows+PrtScr or using Windows+Shift+S (default value)",
+    ): "Save screenshots in the Pictures folder when pressing Windows+PrtScr (default value), also set when OneDrive is installed",
     (
         "Integrating the Microsoft Edge Administrative Policy Templates.",
         "Microsoft Edge - Debloat",
@@ -9198,6 +9282,12 @@ NAMES = {
         "Turn off system sounds",
     ): "Use the No Sounds sound scheme",
     (
+        "Settings > System > Shared experiences > I can share or receive content from => My devices only",
+        "Settings > System > Shared experiences > I can share or receive from => My devices only",
+        "Settings > System > Shared experiences > Let apps on other devices (including linked phones and tablets) open and message... => Off",
+        "Settings > System > Shared experiences > Share content with a nearby device by using Bluetooth and Wi-Fi => Off",
+    ): "Shared experiences in Settings: I can share or receive content from My devices only, with Nearby sharing and apps on other devices opening and messaging turned off",
+    (
         "SetUACLow",
         "Tweaking registry for customization",
     ): "Show the UAC prompt without dimming the desktop",
@@ -9243,6 +9333,12 @@ NAMES = {
         "Storage Sense - Disable",
         "Turn off Storage Sense (default value)",
     ): "Turn off Storage Sense",
+    (
+        "When I grab a window's title bar and shake it, don't minimize all other windows",
+        "When I grab a window's title bar and shake it, don't minimize all other windows (default value)",
+        "When I grab a window's title bar and shake it, minimize all other windows",
+        "When I grab a window's title bar and shake it, minimize all other windows (default value)",
+    ): "When I grab a window's title bar and shake it, minimize or don't minimize all other windows",
     (
         "When I snap a window, do not show what I can snap next to it",
         "When I snap a window, show what I can snap next to it (default value)",

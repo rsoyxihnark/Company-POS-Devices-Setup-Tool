@@ -165,12 +165,20 @@ def merging():
         if first in apart[merge.MERGED].decode("utf-8") or second in apart[merge.MERGED].decode("utf-8"):
             problems.append("merge.py lets two commands that set the same thing in different ways into PosCompliance-MERGED.bat: " + first)
     lengthy = 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\l" /v "l" /t REG_DWORD /d "1" /f'
+    long_names = ["a" * 150, "b" * 150]
     try:
-        text = merge.build([merge.Row("A", ["a" * 150, "b" * 150], lengthy, [])], {}, ["A"])[merge.MERGED].decode("utf-8")
-        if text.count(lengthy) != 2 or any(len(line) > LIMIT for line in text.split("\r\n")):
-            problems.append("merge.py does not write a command again under a second comment line when its setting names do not fit on one")
+        merge.build([merge.Row("A", long_names, lengthy, [])], {}, ["A"])
+        problems.append("merge.py does not ask for a merged name when the names one program gives a command do not fit on one comment line")
+    except ValueError:
+        pass
+    try:
+        text = merge.build([merge.Row("A", long_names, lengthy, [])], {tuple(long_names): "Long l"}, ["A"])[merge.MERGED].decode("utf-8")
+        if text.count(lengthy) != 1 or "# Long l\r\n" + lengthy not in text or any(len(line) > LIMIT for line in text.split("\r\n")):
+            problems.append("merge.py does not write a command once, under one merged name, when its setting names do not fit on one comment line")
     except ValueError as error:
         problems.append("merge.py fails on a sample whose setting names do not fit on one line: " + str(error)[:160])
+    if once(sample([lengthy, lengthy])) != [lengthy]:
+        problems.append("check.py does not notice a command written twice in one file")
     unset = 'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment" /v "E" /f'
     try:
         apart = merge.build([merge.Row("A", ["Set e"], 'setx E "1" /M', []), merge.Row("B", ["Unset e"], unset, [])], {}, ["A", "B"])
@@ -226,6 +234,8 @@ TIER2_KEPT = [
     T2_KEY % ("new", 1),
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Dsh" /v "AllowNewsAndInterests" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Other" /v "DontSearchWindowsUpdate" /t REG_DWORD /d "1" /f',
+    'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Dsh" /v "Other" /f',
+    'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\DriverSearching\\Other" /f',
 ]
 TIER2_AGAINST = [
     T2_KEY % ("theirs", 0),
@@ -239,6 +249,9 @@ TIER2_AGAINST = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\typed" /v "t" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching" /v "DontSearchWindowsUpdate" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended" /v "TranslateEnabled" /t REG_DWORD /d "0" /f',
+    'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Dsh" /v "AllowNewsAndInterests" /f',
+    'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\DriverSearching" /f',
+    'reg delete "HKEY_CURRENT_USER\\Control Panel\\Keyboard" /va /f',
 ]
 TIER2_INSANE = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\t" /v "theirs" /t REG_DWORD /d "2" /f',
@@ -343,6 +356,18 @@ TIER2_UNWANTED = [
     'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\shpamsvc" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control" /v "SvcHostSplitThresholdInKB" /t REG_DWORD /d "67108864" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\AuthRoot" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\CLSID\\{09A47860-11B0-4DA5-AFA5-26D86198A780}" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer" /v "NoTaskGrouping" /f',
+    'reg delete "HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Windows\\Explorer" /v "HideTaskViewButton" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer" /v "NoAutoTrayNotify" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search" /v "SearchOnTaskbarMode" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\XboxNetApiSvc" /f',
+    'reg delete "HKEY_CURRENT_USER\\Software\\Adobe\\MediaBrowser\\MRU" /va /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy" /v "LetAppsAccessGraphicsCaptureWithoutBorder" /t REG_DWORD /d "2" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\wmiApSrv" /v "Start" /t REG_DWORD /d "4" /f',
+    'mkdir C:\\W10-Backgrounds',
+    'cscript.exe //nologo "%SYSTEMROOT%\\System32\\slmgr.vbs" /cpky',
+    'sfc /scannow',
     T2_KEY % ("theirs", 3),
 ]
 TIER2_WANTED = [
@@ -368,19 +393,21 @@ TIER2_WANTED = [
     'reg add "HKEY_CLASSES_ROOT\\CLSID\\{98641F47-8C25-4936-BEE4-C2CE1298969D}\\Shell\\Open\\command" /ve /t REG_SZ /d "netplwiz.exe" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ControlPanel\\NameSpace\\{98641F47-8C25-4936-BEE4-C2CE1298969D}" /ve /t REG_SZ /d "Advanced User Accounts" /f',
     'reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows Script\\Settings" /v "AmsiEnable" /t REG_DWORD /d "1" /f',
-    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\CLSID\\{09A47860-11B0-4DA5-AFA5-26D86198A780}" /f',
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\bluetoothSync" /v "Value" /t REG_SZ /d "Deny" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\BluetoothUserService" /v "Start" /t REG_DWORD /d "3" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\PolicyManager\\default\\Update\\DeferQualityUpdatesPeriodInDays" /v "value" /t REG_DWORD /d "7" /f',
     'reg add "HKEY_CURRENT_USER\\Control Panel\\International" /v "sShortDate" /t REG_SZ /d "yyyy-MM-dd" /f',
     'reg add "HKEY_CLASSES_ROOT\\exefile\\shell\\runas" /v "HasLUAShield" /t REG_SZ /d "" /f',
-    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer" /v "NoTaskGrouping" /f',
-    'reg delete "HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Windows\\Explorer" /v "HideTaskViewButton" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\WpnService" /v "Start" /t REG_DWORD /d "2" /f',
     'reg add "HKEY_LOCAL_MACHINE\\Software\\Policies\\Microsoft\\Windows Defender\\Threats\\ThreatSeverityDefaultAction" /v "5" /t REG_SZ /d "2" /f',
     'reg add "HKEY_LOCAL_MACHINE\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates" /v "SignatureUpdateInterval" /t REG_DWORD /d "24" /f',
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications\\Microsoft.WindowsCalculator_8wekyb3d8bbwe" /v "DisabledByUser" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\EntAppSvc" /v "Start" /t REG_DWORD /d "3" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\Directory\\shellex\\ContextMenuHandlers\\EPP" /v "(Default)" /f',
+    'reg delete "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer" /v "NoAutoTrayNotify" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\System" /v "RunAsPPL" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\TroubleshootingSvc" /f',
+    'sfc /verifyonly',
 ]
 TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF", TIER2_SCRIPT[-2] + " /reg:32", TIER2_SCRIPT[-3][:-len(" /reg:32")], 'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f']
 
@@ -465,6 +492,16 @@ def tiered(original):
     if conflicts.split("\r\n")[:3] != [swisstool.CODE_PAGE] + tier2.STOP:
         problems.append("swisstool/%s does not stop at its start, under one comment line saying why" % tier2.CONFLICTS)
     return problems
+
+
+def once(content):
+    seen, found = set(), []
+    for labels, command, notes in swisstool.units(content):
+        same = swisstool.same(command.strip(), spaces=True)
+        if same in seen and command not in found:
+            found.append(command)
+        seen.add(same)
+    return found
 
 
 def sample(commands, names=None):
@@ -692,6 +729,8 @@ def main():
             if not os.path.isfile(path) or read(path) != content:
                 problems.append("swisstool/%s is out of date, run merge.py" % name)
         problems += ["swisstool/%s %s" % (merge.MERGED, problem) for problem in swisstool.breaches(read(os.path.join(merge.HERE, merge.MERGED)))]
+        for name in (merge.MERGED, merge.CONFLICTS, tier2.ADDITIONALS, tier2.CONFLICTS):
+            problems += ["swisstool/%s writes a command more than once: %s" % (name, command[:120]) for command in once(read(os.path.join(merge.HERE, name)))]
         problems += tiered(tier2.load()[1])
     except ValueError as error:
         problems.append(str(error))

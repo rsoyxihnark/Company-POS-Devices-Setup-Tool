@@ -35,64 +35,64 @@ reg delete "HKEY_CLASSES_ROOT\Extensions\ContractId\Windows.Protocol\PackageId\M
 # Removing HKCR:\Extensions\ContractId\Windows.ShareTarget\PackageId\ActiproSoftwareLLC.562882FEEB491_2.6.18.18_neutral__24pqs290vpjk0 from registry
 reg delete "HKEY_CLASSES_ROOT\Extensions\ContractId\Windows.ShareTarget\PackageId\ActiproSoftwareLLC.562882FEEB491_2.6.18.18_neutral__24pqs290vpjk0" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the program uses the HKCR drive in a background job that never makes it, so PowerShell finds no such drive and writes nothing here
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Adobe\MediaBrowser\MRU" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Direct3D\MostRecentApplication" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Internet Explorer\TypedURLs" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Internet Explorer\TypedURLsTime" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\MediaPlayer\Player\RecentFileList" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\MediaPlayer\Player\RecentURLList" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Search Assistant\ACMru" /va /f
 # Enabling Privacy and Security Focused
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" -Name "PeriodInNanoSeconds" -Force
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: reg.exe does not take PowerShell's -Name and -Force, so it refuses this line and deletes nothing
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Applets\Paint\Recent File List" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit\Favorites" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Applets\Wordpad\Recent File List" /va /f
 # Removing CloudStore from registry if it exists
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CloudStore" /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRULegacy" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\OpenSaveMRU" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Map Network Drive MRU" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\TypedPaths" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Direct3D\MostRecentApplication" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\MediaPlayer\Player\RecentFileList" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\MediaPlayer\Player\RecentURLList" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Applets\Paint\Recent File List" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Applets\Regedit" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Applets\Regedit\Favorites" /va /f
 # Enabling Privacy and Security Focused
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\HomeFolderDesktop\NameSpace\DelegateFolders\{3134ef9c-6b18-4996-ad04-ed5912e00eb5}" /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Map Network Drive MRU" /va /f
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs" /va /f
 # Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs...
 reg delete "HKEY_LOCAL_MACHINE\Software\Policies\Chromium" /v "ForceYouTubeRestrict" /f
@@ -2579,7 +2579,7 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WMPNetworkSvc" /v 
 # Disabling Telemetry and Related Services
 reg add "HKEY_LOCAL_MACHINE\System\GameConfigStore" /v "GameDVR_Enabled" /t REG_DWORD /d "0" /f
 
-# Cleaning Up Install Files and Cleanining Up the Image
+# Cleaning Up Install Files and Cleaning Up the Image
 net user defaultuser0 /delete
 # Disabling Telemetry and Related Services
 setx POWERSHELL_Telemetry_OPTOUT "1" /M

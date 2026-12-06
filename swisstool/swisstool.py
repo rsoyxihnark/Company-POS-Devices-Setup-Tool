@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.56.5"
+VERSION = "1.56.6"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -85,6 +85,7 @@ NAME_TYPOS = {
     r"\bProbeing\b": "Probing",
     r"\bRequestes\b": "Requests",
     r"\bTips, Ticks\b": "Tips, Tricks",
+    r"\bCleanining\b": "Cleaning",
     r"\u00a0": " ",
     r'"Videos"folder\b': '"Videos" folder',
     r"\bphising\b": "phishing",

@@ -172,9 +172,9 @@ def programs(group, order):
     return sorted({row.program for row in group}, key=order.index)
 
 
-def names(group, order, table, missing, used):
+def names(group, order, table, missing, used, tail=""):
     found = sorted({name for row in group for name in row.names}, key=lambda name: (name.lower(), name))
-    if len(programs(group, order)) > 1 and len(found) > 1:
+    if len(found) > 1 and (len(programs(group, order)) > 1 or len(written(swisstool.JOIN.join(found), tail)) > 1):
         key = tuple(found)
         if key not in table:
             missing.add(key)
@@ -227,12 +227,12 @@ def build(found=None, table=None, order=None):
             for row in groups[part]:
                 effects.setdefault(effect(row.command), []).append(row)
             for kind in sorted(effects, key=lambda key: (key[0] != "delete",) + key):
-                name = names(effects[kind], order, table, missing, used)
+                name = names(effects[kind], order, table, missing, used, " (set by %s)" % clients(len(programs(effects[kind], order))))
                 for command, same in commands(effects[kind]):
                     for line in written(name, " (set by %s)" % clients(len(programs(same, order)))):
                         conflicts += [line, command] + notes(same)
     if missing:
-        raise ValueError("these setting names from several programs need one merged name in merged_names.py:\n" + "\n".join("    %r: \"\"," % (key,) for key in sorted(missing)))
+        raise ValueError("these setting names, from several programs or too long for one comment line, need one merged name in merged_names.py:\n" + "\n".join("    %r: \"\"," % (key,) for key in sorted(missing)))
     stale = sorted(set(table) - used)
     if stale:
         raise ValueError("merged_names.py holds names no command uses any more:\n" + "\n".join("    %r" % (key,) for key in stale))
