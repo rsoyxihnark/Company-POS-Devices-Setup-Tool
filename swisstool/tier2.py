@@ -80,6 +80,13 @@ UNWANTED = [
     re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\W32time\\TimeProviders\\NtpClient" /v "(ResolvePeerBackoffMaxTimes" /t REG_DWORD /d "7|ResolvePeerBackoffMinutes" /t REG_DWORD /d "15)" /f$', re.I),
     re.compile(r'^reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\W32time\\TimeProviders\\NtpClient" /v "SpecialPollInterval" /t REG_DWORD /d "1024" /f$', re.I),
     re.compile(r'^w32tm(\.exe)?\s+(/config\s+/update|/resync)$', re.I),
+    re.compile(r'\\Image File Execution Options\\(ConfigSecurityPolicy|MpCopyAccelerator|MpDefenderCoreService|MpDlpCmd|MpDlpService)\.exe" /v "Debugger" /t REG_SZ /d "%(SYSTEMROOT|windir)%\\System32\\taskkill\.exe" /f$', re.I),
+    re.compile(r'\\Image File Execution Options\\(MsMpEng|NisSrv|SecHealthUI|SgrmBroker|SgrmLpac)\.exe" /v "Debugger" /t REG_SZ /d "%(SYSTEMROOT|windir)%\\System32\\taskkill\.exe" /f$', re.I),
+    re.compile(r'^reg delete "HKEY_(LOCAL_MACHINE\\SOFTWARE\\Classes|CLASSES_ROOT)\\(WOW6432Node\\)?(AppID|Interface|TypeLib)\\\{[0-9A-F-]+\}" /f$', re.I),
+    re.compile(r'\\SCHANNEL\\Hashes\\SHA" /v "Enabled" /t REG_DWORD /d "0" /f$', re.I),
+    re.compile(r'\\Internet Settings\\Zones\\3" /v "(1001|1004|1200|1201|1400|1402|1405|1407)" /t REG_DWORD /d "3" /f$', re.I),
+    re.compile(r'\\Control\\Session Manager\\kernel" /v "MitigationOptions" /t REG_BINARY /d "00010100000000000000000000000000" /f$', re.I),
+    re.compile(r'\\Services\\(defragsvc|camsvc|DevQueryBroker)" /v "Start" /t REG_DWORD /d "4" /f$', re.I),
 ]
 
 

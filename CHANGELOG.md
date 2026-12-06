@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.56.2
+
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop ten Windows Defender, Windows Security and System Guard programs from starting.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer delete Windows COM registrations under Interface, TypeLib and AppID.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the SHA-1 hash in SCHANNEL.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off JavaScript and ActiveX controls in the Internet zone.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer overwrite MitigationOptions with ResetSystemMitigations.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the defragsvc, camsvc and DevQueryBroker services.
+
 ## 1.56.1
 
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer carry the five NtpClient values of Privacy - Change NTP server to pool.ntp.org.

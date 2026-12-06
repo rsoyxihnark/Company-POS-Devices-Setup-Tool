@@ -6955,26 +6955,6 @@ reg delete "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\System" /v "Di
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\System" /v "DisableLogonBackgroundImage" /f
 # Disable Windows AI functions; Enable Windows AI functions (default value)
 reg delete "HKEY_CURRENT_USER\Software\Policies\Microsoft\WindowsStore" /v "RemoveWindowsStore" /f
-# Disable outdated "Windows Defender Security Center" interface
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\AppID\{1111a26d-ef95-4a45-9f55-21e52adf9887}" /f
-# Disable Defender Antivirus UAC AMSI provider
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\AppID\{2781761E-28E2-4109-99FE-B9D127C57AFE}" /f
-# Disable "Windows Security Service" interactions
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\AppID\{2EB6D15C-5239-41CF-82FB-353D20B816CF}" /f
-# Disable "Windows Update Medic Service" (`WaaSMedicSvc`)
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\AppID\{2ED83BAA-B2FD-43B1-99BF-E6149C622692}" /f
-# Disable Windows Security Health data sharing
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\AppID\{37096FBE-2F09-4FF6-8507-C6E4E1179893}" /f
-# Disable Windows Security Health data sharing
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\AppID\{4fe95d37-3459-4ecc-ac3e-f7abbe4e8aed}" /f
-# Disable Windows Security Health data sharing
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\AppID\{7E55A26D-EF95-4A45-9F55-21E52ADF9887}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\AppId\{a463fcb9-6b1c-4e0d-a80b-a2ca7999e25d}" /f
-# Disable Defender Antivirus service communication with apps
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\AppID\{A79DB36D-6218-48e6-9EC9-DCBA9A39BF0F}" /f
-# Disable outdated "Windows Defender Security Center" interface
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\AppID\{FDA74D11-C4A6-4577-9F73-D7CA8586E10D}" /f
 # Disable Defender Antivirus taskbar notifications
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\AppUserModelId\Microsoft.Windows.Defender" /f
 # Disable Security and Maintenance taskbar notifications
@@ -7137,154 +7117,6 @@ reg delete "HKEY_LOCAL_MACHINE\Software\Classes\CLSID\{F99A566C-42AE-4DE2-AD4D-D
 reg delete "HKEY_LOCAL_MACHINE\Software\Classes\CLSID\{FDA74D11-C4A6-4577-9F73-D7CA8586E10D}" /f
 # Disable Defender for Endpoint remote configuration
 reg delete "HKEY_LOCAL_MACHINE\Software\Classes\CLSID\{FEEE9C23-C4E2-4A34-8C73-FE8F9786C8B4}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{014a1425-828b-482a-a386-5763b23531c3}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{01afc156-f2eb-4c1c-a722-8550417d396f}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{024E9756-BA6C-4ad1-8321-87BAE78FD0E3}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{0476d69c-f21a-11e5-9ce9-5e5517507c66}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{0A4B1BED-FD27-4932-9094-F0738284DEB4}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{0acabbb8-8f37-4605-9d41-eec1c33eeb95}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{0b3418c4-edbd-5275-a27d-c814665bd20b}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{0cc6fe25-a88b-480d-956a-a9a20bd2c65a}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{16ae6386-0aa2-45fc-aab2-f2ee3a0f3188}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{17966E44-DA6F-4AA9-B30E-5D4CCA5F5933}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{1b988c32-1bc7-52fa-83ba-0b97e79c878b}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{1cf5e433-3cf8-498e-8b5a-f47e23200e07}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{1d5bc3a2-a3ff-4517-bb16-25bf18ef7378}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{206D9C96-ACDF-484B-833E-DEB914565E44}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{235e004e-c711-5d74-8895-25412ca30088}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{29A3AB33-0FD7-44F5-9BFF-C0B6C081FBFB}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{2A23AE77-9BFC-4B7B-8520-2D7B3E4A40B6}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{343baa78-e34f-466c-9ffa-81af5ce4cd34}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{3474d734-3408-4471-a344-a3439343634a}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{377f919e-1b1a-5ca1-9ac0-70f57dcf5f61}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{3901A765-AB91-4ba9-A553-5B8538DEB840}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{3d2eafc0-96d0-4925-9f7d-ff80b168f243}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{418ee892-56f0-4c3b-9238-696ba0cef799}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{48748dc6-576c-47c0-8169-b99cc31a68fe}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{4DCBAFAC-29BA-46B1-80FC-B8BDE3C0AE4D}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{55536524-D1D1-4726-8C7C-04996A1904E7}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{56ed2384-8491-4fbc-8f1d-141faf905d85}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{58d879fe-5b40-46aa-ab68-d146ff6a68a0}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{60f00258-24f8-5460-bb2d-853a614a50ec}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{62F698CB-094A-4C68-9419-8E8C49420E59}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{642D1BFD-FD78-488D-8E3B-AEB1195FE4DE}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{67e7f99b-1b65-4343-825d-eb17c9681805}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{680d04e6-9661-4ac5-b962-58b112ffa5e6}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{69c26f3c-53aa-56cc-818f-4be79004cd02}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{722A338C-6E8E-4E72-AC27-1417FB0C81C2}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{741baa78-e96f-466c-9ffa-81af5ce4cd59}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{7cbc33db-7a53-45c3-a0cc-610292bd7b9e}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{7fdde05c-d2db-495b-b06d-4a8d84f3ab99}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{8025d477-47d3-449c-9350-c676140ee829}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{824f0d64-069c-4383-9107-f18fc40c3ca6}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{8C38232E-3A45-4A27-92B0-1A16A975F669}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{8db6ae56-7ea1-421c-9c22-d3247c12c6c4}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{96AC500C-AED4-561D-BDE8-953520343A2D}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{9ad9b845-b683-493e-8d39-45a56d54617d}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{9B8F6C6E-8A4A-4891-AF63-1A2F50924040}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{a3104ea9-a816-4fdc-860c-75408a04b686}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{A61406C1-997B-4a4b-B622-AA7DACA6D575}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{a774d785-2808-4471-a254-ab93932b61ea}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{aad9a740-4131-5fe0-9888-c925750b8a99}" /f
-# Disable Defender Antivirus service communication with apps
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{AC30C2BA-0109-403D-9D8E-140BB470379C}" /f
-# Disable SmartScreen Enhanced Phishing Protection Web background services
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\Interface\{ac889b17-df54-4854-a439-d7b68d1e16e8}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{ad6db2cf-0c8d-438b-b25d-9a9a82903b2b}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{B066DDE3-445D-45dc-BF2A-BC7BAA74C5C5}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{b2b6814f-02c2-5b0c-9e14-159eb77f4462}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{b387c51b-7fe4-4252-8cd4-585592b4dc7e}" /f
-# Disable "Windows Update Medic Service" (`WaaSMedicSvc`)
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\Interface\{B4C1D279-966E-44E9-A9C5-CCAF4A77023D}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{B529B7F5-76AA-431F-AD7F-1272FEEDFF07}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{c4c9b336-6104-586e-b35c-9f9029afb178}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{c729ad47-6f3a-46f4-af74-3b5c3311e6ed}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{CBBC9C52-0741-4E3C-8E87-711722F8740D}" /f
-# Disable Defender Antivirus service communication with apps
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{CDFED399-7999-4309-B064-1EDE04BC580D}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{CF007CA2-F5E3-11E5-9CE9-5E5517507C66}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{d164f201-3f19-588a-a21e-06c60651d335}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{d9dc3975-1062-470a-994c-409151ff8f54}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{db62c52c-dbae-476c-aeac-fa9966e85326}" /f
-# Disable Defender Antivirus service communication with apps
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{E2D74550-8E41-460E-BB51-52E1F9522134}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{e406ebb7-b140-562f-bcbc-40f0ef479d38}" /f
-# Disable "Windows Update Medic Service" (`WaaSMedicSvc`)
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\Interface\{e4dc719b-fe77-414f-9dbe-3e4ffea7a7a5}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{E8CE0994-D686-46F8-A719-9EB1436EC690}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{e90aad8b-7f0c-480d-b33e-16779c4cf59d}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{e9444d66-3ff9-5410-8984-f9063f825683}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{f84b2c99-2f3d-5877-bf78-4f40f6bd25c0}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{F896CA54-FE09-4403-86D4-23CB488D81D8}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface\{FAE9CE59-7621-4208-8BC3-2ACECD58FED2}" /f
 # Clear Visual Studio 2022 license
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Licenses\10D17DBA-761D-4CD8-A627-984E75A58700" /f
 # Clear Visual Studio 2022 license
@@ -7317,24 +7149,6 @@ reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SystemFileAssociations\.ply\shel
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SystemFileAssociations\.stl\shell\3D Print" /f
 # Removing Edit with Paint 3D and 3D Print from the Context Menu.
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SystemFileAssociations\.wrl\shell\3D Print" /f
-# Disable "Windows Update Medic Service" (`WaaSMedicSvc`)
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\TypeLib\{3ff1aab8-f3d8-11d4-825d-00104b3646c0}" /f
-# Disable Defender Antivirus service communication with apps
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\TypeLib\{8C389764-F036-48F2-9AE2-88C260DCF43B}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\TypeLib\{B52A4496-7753-4F74-BE64-C2072E308122}" /f
-# Disable Defender Antivirus UAC AMSI provider
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\Wow6432Node\AppID\{2781761E-28E2-4109-99FE-B9D127C57AFE}" /f
-# Disable "Windows Update Medic Service" (`WaaSMedicSvc`)
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\AppID\{2ED83BAA-B2FD-43B1-99BF-E6149C622692}" /f
-# Disable Windows Security Health data sharing
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\AppId\{37096FBE-2F09-4FF6-8507-C6E4E1179893}" /f
-# Disable Windows Security Health data sharing
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\AppId\{4fe95d37-3459-4ecc-ac3e-f7abbe4e8aed}" /f
-# Disable Windows Security Health data sharing
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\AppId\{7E55A26D-EF95-4A45-9F55-21E52ADF9887}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\AppId\{a463fcb9-6b1c-4e0d-a80b-a2ca7999e25d}" /f
 # Disable Security and Maintenance notification integrations
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\CLSID\{01afc156-f2eb-4c1c-a722-8550417d396f}" /f
 # Disable "Windows Security" status reporting integrations
@@ -7373,146 +7187,6 @@ reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\CLSID\{F2102C37-90C3
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\CLSID\{F56F6FDD-AA9D-4618-A949-C1B91AF43B1A}" /f
 # Disable Defender Application Guard remote configuration
 reg delete "HKEY_LOCAL_MACHINE\Software\Classes\WOW6432Node\CLSID\{F80FC80C-6A04-46FB-8555-D769E334E9FC}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{014a1425-828b-482a-a386-5763b23531c3}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{01afc156-f2eb-4c1c-a722-8550417d396f}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{024E9756-BA6C-4ad1-8321-87BAE78FD0E3}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{0476d69c-f21a-11e5-9ce9-5e5517507c66}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{0A4B1BED-FD27-4932-9094-F0738284DEB4}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{0acabbb8-8f37-4605-9d41-eec1c33eeb95}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{0b3418c4-edbd-5275-a27d-c814665bd20b}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{0cc6fe25-a88b-480d-956a-a9a20bd2c65a}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{16ae6386-0aa2-45fc-aab2-f2ee3a0f3188}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{17966E44-DA6F-4AA9-B30E-5D4CCA5F5933}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{1b988c32-1bc7-52fa-83ba-0b97e79c878b}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{1cf5e433-3cf8-498e-8b5a-f47e23200e07}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{1d5bc3a2-a3ff-4517-bb16-25bf18ef7378}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{206D9C96-ACDF-484B-833E-DEB914565E44}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{235e004e-c711-5d74-8895-25412ca30088}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{29A3AB33-0FD7-44F5-9BFF-C0B6C081FBFB}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{2A23AE77-9BFC-4B7B-8520-2D7B3E4A40B6}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{343baa78-e34f-466c-9ffa-81af5ce4cd34}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{3474d734-3408-4471-a344-a3439343634a}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{377f919e-1b1a-5ca1-9ac0-70f57dcf5f61}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{3901A765-AB91-4ba9-A553-5B8538DEB840}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{3d2eafc0-96d0-4925-9f7d-ff80b168f243}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{418ee892-56f0-4c3b-9238-696ba0cef799}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{48748dc6-576c-47c0-8169-b99cc31a68fe}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{4DCBAFAC-29BA-46B1-80FC-B8BDE3C0AE4D}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{55536524-D1D1-4726-8C7C-04996A1904E7}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{56ed2384-8491-4fbc-8f1d-141faf905d85}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{58d879fe-5b40-46aa-ab68-d146ff6a68a0}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{60f00258-24f8-5460-bb2d-853a614a50ec}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{62F698CB-094A-4C68-9419-8E8C49420E59}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{642D1BFD-FD78-488D-8E3B-AEB1195FE4DE}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{67e7f99b-1b65-4343-825d-eb17c9681805}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{680d04e6-9661-4ac5-b962-58b112ffa5e6}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{69c26f3c-53aa-56cc-818f-4be79004cd02}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{722A338C-6E8E-4E72-AC27-1417FB0C81C2}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{741baa78-e96f-466c-9ffa-81af5ce4cd59}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{7cbc33db-7a53-45c3-a0cc-610292bd7b9e}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{7fdde05c-d2db-495b-b06d-4a8d84f3ab99}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{8025d477-47d3-449c-9350-c676140ee829}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{824f0d64-069c-4383-9107-f18fc40c3ca6}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{8C38232E-3A45-4A27-92B0-1A16A975F669}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{8db6ae56-7ea1-421c-9c22-d3247c12c6c4}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{96AC500C-AED4-561D-BDE8-953520343A2D}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{9ad9b845-b683-493e-8d39-45a56d54617d}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{9B8F6C6E-8A4A-4891-AF63-1A2F50924040}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{a3104ea9-a816-4fdc-860c-75408a04b686}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{A61406C1-997B-4a4b-B622-AA7DACA6D575}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{a774d785-2808-4471-a254-ab93932b61ea}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{aad9a740-4131-5fe0-9888-c925750b8a99}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{ad6db2cf-0c8d-438b-b25d-9a9a82903b2b}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{B066DDE3-445D-45dc-BF2A-BC7BAA74C5C5}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{b2b6814f-02c2-5b0c-9e14-159eb77f4462}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{b387c51b-7fe4-4252-8cd4-585592b4dc7e}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{B529B7F5-76AA-431F-AD7F-1272FEEDFF07}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{c4c9b336-6104-586e-b35c-9f9029afb178}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{c729ad47-6f3a-46f4-af74-3b5c3311e6ed}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{CBBC9C52-0741-4E3C-8E87-711722F8740D}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{CF007CA2-F5E3-11E5-9CE9-5E5517507C66}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{d164f201-3f19-588a-a21e-06c60651d335}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{d9dc3975-1062-470a-994c-409151ff8f54}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{db62c52c-dbae-476c-aeac-fa9966e85326}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{e406ebb7-b140-562f-bcbc-40f0ef479d38}" /f
-# Disable Windows Security service integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{E8CE0994-D686-46F8-A719-9EB1436EC690}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{e90aad8b-7f0c-480d-b33e-16779c4cf59d}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{e9444d66-3ff9-5410-8984-f9063f825683}" /f
-# Disable SmartScreen integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{f84b2c99-2f3d-5877-bf78-4f40f6bd25c0}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{F896CA54-FE09-4403-86D4-23CB488D81D8}" /f
-# Disable Security and Maintenance notification integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\Interface\{FAE9CE59-7621-4208-8BC3-2ACECD58FED2}" /f
-# Disable "Windows Update Medic Service" (`WaaSMedicSvc`)
-reg delete "HKEY_LOCAL_MACHINE\Software\Classes\Wow6432Node\TypeLib\{3ff1aab8-f3d8-11d4-825d-00104b3646c0}" /f
-# Disable "Windows Security" status reporting integrations
-reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\TypeLib\{B52A4496-7753-4F74-BE64-C2072E308122}" /f
 # Disable "Windows Security" status reporting integrations
 reg delete "HKEY_LOCAL_MACHINE\Software\Classes\wscAPI.WSCDefaultProduct" /f
 # Disable "Windows Security" status reporting integrations
@@ -8382,22 +8056,6 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ImmersiveSh
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ImmersiveShell" /v "UseWin32TrayClockExperience" /t REG_DWORD /d "1" /f
 # Check for revoked server certificates
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings" /v "CertificateRevocation" /t REG_DWORD /d "1" /f
-# Disable ActiveX Controls
-reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3" /v "1001" /t REG_DWORD /d "3" /f
-# Disable ActiveX Controls
-reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3" /v "1004" /t REG_DWORD /d "3" /f
-# Disable ActiveX Controls
-reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3" /v "1200" /t REG_DWORD /d "3" /f
-# Disable ActiveX Controls
-reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3" /v "1201" /t REG_DWORD /d "3" /f
-# Disable Javascript
-reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3" /v "1400" /t REG_DWORD /d "3" /f
-# Disable Javascript
-reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3" /v "1402" /t REG_DWORD /d "3" /f
-# Disable ActiveX Controls
-reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3" /v "1405" /t REG_DWORD /d "3" /f
-# Disable Javascript
-reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3" /v "1407" /t REG_DWORD /d "3" /f
 # Disable Location Tracking
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\LocationAndSensors" /v "LocationEnabled" /t REG_DWORD /d "0" /f
 # Disable access to mobile devices
@@ -8890,28 +8548,8 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion" /v "Re
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Appraiser" /v "HaveUploadedForTarget" /t REG_DWORD /d "1" /f
 # Registry
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\ClientTelemetry" /v "TaskEnableRun" /t REG_DWORD /d "1" /f
-# Disable Microsoft Security Client Policy Configuration Tool
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\ConfigSecurityPolicy.exe" /v "Debugger" /t REG_SZ /d "%SYSTEMROOT%\System32\taskkill.exe" /f
 # LSASS protection - audit level
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\LSASS.exe" /v "AuditLevel" /t REG_DWORD /d "8" /f
-# Disable Defender Antivirus copy accelerator utility
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\MpCopyAccelerator.exe" /v "Debugger" /t REG_SZ /d "%SYSTEMROOT%\System32\taskkill.exe" /f
-# Disable Microsoft Defender Core Service
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\MpDefenderCoreService.exe" /v "Debugger" /t REG_SZ /d "%SYSTEMROOT%\System32\taskkill.exe" /f
-# Disable Defender Antivirus DLP command-line utility
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\MpDlpCmd.exe" /v "Debugger" /t REG_SZ /d "%SYSTEMROOT%\System32\taskkill.exe" /f
-# Disable Microsoft Data Loss Prevention (DLP) service
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\MpDlpService.exe" /v "Debugger" /t REG_SZ /d "%SYSTEMROOT%\System32\taskkill.exe" /f
-# Disable Defender Antivirus service (breaks `Set-MpPreference` cmdlet)
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\MsMpEng.exe" /v "Debugger" /t REG_SZ /d "%SYSTEMROOT%\System32\taskkill.exe" /f
-# Disable Defender Antivirus network inspection service
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\NisSrv.exe" /v "Debugger" /t REG_SZ /d "%SYSTEMROOT%\System32\taskkill.exe" /f
-# Remove Windows Defender and the Windows Security app
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\SecHealthUI.exe" /v "Debugger" /t REG_SZ /d "%windir%\System32\taskkill.exe" /f
-# Disable System Guard communication hub
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\SgrmBroker.exe" /v "Debugger" /t REG_SZ /d "%SYSTEMROOT%\System32\taskkill.exe" /f
-# Disable System Guard sandbox monitoring
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\SgrmLpac.exe" /v "Debugger" /t REG_SZ /d "%SYSTEMROOT%\System32\taskkill.exe" /f
 # lower-ram-usage
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Audio" /v "Affinity" /t REG_DWORD /d "0" /f
 # lower-ram-usage
@@ -10098,8 +9736,6 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\S
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Ciphers\Triple DES 168/168" /v "Enabled" /t REG_DWORD /d "0" /f
 # Disable insecure "MD5" hash
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Hashes\MD5" /v "Enabled" /t REG_DWORD /d "0" /f
-# Disable insecure "SHA-1" hash
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Hashes\SHA" /v "Enabled" /t REG_DWORD /d "0" /f
 # Enable strong Diffie-Hellman key requirement
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\KeyExchangeAlgorithms\Diffie-Hellman" /v "ClientMinKeyBitLength" /t REG_DWORD /d "2048" /f
 # Enable strong Diffie-Hellman key requirement
@@ -10180,8 +9816,6 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\S
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest" /v "Negotiate" /t REG_DWORD /d "0" /f
 # Registry Backup (Daily Task 12:30am) - Enable
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Configuration Manager" /v "BackupCount" /t REG_DWORD /d "2" /f
-# ResetSystemMitigations
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\kernel" /v "MitigationOptions" /t REG_BINARY /d "00010100000000000000000000000000" /f
 # Disable logging
 reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\WMI\Autologger\AppModel" /v "Start" /t REG_DWORD /d "0" /f
 # Disable logging
@@ -10212,8 +9846,6 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Bonjour Service" /
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\BTAGService" /v "Start" /t REG_DWORD /d "4" /f
 # Disabling un-needed Services...
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\BthAvctpSvc" /v "Start" /t REG_DWORD /d "4" /f
-# Disabling Capability Access Manager Service
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\camsvc" /v "Start" /t REG_DWORD /d "4" /f
 # Disabling un-needed Services...
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\CaptureService" /v "Start" /t REG_DWORD /d "4" /f
 # Disable the indexing service
@@ -10224,10 +9856,6 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dbupdate" /v "Star
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dbupdatem" /v "Start" /t REG_DWORD /d "4" /f
 # Turn off the Data Collection Publishing Service (DcpSvc)
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DcpSvc" /v "Start" /t REG_DWORD /d "4" /f
-# Disabling un-needed Services...
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\defragsvc" /v "Start" /t REG_DWORD /d "4" /f
-# Disabling un-needed Services...
-reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DevQueryBroker" /v "Start" /t REG_DWORD /d "4" /f
 # EnableWAPPush
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushservice" /v "DelayedAutoStart" /t REG_DWORD /d "1" /f
 # Disabling un-needed Services...

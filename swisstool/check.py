@@ -252,6 +252,9 @@ TIER2_SANE = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce" /v "Shown" /t REG_SZ /d "C:\\Tools\\app.exe" /f',
 ]
 T2_NTP = 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\W32time\\TimeProviders\\NtpClient" /v "%s" /t REG_DWORD /d "%s" /f'
+T2_IFEO = 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\%s.exe" /v "Debugger" /t REG_SZ /d "%%%s%%\\System32\\taskkill.exe" /f'
+T2_ZONE = 'reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones\\3" /v "%s" /t REG_DWORD /d "%s" /f'
+T2_SERVICE = 'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\%s" /v "Start" /t REG_DWORD /d "%s" /f'
 TIER2_UNWANTED = [
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\NetworkList\\Nla\\Cache\\Intranet" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\PolicyManager\\default\\Update\\DeferFeatureUpdatesPeriodInDays" /v "value" /t REG_DWORD /d "365" /f',
@@ -263,6 +266,18 @@ TIER2_UNWANTED = [
     T2_NTP % ("SpecialPollInterval", 1024),
     "w32tm /config /update",
     "w32tm /resync",
+    T2_IFEO % ("MsMpEng", "SYSTEMROOT"),
+    T2_IFEO % ("SecHealthUI", "windir"),
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\Interface\\{0E4BEB8C-6FBE-11D3-8A3E-00C04F8B6D7A}" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\Software\\Classes\\Wow6432Node\\AppID\\{2781761E-28E2-4109-99FE-B9D127C57AFE}" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\TypeLib\\{8C86F7C9-2E3D-4F7C-9E8B-1F2A3B4C5D6E}" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Hashes\\SHA" /v "Enabled" /t REG_DWORD /d "0" /f',
+    T2_ZONE % (1400, 3),
+    T2_ZONE % (1201, 3),
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel" /v "MitigationOptions" /t REG_BINARY /d "00010100000000000000000000000000" /f',
+    T2_SERVICE % ("defragsvc", 4),
+    T2_SERVICE % ("camsvc", 4),
+    T2_SERVICE % ("DevQueryBroker", 4),
     T2_KEY % ("theirs", 3),
 ]
 TIER2_WANTED = [
@@ -270,6 +285,11 @@ TIER2_WANTED = [
     T2_NTP % ("SpecialPollInterval", 3600),
     T2_NTP % ("EventLogFlags", 2),
     "w32tm /query /status",
+    T2_IFEO % ("notepad", "SYSTEMROOT"),
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\CLSID\\{0E4BEB8C-6FBE-11D3-8A3E-00C04F8B6D7A}" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\Interface\\{0E4BEB8C-6FBE-11D3-8A3E-00C04F8B6D7A}\\ProxyStubClsid32" /f',
+    T2_ZONE % (1400, 1),
+    T2_SERVICE % ("defragsvc", 3),
 ]
 TIER2_DROPPED = [T2_KEY % ("same", 1), T2_KEY % ("shut", 0), "bcdedit /set TESTSIGNING OFF", TIER2_SCRIPT[-2] + " /reg:32", TIER2_SCRIPT[-3][:-len(" /reg:32")], 'for /f "delims=" %%K in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\loop" /k /f "app" 2^>nul ^| findstr /b /i "HKEY_"\') do reg add "%%K" /v "Off" /t REG_DWORD /d "1" /f']
 
