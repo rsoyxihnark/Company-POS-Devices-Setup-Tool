@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.56.3
+
+- The Windows Setup CmdLine meant for an installation image now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
+- Writes into the Windows component store (COMPONENTS) now go to T2-Conflicts.bat instead of T2-MERGED.bat.
+- Commands that pause Windows Update or turn it off, such as AllowUpdateService 0, now go to T2-Conflicts.bat instead of T2-MERGED.bat.
+- Commands that keep Edge from checking for or installing updates now go to T2-Conflicts.bat instead of T2-MERGED.bat.
+- Denying apps access to serial ports and HID devices now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
+- Turning off the Application Compatibility Engine now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
+- Deleting what Windows Security uses to report the security state of the POS now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
+- Blocking every Remote Desktop (.rdp) file now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
+- Blocking enrollment in Intune or other device management (MDM) now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
+- Turning off the Application Management (AppMgmt) service now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
+- The ready-made Start menu, Night light and Focus assist data under CloudStore now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
+
 ## 1.56.2
 
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop ten Windows Defender, Windows Security and System Guard programs from starting.
