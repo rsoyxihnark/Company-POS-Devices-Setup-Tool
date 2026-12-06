@@ -257,6 +257,11 @@ TIER2_INSANE = [
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard" /v "Unlocked" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings" /v "UxOption" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_LOCAL_MACHINE\\Software\\Policies\\Microsoft\\Windows\\DriverSearching" /v "DriverServerSelection" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_CURRENT_USER\\Software\\Classes\\.txt" /f',
+    'reg add "HKEY_CLASSES_ROOT\\giffile\\shell\\edit\\command" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Internet Explorer\\SearchScopes" /v "DefaultScope" /t REG_SZ /d "{89418666-DF74-4CAC-A2BD-B69FB4A0228A}" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Internet Explorer\\Main" /v "Search Page" /t REG_SZ /d "http://www.google.com" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\t" /v "theirs" /t REG_DWORD /d "2" /f',
 ]
 TIER2_SANE = [
@@ -390,13 +395,8 @@ TIER2_UNWANTED = [
     'reg delete "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run" /v "ctfmon.exe" /f',
     'reg add "HKEY_LOCAL_MACHINE\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates" /v "SignatureUpdateInterval" /t REG_DWORD /d "24" /f',
     'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\TroubleshootingSvc" /f',
-    'reg add "HKEY_CURRENT_USER\\Software\\Classes\\.txt" /f',
-    'reg add "HKEY_CLASSES_ROOT\\giffile\\shell\\edit\\command" /f',
-    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Internet Explorer\\SearchScopes" /v "DefaultScope" /t REG_SZ /d "{89418666-DF74-4CAC-A2BD-B69FB4A0228A}" /f',
-    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Internet Explorer\\Main" /v "Search Page" /t REG_SZ /d "http://www.google.com" /f',
     'reg delete "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Sophia" /v "Enabled" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager" /v "SubscribedContent-338389Enabled" /t REG_DWORD /d "0" /f',
-    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games" /v "Priority" /t REG_DWORD /d "6" /f',
     'netsh interface ipv6 set teredo disable',
     T2_KEY % ("theirs", 3),
@@ -441,7 +441,8 @@ TIER2_WANTED = [
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer" /v "NoTaskGrouping" /f',
     'reg add "HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{E5323777-F976-4f5b-9B55-B94699C46E44}" /v "Value" /t REG_SZ /d "Allow" /f',
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer" /v "HideTaskViewButton" /f',
-    'reg delete "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run" /v "Discord" /f',    'reg add "HKEY_CURRENT_USER\\Software\\Classes\\.txt" /ve /t REG_SZ /d "txtfile" /f',
+    'reg delete "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run" /v "Discord" /f',
+    'reg add "HKEY_CURRENT_USER\\Software\\Classes\\.txt" /ve /t REG_SZ /d "txtfile" /f',
     'reg add "HKEY_LOCAL_MACHINE\\Software\\Policies\\Microsoft\\Windows Defender\\Signature Updates" /v "SignatureUpdateInterval" /t REG_DWORD /d "8" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\TroubleshootingSvc" /v "Start" /t REG_DWORD /d "3" /f',
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\MicrosoftEdge\\SearchScopes" /v "ShowSearchSuggestionsGlobal" /t REG_DWORD /d "0" /f',
@@ -449,9 +450,11 @@ TIER2_WANTED = [
 ]
 T2_NAMED = 'reg add "HKEY_CURRENT_USER\\Software\\Sample" /v "Named%d" /t REG_DWORD /d "1" /f'
 TIER2_UNWANTED_NAMED = [
-    ("# Show the Task view button on the taskbar (default value)", T2_NAMED % 1),
     ("# Sophia Script notification sender", T2_NAMED % 2),
     ("# Turn off Windows Spotlight on the lock screen", T2_NAMED % 3),
+]
+TIER2_INSANE_NAMED = [
+    ("# Show the Task view button on the taskbar (default value)", T2_NAMED % 1),
     ("# Google as default search", T2_NAMED % 4),
     ("# Set Bing as the search engine; Turn off tips", T2_NAMED % 5),
 ]
@@ -473,17 +476,22 @@ def tiering():
             files = tier2.build(swisstool.enforce(sample(TIER2_KEPT + TIER2_AGAINST + TIER2_DROPPED + TIER2_INSANE + TIER2_SANE + TIER2_UNWANTED + TIER2_WANTED)), ("sample.bat", theirs))
         finally:
             tier2.INSANE, tier2.UNWANTED = original, left
-        pairs = TIER2_UNWANTED_NAMED + TIER2_WANTED_NAMED
+        pairs = TIER2_UNWANTED_NAMED + TIER2_INSANE_NAMED + TIER2_WANTED_NAMED
         named = tier2.build(swisstool.enforce(sample([pair[1] for pair in pairs], [pair[0] for pair in pairs])), ("sample.bat", theirs))
     except ValueError as error:
         return ["tier2.py fails on its own sample: " + str(error)[:160]]
-    written = (named[tier2.ADDITIONALS] + named[tier2.CONFLICTS]).decode("utf-8")
+    added, held = named[tier2.ADDITIONALS].decode("utf-8"), named[tier2.CONFLICTS].decode("utf-8")
     for label, command in TIER2_UNWANTED_NAMED:
-        if command in written or not tier2.named([label]):
+        if command in added or command in held or not tier2.named([label]):
             problems.append("tier2.py writes a command whose setting name the owner asked to leave out of every Tier 2 file: " + label[:120])
+    rows = held.split("\r\n")
+    for label, command in TIER2_INSANE_NAMED:
+        below = rows[rows.index(command) + 1] if command in rows else ""
+        if command in added or not below.startswith(swisstool.INSANITY) or not tier2.held([label]):
+            problems.append("tier2.py does not send a command whose setting name the owner asked to decide by hand to T2-Conflicts.bat with its reason: " + label[:120])
     for label, command in TIER2_WANTED_NAMED:
-        if command not in written or tier2.named([label]):
-            problems.append("tier2.py leaves out a command whose setting name only looks like one the owner asked to leave out: " + label[:120])
+        if command not in added or command in held or tier2.named([label]) or tier2.held([label]):
+            problems.append("tier2.py holds back a command whose setting name only looks like one the owner asked to leave out or decide by hand: " + label[:120])
     merged, conflicts = files[tier2.MERGED], files[tier2.CONFLICTS].decode("utf-8")
     if not merged.startswith(theirs + b"\r\n"):
         problems.append("tier2.py does not open T2-MERGED.bat with the Tier 2 script byte for byte")
@@ -796,8 +804,11 @@ def main():
         problems += tiered(tier2.load()[1])
         for name in (tier2.ADDITIONALS, tier2.CONFLICTS):
             for labels, command, notes in swisstool.units(read(os.path.join(tier2.HERE, name))):
-                if tier2.named(given.get(command.strip().lower(), [])):
+                names = given.get(command.strip().lower(), [])
+                if tier2.named(names):
                     problems.append("swisstool/%s writes a command a client gives a setting name the owner asked to leave out: %s" % (name, command[:120]))
+                if tier2.held(names) and not any(note.startswith(swisstool.INSANITY) for note in notes):
+                    problems.append("swisstool/%s writes a command a client gives a setting name the owner asked to decide by hand, without its reason: %s" % (name, command[:120]))
     except ValueError as error:
         problems.append(str(error))
 

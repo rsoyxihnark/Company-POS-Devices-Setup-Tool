@@ -1,12 +1,25 @@
 # Changelog
 
+## 1.56.13
+
+- Setting Google as the default search in Internet Explorer now goes to T2-Conflicts.bat instead of being left out of the T2 files.
+- Setting the Internet Explorer search page to Google in T2-Conflicts.bat now carries a note saying it changes the web search engine.
+- Creating the empty Office 10.0, Internet Explorer 7 and System policies keys now goes to T2-Conflicts.bat instead of being left out.
+- Creating the empty DriverSearching, Firefox extensions and OneDrive policy keys now goes to T2-Conflicts.bat instead of being left out.
+- Fast access for SkyDrive now goes to T2-Conflicts.bat instead of being left out of the T2 files.
+- Changing when User Account Control notifies you about changes now goes to T2-Conflicts.bat instead of being left out.
+- Clearing the Local Security Authority protection policy now goes to T2-Conflicts.bat instead of being left out of the T2 files.
+- Clearing the policy that combines taskbar buttons now goes to T2-Conflicts.bat instead of being left out of the T2 files.
+- Clearing the Task view button or window shake policies for all users now goes to T2-Conflicts.bat instead of being left out.
+- Resetting how the Downloads folder groups files and folders now goes to T2-Conflicts.bat instead of being left out.
+- Removing the 32-bit Internet Explorer SmartScreen Filter component now goes to T2-Conflicts.bat instead of being left out.
+- Removing the Security and Maintenance desktop features now goes to T2-Conflicts.bat instead of being left out of the T2 files.
+
 ## 1.56.12
 
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer write commands that only create an empty registry key.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer apply Post actions, which add Sophia Script to the notification senders.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer set Google as the default search in Internet Explorer.
-- T2-Conflicts.bat no longer sets the Internet Explorer search page to Google.
-- T2-Conflicts.bat no longer creates the Microsoft Defender Policy Manager key.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Windows Spotlight in Settings or hide the Windows Spotlight desktop icon.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off suggested content, tips about Windows or app suggestions in the Start menu.
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the policy that combines taskbar buttons.

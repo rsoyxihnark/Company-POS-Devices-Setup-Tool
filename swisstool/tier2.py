@@ -48,6 +48,9 @@ INSANE_MIRACAST = "turns off wireless display (Miracast), which a wireless custo
 INSANE_CLOCK = "brings back the Windows 7 taskbar clock, which can break the taskbar clock and calendar on newer Windows"
 INSANE_RESTART = "stops Windows restarting by itself after updates, so updates may never finish on a POS that is left running"
 INSANE_LOGGER = "turns off a Windows diagnostic logger, so less is recorded when a POS fault has to be traced"
+INSANE_EMPTY = "only creates an empty registry key, which sets nothing on its own"
+INSANE_SEARCH = "changes the web search engine"
+INSANE_DEFAULT = "puts a setting back to its Windows default value"
 INSANE_LINES = (
     (r'reg add "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\AppCompat" /v "DisablePropPage" /t REG_DWORD /d "1" /f', "removes the Program Compatibility tab, which older POS programs may need to run"),
     (r'reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableWin32AppBackup" /t REG_DWORD /d "1" /f', "turns off the compatibility scan for backed up apps, so older POS programs may stop working after a Windows upgrade"),
@@ -71,8 +74,20 @@ INSANE_LINES = (
     (r'reg add "HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\SmartGlass" /v "UserAuthPolicy" /t REG_DWORD /d "0" /f', "turns off Smart Glass, which a phone or tablet paired with the POS may need"),
     (r'reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\ImmersiveShell" /v "UseWin32TrayClockExperience" /t REG_DWORD /d "1" /f', INSANE_CLOCK),
     (r'reg add "HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\ImmersiveShell" /v "UseWin32TrayClockExperience" /t REG_DWORD /d "1" /f', INSANE_CLOCK),
+    (r'reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v "EnableUIADesktopToggle" /t REG_DWORD /d "1" /f', "lets apps that need UI access skip the secure desktop on User Account Control prompts"),
+    (r'reg add "HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{8E74D236-7F35-4720-B138-1FED0B85EA75}" /f', "adds a SkyDrive entry to This PC in File Explorer"),
+    (r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\CLSID\{3BC4EE9F-1FC1-44DB-81FA-AD94DEC7AF30}" /f', "removes the 32-bit Internet Explorer SmartScreen Filter component"),
+    (r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\ShellServiceObjects\{F56F6FDD-AA9D-4618-A949-C1B91AF43B1A}" /f', "removes a Security and Maintenance component, so Windows may stop warning about problems on the POS"),
+    (r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "NoWindowMinimizingShortcuts" /f', INSANE_DEFAULT),
 )
-INSANE = [(re.compile("^" + re.escape(line) + "$", re.I), reason) for line, reason in INSANE_LINES]
+INSANE = [(re.compile("^" + re.escape(line) + "$", re.I), reason) for line, reason in INSANE_LINES] + [
+    (re.compile(r'\\Internet Explorer\\(SearchScopes(\\\{[^}]+\}"|" /v "DefaultScope")|Main" /v "Search Page") ', re.I), INSANE_SEARCH),
+    (re.compile(r'^reg add "[^"]+" /f$', re.I), INSANE_EMPTY),
+]
+INSANE_NAMES = [
+    (re.compile(r'\(default value\)', re.I), INSANE_DEFAULT),
+    (re.compile(r'default search|search engine', re.I), INSANE_SEARCH),
+]
 
 COM_LEFT_OUT = (
     "01afc156-f2eb-4c1c-a722-8550417d396f", "08728914-3f57-4d52-9e31-49daeca5a80a", "10964ddd-6a53-4c60-917f-7b5723014344",
@@ -265,6 +280,7 @@ UNWANTED_LINES = (
     r'reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Edge\SyncTypesListDisabled" /v "8" /t REG_SZ /d "collections" /f',
     r'reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /f',
     r'reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "DisableWindowsSpotlightOnSettings" /t REG_DWORD /d "1" /f',
+    r'reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\Explorer" /f',
     r'reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "EnableLegacyBalloonNotifications" /t REG_DWORD /d "1" /f',
     r'reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\Personalization" /f',
     r'reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\System" /f',
@@ -732,7 +748,6 @@ UNWANTED_LINES = (
     r'reg delete "HKEY_LOCAL_MACHINE\Software\Classes\CLSID\{F80FC80C-6A04-46FB-8555-D769E334E9FC}" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\Software\Classes\CLSID\{FDA74D11-C4A6-4577-9F73-D7CA8586E10D}" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\Software\Classes\CLSID\{FEEE9C23-C4E2-4A34-8C73-FE8F9786C8B4}" /f',
-    r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\CLSID\{3BC4EE9F-1FC1-44DB-81FA-AD94DEC7AF30}" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\CLSID\{a463fcb9-6b1c-4e0d-a80b-a2ca7999e25d}" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\CLSID\{BB64F8A7-BEE7-4E1A-AB8D-7D8273F7FDB6}" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Classes\WOW6432Node\CLSID\{E48B2549-D510-4A76-8A5F-FC126A6215F0}" /f',
@@ -758,7 +773,6 @@ UNWANTED_LINES = (
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\HomeFolderDesktop\NameSpace\DelegateFolders\{3936E9E4-D92C-4EEE-A85A-BC16D5EA0819}" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Map Network Drive MRU" /va /f',
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs" /va /f',
-    r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\ShellServiceObjects\{F56F6FDD-AA9D-4618-A949-C1B91AF43B1A}" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v "ConfirmFileDelete" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v "NoAutoTrayNotify" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\PushNotifications\Applications\Windows.Defender" /f',
@@ -787,7 +801,6 @@ UNWANTED_LINES = (
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "ExplorerRibbonStartsMinimized" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "HideCategoryView" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "HidePeopleBar" /f',
-    r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "NoWindowMinimizingShortcuts" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "DisableSearch" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "SearchOnTaskbarMode" /f',
     r'reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "ActiveHoursEnd" /f',
@@ -945,15 +958,11 @@ UNWANTED = [
     re.compile(r'\\Group Policy Objects\\\{7C0F6EBB-E44C-48D1-82A9-0561C4650831\}Machine\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Servicing" /v "\*\*del\.RepairContentServerSource" /t REG_SZ /d " " /f$', re.I),
     re.compile(r'photo ?viewer|ImageView_|\{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A\}', re.I),
     re.compile(r'sophia|spotlight|subscribedcontent', re.I),
-    re.compile(r'^reg add "[^"]+" /f$', re.I),
-    re.compile(r'\\Internet Explorer\\(SearchScopes(\\\{[^}]+\}"|" /v "DefaultScope")|Main" /v "Search Page") ', re.I),
     *(re.compile("^" + re.escape(line) + "$", re.I) for line in UNWANTED_LINES),
 ]
 
 UNWANTED_NAMES = [
     re.compile(r'sophia|spotlight|subscribedcontent', re.I),
-    re.compile(r'\(default value\)', re.I),
-    re.compile(r'default search|search engine', re.I),
 ]
 
 
@@ -1267,8 +1276,13 @@ def parse(raw):
     return Script(active), Script(commented)
 
 
-def insanity(command):
-    return [swisstool.INSANITY + reason for pattern, reason in INSANE if pattern.search(command)]
+def held(labels):
+    return next((reason for pattern, reason in INSANE_NAMES for label in labels if pattern.search(label)), None)
+
+
+def insanity(command, labels=()):
+    reason = next((reason for pattern, reason in INSANE if pattern.search(command)), None) or held(labels)
+    return [swisstool.INSANITY + reason] if reason else []
 
 
 def named(labels):
@@ -1289,7 +1303,7 @@ def classify(merged, original):
             verdict = COMMENTED if mine is not None and commented.touches(mine) else KEPT
         if verdict in (KEPT, CONFLICT) and unwanted(command, labels):
             verdict = LEFT_OUT
-        mad = insanity(command)
+        mad = insanity(command, labels)
         if mad and verdict in (KEPT, CONFLICT):
             verdict, notes = CONFLICT, notes + [note for note in mad if note not in notes]
         found.append((labels, command, notes, verdict))
