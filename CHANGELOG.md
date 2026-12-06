@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.56.8
+
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the display scaling (DPI) settings.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop Paint, Photos and Settings running in the background.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer open Task Manager on the Startup tab.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change the File Explorer Favorites privacy setting.
+- T2-Conflicts.bat no longer sets the Internet Explorer start page to DuckDuckGo.
+- T2-Conflicts.bat no longer changes the recommended troubleshooting preference (WindowsMitigation).
+
 ## 1.56.7
 
 - T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Microsoft Edge sync, sign-in or saving passwords.
