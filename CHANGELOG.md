@@ -1,18 +1,36 @@
 # Changelog
 
+## 1.56.4
+
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer add Reboot to Recovery to This PC.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Antimalware Scan Interface (AMSI) for the current user.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer delete the COM registrations of Windows Security and Security and Maintenance.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer delete the COM registrations of the Windows Update Medic Service (WaaSMedicSvc).
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the passive connectivity tests that show the internet connection status.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Bluetooth, its services or Windows apps' access to Bluetooth devices.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off Windows Updates or stretch quality updates to their longest deferral.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer stop devices installing extra vendor software such as Razer apps automatically.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer change how negative amounts of money are shown (iNegCurr).
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer hide every Settings page but Home.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer lower the attachment risk level.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer add Command line prompt, Take Ownership or Device Manager to the right-click menu.
+- T2-MERGED.bat, T2-ADDITIONALS.bat and T2-Conflicts.bat no longer carry Some Settings Are Managed Fix.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Windows Push Notifications service.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off reserved storage for updates.
+
 ## 1.56.3
 
-- The Windows Setup CmdLine meant for an installation image now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
-- Writes into the Windows component store (COMPONENTS) now go to T2-Conflicts.bat instead of T2-MERGED.bat.
-- Commands that pause Windows Update or turn it off, such as AllowUpdateService 0, now go to T2-Conflicts.bat instead of T2-MERGED.bat.
-- Commands that keep Edge from checking for or installing updates now go to T2-Conflicts.bat instead of T2-MERGED.bat.
-- Denying apps access to serial ports and HID devices now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
-- Turning off the Application Compatibility Engine now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
-- Deleting what Windows Security uses to report the security state of the POS now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
-- Blocking every Remote Desktop (.rdp) file now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
-- Blocking enrollment in Intune or other device management (MDM) now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
-- Turning off the Application Management (AppMgmt) service now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
-- The ready-made Start menu, Night light and Focus assist data under CloudStore now goes to T2-Conflicts.bat instead of T2-MERGED.bat.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer set the Windows Setup CmdLine meant for an installation image.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer write into the Windows component store (COMPONENTS).
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer pause Windows Update or turn it off, such as with AllowUpdateService 0.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer keep Edge from checking for or installing updates.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer deny apps access to serial ports and HID devices.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Application Compatibility Engine.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer delete what Windows Security uses to report the security state of the POS.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer block every Remote Desktop (.rdp) file.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer block enrollment in Intune or other device management (MDM).
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer turn off the Application Management (AppMgmt) service.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer carry the ready-made Start menu, Night light and Focus assist data under CloudStore.
 
 ## 1.56.2
 
@@ -33,8 +51,7 @@
 
 ## 1.56.0
 
-- Commands that would cripple a POS, such as turning off Task Scheduler or audio, now go to T2-Conflicts.bat instead of T2-MERGED.bat.
-- Every command T2-Conflicts.bat holds for crippling a POS has a # INSANITY : line below it saying why.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer carry commands that would cripple a POS, such as turning off Task Scheduler or audio.
 
 ## 1.55.4
 
