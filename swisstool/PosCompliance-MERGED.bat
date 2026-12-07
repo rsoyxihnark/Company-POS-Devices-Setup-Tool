@@ -2838,14 +2838,6 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\WindowsMediaPlayer" /v "P
 reg add "HKEY_CURRENT_USER\SOFTWARE\Wacom\Analytics" /v "Analytics_On" /t REG_SZ /d "FALSE" /f
 # Disable Automatic Driver Update
 reg add "HKEY_CURRENT_USER\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\DriverSearching" /v "SearchOrderConfig" /t REG_DWORD /d "0" /f
-# Disable Remote Assistance Connections to This Computer
-reg add "HKEY_CURRENT_USER\System\CurrentControlSet\Control\Remote Assistance" /v "fAllowToGetHelp" /t REG_DWORD /d "0" /f
-# Disable Telemetry
-reg add "HKEY_CURRENT_USER\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "4" /f
-# Disable Telemetry
-reg add "HKEY_CURRENT_USER\SYSTEM\CurrentControlSet\Services\dmwappushservice" /v "Start" /t REG_DWORD /d "4" /f
-# Disable Location
-reg add "HKEY_CURRENT_USER\System\CurrentControlSet\Services\lfsvc\Service\Configuration" /v "Status" /t REG_DWORD /d "0" /f
 # lower-ram-usage
 reg add "HKEY_CURRENT_USER\System\GameConfigStore" /v "GameDVR_EFSEFeatureFlags" /t REG_DWORD /d "0" /f
 # lower-ram-usage
@@ -5455,48 +5447,24 @@ net user defaultuser0 /delete
 wevtutil sl Microsoft-Windows-LiveId/Operational /ca:O:BAG:SYD:(A;;0x1;;;SY)(A;;0x5;;;BA)(A;;0x1;;;LA)
 # Clear the DNS cache
 ipconfig /flushdns
-# Disable TEREDO adapter
-netsh interface ipv6 set teredo disable
-# Disable Teredo tunneling
-netsh interface teredo set state disabled
 # Disable Test mode
 bcdedit /set TESTSIGNING OFF
 # Disable ZIP functionality
 regsvr32 /s /u zipfldr.dll
 # Disabling TCP heuristics
 netsh int tcp set heuristics disabled
-# Disabling Teredo/IPv6 tunneling
-netsh int teredo set state disabled
-# Disabling Windows Defender
-regsvr32 /u "C:\Program Files\Windows Defender\shellext.dll" /s
-# ECN capability enabled
-netsh int tcp set global ecncapability=enabled
 # Enable process sandbox
 setx /M MP_FORCE_USE_SANDBOX 1
-# Enabling Windows Defender
-regsvr32 "C:\Program Files\Windows Defender\shellext.dll" /s
-# Fixing LAN/network connectivity; Recovering network settings
-netsh int tcp set global autotuninglevel=normal
-# Fixing LAN/network connectivity; Recovering network settings
-netsh int tcp set global chimney=disabled
-# Fixing LAN/network connectivity; Recovering network settings
-netsh int tcp set global congestionprovider=default
-# Fixing LAN/network connectivity; Recovering network settings
-netsh int tcp set global ecncapability=disabled
-# Fixing LAN/network connectivity
-netsh int tcp set global rss=disabled
-# Fixing LAN/network connectivity
-netsh interface teredo set state type=default
 # Fixing LAN/network connectivity; Patching Web Proxy Auto Discovery
 netsh winhttp reset proxy
+# Fixing LAN/network connectivity; Recovering network settings
+netsh int tcp set global autotuninglevel=normal
 # licdll.dll
 regsvr32 /s /u licdll.dll
 # Lockscreen Image Downloader
 mkdir C:\W10-Backgrounds
 # Performing Group Policy Update; Removing Existing Local GPOs
 gpupdate /force
-# Receive Side Scaling enabled
-netsh int tcp set global rss=enabled
 # Regwizc.dll
 regsvr32 /s /u regwizc.dll
 # Remove the controversial `default0` user
@@ -5509,12 +5477,8 @@ sfc /scannow
 w32tm /config /update
 # Set NTP (time) server to `pool.ntp.org`
 w32tm /resync
-# Setting global congestion provider to 'CTCP'
-netsh int tcp set global congestionprovider=ctcp
 # Stop encrypting the paging file
 fsutil behavior set EncryptPagingFile 0
-# TCP Chimney Offloading enabled
-netsh int tcp set global chimney=enabled
 # Turn off the ISATAP tunnel adapter
 netsh interface isatap set state disabled
 # Use the pool.ntp.org time servers

@@ -1,5 +1,49 @@
 # Changelog
 
+## 1.57.1
+
+- Clearing Visual Studio licenses now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disable WGA check at logon now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Turning off the Application Experience event logs now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Turning off Adobe updates now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Blocking every Edge Update install, WebView2 included, now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Start Menu Previous Layout - Enable now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Turning off the Windows Backup service now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling Update Medic Service Plugins now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Resetting the WinHTTP proxy now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling automatic installation of Windows updates now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Securing system services now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Patching Web Proxy Auto Discovery now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Checking Search privacy settings for the lock screen and web search now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling EDGE/Chrome browser notifications now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling Shared Experience for cloud managed updates now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling Wi-Fi Sense now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling CEIP, SQMClient, UEV, AppCompat agents now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling Application Compatibility telemetry now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling Unattended Settings - Error Reporting/CEIP now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling Web Content Evaluation (SmartScreen) now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling Cloud Consumer/Experience Features now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling P2P Windows Update sharing now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Checking diagnostic SettingsRequest agents now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling diagnostic tracking Tenants / Heartbeats now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling auto-Recommended-Updates install now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling remote Scripted Diagnostics Provider query now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Checking Error Reporting privacy settings now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling Windows 11 Upgrade now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling Peernet now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling system telemetry now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Changing default telemetry proxy to localhost now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Fixing Bluetooth pairing now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Fixing LAN/network connectivity for the EapHost service now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling TCP heuristics now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- netsh TCP and Teredo commands that two settings set differently now go to PosCompliance-Conflicts.bat instead of PosCompliance-MERGED.bat.
+- Registering and unregistering the Windows Defender shellext.dll now go to PosCompliance-Conflicts.bat instead of PosCompliance-MERGED.bat.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer hold netsh or regsvr32 commands that two settings disagree on.
+- donotspy11.bat now notes that its service and Remote Assistance settings under HKEY_CURRENT_USER have no effect.
+- DoNotSpy11's service and Remote Assistance settings under HKEY_CURRENT_USER now go to PosCompliance-Conflicts.bat.
+- The T2 files no longer hold DoNotSpy11's service and Remote Assistance settings under HKEY_CURRENT_USER.
+
 ## 1.57.0
 
 - swisstool now recognises Blackbird as client 50 and writes blackbird.bat from its script.

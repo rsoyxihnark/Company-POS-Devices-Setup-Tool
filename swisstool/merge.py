@@ -20,6 +20,9 @@ NATIVE = (
     (re.compile(r"(?i)\breagentc(?:\.exe)?\s+/(enable|disable)\s*$"), lambda found: (("reagentc", "/enable or /disable"), (found.group(1).lower(),))),
     (re.compile(r"(?i)\bfsutil(?:\.exe)?\s+behavior\s+set\s+(\S+)\s+(\S+)\s*$"), lambda found: (("fsutil", found.group(1).lower()), ("set", found.group(2)))),
     (re.compile(r'(?i)\bauditpol(?:\.exe)?\s+/set\s+/subcategory:"?([^"]+?)"?\s+(/.+?)\s*$'), lambda found: (("auditpol", found.group(1).lower()), ("set", found.group(2).lower()))),
+    (re.compile(r"(?i)\bnetsh(?:\.exe)?\s+int(?:erface)?\s+tcp\s+set\s+global\s+(\w+)\s*=\s*(\S+)\s*$"), lambda found: (("netsh tcp global", found.group(1).lower()), ("set", found.group(2).lower()))),
+    (re.compile(r"(?i)\bnetsh(?:\.exe)?\s+int(?:erface)?\s+(?:teredo\s+set\s+state\s+(?:type\s*=\s*)?|ipv6\s+set\s+teredo\s+)(\S+)\s*$"), lambda found: (("netsh teredo", "state"), ("set", re.sub(r"^disable$", "disabled", found.group(1).lower())))),
+    (re.compile(r'(?i)\bregsvr32(?:\.exe)?((?:\s+/[a-z]+)*)\s+"?([^"/\s][^"]*?)"?((?:\s+/[a-z]+)*)\s*$'), lambda found: (("regsvr32", found.group(2).lower()), ("unregister" if "/u" in (found.group(1) + found.group(3)).lower().split() else "register",))),
 )
 Row = namedtuple("Row", "program names command notes")
 EXCLUDE = re.compile(r'(?i)\bfindstr((?:\s+/[a-z]+)+)\s+/c:"([^"]*)"')

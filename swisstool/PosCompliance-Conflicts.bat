@@ -175,14 +175,6 @@ reg export HKEY_LOCAL_MACHINE "%SYSTEMDRIVE%\RegBackup\HKLM.reg"
 reg export HKEY_USERS "%SYSTEMDRIVE%\RegBackup\HKU.reg"
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program deletes old exports and joins them into Backup.reg, steps left out, so a second run stops to ask before overwriting
 
-# Disable ctfmon.exe (set by 1 client)
-regsvr32 /s /u msctf.dll
-# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the computer comes out a certain way
-
-# Disable ctfmon.exe (set by 1 client)
-regsvr32 /s /u msimtf.dll
-# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the computer comes out a certain way
-
 # Removing Existing Local GPOs (set by 1 client)
 secedit /configure /cfg "%WinDir%\inf\defltbase.inf" /db defltbase.sdb /verbose
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program fills in the WinDir environment variable as it runs, so it was written here for Windows to fill in
@@ -2930,6 +2922,22 @@ reg add "HKEY_CURRENT_USER\Software\Policies\Zoom\Zoom Meetings\Meetings" /v "Mu
 # Importing SOS - Telemetry and Security GPOs... (set by 1 client)
 reg add "HKEY_CURRENT_USER\Software\Policies\Zoom\Zoom Meetings\Meetings" /v "TurnOffVideoCameraOnJoin" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program sets this through Local Group Policy with LGPO.exe, so the reg command was worked out from its registry.pol file
+
+# Disable Remote Assistance Connections to This Computer (set by 1 client)
+reg add "HKEY_CURRENT_USER\System\CurrentControlSet\Control\Remote Assistance" /v "fAllowToGetHelp" /t REG_DWORD /d "0" /f
+# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads Remote Assistance settings only from HKEY_LOCAL_MACHINE, so this copy under HKEY_CURRENT_USER has no effect
+
+# Disable Telemetry (set by 1 client)
+reg add "HKEY_CURRENT_USER\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Start" /t REG_DWORD /d "4" /f
+# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads services only from HKEY_LOCAL_MACHINE, so this copy under HKEY_CURRENT_USER has no effect
+
+# Disable Telemetry (set by 1 client)
+reg add "HKEY_CURRENT_USER\SYSTEM\CurrentControlSet\Services\dmwappushservice" /v "Start" /t REG_DWORD /d "4" /f
+# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads services only from HKEY_LOCAL_MACHINE, so this copy under HKEY_CURRENT_USER has no effect
+
+# Disable Location (set by 1 client)
+reg add "HKEY_CURRENT_USER\System\CurrentControlSet\Services\lfsvc\Service\Configuration" /v "Status" /t REG_DWORD /d "0" /f
+# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads services only from HKEY_LOCAL_MACHINE, so this copy under HKEY_CURRENT_USER has no effect
 
 # Turn fullscreen optimizations for games back on (set by 2 clients)
 reg add "HKEY_CURRENT_USER\System\GameConfigStore" /v "GameDVR_DXGIHonorFSEWindowsCompatible" /t REG_DWORD /d "0" /f
@@ -10664,10 +10672,52 @@ reg delete "HKSU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" /f
 reg delete "HKSU\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: HKSU is no registry hive, so reg.exe refuses this line and deletes nothing
 
+# Fixing LAN/network connectivity; Recovering network settings (set by 1 client)
+netsh int tcp set global chimney=disabled
+# TCP Chimney Offloading enabled (set by 1 client)
+netsh int tcp set global chimney=enabled
+
+# Setting global congestion provider to 'CTCP' (set by 1 client)
+netsh int tcp set global congestionprovider=ctcp
+# Fixing LAN/network connectivity; Recovering network settings (set by 1 client)
+netsh int tcp set global congestionprovider=default
+
+# Fixing LAN/network connectivity; Recovering network settings (set by 1 client)
+netsh int tcp set global ecncapability=disabled
+# ECN capability enabled (set by 1 client)
+netsh int tcp set global ecncapability=enabled
+
+# Fixing LAN/network connectivity (set by 1 client)
+netsh int tcp set global rss=disabled
+# Receive Side Scaling enabled (set by 1 client)
+netsh int tcp set global rss=enabled
+
+# Fixing LAN/network connectivity (set by 1 client)
+netsh interface teredo set state type=default
+# Turn off Teredo tunneling (set by 1 client)
+netsh interface teredo set state disabled
+# Turn off Teredo tunneling (set by 1 client)
+netsh interface ipv6 set teredo disable
+# Turn off Teredo tunneling (set by 1 client)
+netsh int teredo set state disabled
+
 # DisableRecoveryAndReset (set by 1 client)
 reagentc /disable
 # EnableRecoveryAndReset (set by 1 client)
 reagentc /enable
+
+# Enabling Windows Defender (set by 1 client)
+regsvr32 "C:\Program Files\Windows Defender\shellext.dll" /s
+# Disabling Windows Defender (set by 1 client)
+regsvr32 /u "C:\Program Files\Windows Defender\shellext.dll" /s
+
+# Disable ctfmon.exe (set by 1 client)
+regsvr32 /s /u msctf.dll
+# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the computer comes out a certain way
+
+# Disable ctfmon.exe (set by 1 client)
+regsvr32 /s /u msimtf.dll
+# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program makes this change only when a check it runs on the computer comes out a certain way
 
 # EnableTelemetry (set by 1 client)
 reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" /v "DOTNET_CLI_TELEMETRY_OPTOUT" /f

@@ -161,7 +161,7 @@ def merging():
         problems.append("merge.py does not write every way a value is set into PosCompliance-Conflicts.bat")
     if "# Also w; Only w\r\n" not in merged:
         problems.append("merge.py does not keep the names one program gives a command as they are")
-    for first, second in (("bcdedit /set {current} nx OptIn", "bcdedit /set {current} nx OptOut"), ("bcdedit /set {current} x y", "bcdedit /deletevalue {current} x"), ("reagentc /enable", "reagentc /disable"), ('auditpol /set /subcategory:"{X}" /success:enable /failure:enable', 'auditpol /set /subcategory:"{X}" /success:disable /failure:disable'), ("fsutil behavior set x 1", BUILT + "GEQ 1 fsutil behavior set x 2")):
+    for first, second in (("bcdedit /set {current} nx OptIn", "bcdedit /set {current} nx OptOut"), ("bcdedit /set {current} x y", "bcdedit /deletevalue {current} x"), ("reagentc /enable", "reagentc /disable"), ('auditpol /set /subcategory:"{X}" /success:enable /failure:enable', 'auditpol /set /subcategory:"{X}" /success:disable /failure:disable'), ("fsutil behavior set x 1", BUILT + "GEQ 1 fsutil behavior set x 2"), ("netsh int tcp set global rss=enabled", "netsh interface tcp set global rss=disabled"), ("netsh int teredo set state disabled", "netsh interface teredo set state type=default"), ('regsvr32 "C:\\x.dll" /s', "regsvr32 /s /u c:\\x.dll")):
         try:
             apart = merge.build([merge.Row("A", ["One"], first, []), merge.Row("B", ["Two"], second, [])], {}, ["A", "B"])
         except ValueError as error:
@@ -269,11 +269,20 @@ TIER2_INSANE = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching" /f',
     'reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\email" /v "Value" /t REG_SZ /d "Deny" /f',
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Office\\16.0\\Outlook\\Preferences" /v "UseNewOutlook" /t REG_DWORD /d "1" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\Licenses\\E79B3F9C-6543-4897-BBA5-5BFB0A02BB5C" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\EdgeUpdate" /v "InstallDefault" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\AdobeARMservice" /v "Start" /t REG_DWORD /d "4" /f',
+    'netsh winhttp reset proxy',
+    'netsh int tcp set heuristics disabled',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\t" /v "theirs" /t REG_DWORD /d "2" /f',
 ]
 TIER2_SANE = [
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard" /v "Unlocked" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings" /v "UxOption" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\EdgeUpdate" /v "InstallDefault" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\AdobeARMservice" /v "Start" /t REG_DWORD /d "2" /f',
+    'netsh winhttp show proxy',
+    'netsh int tcp set heuristics enabled',
 ]
 T2_NTP = 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\W32time\\TimeProviders\\NtpClient" /v "%s" /t REG_DWORD /d "%s" /f'
 T2_IFEO = 'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\%s.exe" /v "Debugger" /t REG_SZ /d "%%%s%%\\System32\\taskkill.exe" /f'

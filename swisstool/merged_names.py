@@ -8055,6 +8055,11 @@ NAMES = {
         "DisableTelemetry",
     ): "Turn off Microsoft Office telemetry",
     (
+        "Disable TEREDO adapter",
+        "Disable Teredo tunneling",
+        "Disabling Teredo/IPv6 tunneling",
+    ): "Turn off Teredo tunneling",
+    (
         "Disable Teredo Tunneling",
         "Disabling Teredo/IPv6 tunneling",
         "Importing SOS - Telemetry and Security GPOs...",
