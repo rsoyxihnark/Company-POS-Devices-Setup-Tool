@@ -25,6 +25,7 @@ NAMES = {
         "Disable app access to unpaired wireless devices",
         "Disable private settings",
         "Disable Sync With Devices",
+        "Disabling cross-device synchronization",
         "fix-privacy-settings",
         "Let your apps automatically share and sync info with wireless devices",
         "Loose Coupling, Synchronization Between Devices",
@@ -60,6 +61,7 @@ NAMES = {
         "Disable Timeline feature",
         "Disable User Activity History",
         "DisableActivityHistory",
+        "Disabling user activity uploading",
         "Disabling Windows Tracking.",
         "Don't Publish User Activities",
         "Group Policy > Computer Configuration\\Administrative Templates\\System\\OS Policies\\Allow publishing of User Activities => Disabled",
@@ -77,6 +79,7 @@ NAMES = {
         "Disable Upload of User Activities",
         "Disable User Activity History",
         "DisableActivityHistory",
+        "Disabling user activity uploading",
         "Disabling Windows Tracking.",
         "Don't Upload User Activities",
         "Group Policy > Computer Configuration\\Administrative Templates\\System\\OS Policies\\Allow upload of User Activities => Disabled",
@@ -144,6 +147,7 @@ NAMES = {
         "DISABLE TELEMETRY / TASKS",
         "DisableAppSuggestions",
         "Disabling content delivery",
+        "Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling Sponsored Apps:",
         "Disabling Telemetry via Group Policies",
@@ -252,6 +256,7 @@ NAMES = {
         "DISABLE TELEMETRY / TASKS",
         "DisableAppSuggestions",
         "Disabling content delivery",
+        "Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling Sponsored Apps:",
         "Disabling Telemetry via Group Policies",
@@ -296,6 +301,7 @@ NAMES = {
         "Disable File Explorer Ads",
         "Disable sync provider notifications",
         "Disabling ads in File Explorer",
+        "Disabling Shared Experience",
         "Don't show sync provider notifications",
         "Enabling Privacy and Security Focused",
         "File Explorer > Folder Options > View > Show sync provider notifications => Off",
@@ -312,6 +318,7 @@ NAMES = {
         "DISABLE TELEMETRY / TASKS",
         "DisableAppSuggestions",
         "Disabling content delivery",
+        "Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling Sponsored Apps:",
         "Disabling Telemetry via Group Policies",
@@ -330,6 +337,7 @@ NAMES = {
         "DISABLE TELEMETRY / TASKS",
         "DisableAppSuggestions",
         "Disabling content delivery",
+        "Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling Sponsored Apps:",
         "Disabling Telemetry via Group Policies",
@@ -347,6 +355,7 @@ NAMES = {
         "Disable consumer features",
         "Disable Tailored Experiences",
         "DisableTailoredExperiences",
+        "Disabling Cloud Consumer/Experience Features",
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "Do not use diagnostic data for tailored experiences",
         "Group Policy > User Configuration\\Administrative Templates\\Windows Components\\Cloud Content\\Do not use diagnostic data for tailored experiences => Enabled",
@@ -365,6 +374,7 @@ NAMES = {
         "DISABLE TELEMETRY / TASKS",
         "DisableAppSuggestions",
         "Disabling content delivery",
+        "Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling Sponsored Apps:",
         "Disabling suggestions on the Start Menu",
@@ -413,6 +423,7 @@ NAMES = {
         "Advertising ID",
         "Advertising-ID",
         "Checking Advert Info....",
+        "Clearing unique ad-tracking ID token",
         "Disable ad customization with Advertising ID",
         "Disable Advertising ID",
         "Disable and Reset Advertising ID",
@@ -473,6 +484,7 @@ NAMES = {
         "Disable Policies",
         "Disable Website Access of Language List",
         "DisableWebLangList",
+        "Disabling geolocation / FindMyDevice syncing",
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "Do not let websites provide locally relevant content by accessing language list",
         "Do not let websites provide locally relevant content by accessing my language list",
@@ -643,6 +655,7 @@ NAMES = {
         "Inking and typing settings",
         "Microsoft Cortana Restrictions",
         "Optional diagnostics and personalization",
+        "Preventing handwriting data collection",
         "Run Windows10Debloater (Community)",
         "Speech, inking and typing (Windows and Cortana)",
         "Telemetry - Disable",
@@ -670,6 +683,7 @@ NAMES = {
         "Inking and typing settings",
         "Microsoft Cortana Restrictions",
         "Optional diagnostics and personalization",
+        "Preventing handwriting data collection",
         "Run Windows10Debloater (Community)",
         "Speech, inking and typing (Windows and Cortana)",
         "Telemetry - Disable",
@@ -695,6 +709,7 @@ NAMES = {
         "DisableFeedback",
         "Disabling feedback experience",
         "Disabling Telemetry via Group Policies",
+        "Disabling Wi-Fi Sense",
         "Disabling Windows Tracking.",
         "Do not show feedback notifications",
         "do not show feedback notifications",
@@ -736,6 +751,7 @@ NAMES = {
         "Adding privacy respecting user defaults...",
         "Bing Search",
         "BingSearch",
+        "Checking Search privacy settings",
         "Disable Bing search",
         "Disable Bing Search in Start Menu",
         "Disable Bing search in start menu",
@@ -748,6 +764,7 @@ NAMES = {
         "Disable Web Search",
         "Disable web search in the search box",
         "DisableWebSearch",
+        "Disabling Bing WebSearch",
         "Disabling Cortana",
         "Disabling Cortana and Search Bar Web Connectivity.",
         "Disabling Telemetry and Related Services",
@@ -782,6 +799,13 @@ NAMES = {
         "Settings > Privacy > Camera > Allow apps to access your camera => Off",
         "Settings > Privacy > Camera > Let apps use my camera hardware => Off",
     ): "Stop Windows apps from accessing the camera",
+    (
+        "Adding privacy respecting user defaults...",
+        "Checking SettingSync Groups",
+        "disable sync of settings",
+        "Disable synchronisation of settings",
+        "fix-privacy-settings",
+    ): "Turn off syncing of your settings",
     (
         "Adding privacy respecting user defaults...",
         "Configure privacy",
@@ -822,6 +846,7 @@ NAMES = {
         "Inking & Typing Personalization",
         "Online speech recognition",
         "Optional diagnostics and personalization",
+        "Preventing Contacts sharing",
         "Run Windows10Debloater (Community)",
         "Settings > Privacy > Speech, inking, & typing > Turn off speech services and typing suggestions",
         "Speech, inking and typing (Windows and Cortana)",
@@ -847,6 +872,7 @@ NAMES = {
         "Enabling Privacy and Security Focused",
         "fix-privacy-settings",
         "Opt out of Windows privacy consent",
+        "Preventing personal information sharing",
         "Run Windows10Debloater (Community)",
         "Set privacy policy accepted state to 0",
         "Settings > Privacy > Speech, inking, & typing > Turn off speech services and typing suggestions",
@@ -915,12 +941,14 @@ NAMES = {
         "Disable app launch tracking (hides most-used apps)",
         "Disable tracking of app starts",
         "Disable Windows tracking of app starts",
+        "Disabling Shared Experience",
         "Do Not Show Recently Opened Applications",
         "Enable Track Programs In Start Menu",
         "Enabling Privacy and Security Focused",
         "Importing SOS - Telemetry and Security GPOs...",
         "Let Windows track app launched to improve Start and search",
         "Let Windows track app launches to improve Start and search results",
+        "Patching Explorer leaks",
         "Settings > Privacy > General > Let Windows track app launches... => Off",
         "Telemetry - Disable",
         "Track app launches",
@@ -971,6 +999,7 @@ NAMES = {
         "Disable diagnostic data from customizing user experiences",
         "Disable Tailored Experience using Diagnostic Data",
         "Disable Tailored Experiences",
+        "Disabling system telemetry",
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "Disabling tailored experiences",
         "Disabling Telemetry via Group Policies",
@@ -1000,6 +1029,7 @@ NAMES = {
         "Disable Notification Banners",
         "Disable Notification center",
         "DisableActionCenter",
+        "Disabling Shared Experience",
         "Disabling toast notifications",
         "Enabled Notifications",
         "System Tray Notifications & Calendar - Disable",
@@ -1051,6 +1081,7 @@ NAMES = {
         "Disable \"News and Interests\" on the taskbar",
         "Disable news and interests in the task bar",
         "Disabling Interests and News on Taskbar.",
+        "Disabling Shared Experience",
         "Hide News and interests in taskbar",
     ): "Turn off news and interests on the taskbar",
     (
@@ -1108,6 +1139,7 @@ NAMES = {
         "Disable private settings",
         "DISABLE TELEMETRY / TASKS",
         "Disabling Telemetry via Group Policies",
+        "Disabling Wi-Fi Sense",
         "Do not show feedback notifications",
         "do not show feedback notifications",
         "Microsoft Feedback",
@@ -1156,10 +1188,12 @@ NAMES = {
         "Disable the retrieve of Bing search suggestions and web results (applies only for the actual user)",
         "Disable web search",
         "Disabling Cortana and Search Bar Web Connectivity.",
+        "Disabling Shared Experience",
         "Web search and search highlights",
     ): "Turn off search box suggestions in File Explorer and Windows search",
     (
         "Adding privacy respecting user defaults...",
+        "Checking Search privacy settings",
         "Disable Bing search",
         "Disable participation in Cortana data collection",
         "Disable the retrieve of Bing search suggestions and web results (applies only for the actual user)",
@@ -1208,6 +1242,7 @@ NAMES = {
     ): "Hide the search box on the taskbar",
     (
         "Adding privacy respecting user defaults...",
+        "Checking Search privacy settings",
         "Disable device search history",
         "Disable Search History on This Device",
         "Disable storage of search input history",
@@ -1279,6 +1314,7 @@ NAMES = {
         "Disable Xbox Game Bar and Game DVR",
         "Disable Xbox Game Bar/Game DVR (game recording) for the logged-in user",
         "DisableXboxFeatures",
+        "Disabling GameDVR",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling Telemetry and Related Services",
         "Enabling Privacy and Security Focused",
@@ -1293,6 +1329,7 @@ NAMES = {
         "Adding privacy respecting user defaults...",
         "Disable Live Tiles push notifications",
         "DISABLE TELEMETRY / TASKS",
+        "Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads",
         "Disabling live tiles",
         "Enabling Privacy and Security Focused",
         "Protect Privacy",
@@ -1321,6 +1358,7 @@ NAMES = {
         "Disable Microsoft Office logging",
         "Disable Office telemetry",
         "Disable Telemetry Agent Logging",
+        "Disabling Office 15/16 logging/telemetry",
         "Disabling Telemetry and Related Services",
         "Enablelogging",
         "Microsoft Office 16 (2016)",
@@ -1333,6 +1371,7 @@ NAMES = {
         "Disable Microsoft Office logging",
         "Disable Office telemetry",
         "Disable Telemetry Agent Uploads",
+        "Disabling Office 15/16 logging/telemetry",
         "Disabling Telemetry and Related Services",
         "EnableUpload",
         "Microsoft Office 16 (2016)",
@@ -1344,6 +1383,7 @@ NAMES = {
         "Adding privacy respecting user defaults...",
         "Disable Microsoft Office logging",
         "Disable Office telemetry",
+        "Disabling Office 15/16 logging/telemetry",
         "Disabling Telemetry and Related Services",
         "Microsoft Office 15 (2013)",
         "Office v15 Telemetry",
@@ -1527,6 +1567,7 @@ NAMES = {
         "Disable Windows Defender antivirus",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling SmartScreen Web Content Evaluation",
+        "Disabling Web Content Evaluation (SmartScreen)",
         "Enable Web Content Evaluation",
         "fix-privacy-settings",
         "FullDebloat",
@@ -1806,6 +1847,7 @@ NAMES = {
     ): "Hide the Microsoft Edge button in Internet Explorer",
     (
         "Adding privacy respecting user defaults...",
+        "Disabling OneDrive",
         "Hide OneDrive from Navigation Pane",
         "Remove \"OneDrive\" from Explorer Navigation Pane",
         "Remove OneDrive folder from File Explorer",
@@ -1881,6 +1923,7 @@ NAMES = {
         "Disable Policies",
         "DISABLE TELEMETRY / TASKS",
         "Disable Windows Tips",
+        "Disabling Cloud Consumer/Experience Features",
         "Disabling consumer features",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling Sponsored Apps:",
@@ -1932,11 +1975,13 @@ NAMES = {
         "Adding privacy settings in registry...",
         "Advertising ID",
         "Block the Advertising ID for Everyone",
+        "Clearing unique ad-tracking ID token",
         "Disable ad customization with Advertising ID",
         "Disable Advertising ID",
         "Disable Advertising ID to prevent apps from evaluating the ID in different apps (system-wide setting)",
         "Disable Policies",
         "DisableAdvertisingID",
+        "Disabling Shared Experience",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\System\\User Profiles\\Turn off the advertising ID => Enabled",
         "Optional diagnostics and personalization",
@@ -1991,6 +2036,7 @@ NAMES = {
         "disable-edge-prelaunch",
         "disable-prefetch-prelaunch",
         "DisableEdgePreload",
+        "Disabling EDGE browser preloading / ShoppingAssistant",
         "Disabling Microsoft Edge Desktop Shortcut Creation and Pre-Launching.",
         "Disabling Telemetry and Related Services",
         "Integrating the Microsoft Edge Administrative Policy Templates.",
@@ -2002,6 +2048,7 @@ NAMES = {
         "Disable location",
         "Disable search's access to location",
         "Disable Windows Search Location Access",
+        "Disabling Cortana",
         "disabling cortona",
         "Do not let Cortana use location services",
         "Enabling Privacy and Security Focused",
@@ -2033,8 +2080,10 @@ NAMES = {
         "Disable the application telemetry",
         "Disable Windows Telemetry",
         "DisableTelemetry",
+        "Disabling system telemetry",
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "Disabling telemetry",
+        "Disabling telemetry uploading",
         "Disabling Telemetry via Group Policies",
         "Disabling Telemetry:",
         "Disallow Telemetry",
@@ -2063,6 +2112,7 @@ NAMES = {
         "Disable WiFi Sense for all users",
         "Disable WiFi-Sense",
         "DisableWiFiSense",
+        "Disabling Wi-Fi Sense",
         "Disabling Wi-Fi Sense OEM settings",
         "Disabling WiFi Sense.",
         "Enabling Privacy and Security Focused",
@@ -2111,6 +2161,7 @@ NAMES = {
         "Log keystrokes (WAP Push Message Routing Service)?",
         "Privacy - Stop unneeded services.",
         "Protect Privacy",
+        "Securing system services",
         "Services",
         "Setting Additional Privacy Settings...",
         "Windows Telemetry",
@@ -2130,6 +2181,7 @@ NAMES = {
         "Disable telemetry",
         "Disable the application telemetry",
         "DisableTelemetry",
+        "Disabling CEIP, SQMClient, UEV, AppCompat agents",
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "Enabling Privacy and Security Focused",
         "FullDebloat",
@@ -2153,6 +2205,7 @@ NAMES = {
         "Disable telemetry",
         "Disable the Inventory Collector",
         "DisableTelemetry",
+        "Disabling CEIP, SQMClient, UEV, AppCompat agents",
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "Enabling Privacy and Security Focused",
         "Inventory Collector",
@@ -2181,6 +2234,7 @@ NAMES = {
         "Group Policy > Computer Configuration\\Administrative Templates\\System\\Device Installation\\Prevent device metadata retrieval from the Internet => Enabled",
         "Prevent Device Companion Apps",
         "Prevent device metadata retrieval from the Internet",
+        "Preventing device meta-data collection",
         "Preventing device metadata download",
         "Privacy - Disable device metadata retrieval from the Internet.",
         "Securing local group policy for privacy (this might take a minute or two)",
@@ -2256,8 +2310,10 @@ NAMES = {
         "DISABLE TELEMETRY / TASKS",
         "DisableTelemetry",
         "Disabling Data Logging Services",
+        "Disabling system telemetry",
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "Disabling telemetry",
+        "Disabling telemetry uploading",
         "Enabling Privacy and Security Focused",
         "FullDebloat",
         "Protect Privacy",
@@ -2297,6 +2353,7 @@ NAMES = {
         "Disable Location Provider",
         "Disable private settings",
         "DisableLocation",
+        "Disabling geolocation / FindMyDevice syncing",
         "Disabling System Location Sensors.",
         "Enabling Privacy and Security Focused",
         "Global location features are enabled",
@@ -2396,6 +2453,7 @@ NAMES = {
         "DisableDefender",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling Windows Anti Spyware",
+        "Disabling Windows Defender",
         "Kill Windows Defender",
         "lower-ram-usage",
         "Privacy option - Disable Windows Defender.",
@@ -2431,6 +2489,7 @@ NAMES = {
     (
         "Adding privacy settings in registry...",
         "Configure Windows Defender SmartScreen",
+        "Configuring SmartScreen control permissions",
         "Disable Policies",
         "Disable Smart Screen",
         "Disable SmartScreen checks for apps and files",
@@ -2482,6 +2541,7 @@ NAMES = {
         "Privacy - Stop unneeded services.",
         "Protect Privacy",
         "Run Windows10Debloater (Community)",
+        "Securing system services",
         "Send data about functional issues to Microsoft (Diagnostics Tracking Service)?",
         "Services",
         "Services - Set to Manual",
@@ -2510,6 +2570,7 @@ NAMES = {
         "Enabling Privacy and Security Focused",
         "FullDebloat",
         "Microsoft (R) Diagnostics Hub Standard Collector Service",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Windows Telemetry",
     ): "Turn off the Microsoft Diagnostics Hub Standard Collector Service",
@@ -2523,6 +2584,8 @@ NAMES = {
         "Disable the Windows Customer Experience Improvement program",
         "Disable Windows Customer Experience Improvement Program",
         "DisableTelemetry",
+        "Disabling CEIP",
+        "Disabling CEIP, SQMClient, UEV, AppCompat agents",
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "Enabling Privacy and Security Focused",
         "FullDebloat",
@@ -2541,6 +2604,7 @@ NAMES = {
         "Continue experiences on this device",
         "Disable Continue Experiences",
         "Disable Cross Device Experience",
+        "Disabling Shared Experience",
         "Group Policy > Computer Configuration\\Administrative Templates\\System\\Group Policy\\Continue experiences on this device => Disabled",
     ): "Turn off continuing experiences on other devices",
     (
@@ -2573,6 +2637,14 @@ NAMES = {
         "Disable Windows Scripting Host",
         "DisableScriptHost",
     ): "Turn off Windows Script Host",
+    (
+        "Adding privacy settings in registry...",
+        "Deactivate WIFI share",
+        "Disabling Wi-Fi Sense",
+        "Do not share wifi networks",
+        "turn off wi-fi sense",
+        "WifiSense",
+    ): "Turn off Wi-Fi Sense sharing and open hotspots",
     (
         "Adding privacy settings in registry...",
         "Deactivate WIFI share",
@@ -2616,8 +2688,10 @@ NAMES = {
         "Adding privacy settings in registry...",
         "Debloatx",
         "Disable automatic restart, the user is instead asked to plan a restart",
+        "Enabling automatic installation of Windows updates",
         "FullDebloat",
         "No restart after update",
+        "Prevent update installation on shutdown/reboot",
     ): "Stop Windows from restarting by itself after updates",
     (
         "Adding privacy settings in registry...",
@@ -2644,6 +2718,7 @@ NAMES = {
         "Disabling System Location Sensors.",
         "Disabling un-needed Services...",
         "Location Tracking - Disable",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Turn off location tracking",
     ): "Turn off location tracking and the Geolocation service (lfsvc)",
@@ -2670,6 +2745,7 @@ NAMES = {
         "Adding privacy settings in registry...",
         "Deny Microsoft services to provide advanced suggestions when text is typed into the address bar",
         "Disable Enhanced AddressBar Suggestions",
+        "Disabling Shared Experience",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\Internet Explorer\\Allow Microsoft services to provide enhanced suggestions as the user types in the Address Bar => Disabled",
         "IE Optimizations",
         "Privacy - Disable enhanced, and other, suggestions.",
@@ -2729,6 +2805,7 @@ NAMES = {
         "Importing SOS - Telemetry and Security GPOs...",
         "Kill Windows Defender",
         "MRT - Disable the transmission of potentially determined malicious software",
+        "Patching Windows MRT data leaks",
         "Remove Windows Defender (Advanced)",
         "Removing Windows defender",
         "Turn off Malicious Software Removal Tool telemetry",
@@ -2747,6 +2824,7 @@ NAMES = {
         "Disable \"Program Compatibility Assistant Service\" (`PcaSvc`)",
         "Disable the Program Compatibility Assistant - reboot required to take effect",
         "Disabling un-needed Services...",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the Program Compatibility Assistant service (PcaSvc)",
     (
@@ -2767,6 +2845,7 @@ NAMES = {
         "Disable SecurityHealthService Service",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling un-needed Services...",
+        "Disabling Windows Defender",
         "Disabling Windows Defender service",
         "Setting Additional Privacy Settings...",
     ): "Turn off the Windows Security Service (SecurityHealthService)",
@@ -2918,6 +2997,7 @@ NAMES = {
         "Disable Timeline history",
         "Disable User Activity History",
         "DisableActivityHistory",
+        "Disabling Shared Experience",
         "Disabling Telemetry via Group Policies",
         "Disabling Windows Tracking.",
         "Enables Activity Feed",
@@ -2926,6 +3006,7 @@ NAMES = {
     ): "Turn off the activity feed and Timeline history",
     (
         "Adding privacy settings in registry...",
+        "Checking SettingSync Groups",
         "Disable all settings synchronization",
         "Disable Setting Sync",
         "Disable Settings Sync",
@@ -2950,6 +3031,7 @@ NAMES = {
     ): "Turn off syncing of your settings",
     (
         "Adding privacy settings in registry...",
+        "Checking SettingSync Groups",
         "Disable all settings synchronization",
         "Disable Sync",
         "Disable sync",
@@ -3004,6 +3086,7 @@ NAMES = {
         "Disable SmartScreen checks for apps and files",
         "Disable Windows Defender",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
+        "Disabling SmartScreen App checking",
         "Kill Windows Defender",
         "Microsoft Smartscreen",
         "Remove Windows Defender (Advanced)",
@@ -3042,6 +3125,7 @@ NAMES = {
     (
         "Adding privacy settings in registry...",
         "Disable automatic restart, the user is instead asked to plan a restart",
+        "Disabling auto-reboot after update install",
         "Do not force a reboot after Windows Update",
         "Never Restart While Signed In",
     ): "Do not restart automatically for updates while a user is signed in",
@@ -3145,11 +3229,13 @@ NAMES = {
         "Disable Search \"Auto Suggestions\" in the File Explorer",
         "Disabling Copilot",
         "Disabling Cortana and Search Bar Web Connectivity.",
+        "Disabling Shared Experience",
         "optimize-user-interface",
     ): "Turn off Bing search suggestions in the Windows search box",
     (
         "Adding privacy settings in registry...",
         "Disable browser geolocation",
+        "Disabling Shared Experience",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\Internet Explorer\\Turn off browser geolocation => Enabled",
         "IE Optimizations",
         "Securing local group policy for privacy",
@@ -3234,6 +3320,7 @@ NAMES = {
         "Join Microsoft MAPS",
         "Kill Windows Defender",
         "Microsoft Active Protection Service (previously SpyNet)",
+        "Patching Windows Defender data leaks",
         "Privacy - Configure Windows Defender.",
         "Remove Windows Defender (Advanced)",
         "Removing Windows defender",
@@ -3256,6 +3343,7 @@ NAMES = {
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\Windows Defender Antivirus\\MAPS\\Send file samples when further analysis is required => Never Send",
         "Importing SOS - Telemetry and Security GPOs...",
         "Kill Windows Defender",
+        "Patching Windows Defender data leaks",
         "Privacy - Configure Windows Defender.",
         "Remove Windows Defender (Advanced)",
         "Removing Windows defender",
@@ -3278,8 +3366,10 @@ NAMES = {
         "Adding privacy settings in registry...",
         "Disable Delivery Optimization service (breaks Windows Update & Store downloads)",
         "Disable Delivery Optimization service (DoSvc)",
+        "Disabling automatic installation of Windows updates",
         "Disabling Telemetry and Related Services",
         "Disabling un-needed Services...",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the Delivery Optimization service (DoSvc)",
     (
@@ -3295,6 +3385,7 @@ NAMES = {
         "DisableMediaOnlineAccess",
         "Disabling Telemetry and Related Services",
         "Disabling Telemetry via Group Policies",
+        "Disabling Windows Media Online DRM",
         "Enabling Privacy and Security Focused",
         "Importing SOS - Telemetry and Security GPOs...",
         "Microsoft Media Player Online Data Collection",
@@ -3515,6 +3606,7 @@ NAMES = {
         "Disable Xbox Game Bar and Game DVR",
         "Disable Xbox Game Bar/Game DVR (game recording)",
         "DisableXboxFeatures",
+        "Disabling GameDVR",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling Telemetry and Related Services",
         "Disabling Telemetry via Group Policies",
@@ -3546,6 +3638,7 @@ NAMES = {
         "Prevent sharing of handwriting data",
         "Prevent the determined handwriting data from being passed on to Microsoft",
         "Prevent using handwriting data",
+        "Preventing handwriting data collection",
         "Privacy - Disable and configurate Input Personalization and reporting.",
         "Turn off handwriting personalization data sharing => Enabled",
         "Tweak settings for privacy",
@@ -3624,6 +3717,7 @@ NAMES = {
         "Disable LLMNR (Link-Local Multicast Name Resolution)",
         "DisableLLMNR",
         "Disabling LLMNR",
+        "Patching Link-local Multicast Name Resolution",
         "Turn off multicast name resolution",
     ): "Turn off multicast name resolution (LLMNR)",
     (
@@ -3633,6 +3727,7 @@ NAMES = {
         "Disable Windows Spotlight (system-wide)",
         "Disable Windows Spotlight on Lock Screen",
         "Disable Windows Tips",
+        "Disabling Cloud Consumer/Experience Features",
         "Disabling Telemetry via Group Policies",
         "Enabling Privacy and Security Focused",
         "No Windows Tips",
@@ -3649,6 +3744,7 @@ NAMES = {
         "Disable OneDrive usage",
         "Disable OneDrive via Group Policies",
         "DisableOneDrive",
+        "Disabling OneDrive",
         "Disabling OneDrive folder backup",
         "Disabling OneDrive via Group Policy",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\OneDrive\\Prevent the usage of OneDrive for file storage => Enabled",
@@ -3686,6 +3782,7 @@ NAMES = {
     (
         "Adding privacy settings in registry...",
         "Disable OneDrive usage",
+        "Disabling OneDrive",
         "Importing SOS - Telemetry and Security GPOs...",
         "Prevent the usage of OneDrive for file storage",
     ): "Stop OneDrive from being used for file storage",
@@ -3708,6 +3805,7 @@ NAMES = {
         "Disabling Telemetry via Group Policies",
         "Disabling the Password Reveal Button.",
         "Importing SOS - Telemetry and Security GPOs...",
+        "Preventing password sharing",
         "Privacy/Security - Disable the password reveal button.",
         "Reveal Password",
     ): "Hide the password reveal button",
@@ -3764,6 +3862,7 @@ NAMES = {
         "DISABLE TELEMETRY / TASKS",
         "Disable Wi-Fi Sense",
         "DisableWiFiSense",
+        "Disabling Wi-Fi Sense",
         "Disabling Wi-Fi Sense auto-connect",
         "Disabling WiFi Sense.",
         "Enabling Privacy and Security Focused",
@@ -3813,11 +3912,13 @@ NAMES = {
     (
         "Adding privacy settings in registry...",
         "Disable Smart Multi-Homed Name Resolution",
+        "Patching DNS Smart Name Resolution",
         "Turn off smart multi-homed name resolution",
     ): "Turn off smart multi-homed name resolution",
     (
         "Adding privacy settings in registry...",
         "Disable SmartScreen for IE",
+        "Disabling Shared Experience",
         "Do not help protect me from malicious sites and downloads with SmartScreen Filter",
         "IE Optimizations",
         "Privacy option - Disable Internet Explorer phishing filter.",
@@ -3981,6 +4082,7 @@ NAMES = {
     (
         "Adding privacy settings in registry...",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
+        "Disabling Web Content Evaluation (SmartScreen)",
         "No SmartScreen for Store Apps",
         "Turn off Windows SmartScreen",
     ): "Turn off the SmartScreen filter for web content that Store apps use",
@@ -4008,6 +4110,7 @@ NAMES = {
     ): "Share updates and apps only with computers on the local network",
     (
         "Adding privacy settings in registry...",
+        "Disabling Shared Experience",
         "Do not use page prediction to speed up browsing, improve reading, and make my overall experience better",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\Internet Explorer\\Turn on Suggested Sites => Disabled",
         "IE Optimizations",
@@ -4187,6 +4290,7 @@ NAMES = {
     ): "Remove the Quick Note button from the Action Center",
     (
         "Adding privacy settings in registry...",
+        "Disabling OneDrive",
         "Remove OneDrive",
         "Remove Onedrive from explorer sidebar",
         "Remove OneDrive from File Explorer",
@@ -4260,6 +4364,7 @@ NAMES = {
         "Disable Cloud Optimized Content",
         "Disable consumer features",
         "Disable content that is optimised for the cloud",
+        "Disabling Cloud Consumer/Experience Features",
         "Disabling Sponsored Apps:",
     ): "Turn off cloud optimized content",
     (
@@ -4268,6 +4373,7 @@ NAMES = {
         "Disable Feedback dialogs",
         "Disable hints for Windows use",
         "Disable tips, tricks, and suggestions while using Windows",
+        "Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling Sponsored Apps:",
         "Settings > System > Notifications & actions > Get tips, tricks, and suggestions... => Off",
@@ -4283,6 +4389,7 @@ NAMES = {
     (
         "Ads, recommendations and sponsored apps",
         "Disable consumer features",
+        "Disabling Cloud Consumer/Experience Features",
         "Group Policy > User Configuration\\Administrative Templates\\Windows Components\\Cloud Content\\Turn off all Windows spotlight features => Enabled",
         "Privacy - Disable and configure Windows Spotlight for privacy.",
         "Turn off all Windows spotlight features",
@@ -4313,6 +4420,7 @@ NAMES = {
         "Disable automatic update of speech data",
         "Disable automatic updates",
         "Disable updates to the speech recognition and speech synthesis modules",
+        "Disabling OneSpeech background runtime",
         "Don't Update SpeechModel",
         "Importing SOS - Telemetry and Security GPOs...",
         "Privacy (optional) - Disable speech recognition updates.",
@@ -4329,6 +4437,7 @@ NAMES = {
         "Disable storage of clipboard history",
         "Group Policy > Computer Configuration\\Administrative Templates\\System\\OS Policies\\Allow Clipboard History => Disabled",
         "Microsoft Clipboard History",
+        "Preventing clipboard history sharing",
         "Setting Additional Privacy Settings...",
     ): "Turn off clipboard history",
     (
@@ -4342,6 +4451,7 @@ NAMES = {
         "Disable cloud sync of clipboard history",
         "Disable the transfer of the clipboard to other devices via the cloud",
         "Group Policy > Computer Configuration\\Administrative Templates\\System\\OS Policies\\Allow Clipboard synchronization across devices => Disabled",
+        "Preventing clipboard history sharing",
         "Setting Additional Privacy Settings...",
         "Tweak settings for privacy",
     ): "Turn off clipboard sync to other devices through the cloud",
@@ -4350,6 +4460,7 @@ NAMES = {
         "Allow device name to be sent in Windows diagnostic data => Disabled",
         "Disable sending device name in Windows diagnostic data",
         "Disable System Telemetry and Data Collection",
+        "Disabling system telemetry",
         "Do not send device name in diagnostic data",
         "Don't AllowDeviceNameInTelemetry",
         "Importing SOS - Telemetry and Security GPOs...",
@@ -4375,6 +4486,7 @@ NAMES = {
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "Don't Sync Messages",
         "Importing SOS - Telemetry and Security GPOs...",
+        "Preventing Messaging Cloud-Syncing",
         "Privacy - Disable setting sync for each item.",
         "Tweak settings for privacy",
     ): "Turn off cloud sync of text messages",
@@ -4395,6 +4507,7 @@ NAMES = {
         "Disable Microsoft Edge preload",
         "disable-edge-prelaunch",
         "DisableEdgePreload",
+        "Disabling EDGE browser preloading / ShoppingAssistant",
         "Disabling Telemetry and Related Services",
         "Microsoft Edge Tab Preloading",
     ): "Stop Microsoft Edge (Legacy) from preloading the start and new tab pages",
@@ -4406,10 +4519,12 @@ NAMES = {
         "Allow Online Tips",
         "Disable OnlineTips in Settings",
         "Disable suggestions and feedback requests",
+        "Disabling Shared Experience",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Control Panel\\Allow Online Tips => Disabled",
         "IE Optimizations",
         "Importing SOS - Telemetry and Security GPOs...",
+        "Patching Explorer leaks",
         "Privacy - Disable online content in Explorer.",
     ): "Turn off online tips in Settings",
     (
@@ -4417,6 +4532,11 @@ NAMES = {
         "Do not allow the computer to turn off the network adapters to save power. Not recommended for laptops",
         "EnableLocation",
     ): "Remove the policy that turns off location",
+    (
+        "Allow the computer to turn off the network adapters to save power (default value)",
+        "Do not allow the computer to turn off the network adapters to save power. Not recommended for laptops",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can access your location",
     (
         "Allow user control of local AI features",
         "Disable Edge AI Features",
@@ -4568,7 +4688,13 @@ NAMES = {
     (
         "Apply Recommended",
         "Download Updates But Ask Before Installing",
+        "Enabling automatic installation of Windows updates",
     ): "Download updates automatically but ask before installing them",
+    (
+        "Apply Recommended",
+        "Enabling automatic installation of Windows updates",
+        "Restore Defaults",
+    ): "Set the Windows Update service (wuauserv) to start manually",
     (
         "Apply Recommended",
         "Enabling Update Orchestrator Service",
@@ -4598,6 +4724,8 @@ NAMES = {
         "Disable Microsoft Account Sign-in Assistant (breaks Microsoft Store and Microsoft Account sign-in)",
         "Disable Microsoft Account Sign-in Assistant (wlidsvc)",
         "Disable MS Account Login Service",
+        "Disabling Xbox / Live ID / notification services",
+        "Securing system services",
     ): "Turn off the Microsoft Account Sign-in Assistant service (wlidsvc)",
     (
         "Applying GPO: .\\GPOs\\BasicPrivacy\\Version 21H2_Win10\\Enterprise\\GPO",
@@ -4608,6 +4736,7 @@ NAMES = {
     (
         "Ask me before running troubleshooter (default value)",
         "Disable services",
+        "Recovering services",
         "Run troubleshooter automatically, then notify me",
         "Turn on the Windows Error Reporting (default value)",
     ): "Set the Windows Error Reporting service (WerSvc) to start manually",
@@ -4714,6 +4843,23 @@ NAMES = {
         "Disable and Reset Advertising ID",
         "Disable Policies",
     ): "Reset the advertising ID",
+    (
+        "Checking diagnostic SettingsRequest agents",
+        "Disabling diagnostic tracking Tenants / Heartbeats",
+        "Registry",
+    ): "Turn off authorization for the Connected User Experiences and Telemetry service (DiagTrack)",
+    (
+        "Checking Error Reporting privacy settings",
+        "Enabling Privacy and Security Focused",
+    ): "Set the Windows Error Reporting default consent for sending reports",
+    (
+        "Checking Error Reporting privacy settings",
+        "Windows Error Reporting",
+    ): "Turn off Windows Error Reporting for the current user",
+    (
+        "Checking Search privacy settings",
+        "Disabling Cortana and Search Bar Web Connectivity.",
+    ): "Turn off Cortana in ambient mode and Cortana tips on the lock screen",
     (
         "Choose when to be notified about changes to your computer: never notify",
         "Choose when to be notified about changes to your computer: notify me only when apps try to make changes to my computer (default value)",
@@ -4834,6 +4980,10 @@ NAMES = {
         "Delete virtual memory pagefile at shutdown",
     ): "Clear the page file at shutdown",
     (
+        "Clearing printer physical location data",
+        "Securing local group policy for privacy (this might take a minute or two)",
+    ): "Set the printer physical location given by policy to anonymous",
+    (
         "Clearing subscriptions",
         "Disabling Sponsored Apps:",
     ): "Clear the subscriptions that install sponsored apps",
@@ -4868,6 +5018,7 @@ NAMES = {
     ): "Combine taskbar buttons only when the taskbar is full",
     (
         "Configure App Install Control",
+        "Configuring SmartScreen control permissions",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
     ): "Let apps be installed from anywhere (App Install Control)",
     (
@@ -4875,6 +5026,7 @@ NAMES = {
         "Disable automatic installation of Windows updates without user consent",
         "Disable forced Windows updates",
         "DisableUpdateAutoDownload",
+        "Disabling automatic installation of Windows updates",
         "Disabling Telemetry and Related Services",
         "Disabling Telemetry via Group Policies",
         "No Auto updates",
@@ -4888,6 +5040,7 @@ NAMES = {
         "Configure Automatic Updates => Notify for download and auto install",
         "Disabling Telemetry and Related Services",
         "Disabling Telemetry via Group Policies",
+        "Enabling automatic installation of Windows updates",
         "No Forced Updates",
         "No more forced updates",
         "optimize-windows-update",
@@ -4899,21 +5052,25 @@ NAMES = {
         "Security - Enable enhanced face spoofing protection.",
     ): "Turn on enhanced anti-spoofing for Windows Hello face sign-in",
     (
+        "Checking application access",
         "Configure privacy",
         "Deny Camera access for all apps",
         "Disable Access to Camera",
         "Disable app access to camera",
         "DisableCamera",
+        "Disabling application access to devices",
         "Don't Let Apps Access Camera",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access the camera => Force Deny",
         "Let Windows apps access the camera",
         "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing the camera",
     (
+        "Checking application access",
         "Configure privacy",
         "Disable Access to Account Info",
         "Disable app access to account information, name, and picture",
         "DisableUWPAccountInfo",
+        "Disabling application access to devices",
         "Don't Let Apps Access AccountInfo",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access account information => Force Deny",
         "Importing SOS - Telemetry and Security GPOs...",
@@ -4921,10 +5078,12 @@ NAMES = {
         "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing account information",
     (
+        "Checking application access",
         "Configure privacy",
         "Disable Access to Calendar",
         "Disable app access to calendar",
         "DisableUWPCalendar",
+        "Disabling application access to devices",
         "Don't Let Apps Access Calendar",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access the calendar => Force Deny",
@@ -4933,10 +5092,12 @@ NAMES = {
         "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing the calendar",
     (
+        "Checking application access",
         "Configure privacy",
         "Disable Access to Call History",
         "Disable app access to call history",
         "DisableUWPCallHistory",
+        "Disabling application access to devices",
         "Don't Let Apps Access CallHistory",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access call history => Force Deny",
@@ -4945,10 +5106,12 @@ NAMES = {
         "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing call history",
     (
+        "Checking application access",
         "Configure privacy",
         "Disable Access to Contacts",
         "Disable app access to your contacts",
         "DisableUWPContacts",
+        "Disabling application access to devices",
         "Don't Let Apps Access Contacts",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access contacts => Force Deny",
@@ -4958,10 +5121,12 @@ NAMES = {
         "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing contacts",
     (
+        "Checking application access",
         "Configure privacy",
         "Disable Access to Email",
         "Disable app access to email",
         "DisableUWPEmail",
+        "Disabling application access to devices",
         "Don't Let Apps Access Email",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access email => Force Deny",
@@ -4970,9 +5135,11 @@ NAMES = {
         "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing email",
     (
+        "Checking application access",
         "Configure privacy",
         "Disable Access to Location Info",
         "Disable app access to location",
+        "Disabling application access to devices",
         "Don't Let Apps Access Location",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access location => Force Deny",
         "Importing SOS - Telemetry and Security GPOs...",
@@ -4981,10 +5148,12 @@ NAMES = {
         "Turn off Location for this device",
     ): "Stop Windows apps from accessing location",
     (
+        "Checking application access",
         "Configure privacy",
         "Disable Access to Messaging",
         "Disable app access to messaging (SMS / MMS)",
         "DisableUWPMessaging",
+        "Disabling application access to devices",
         "Don't Let Apps Access Messaging",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access messaging => Force Deny",
@@ -4993,9 +5162,11 @@ NAMES = {
         "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing messaging",
     (
+        "Checking application access",
         "Configure privacy",
         "Disable Access to Motion / Activity",
         "Disable app access to motion activity",
+        "Disabling application access to devices",
         "Don't Let Apps Access Motion",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access motion => Disabled",
@@ -5004,10 +5175,12 @@ NAMES = {
         "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing motion data",
     (
+        "Checking application access",
         "Configure privacy",
         "Disable Access to Radios",
         "Disable app access to radios",
         "DisableUWPRadios",
+        "Disabling application access to devices",
         "Don't Let Apps Access Radios",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps control radios => Force Deny",
@@ -5025,11 +5198,13 @@ NAMES = {
         "Windows Network Connectivity Status Indicator active tests",
     ): "Turn off the internet tests of the Network Connectivity Status Indicator",
     (
+        "Checking application access",
         "Configure privacy",
         "Disable app access to non-coupled devices",
         "Disable app access to unpaired wireless devices",
         "Disable Sync With Unpaired Devices",
         "DisableUWPOtherDevices",
+        "Disabling application access to devices",
         "Don't Let Apps Sync With Devices",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps communicate with unpaired devices => Force Deny",
@@ -5040,8 +5215,10 @@ NAMES = {
         "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from syncing with devices",
     (
+        "Checking application access",
         "Configure privacy",
         "Disable app access to trusted devices",
+        "Disabling application access to devices",
         "Don't Let Apps Access TrustedDevices",
         "Enabling Privacy and Security Focused",
         "Importing SOS - Telemetry and Security GPOs...",
@@ -5058,6 +5235,7 @@ NAMES = {
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\Maps\\Turn off Automatic Download and Update of Map Data => Enabled",
         "Importing SOS - Telemetry and Security GPOs...",
+        "Patching Maps/SystemSettings leaks",
         "Privacy - Disable automatic downloads of Map data.",
         "Turn off Auto Maps Update",
         "Turn off Automatic Download and Update of Map Data",
@@ -5088,6 +5266,7 @@ NAMES = {
     ): "Turn off the Windows Messenger Customer Experience Improvement Program",
     (
         "Configure privacy",
+        "Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads",
         "Disabling Microsoft Toast and Lockscreen Notifications.",
         "Toast notifications",
     ): "Turn off toast notifications from apps",
@@ -5132,11 +5311,13 @@ NAMES = {
         "Configure SMB v1 client driver",
         "Disable insecure \"SMBv1\" protocol",
         "Importing SOS - Telemetry and Security GPOs...",
+        "Securing system services",
     ): "Turn off the SMBv1 client driver (mrxsmb10)",
     (
         "Configure SMB v1 server",
         "Disable SMB Protocol (sharing files and printers)",
         "Importing SOS - Telemetry and Security GPOs...",
+        "Patching Windows SMB data leaks",
     ): "Turn off the SMBv1 protocol on the file and printer sharing server",
     (
         "Configure Solicited Remote Assistance",
@@ -5174,7 +5355,9 @@ NAMES = {
     (
         "Connected Devices Platform User Service",
         "Disable Connected Devices Platform User Service (CDPUserSvc)",
+        "Disabling Task View / virtual desktops",
         "Disabling un-needed Services...",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the Connected Devices Platform User Service (CDPUserSvc)",
     (
@@ -5189,6 +5372,7 @@ NAMES = {
         "Contact Data",
         "Disabling Telemetry and Related Services",
         "Disabling un-needed Services...",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the Contact Data indexing service (PimIndexMaintenanceSvc)",
     (
@@ -5211,6 +5395,10 @@ NAMES = {
         "qmenable",
     ): "Leave the Customer Experience Improvement Program in Microsoft Office 2016",
     (
+        "CVE-2022-30190 Security gap",
+        "Disabling MSDT-URL protocol",
+    ): "Remove the ms-msdt link protocol behind the CVE-2022-30190 security gap",
+    (
         "DARK THEME",
         "Set the default app mode to light (default value)",
         "SetAppsLightMode",
@@ -5228,6 +5416,7 @@ NAMES = {
         "DataCollectionPublishingService",
         "DcpSvc",
         "Delete Keylogger and Telemetry",
+        "Securing system services",
     ): "Turn off the Data Collection Publishing Service (DcpSvc)",
     (
         "Debloatx",
@@ -5246,6 +5435,7 @@ NAMES = {
         "FullDebloat",
         "Privacy - Delete, or disable, unneeded services.",
         "Privacy - Stop unneeded services.",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Telemetry of third-party apps (Template)",
         "Windows Media Player Network Sharing Service",
@@ -5261,6 +5451,7 @@ NAMES = {
         "Do Not Download Device Icons and Info",
         "Enabling Privacy and Security Focused",
         "FullDebloat",
+        "Preventing device meta-data collection",
         "Remove Telemetry and Data Collection and Disable Cortana",
     ): "Stop Windows Update from collecting hardware information",
     (
@@ -5281,6 +5472,7 @@ NAMES = {
         "DisableUpdateMSRT",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling Sponsored Apps:",
+        "Disabling Windows Malicious Software Removal Tool updates",
         "FullDebloat",
         "Kill Windows Defender",
         "Remove Telemetry and Data Collection and Disable Cortana",
@@ -5293,6 +5485,7 @@ NAMES = {
         "Disable Steps Recorder",
         "Disable Steps Recorder (collects screenshots, mouse/keyboard input and UI data)",
         "Disable user steps recorder",
+        "Disabling CEIP, SQMClient, UEV, AppCompat agents",
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "FullDebloat",
         "Microsoft steps recorder for error reporting",
@@ -5316,6 +5509,7 @@ NAMES = {
         "FullDebloat",
         "Hide recent items in Start",
         "Hide Recommended section on Start",
+        "Patching Explorer leaks",
     ): "Stop tracking recently opened documents in Start and Jump Lists",
     (
         "Debloatx",
@@ -5329,6 +5523,7 @@ NAMES = {
     (
         "Defer side-updates",
         "Disable Windows Updates for other products (e.g. Microsoft Office)",
+        "Disabling P2P Windows Update sharing",
     ): "Turn off updates for other Microsoft products through Windows Update",
     (
         "Defer Windows Upgrades",
@@ -5337,6 +5532,7 @@ NAMES = {
     (
         "Delete Keylogger and Telemetry",
         "Disable Application Experience Service",
+        "Securing system services",
     ): "Turn off the Application Experience service (AeLookupSvc)",
     (
         "Delete Keylogger and Telemetry",
@@ -5361,6 +5557,7 @@ NAMES = {
         "Disable Windows Error Reporting Service (WerSvc)",
         "Disabling un-needed Services...",
         "Enabling Privacy and Security Focused",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Telemetry - Disable",
         "Turn off the Windows Error Reporting",
@@ -5382,6 +5579,8 @@ NAMES = {
         "DisableXboxFeatures",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling un-needed Services...",
+        "Disabling Xbox / Live ID / notification services",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Xbox Live Auth Manager",
         "Xbox related => Disabled",
@@ -5396,6 +5595,8 @@ NAMES = {
         "DisableXboxFeatures",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling un-needed Services...",
+        "Disabling Xbox / Live ID / notification services",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Xbox Live Game Save",
         "Xbox related => Disabled",
@@ -5410,6 +5611,8 @@ NAMES = {
         "DisableXboxFeatures",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling un-needed Services...",
+        "Disabling Xbox / Live ID / notification services",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Xbox Live Networking Service",
         "Xbox related => Disabled",
@@ -5417,11 +5620,13 @@ NAMES = {
     (
         "Delete Keylogger and Telemetry",
         "Disable Sync Host",
+        "Disabling OneDrive",
         "Disabling OneSync Service",
         "Disabling Telemetry and Related Services",
         "Disabling un-needed Services...",
         "Microsoft OneDrive",
         "Microsoft OneDrive - Remove",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Sync Host",
     ): "Turn off the Sync Host service (OneSyncSvc)",
@@ -5429,17 +5634,20 @@ NAMES = {
         "Delete Keylogger and Telemetry",
         "Disable UPNP Service (Universal Plug and Play)",
         "Disabling un-needed Services...",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off network discovery and proxy auto-detect services (SSDPSRV, upnphost, WinHttpAutoProxySvc)",
     (
         "Delete Keylogger and Telemetry",
         "Disabling SSDP Discovery",
         "Disabling un-needed Services...",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the SSDP Discovery service (SSDPSRV)",
     (
         "Delete Keylogger and Telemetry",
         "Disabling WPAD service",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the WinHTTP Web Proxy Auto-Discovery service (WPAD)",
     (
@@ -5454,6 +5662,7 @@ NAMES = {
         "Disabling Distributed Link Tracking Client",
         "Disabling services",
         "Disabling un-needed Services...",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the Distributed Link Tracking Client service (TrkWks)",
     (
@@ -5464,6 +5673,8 @@ NAMES = {
         "Disabling un-needed Services...",
         "Privacy - Delete, or disable, unneeded services.",
         "Privacy - Stop unneeded services.",
+        "Recovering services",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Windows Remote Registry",
     ): "Turn off the Remote Registry service",
@@ -5483,6 +5694,7 @@ NAMES = {
     (
         "Delete services",
         "Disabling Diagnostic Policy Service",
+        "Securing system services",
     ): "Turn off the Diagnostic Policy Service (DPS)",
     (
         "Delivery Optimization",
@@ -5492,6 +5704,7 @@ NAMES = {
     ): "Turn off Bing in Windows search by policy",
     (
         "Delivery Optimization",
+        "Disabling P2P Windows Update sharing",
         "Download Mode",
     ): "Set Delivery Optimization to simple downloads with no peer to peer sharing",
     (
@@ -5534,10 +5747,12 @@ NAMES = {
         "Disable the standard app for the headset button",
     ): "Stop apps from using voice activation, including from the headset button",
     (
+        "Checking application access",
         "Deny Microphone access for all apps",
         "Disable Access to Microphone",
         "Disable app access to microphone (breaks Sound Recorder)",
         "DisableMicrophone",
+        "Disabling application access to devices",
         "Don't Let Apps Access Microphone",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access the microphone => Force Deny",
         "Let Windows apps access the microphone",
@@ -5558,6 +5773,7 @@ NAMES = {
         "Disabling un-needed Services...",
         "Privacy - Delete, or disable, unneeded services.",
         "Privacy - Stop unneeded services.",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the Retail Demo service",
     (
@@ -5643,8 +5859,10 @@ NAMES = {
     (
         "Disable \"Diagnostic Execution Service\" (`diagsvc`)",
         "Disabling Diagnostic Execution Service",
+        "Disabling Diagnostic Policy Service",
         "Disabling un-needed Services...",
         "Enabling Privacy and Security Focused",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Windows Telemetry",
     ): "Turn off the Diagnostic Execution Service (diagsvc)",
@@ -5701,6 +5919,8 @@ NAMES = {
         "Disabling NVIDIA Telemetry",
         "Disabling Telemetry and Related Services",
         "NVidia Telemetry System Service",
+        "Recovering services",
+        "Securing system services",
     ): "Turn off the NVIDIA Telemetry Container service",
     (
         "Disable \"Order Prints\" picture task",
@@ -5728,6 +5948,7 @@ NAMES = {
         "Disable \"Program Compatibility Assistant (PCA)\" feature",
         "Disable Application Compatibility Engine",
         "Disable telemetry",
+        "Disabling CEIP, SQMClient, UEV, AppCompat agents",
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "Remove Everything",
         "Remove Telemetry Etc",
@@ -5746,6 +5967,7 @@ NAMES = {
         "Razer Game Scanner",
     ): "Turn off the Razer Game Scanner Service",
     (
+        "Checking Search privacy settings",
         "Disable \"Search Highlights\" in the taskbar search box",
         "Disable search with AI in search box",
         "Hide search highlights",
@@ -5769,6 +5991,7 @@ NAMES = {
     (
         "Disable \"Update Orchestrator Service\" (`UsoSvc`)",
         "Disable Updates",
+        "Disabling automatic installation of Windows updates",
         "Disabling Update Orchestrator Service",
         "Tiny11 Core",
         "Update Orchestrator Service",
@@ -5810,12 +6033,15 @@ NAMES = {
         "Disable Windows Insider Service",
         "Disabling Windows Insider Service",
         "Enabling Privacy and Security Focused",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Windows Insider Service",
     ): "Turn off the Windows Insider Service (wisvc)",
     (
         "Disable \"Windows Update Medic Service\" (`WaaSMedicSvc`)",
+        "Disabling automatic installation of Windows updates",
         "Disabling Windows Update Medic Service",
+        "Securing system services",
         "Tiny11 Core",
         "Windows Update Medic Service",
     ): "Turn off the Windows Update Medic Service (WaaSMedicSvc)",
@@ -5826,6 +6052,7 @@ NAMES = {
         "Disable Updates",
         "Disable Windows Update",
         "Disable Windows Update Service",
+        "Disabling automatic installation of Windows updates",
         "Disabling Windows Update Service",
         "Disabling Windows Update...",
         "Stop Windows Update",
@@ -5857,9 +6084,11 @@ NAMES = {
         "Disable Edge 3P Telemetry",
     ): "Turn off Microsoft Edge telemetry from third-party search results pages",
     (
+        "Checking application access",
         "Disable Access to Diagnostic Data",
         "Disable app access to information about other apps",
         "DisableUWPDiagInfo",
+        "Disabling application access to devices",
         "Don't Let Apps get Diagnostic Info",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access diagnostic information about other apps => Force Deny",
@@ -5874,9 +6103,11 @@ NAMES = {
         "Let Windows apps access an eye tracker device => Force Deny",
     ): "Stop Windows apps from accessing an eye tracker",
     (
+        "Checking application access",
         "Disable Access to Notifications",
         "Disable app access to notifications",
         "DisableUWPNotifications",
+        "Disabling application access to devices",
         "Don't Let Apps Access Notifications",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access notifications => Force Deny",
@@ -5885,9 +6116,11 @@ NAMES = {
         "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing notifications",
     (
+        "Checking application access",
         "Disable Access to Tasks",
         "Disable app access to tasks",
         "DisableUWPTasks",
+        "Disabling application access to devices",
         "Don't Let Apps Access Tasks",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps access Tasks => Force Deny",
@@ -5896,9 +6129,11 @@ NAMES = {
         "Privacy - Disable (force deny) app access to personal data.",
     ): "Stop Windows apps from accessing tasks",
     (
+        "Checking application access",
         "Disable access to voice activation on this machine",
         "Disable app access to voice activation",
         "DisableUWPVoiceActivation",
+        "Disabling application access to devices",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps activate with voice => Force Deny",
         "Importing SOS - Telemetry and Security GPOs...",
         "Let Windows apps activate with voice",
@@ -5939,6 +6174,7 @@ NAMES = {
         "Disable rotating lock screen backgrounds (Windows Spotlight) for the logged-in user",
         "Disable Windows Spotlight",
         "Disable Windows Spotlight Lock Screen",
+        "Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Settings > Personalization > Lock screen > Background => Picture",
         "Turn off Windows spotlight features",
@@ -5951,6 +6187,7 @@ NAMES = {
         "Disable lock screen Spotlight",
         "Disable rotating lock screen backgrounds (Windows Spotlight) for the logged-in user",
         "Disable suggestions and feedback requests",
+        "Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Settings > Personalization > Lock screen > Get fun facts, tips, and more... => Off",
         "Turn off lock screen tips",
@@ -5963,6 +6200,7 @@ NAMES = {
         "Disable Bluetooth Advertising",
     ): "Turn off Bluetooth advertising",
     (
+        "Clearing unique ad-tracking ID token",
         "Disable Advertising ID",
         "Disable Advertising ID for Relevant Ads",
         "Disable Advertising ID to prevent apps from evaluating the ID in different apps (system-wide setting)",
@@ -6034,8 +6272,10 @@ NAMES = {
         "Disable app access to music libraries",
     ): "Stop Windows apps from accessing the music library",
     (
+        "Checking application access",
         "Disable app access to background activity (breaks Cortana, Search, live tiles, notifications)",
         "DisableUWPBackgroundApps",
+        "Disabling application access to devices",
         "Do not let any apps to run in background",
         "Don't Let Apps Run In Background",
         "General (optional) - Disable all apps from running in the background.",
@@ -6080,9 +6320,11 @@ NAMES = {
         "Enabling Privacy and Security Focused",
     ): "Stop Windows apps from accessing motion data",
     (
+        "Checking application access",
         "Disable app access to phone calls (breaks phone calls through Phone Link)",
         "Disable Phone Calls on this Device",
         "DisableUWPPhoneCalls",
+        "Disabling application access to devices",
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps make phone calls => Disabled",
         "Importing SOS - Telemetry and Security GPOs...",
@@ -6114,8 +6356,10 @@ NAMES = {
         "Prevent Apps From Taking Screenshots",
     ): "Stop Windows apps from taking screenshots",
     (
+        "Checking application access",
         "Disable app access to voice activation on locked system",
         "DisableUWPVoiceActivation",
+        "Disabling application access to devices",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\App Privacy\\Let Windows apps activate with voice while the system is locked => Force Deny",
         "Importing SOS - Telemetry and Security GPOs...",
         "Let Windows apps activate with voice while the system is locked",
@@ -6124,6 +6368,7 @@ NAMES = {
         "Disable App Diagnostics",
         "Disable diagnostic data from customizing user experiences",
         "Disable Tailored Experience using Diagnostic Data",
+        "Disabling system telemetry",
         "Limit Tailored Experiences",
         "Settings > Privacy > Diagnostics & feedback > Let Microsoft offer you tailored experiences... => Off",
         "Settings > Privacy > Diagnostics & feedback > Let Microsoft provide more tailored experiences... => Off",
@@ -6149,6 +6394,7 @@ NAMES = {
     (
         "Disable Auto Suggest",
         "Disable Policies",
+        "Disabling Shared Experience",
         "IE Optimizations",
     ): "Turn off AutoSuggest in address bars and the Run box",
     (
@@ -6164,6 +6410,7 @@ NAMES = {
         "Disable automatic cloud configuration downloads",
         "Disable downloading of OneSettings configuration settings",
         "Disable OneSettings Downloads",
+        "Disabling system telemetry",
     ): "Turn off OneSettings downloads of cloud configuration",
     (
         "Disable Automatic Device Encryption",
@@ -6192,6 +6439,7 @@ NAMES = {
     (
         "Disable automatic login after finishing updates",
         "DisableAutoRestartSignOn",
+        "Disabling Automatic Restart Sign-On",
         "Disabling automatic restart sign-on",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\Windows Logon Options\\Sign-in last interactive user automatically after a system-initiated restart => Enabled",
         "Sign-in and lock last interactive user automatically after a restart",
@@ -6204,6 +6452,7 @@ NAMES = {
         "Enabling Privacy and Security Focused",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\Maps\\Turn off unsolicited network traffic on the Offline Maps settings page => Enabled",
         "Importing SOS - Telemetry and Security GPOs...",
+        "Patching Maps/SystemSettings leaks",
         "Prevent network traffic from merely opening the maps settings page",
         "Privacy - Disable automatic downloads of Map data.",
         "Turn off unsolicited Maps Downloads",
@@ -6243,6 +6492,7 @@ NAMES = {
         "Disable the Windows Update feature! IS NOT RECOMMENDED!",
         "Disable Updates",
         "Disable Windows Updates",
+        "Disabling automatic installation of Windows updates",
         "Disabling Windows Update...",
         "optimize-windows-update",
         "Tiny11 Core",
@@ -6268,6 +6518,7 @@ NAMES = {
     ): "Remove the startup delay for apps that start with Windows",
     (
         "Disable background clipboard data collection (`cbdhsvc`) (breaks clipboard history and sync)",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the Clipboard User Service (cbdhsvc)",
     (
@@ -6348,12 +6599,14 @@ NAMES = {
         "Settings > System > Clipboard > Paste text on your other devices... => Off",
     ): "Turn off clipboard sync to other devices through the cloud",
     (
+        "Checking Search privacy settings",
         "Disable cloud content search for the Microsoft account",
         "Disable Microsoft account cloud content search",
         "Disable personal cloud content search in taskbar",
         "Settings > Search > Permissions & History > Allow Windows Search to provide results from your Microsoft account. => Off",
     ): "Turn off Microsoft account cloud content in Windows search",
     (
+        "Checking Search privacy settings",
         "Disable cloud content search for the work or school account",
         "Disable personal cloud content search in taskbar",
         "Disable work or school cloud content search",
@@ -6362,6 +6615,7 @@ NAMES = {
     (
         "Disable Cloud Notification",
         "Disable Live Tiles",
+        "Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads",
         "Importing SOS - Telemetry and Security GPOs...",
         "Turn off notifications network usage",
     ): "Turn off cloud notifications for apps",
@@ -6372,6 +6626,7 @@ NAMES = {
     (
         "Disable cloud-based speech recognition",
         "Disable Online Speech Recognition",
+        "Disabling OneSpeech background runtime",
         "Disabling Telemetry:",
         "Enabling Privacy and Security Focused",
         "Online speech recognition",
@@ -6386,6 +6641,7 @@ NAMES = {
     (
         "Disable commercial usage of collected data",
         "Disable System Telemetry and Data Collection",
+        "Disabling system telemetry",
     ): "Turn off commercial use of collected diagnostic data",
     (
         "Disable Compatibility Telemetry",
@@ -6401,7 +6657,9 @@ NAMES = {
     ): "Stop the Compatibility Telemetry Runner (CompatTelRunner) from starting",
     (
         "Disable Connected Devices Platform Service (CDPSvc)",
+        "Disabling Task View / virtual desktops",
         "Disabling un-needed Services...",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the Connected Devices Platform service (CDPSvc)",
     (
@@ -6416,6 +6674,7 @@ NAMES = {
         "Microsoft Edge > New tab > Page Settings > Page layout Custom > Content => Content off",
     ): "Turn off Spotlight recommendations in Microsoft Edge",
     (
+        "Checking Search privacy settings",
         "Disable consumer features",
         "Disable Highlights",
         "Disable the search highlights in the taskbar",
@@ -6532,6 +6791,7 @@ NAMES = {
         "Disabling Cortana and Search Bar Web Connectivity.",
     ): "Turn off Cortana voice support during Windows setup",
     (
+        "Checking Search privacy settings",
         "Disable Cortana's device history usage",
         "Disabling Cortana",
     ): "Stop Cortana from using your device history",
@@ -6550,6 +6810,10 @@ NAMES = {
         "Privacy - Configure Windows Defender.",
     ): "Turn off the Windows Defender Block at First Sight feature",
     (
+        "Disable Defender Antivirus automatic file submission to Microsoft",
+        "Patching Windows Defender data leaks",
+    ): "Never send Microsoft Defender Antivirus file samples to Microsoft",
+    (
         "Disable Defender Antivirus boot driver",
         "Disabling Windows Defender service",
     ): "Turn off the Microsoft Defender Antivirus boot driver",
@@ -6558,6 +6822,7 @@ NAMES = {
         "Disable submission of Windows Defender findings (w/ elevated privileges)",
         "Don't allow SpyNet",
         "fix-privacy-settings",
+        "Patching Windows Defender data leaks",
         "Windows Defender collection",
     ): "Turn off Windows Defender reporting to Microsoft Active Protection Service (SpyNet)",
     (
@@ -6610,12 +6875,18 @@ NAMES = {
         "Turn off Application Guard",
     ): "Turn off Windows Defender Application Guard",
     (
+        "Disable Defender Signature Updates",
+        "Patching Windows Defender data leaks",
+    ): "Get Microsoft Defender signature updates only from file shares",
+    (
         "Disable device sensors",
         "Disable private settings",
         "Disable Sensors",
         "Disable sensors for locating the system",
         "Disable sensors for locating the system and its orientation",
         "DisableSensors",
+        "Disabling geolocation / FindMyDevice syncing",
+        "Disabling sensors",
         "Disabling System Location Sensors.",
         "Location Sensors",
         "Privacy - Disable location and sensors.",
@@ -6640,6 +6911,7 @@ NAMES = {
     (
         "Disable diagnostic data submission",
         "Disable Telemetry (2/2)",
+        "Disabling Office 15/16 logging/telemetry",
         "Send Telemetry",
         "sendtelemetry",
     ): "Stop Microsoft Office from sending telemetry",
@@ -6648,6 +6920,10 @@ NAMES = {
         "Limit collection of additional diagnostic logs",
         "Limit Diagnostic Log Collection",
     ): "Limit diagnostic log collection",
+    (
+        "Disable diagnostics data processing for Business cloud",
+        "Disabling system telemetry",
+    ): "Turn off diagnostic data processing for Windows Update for Business cloud",
     (
         "Disable Display of office.com Files in Explorer",
         "Disable display of office.com files in Explorer",
@@ -6765,6 +7041,7 @@ NAMES = {
         "Disable Shopping Assistant",
         "Disable shopping assistant",
         "Disable shopping assistant in Microsoft Edge",
+        "Disabling EDGE browser preloading / ShoppingAssistant",
         "Group Policy > Computer Configuration\\Administrative Templates\\Microsoft Edge\\Shopping in Microsoft Edge Enabled => Disabled",
         "Microsoft Edge - Debloat",
     ): "Turn off the shopping assistant in Microsoft Edge",
@@ -6828,6 +7105,7 @@ NAMES = {
         "Disable error reporting",
         "Disabling un-needed Services...",
         "Enabling Privacy and Security Focused",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Windows Error Reporting",
     ): "Turn off Windows Error Reporting support (wercplsupport)",
@@ -6910,6 +7188,8 @@ NAMES = {
         "DisableXboxFeatures",
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling un-needed Services...",
+        "Disabling Xbox / Live ID / notification services",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Xbox Accessory Management Service",
         "Xbox related => Disabled",
@@ -6921,6 +7201,7 @@ NAMES = {
     (
         "Disable GameDVR and Broadcast User Service (BcastDVRUserService)",
         "Disabling un-needed Services...",
+        "Securing system services",
     ): "Turn off the GameDVR and Broadcast User Service",
     (
         "Disable Help Experience Program",
@@ -6943,6 +7224,7 @@ NAMES = {
         "Disable Policies",
         "DisableFastStartup",
         "Disabling Fast Boot",
+        "Disabling Hiberboot/FastStartup",
         "lower-ram-usage",
         "Tweaking registry for customization",
     ): "Turn off Fast Startup",
@@ -6961,6 +7243,8 @@ NAMES = {
     (
         "Disable hidden remote file access via administrative shares (breaks remote system management software)",
         "DisableAdminShares",
+        "Disabling SMB over NetBIOS / Shares",
+        "Disabling SMB/NetBT shares",
     ): "Turn off the hidden administrative shares, which some remote management software needs",
     (
         "Disable Highlighting of Misspelled Words",
@@ -6993,6 +7277,10 @@ NAMES = {
         "Network security: LAN Manager authentication level",
         "Refuse LM and NTLMv1 Authentication",
     ): "Send NTLMv2 only and refuse LM and NTLM (LAN Manager authentication level)",
+    (
+        "Disable insecure \"SMBv1\" protocol",
+        "Securing system services",
+    ): "Make the Workstation service depend on SMBv2 instead of the insecure SMBv1 driver",
     (
         "Disable insecure \"TLS 1.0\" protocol",
         "Disable TLS 1.0",
@@ -7035,6 +7323,7 @@ NAMES = {
     (
         "Disable Internet Explorer InPrivate logging",
         "Enabling Privacy and Security Focused",
+        "Patching Internet Explorer/Edge data leaks",
         "Privacy - Disable Internet Explorer InPrivate logging.",
     ): "Turn off InPrivate logging in Internet Explorer",
     (
@@ -7093,6 +7382,7 @@ NAMES = {
         "Disabling Telemetry and Related Services",
         "Disabling un-needed Services...",
         "MessagingService",
+        "Securing system services",
     ): "Turn off the Messaging Service",
     (
         "Disable metadata retrieval",
@@ -7177,6 +7467,7 @@ NAMES = {
     ): "Turn off Narrator online services, such as image descriptions and page titles",
     (
         "Disable Network Throttling",
+        "Disabling network speed throttling",
         "lower-ram-usage",
     ): "Turn off network throttling for multimedia",
     (
@@ -7273,6 +7564,7 @@ NAMES = {
     ): "Keep Word solutions out of the Microsoft Office 2016 Telemetry Dashboard",
     (
         "Disable Office telemetry",
+        "Disabling Office 15/16 logging/telemetry",
         "Enable File Obfuscation in Telemetry Agent",
         "EnableFileObfuscation",
         "Microsoft Office 16 (2016)",
@@ -7292,6 +7584,7 @@ NAMES = {
     ): "Stop Microsoft Office 2016 feedback from including screenshots",
     (
         "Disable Office telemetry",
+        "Disabling Office 15/16 logging/telemetry",
         "Microsoft Office 15 (2013)",
     ): "Hide file names in Microsoft Office 2013 telemetry logs",
     (
@@ -7309,8 +7602,13 @@ NAMES = {
         "Security - Block Macros and other content execution.",
     ): "Block macros in Office files that come from the internet",
     (
+        "Disable OneDrive",
+        "Disabling geolocation / FindMyDevice syncing",
+    ): "Deny all access to removable storage by policy",
+    (
         "Disable OneDrive access to network before login",
         "Disable OneDrive Network Traffic Pre User SignIn",
+        "Disabling OneDrive",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\OneDrive\\Prevent OneDrive from generating network traffic until the user signs in to OneDrive => Enabled",
         "Importing SOS - Telemetry and Security GPOs...",
         "Prevent OneDrive from generating network traffic before user sign-in",
@@ -7376,6 +7674,7 @@ NAMES = {
         "Microsoft Cortana Restrictions",
     ): "Stop Windows from collecting your contacts for speech and typing personalization",
     (
+        "Checking Search privacy settings",
         "Disable Policies",
         "Don't Update Search Companion",
         "Importing SOS - Telemetry and Security GPOs...",
@@ -7389,6 +7688,7 @@ NAMES = {
         "Security - Force enable Data Execution Prevention (DEP).",
     ): "Keep Data Execution Prevention (DEP) turned on",
     (
+        "Checking Error Reporting privacy settings",
         "Disable Policies",
         "Error Reporting related",
         "Privacy - Disable and configure Windows Error Reporting.",
@@ -7401,6 +7701,7 @@ NAMES = {
         "Securing local group policy for privacy",
     ): "Turn off Active Help",
     (
+        "Checking Error Reporting privacy settings",
         "Disable Policies",
         "Privacy - Disable and configure Windows Error Reporting.",
         "Securing local group policy for privacy (this might take a minute or two)",
@@ -7433,6 +7734,10 @@ NAMES = {
         "Disable synchronization of all settings",
         "Enabling Privacy and Security Focused",
     ): "Turn off syncing of all settings",
+    (
+        "Disable processing of Desktop Analytics",
+        "Disabling system telemetry",
+    ): "Turn off processing of diagnostic data for Desktop Analytics",
     (
         "Disable prompts to make Edge the default browser",
         "Group Policy > User Configuration\\Administrative Templates\\Microsoft Edge\\Set Microsoft Edge as default browser => Disabled",
@@ -7473,6 +7778,7 @@ NAMES = {
     (
         "Disable Remote Assistance",
         "Disable Windows Remote Assistance feature",
+        "Disabling Remote Assistance",
         "Enabling Privacy and Security Focused",
     ): "Stop Remote Assistance helpers from taking control of this computer",
     (
@@ -7544,6 +7850,7 @@ NAMES = {
         "Disable Sending Writing Info",
         "Disable typing feedback (sends typing data)",
         "Enabling Privacy and Security Focused",
+        "Preventing handwriting data collection",
         "Settings > Privacy > Diagnostics & feedback > Send inking and typing data to Microsoft... => Off",
         "Typing behavior",
     ): "Stop sending Microsoft info about how you write",
@@ -7566,6 +7873,7 @@ NAMES = {
         "disable services",
         "disable-services",
         "Disabling un-needed Services...",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off Windows services that are not needed",
     (
@@ -7601,6 +7909,7 @@ NAMES = {
     ): "Stop Microsoft Edge from sharing local browsing data with Windows features",
     (
         "Disable sharing personal search data with Microsoft",
+        "Disabling Cortana",
         "Enforce Search Privacy",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\Search\\Set what information is shared in Search => Anonymous info",
         "No Web/Bing Search",
@@ -7616,9 +7925,18 @@ NAMES = {
         "Privacy - Disable saving/login to OneDrive in Office.",
     ): "Stop signing in to Microsoft Office 2016 with online accounts",
     (
+        "Disable Smart Multi-Homed Name Resolution",
+        "Patching Link-local Multicast Name Resolution",
+    ): "Stop the DNS Client from sending A and AAAA queries in parallel",
+    (
         "Disable SmartScreen Enhanced Phishing Protection Web background services",
         "Disabling Windows Defender service",
     ): "Turn off the Web Threat Defense services behind SmartScreen Enhanced Phishing Protection",
+    (
+        "Disable SMB Protocol (sharing files and printers)",
+        "Disabling SMB over NetBIOS / Shares",
+        "Securing system services",
+    ): "Turn off the Server service (LanmanServer) that shares files and printers",
     (
         "Disable Snap Suggestions",
         "When I snap a window, do not show what I can snap next to it",
@@ -7677,16 +7995,19 @@ NAMES = {
     ): "Stop Windows Defender from sending file samples to Microsoft",
     (
         "Disable Sync of Feeds & Slices",
+        "Disabling Shared Experience",
         "Group Policy > Computer Configuration\\Administrative Templates\\Windows Components\\RSS Feeds\\Turn off background synchronization for feeds and Web Slices => Enabled",
         "IE Optimizations",
         "Importing SOS - Telemetry and Security GPOs...",
     ): "Turn off background sync of Internet Explorer feeds",
     (
         "Disable System Guard communication hub",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the System Guard Runtime Monitor Broker service (SgrmBroker)",
     (
         "Disable Tailored Experiences",
+        "Disabling Cloud Consumer/Experience Features",
         "Disabling tailored experiences via policy",
         "Do not use diagnostic data for tailored experiences",
         "Turn off tailored experiences with relevant tips and recommendations by using your diagnostics data",
@@ -7735,6 +8056,7 @@ NAMES = {
     ): "Turn off Microsoft Office telemetry",
     (
         "Disable Teredo Tunneling",
+        "Disabling Teredo/IPv6 tunneling",
         "Importing SOS - Telemetry and Security GPOs...",
         "Set Teredo State",
     ): "Turn off Teredo tunneling",
@@ -7778,9 +8100,21 @@ NAMES = {
         "Setting Additional Privacy Settings...",
     ): "Turn off the Remote Procedure Call (RPC) Locator service",
     (
+        "Disable the Windows 10 update and the advertising for Windows 10",
+        "Disabling Windows 11 Upgrade",
+    ): "Turn off upgrades to a newer Windows version through Windows Update",
+    (
+        "Disable the Windows 10 update and the advertising for Windows 10",
+        "Removing GWX",
+    ): "Turn off the Get Windows 10 (GWX) upgrade offer and its ads",
+    (
         "Disable Third Party Suggestions",
         "Disabling third-party suggestions",
     ): "Turn off third-party suggestions in Windows Spotlight",
+    (
+        "Disable time server service",
+        "Securing system services",
+    ): "Turn off the Windows Time service (W32Time)",
     (
         "Disable Transparency Effects",
         "Disabling transparency effects",
@@ -7789,6 +8123,7 @@ NAMES = {
     (
         "Disable Typing Insights",
         "Disable typing insights",
+        "Disabling Insights/SwiftKey input text prediction",
     ): "Turn off typing insights",
     (
         "Disable typosquatting checker for site addresses",
@@ -7804,6 +8139,7 @@ NAMES = {
         "Disable Windows Update Sharing",
         "Disable Windows Update via peer-to-peer",
         "Disable Windows Update via peer-to-peer (1 of 3)",
+        "Disabling P2P Windows Update sharing",
         "Tweaking settings app",
         "Windows update sharing",
     ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
@@ -7814,11 +8150,13 @@ NAMES = {
     ): "Stop sharing updates and apps with other computers (Delivery Optimization)",
     (
         "Disable Updates",
+        "Disabling automatic installation of Windows updates",
         "Disabling Background Intelligent Transfer Service",
     ): "Turn off the Background Intelligent Transfer Service (BITS)",
     (
         "Disable User Data Access",
         "Disable User Data Access service (UserDataSvc)",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "User Data Access",
     ): "Turn off the User Data Access service (UserDataSvc)",
@@ -7826,6 +8164,7 @@ NAMES = {
         "Disable User Data Storage",
         "Disable User Data Storage service (UnistoreSvc)",
         "Disabling Telemetry and Related Services",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "User Data Storage",
     ): "Turn off the User Data Storage service (UnistoreSvc)",
@@ -7859,9 +8198,14 @@ NAMES = {
     ): "Turn off Visual Studio telemetry",
     (
         "Disable WDigest Authentication",
+        "Disabling WDigest credential revealing",
         "LSASS protection - Disable WDigest",
         "WDigest Authentication (disabling may require KB2871997)",
     ): "Stop WDigest from keeping sign-in passwords in memory",
+    (
+        "Disable Web Proxy Auto-Discovery",
+        "Patching Web Proxy Auto Discovery",
+    ): "Turn off DNS domain name devolution",
     (
         "Disable web results in Windows Search",
         "Disabling Cortana",
@@ -7890,6 +8234,10 @@ NAMES = {
         "disable-windows-defender",
     ): "Turn off Windows Defender",
     (
+        "Disable Windows Defender",
+        "Disabling Windows Defender",
+    ): "Turn off Windows Defender",
+    (
         "Disable Windows Defender antivirus",
         "Kill Windows Defender",
         "Remove Windows Defender (Advanced)",
@@ -7907,6 +8255,7 @@ NAMES = {
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
     ): "Turn off Windows Defender cloud protection",
     (
+        "Checking Error Reporting privacy settings",
         "Disable Windows Error Reporting",
         "Do not Report Errors",
         "Error Reporting related",
@@ -7932,10 +8281,14 @@ NAMES = {
     (
         "Disable Windows Push Notifications",
         "Disabling un-needed Services...",
+        "Disabling Xbox / Live ID / notification services",
+        "Securing system services",
     ): "Turn off the Windows Push Notifications service",
     (
         "Disable Windows Push Notifications",
         "Disabling un-needed Services...",
+        "Disabling Xbox / Live ID / notification services",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
         "Windows Push Notifications User Service",
     ): "Turn off the Windows Push Notifications User Service",
@@ -7970,6 +8323,11 @@ NAMES = {
         "Disable Windows Update Sharing",
         "Windows Update Delivery Optimization",
     ): "Stop sharing Windows updates with other computers (Delivery Optimization)",
+    (
+        "DisableAdminShares",
+        "Disabling SMB over NetBIOS / Shares",
+        "Disabling SMB/NetBT shares",
+    ): "Turn off the hidden administrative shares (AutoShareServer)",
     (
         "DisableAudio",
         "Disabling un-needed Services...",
@@ -8034,10 +8392,19 @@ NAMES = {
         "Disabling un-needed Services...",
     ): "Turn off the ActiveX Installer service",
     (
+        "Disabling automatic installation of Windows updates",
+        "Tweaking registry for customization",
+    ): "Turn off the unified update stack for Windows Update",
+    (
+        "Disabling automatic installation of Windows updates",
+        "Windows Update",
+    ): "Make Windows Update notify before downloading and installing updates",
+    (
         "Disabling AutoPlay",
         "No AutoPlay",
     ): "Turn off AutoRun for every kind of drive for the current user",
     (
+        "Checking Search privacy settings",
         "Disabling Cortana and Search Bar Web Connectivity.",
         "Turn off web results in search",
     ): "Stop Windows search from using your location",
@@ -8047,19 +8414,33 @@ NAMES = {
         "Setting Additional Privacy Settings...",
     ): "Turn off the Data Usage service (DusmSvc)",
     (
+        "Disabling Diagnostic Policy Service",
         "Disabling Diagnostic Service Host",
         "Disabling un-needed Services...",
+        "Securing system services",
     ): "Turn off the Diagnostic Service Host",
     (
+        "Disabling Diagnostic Policy Service",
         "Disabling Diagnostic System Host",
         "Disabling un-needed Services...",
+        "Securing system services",
     ): "Turn off the Diagnostic System Host",
     (
         "Disabling dynamic scrollbars",
         "Scrollbars Always Visible",
     ): "Keep scrollbars always visible",
     (
+        "Disabling folder cache rebuilding",
+        "File Explorer Automatic Folder Discovery - Disable",
+        "Use the same view for every folder",
+    ): "Use the same view for every folder in File Explorer",
+    (
+        "Disabling geolocation / FindMyDevice syncing",
+        "Settings > Update & Security > Find my device > Find my device => Off",
+    ): "Turn off Find my device location syncing",
+    (
         "Disabling IP Helper service",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the IP Helper service (iphlpsvc)",
     (
@@ -8068,6 +8449,10 @@ NAMES = {
         "Turn off toast notifications on the lock screen",
     ): "Turn off toast notifications on the lock screen",
     (
+        "Disabling Peernet",
+        "Importing SOS - Telemetry and Security GPOs...",
+    ): "Turn off Microsoft Peer-to-Peer Networking Services",
+    (
         "Disabling Print Spooler",
         "Disabling un-needed Services...",
     ): "Turn off the Print Spooler service",
@@ -8075,6 +8460,11 @@ NAMES = {
         "Disabling Radio Management Service",
         "Disabling un-needed Services...",
     ): "Turn off the Radio Management service",
+    (
+        "Disabling sensors",
+        "Disabling un-needed Services...",
+        "Setting Additional Privacy Settings...",
+    ): "Turn off Windows services that are not needed",
     (
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Disabling un-needed Services...",
@@ -8088,12 +8478,35 @@ NAMES = {
     ): "Turn off the Phone service",
     (
         "Disabling Services, Drivers and Integration Content for Removed Apps.",
+        "Disabling Windows Defender",
+    ): "Turn off Microsoft Defender tamper protection",
+    (
+        "Disabling Services, Drivers and Integration Content for Removed Apps.",
+        "Disabling Xbox / Live ID / notification services",
+        "Securing system services",
+        "Xbox related => Disabled",
+    ): "Turn off the Xbox Game Monitoring service (xbgm)",
+    (
+        "Disabling Services, Drivers and Integration Content for Removed Apps.",
         "Windows Application Suggestions and Auto-Installation",
     ): "Turn off suggested content in Windows (SubscribedContent-353697)",
     (
         "Disabling Sticky Keys prompt",
         "Sticky Keys",
     ): "Turn off the Sticky Keys shortcut prompt",
+    (
+        "Disabling Storage Service",
+        "Securing system services",
+    ): "Turn off the Storage Service (StorSvc)",
+    (
+        "Disabling system telemetry",
+        "Disabling telemetry uploading",
+        "Importing SOS - Telemetry and Security GPOs...",
+    ): "Stop the telemetry service from using the enterprise authenticated proxy",
+    (
+        "Disabling system telemetry",
+        "Send only basic device data to Microsoft",
+    ): "Limit the diagnostic data sent to Microsoft to the lowest level",
     (
         "Disabling System Telemetry, Logging, Data Collecting and Advertisements.",
         "Enabling Privacy and Security Focused",
@@ -8150,8 +8563,24 @@ NAMES = {
         "Disabling un-needed Services...",
         "Privacy - Delete, or disable, unneeded services.",
         "Privacy - Stop unneeded services.",
+        "Securing system services",
         "Setting Additional Privacy Settings...",
     ): "Turn off the Windows Remote Management service (WinRM)",
+    (
+        "Disabling un-needed Services...",
+        "Recovering services",
+        "Securing system services",
+        "Setting Additional Privacy Settings...",
+    ): "Turn off Windows services that are not needed",
+    (
+        "Disabling un-needed Services...",
+        "Securing system services",
+    ): "Turn off Windows services that are not needed",
+    (
+        "Disabling un-needed Services...",
+        "Securing system services",
+        "Setting Additional Privacy Settings...",
+    ): "Turn off Windows services that are not needed",
     (
         "Disabling un-needed Services...",
         "SensorService",
@@ -8215,6 +8644,14 @@ NAMES = {
         "Hide Recommended section on Start",
     ): "Hide recently added apps on Start",
     (
+        "Do Not Show Recently Opened Applications",
+        "Patching Explorer leaks",
+    ): "Stop Windows from tracking app launches for Start and search",
+    (
+        "Do Not Show Recently Opened Files",
+        "Patching Explorer leaks",
+    ): "Stop Windows from keeping a list of recently opened files",
+    (
         "Do not use item check boxes",
         "HideSelectCheckboxes",
     ): "Turn off item check boxes in File Explorer",
@@ -8236,6 +8673,7 @@ NAMES = {
     (
         "Don't Sync Messages (user)",
         "Messaging cloud sync",
+        "Preventing Messaging Cloud-Syncing",
         "To turn off Messaging cloud sync",
         "Turn off Messaging cloud sync",
     ): "Turn off cloud sync of text messages",
@@ -8327,6 +8765,7 @@ NAMES = {
         "Enable service 'diagtrack'",
         "Enable the \"Connected User Experiences and Telemetry\" service (DiagTrack), and allow the connection for the Unified Telemetry Client Outbound Traffic (default value)",
         "EnableDiagTrack",
+        "Recovering services",
         "Revert Changes",
         "REVERT REGISTRY CHANGES",
     ): "Start the Connected User Experiences and Telemetry service (DiagTrack) automatically again",
@@ -8403,6 +8842,10 @@ NAMES = {
         "Use AutoPlay for all media and devices (default value)",
     ): "Use AutoPlay for all media and devices",
     (
+        "EnableCamera",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can access the camera",
+    (
         "EnableChangingSoundScheme",
         "Some Settings Are Managed Fix",
         "Some Settings are Managed Fix",
@@ -8429,6 +8872,10 @@ NAMES = {
         "Integrating the Developer Mode Feature Package.",
     ): "Turn on Developer Mode, so apps can be sideloaded and developed without a license",
     (
+        "EnableDiagHub",
+        "Recovering services",
+    ): "Set the Diagnostics Hub Standard Collector service to start manually",
+    (
         "EnableEnhPointerPrecision",
         "Mouse Acceleration",
     ): "Turn on mouse acceleration (Enhance pointer precision)",
@@ -8446,6 +8893,10 @@ NAMES = {
         "lower-ram-usage",
     ): "Turn fullscreen optimizations for games back on",
     (
+        "EnableLocation",
+        "Recovering services",
+    ): "Set the Geolocation service (lfsvc) to start manually",
+    (
         "EnableLockScreen",
         "Some Settings Are Managed Fix",
         "Some Settings are Managed Fix",
@@ -8454,6 +8905,15 @@ NAMES = {
         "EnableMaintenanceWakeUp",
         "Restore Defaults",
     ): "Let Windows Update wake the computer to install updates again",
+    (
+        "EnableMediaSharing",
+        "Fixing LAN/network connectivity",
+        "Recovering services",
+    ): "Set the Windows Media Player Network Sharing service to start manually",
+    (
+        "EnableMicrophone",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can access the microphone",
     (
         "EnableNavPaneExpand",
         "Expand to open folder on navigation pane",
@@ -8464,6 +8924,7 @@ NAMES = {
     ): "Remove the policy that hides the \"New App Installed\" indicator",
     (
         "EnableOneDrive",
+        "Enabling OneDrive",
         "Install OneDrive (default value)",
         "Install OneDrive for all users to %ProgramFiles% depending on which installer is triggered",
         "Restore OneDrive for file sync",
@@ -8502,6 +8963,62 @@ NAMES = {
         "Restore Defaults",
     ): "Let Windows Update install drivers and device information again",
     (
+        "EnableUWPAccountInfo",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can access your account info",
+    (
+        "EnableUWPBackgroundApps",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can run in the background",
+    (
+        "EnableUWPCalendar",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can access your calendar",
+    (
+        "EnableUWPCallHistory",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can access your call history",
+    (
+        "EnableUWPContacts",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can access your contacts",
+    (
+        "EnableUWPDiagInfo",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can get diagnostic info about other apps",
+    (
+        "EnableUWPEmail",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can access your email",
+    (
+        "EnableUWPMessaging",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can read or send messages",
+    (
+        "EnableUWPNotifications",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can access your notifications",
+    (
+        "EnableUWPOtherDevices",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can sync with devices",
+    (
+        "EnableUWPPhoneCalls",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can make phone calls",
+    (
+        "EnableUWPRadios",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can control radios such as Bluetooth",
+    (
+        "EnableUWPTasks",
+        "Enabling application access to devices",
+    ): "Remove the policy that sets whether apps can access your tasks",
+    (
+        "EnableUWPVoiceActivation",
+        "Enabling application access to devices",
+    ): "Remove the policies that set whether apps can be started by voice, also while the device is locked",
+    (
         "EnableWebLangList",
         "Let websites provide locally relevant content by accessing language list (default value)",
     ): "Let websites provide locally relevant content by accessing the language list",
@@ -8509,6 +9026,28 @@ NAMES = {
         "EnableWebSearch",
         "Show search highlights (default value)",
     ): "Remove the setting that turns off Bing in Windows search",
+    (
+        "EnableXboxFeatures",
+        "Enabling Xbox / Live ID / notification services",
+        "Recovering services",
+    ): "Set the Xbox Live Game Save and Xbox Accessory Management services to start manually",
+    (
+        "EnableXboxFeatures",
+        "Recovering services",
+    ): "Set the Xbox Live Auth Manager and Xbox Live Networking services to start manually",
+    (
+        "Enabling Address Space Layout Randomization",
+        "ResetSystemMitigations",
+    ): "Reset the system-wide exploit protection options to turn Address Space Layout Randomization back on",
+    (
+        "Enabling automatic installation of Windows updates",
+        "Enabling Background Intelligent Transfer Service",
+    ): "Set the Background Intelligent Transfer Service (BITS) to start automatically",
+    (
+        "Enabling automatic installation of Windows updates",
+        "Recovering services",
+        "Restore Defaults",
+    ): "Set the Windows Update Medic Service to start manually",
     (
         "Enabling Command Prompt on the Win+X Quick Link Menu.",
         "SetWinXMenuCmd",
@@ -8548,6 +9087,18 @@ NAMES = {
         "View the Control Panel icons by small icons",
     ): "Show Control Panel icons as small icons",
     (
+        "Enabling Windows Defender",
+        "Security option - Enable Windows Defender.",
+    ): "Set the policy that keeps Windows Defender turned on",
+    (
+        "Enabling Xbox / Live ID / notification services",
+        "Recovering services",
+        "Remove Everything",
+        "Remove Telemetry Etc",
+        "Removing Telemetry (Advanced)",
+        "Removing Telemetry and other unnecessary services",
+    ): "Remove telemetry and other unneeded services",
+    (
         "Error Reporting related",
         "Importing SOS - Telemetry and Security GPOs...",
     ): "Make Windows Error Reporting respect power saving limits",
@@ -8577,6 +9128,7 @@ NAMES = {
         "ShowMusicInThisPC",
     ): "Show the Music folder in This PC in File Explorer",
     (
+        "Enabling OneDrive",
         "Fast access for OneDrive",
         "Uninstall OneDrive",
     ): "Show OneDrive in the File Explorer navigation pane",
@@ -8610,6 +9162,11 @@ NAMES = {
         "Remove \"Home\" from Explorer Navigation Pane",
         "Remove Home and Gallery",
     ): "Remove Home from the File Explorer navigation pane",
+    (
+        "Flushed DNS cache",
+        "Recovering network settings",
+        "Removing Blackbird host blocks",
+    ): "Clear the DNS cache",
     (
         "General - Disable help prompt in Edge UI.",
         "Importing SOS - Telemetry and Security GPOs...",
@@ -8859,6 +9416,10 @@ NAMES = {
         "Removing User Folders from Explorer.",
     ): "Remove the Downloads folder from This PC in File Explorer",
     (
+        "HP Touch Point Analytics",
+        "Securing system services",
+    ): "Turn off the HP Touchpoint Analytics service",
+    (
         "Importing SOS - Telemetry and Security GPOs...",
         "Importing {C27A48F8-0442-485C-AA6E-84CA6EE64EAB} GPOs...",
         "Reject known tracker and third-party cookies",
@@ -9036,10 +9597,7 @@ NAMES = {
         "Some Settings are Managed Fix",
     ): "Create the Explorer policy key for the whole computer",
     (
-        "No restart after update",
-        "Prevent update installation on shutdown/reboot",
-    ): "Stop Windows from restarting by itself after updates",
-    (
+        "Disabling Cortana",
         "No Web/Bing Search",
         "Safe Search On",
         "Securing local group policy for privacy (this might take a minute or two)",
@@ -9063,9 +9621,14 @@ NAMES = {
         "Use Windows 7 volume control",
     ): "Use the Windows 7 volume control",
     (
+        "Checking Error Reporting privacy settings",
         "Privacy - Disable and configure Windows Error Reporting.",
         "Securing local group policy for privacy (this might take a minute or two)",
     ): "Stop Windows Error Reporting from forcing reports into a queue",
+    (
+        "Patching Internet Explorer/Edge data leaks",
+        "Securing local group policy for privacy",
+    ): "Turn off InPrivate Browsing in Internet Explorer",
     (
         "Privacy - Disable data collection and telemetry in Office.",
         "shownfirstrunoptin",
@@ -9082,6 +9645,16 @@ NAMES = {
         "Privacy - Set NTP server to pool.ntp.org",
         "Set NTP (time) server to `pool.ntp.org`",
     ): "Use the pool.ntp.org time servers",
+    (
+        "Recovering services",
+        "Securing system services",
+        "Setting Additional Privacy Settings...",
+    ): "Turn off the Shared PC Account Manager service (shpamsvc)",
+    (
+        "Recovering services",
+        "Services - Set to Manual",
+        "Trim background services",
+    ): "Trim background services by setting them to manual or disabled",
     (
         "Reduce Diagnostic Data",
         "Telemetry Report",
@@ -9202,6 +9775,7 @@ NAMES = {
         "Tweaking registry for customization",
     ): "Remove Give access to from the right-click menu",
     (
+        "Disabling OneDrive",
         "Remove OneDrive",
         "Remove OneDrive from startup",
     ): "Stop OneDrive from starting with Windows",
@@ -9250,6 +9824,10 @@ NAMES = {
         "Securing local group policy for privacy",
         "Security - Disable and configure Windows Remote Desktop and Remote Desktop Services.",
     ): "Turn off Remote Desktop Sharing",
+    (
+        "Securing system services",
+        "Setting Additional Privacy Settings...",
+    ): "Turn off the Network Connection Broker service (NcbService)",
     (
         "Security option - Enable Windows Defender.",
         "Turn off real-time protection",

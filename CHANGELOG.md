@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.57.0
+
+- swisstool now recognises Blackbird as client 50 and writes blackbird.bat from its script.
+- swisstool now leaves out ipconfig /release and ipconfig /renew, which change the computer's IP address.
+- swisstool now leaves out every tskill command, which closes a running program.
+- swisstool now leaves out attrib, which changes file attributes such as read-only.
+- swisstool now also fixes handwritting to handwriting in a setting name.
+- PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Blackbird settings.
+- T2-MERGED.bat, T2-ADDITIONALS.bat and T2-Conflicts.bat now follow the Blackbird settings in PosCompliance-MERGED.bat.
+
 ## 1.56.14
 
 - Switching Outlook to the new Outlook now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.

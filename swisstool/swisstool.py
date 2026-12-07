@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.56.14"
+VERSION = "1.57.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -40,11 +40,11 @@ STARTS = {"boot": 0, "system": 1, "auto": 2, "demand": 3, "disabled": 4}
 LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
     "the firewall": r"netsh\s+advfirewall|NetFirewallRule|\\FirewallPolicy\b|\\WindowsFirewall\b|\\Services\\(MpsSvc|mpsdrv|BFE)\"|"
                     r"\\Firewall and network protection\b",
-    "IP addresses or routes": r"(^|[&|(]\s*)route(\.exe)?\s",
+    "IP addresses or routes": r"(^|[&|(]\s*)route(\.exe)?\s|(^|[&|(]\s*)ipconfig(\.exe)?\s+/(release|renew)6?\b",
     "the hosts file": r"\\drivers\\etc\b|>>\s*\"?hosts\b",
     "app package removal": r"Remove-AppxPackage|Remove-AppxProvisionedPackage|Remove-ProvisionedAppxPackage",
     "an uninstall": r"/uninstall\b|--uninstall\b|--force-uninstall\b|msiexec(\.exe)?\s+/x|Uninstall-Package|geekuninstaller|install_wim_tweak|OneDriveSetup\.exe|,UninstallPackage\b|/v\s+\"?AllowUninstall\b",
-    "closing a process": r"(^|[\s&|(;\"])(taskkill|tskill)(\.exe)?\s+/|Stop-Process|\.Kill\(\)",
+    "closing a process": r"(^|[\s&|(;\"])(taskkill|tskill)(\.exe)?\s|Stop-Process|\.Kill\(\)",
     "renaming files": r"(^|[\s&|(;])(ren|rename)\s|Rename-Item|(^|[&|(]\s*|\bdo\s+)move(\.exe)?\s|Move-Item",
     "a scheduled task": r"(^|[\s&|(;\"])schtasks(\.exe)?\s|ScheduledTask|\\(System32|SysNative)\\Tasks\\",
     "deleting files or folders": r"(^|[&|(]\s*|\bdo\s+|^if\s+(not\s+)?exist\s+(\"[^\"]*\"|\S+)\s+)(del|erase|rd|rmdir)\s|"
@@ -59,7 +59,7 @@ LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
     "restore points and shadow copies": r"\bvssadmin(\.exe)?\s|\bwmic(\.exe)?\s+shadowcopy|\bdiskshadow(\.exe)?\b|\\Services\\(VSS|swprv)\"|\bCreateRestorePoint\b|Checkpoint-Computer\b",
     "dism": r"(^|[\s&|(;\"])dism(\.exe)?\s",
     "power settings": r"(^|[\s&|(;\"])powercfg(\.exe)?\s",
-    "file permissions": r"\b(icacls|cacls|takeown)(\.exe)?\s",
+    "file permissions": r"\b(icacls|cacls|takeown|attrib)(\.exe)?\s",
     "an icon file": r"\\Shell Icons\b",
     "a loop": r"(^|[\s&|(])for\s+/[a-z]\b",
 }.items()}
@@ -106,6 +106,7 @@ NAME_TYPOS = {
     r"\bKelogger\b": "Keylogger",
     r"\bresert\b": "reset",
     r"\bfuncionality\b": "functionality",
+    r"\bhandwritting\b": "handwriting",
 }
 SERVICE = re.compile(r'(?i)(^|[\s&|(;"])(sc(\.exe)?\s+(stop|start|config|delete|create|failure|sdset|pause|query|qc)\b|net\s+(stop|start)\b|(Stop|Start|Set|Remove|New|Suspend|Restart)-Service\b)')
 DATA = re.compile(r'(?i)(\s/d\s+)("(?:[^"\\]|\\.)*"|[^\s"]+)')
