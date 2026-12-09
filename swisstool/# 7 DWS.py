@@ -11,8 +11,6 @@ SOURCE = "DWS-RE-1.0.2.0.23.zip"
 
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 GONE = {
-    "diagnostics tracking service": "Diagnostics Tracking Service is the display name of DiagTrack, not its service name, so no service of this name exists to delete",
-    "dmwappushsvc": "the service is named dmwappushservice, so no service called dmwappushsvc exists to delete",
 }
 CALLS = ("RunCmd", "DisableService", "DeleteService", "AddHostToHosts", "DigTrackFullRemove", "ProcStartargs", "SetRegValueHkcu", "SetRegValueHklm", "CreateRestorePoint", "get_windowsdefender_disable", "GetPathRoot")
 KINDS = {1: "REG_SZ", 2: "REG_EXPAND_SZ", 3: "REG_BINARY", 4: "REG_DWORD", 7: "REG_MULTI_SZ", 11: "REG_QWORD"}

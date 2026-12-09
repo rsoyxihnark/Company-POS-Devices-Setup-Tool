@@ -14,8 +14,6 @@ LIBRE = GUESS + "the Spybot Anti-Beacon rule set gives no registry type for this
 NOTES = {
     ("reg", "dontcheckdefaultbrowser", 0): "0 means Firefox still checks whether it is the default browser, the opposite of what this rule and its own macOS and Linux twin ask for",
     ("reg", "disablefirefoxstudies", 0): "0 leaves Firefox studies turned on, the opposite of what this rule and its own macOS and Linux twin ask for",
-    ("reg", "toolkit.telemetry.enabled", "false"): "Firefox reads its policies from SOFTWARE\\Policies\\Mozilla\\Firefox, never from SOFTWARE\\Policies\\Firefox\\LockPref, so this value does nothing",
-    ("svc", "onesyncsvc_session1"): "per user copies of OneSyncSvc are named OneSyncSvc_ plus a random suffix, so no service called OneSyncSvc_Session1 exists",
 }
 
 

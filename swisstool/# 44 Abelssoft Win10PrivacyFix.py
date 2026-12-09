@@ -25,8 +25,6 @@ LOCK = ("lockscreen", [[("LEQ", 10586)], [("GEQ", 15063)]])
 REMOVE = "WinVulnerability_CVE_2022_30190"
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 WRONG = {
-    ("telemetry", "hkey_local_machine\\software\\policies\\microsoft\\windows", "allowtelemetry"): TAG + "Windows reads AllowTelemetry from the DataCollection key below this one, so this value does nothing",
-    ("oneDrive", "hkey_local_machine\\software\\policies\\microsoft\\windows", "allowtelemetry"): TAG + "AllowTelemetry has nothing to do with Fast access for OneDrive, and Windows reads it from the DataCollection key below this one",
     ("recognireMe", "hkey_current_user\\software\\microsoft\\inputpersonalization", "restrictimplicitinkcollection"): TAG + "RestrictImplicitInkCollection 0 lets Windows collect handwriting data, the opposite of preventing Windows from using it",
     ("recognireMe", "hkey_current_user\\software\\microsoft\\inputpersonalization", "restrictimplicittextcollection"): TAG + "RestrictImplicitTextCollection 0 lets Windows collect typing data, the opposite of preventing Windows from using it",
     ("Win11_LockScreenTips","hkey_current_user\\software\\microsoft\\windows\\currentversion\\contentdeliverymanager", "rotatinglockscreenoverlayenabled"): TAG + "RotatingLockScreenOverlayEnabled 1 turns the lock screen tips on, while SubscribedContent-338387Enabled 0 in the same setting turns them off",

@@ -20,12 +20,7 @@ SET_CONTENT = TAG + "in PowerShell sc means Set-Content, so WinPurify writes a f
 BROKEN = TAG + "WinPurify writes Set-ItemProperty as Set - ItemProperty here, so PowerShell never makes this change"
 REG_FILE = TAG + "WinPurify writes 0001.reg as a single line, so regedit imports none of it"
 WRONG = {
-    ("hkey_current_user\\software\\microsoft\\input", "tipc"): TAG + "Windows reads Enabled from the TIPC key under this one, not a value named TIPC in this key",
-    ("hkey_current_user\\software\\microsoft\\windows\\currentversion", "advertisinginfo"): TAG + "Windows reads Enabled from the AdvertisingInfo key under this one, not a value named AdvertisingInfo in this key",
     ("hkey_current_user\\software\\microsoft\\wcmsvc\\wifinetworkmanager\\config", "autoconnectallowedoem"): TAG + "AutoConnectAllowedOEM 1 lets Wi-Fi Sense connect, the opposite of Disable Wi-fi sense",
-    ("hkey_current_user\\software\\policies\\microsoft\\windows", "explorer"): TAG + "Windows reads NoWindowMinimizingShortcuts from the Explorer key under this one, not a value named Explorer in this key",
-    ("hkey_current_user\\software\\policies\\microsoft\\windows\\explorer", "explorer"): TAG + "Windows reads EnableLegacyBalloonNotifications in this key, not a value named Explorer",
-    ("hkey_current_user\\software\\currentcontrolset\\control\\session manager\\memory management", "clearpagefileatshutdown"): TAG + "Windows reads ClearPageFileAtShutdown under HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet, so this user key does nothing",
     ("hkey_current_user\\software\\microsoft\\windows\\currentversion\\explorer\\visualeffects", "visualfxsetting"): TAG + "VisualFXSetting 0 lets Windows choose the visual effects, so it does not turn them off",
 }
 LEFT_OUT = re.compile(r"(?i)^(Get-AppxPackage .*\| ?Remove-AppxPackage.*|get-appxpackage .*\| remove-appxpackage|Add-AppxPackage -register .*|Set-MpPreference .*|ipconfig .*|nbtstat .*|cd .*|taskkill .*|C:\\+Windows\\(System32|SysWOW64)\\OneDriveSetup\.exe /uninstall)$")

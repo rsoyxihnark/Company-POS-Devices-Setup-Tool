@@ -476,14 +476,12 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v "LetAppsSyncWithDevices" /t REG_DWORD /d "2" /f
 # Security - Disable projecting (Connect) to the device, and require a pin for pairing.
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "AllowProjectionToPC" /t REG_DWORD /d "0" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads AllowProjectionToPC from HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Connect, not from the CloudContent key, so this value does nothing
 # Privacy - Disable Windows Tips.
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "DisableSoftLanding" /t REG_DWORD /d "1" /f
 # Privacy - Windows Consumer Features.
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "DisableWindowsConsumerFeatures" /t REG_DWORD /d "1" /f
 # Security - Disable projecting (Connect) to the device, and require a pin for pairing.
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "RequirePinForPairing" /t REG_DWORD /d "1" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads RequirePinForPairing from HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Connect, not from the CloudContent key, so this value does nothing
 # Privacy/Security - Disable the password reveal button.
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\CredUI" /v "DisablePasswordReveal" /t REG_DWORD /d "1" /f
 # Security - Disable SSLv3 fallback, and the ability to ignore certificate errors, in Internet Explorer.

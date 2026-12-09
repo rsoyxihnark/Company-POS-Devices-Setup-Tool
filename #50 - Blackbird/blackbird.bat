@@ -452,7 +452,6 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\A
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\Wpad" /v "WpadOverride" /t REG_DWORD /d "1" /f
 # Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads
 reg add "HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Lock Screen\FeedManager" /v "(Default)" /t REG_SZ /d "0" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: reg.exe writes a value named (Default) here instead of the default value of the key, which needs /ve
 # Disabling Shared Experience; Patching Explorer leaks
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v "AllowOnlineTips" /t REG_DWORD /d "0" /f
 # Disabling Automatic Restart Sign-On

@@ -145,7 +145,6 @@ reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /v "Sta
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushservice" /v "Start" /t REG_DWORD /d "4" /f
 # fsvc
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\fsvc" /v "Start" /t REG_DWORD /d "4" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows has no service named fsvc, so this writes a key that no service reads
 # Network Location Probing
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet" /v "EnableActiveProbing" /t REG_DWORD /d "0" /f
 # SensorService

@@ -5,7 +5,7 @@ import os
 import re
 import sys
 
-VERSION = "1.58.0"
+VERSION = "1.59.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -34,6 +34,13 @@ CODE_PAGE = "chcp 65001 >nul"
 NOTE = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 GUESS = "# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: "
 INSANITY = "# INSANITY : "
+NOT_READ = re.compile("|".join((
+    r"never reads|is never read|has no effect|does nothing|changes nothing",
+    r"no service (called|named|of this name)|no user on this PC|no policy uses it|while the policy needs",
+    r"^Windows reads .*\bnot (from|in|a value|as)\b|^Windows reads \S+ as a key|Windows reads it from",
+    r"the value Windows reads is|instead of being the default value|never gets a working",
+    r"makes (an empty key|a subkey) named|instead of the default value of the key|its name stops at|Windows has no \w+ service",
+)))
 HIVES = {"hklm": "HKEY_LOCAL_MACHINE", "hkcu": "HKEY_CURRENT_USER", "hkcr": "HKEY_CLASSES_ROOT", "hku": "HKEY_USERS", "hkcc": "HKEY_CURRENT_CONFIG"}
 SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 STARTS = {"boot": 0, "system": 1, "auto": 2, "demand": 3, "disabled": 4}
@@ -522,6 +529,7 @@ def breaches(content):
         elif bare(command) != command or ungated(command)[0] != command or unlooped(command) != command or re.search(r"(?i)\breg(\.exe)?\s+query\b", command):
             problems.append("asks reg query about a key, a value or the Windows build or edition instead of writing it plainly: " + command[:120])
         problems += ["touches %s: %s" % (name, command[:120]) for name, rule in LEFT_OUT.items() if rule.search(command)]
+        problems += ["marks a value as an incorrection only because Windows never reads it there: " + command[:120] for note in notes if note.startswith(NOTE) and NOT_READ.search(note[len(NOTE):])]
     if not problems and enforce(content) != content:
         problems.append("is not written deletes first, then adds, then the rest, each sorted, with every command once and no setting that undoes itself")
     return problems

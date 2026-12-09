@@ -24,8 +24,6 @@ TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 GUESS = "# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: "
 UNTYPED = GUESS + "the Privatezilla script gives no type here, and PowerShell only writes %s when the value does not exist yet"
 NOTES = {
-    ("HKEY_LOCAL_MACHINE\\Software\\Policies\\Microsoft\\Windows\\Windows Search", "BingSearchEnabled"): "Windows reads BingSearchEnabled from HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Search, not from this policy key",
-    ("HKEY_LOCAL_MACHINE\\Software\\Policies\\Microsoft\\Windows\\OneDrive", "OneDrive"): "the program writes a value named OneDrive holding the text DisableFileSyncNGSC, while the policy needs DisableFileSyncNGSC set to 1",
     ("HKEY_LOCAL_MACHINE\\Software\\Piriform\\CCleaner", "(Cfg)GetIpmForTrial"): "PowerShell reads (Cfg) here as a command, so the program's script fails on this line instead of writing the value",
     ("HKEY_LOCAL_MACHINE\\Software\\Piriform\\CCleaner", "(Cfg)SoftwareUpdater"): "PowerShell reads (Cfg) here as a command, so the program's script fails on this line instead of writing the value",
     ("HKEY_LOCAL_MACHINE\\Software\\Piriform\\CCleaner", "(Cfg)SoftwareUpdaterIpm"): "PowerShell reads (Cfg) here as a command, so the program's script fails on this line instead of writing the value",

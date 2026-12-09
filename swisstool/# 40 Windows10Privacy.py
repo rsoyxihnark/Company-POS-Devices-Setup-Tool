@@ -17,7 +17,6 @@ GUESS = "# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: "
 UNTYPED = GUESS + "the program gives no type here, and .NET writes a whole number into the registry as REG_DWORD"
 FOUND = GUESS + "the program looks this start menu cache key up by part of its name as it runs, so the command looks it up the same way and deletes every key it finds"
 NOTES = {
-    ("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search", "DeviceHistoryEnabled"): "Windows reads DeviceHistoryEnabled under HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Search, and no policy uses it under this key",
 }
 KINDS = {"DWord": "REG_DWORD", "String": "REG_SZ"}
 BASES = {"LocalMachine": "HKEY_LOCAL_MACHINE", "CurrentUser": "HKEY_CURRENT_USER"}

@@ -23,29 +23,18 @@ DEFAULT = GUESS + "the program gives no type here, and PowerShell writes the def
 EVERY = GUESS + "the program sets this under every key below %s except %s as it runs, so a reg query loop finds those keys here"
 LOOP = "for /f \"delims=\" %%%%K in ('reg query \"%s\" /k /f \"*\" 2^>nul ^| findstr /b /i \"HKEY_\" ^| findstr /i /v /r /c:\"%s\"') do "
 DOUBLED = "the value carries doubled backslashes copied from .reg file syntax, which PowerShell writes as they stand"
-WOW_CLASSES = "Windows keeps 32-bit class keys under HKEY_CLASSES_ROOT\\Wow6432Node\\CLSID, so a key under HKEY_CLASSES_ROOT\\Software is never read"
 NOTES = {
-    ("HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows Photo Viewer\\Capabilitie", None): "the key is meant to be Capabilities, so this makes an empty key named Capabilitie",
     ("HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows Photo Viewer\\Capabilities", "ApplicationDescription"): DOUBLED,
     ("HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows Photo Viewer\\Capabilities", "ApplicationName"): DOUBLED,
     ("HKEY_CLASSES_ROOT\\PhotoViewer.FileAssoc.Bitmap\\DefaultIcon", "(Default)"): DOUBLED,
     ("HKEY_CLASSES_ROOT\\PhotoViewer.FileAssoc.JFIF\\DefaultIcon", "(Default)"): DOUBLED,
     ("HKEY_CLASSES_ROOT\\PhotoViewer.FileAssoc.Jpeg\\DefaultIcon", "(Default)"): DOUBLED,
     ("HKEY_CLASSES_ROOT\\PhotoViewer.FileAssoc.Wdp\\DefaultIcon", "(Default)"): DOUBLED,
-    ("HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Control\\Network", "NewNetworkWindowOff"): "Windows reads NewNetworkWindowOff as a key, which the program also makes, and 0xB0940064 is the ShellFolder Attributes value it writes nearby",
     ("HKEY_CURRENT_USER\\Software\\Classes\\CLSID\\{031E4825-7B94-4dc3-B131-E946B44C8DD5}", "System.IsPinnedToNameSpaceTree"): "Windows reads System.IsPinnedToNameSpaceTree as a REG_DWORD, as the program writes it for the other folders",
     ("HKEY_CURRENT_USER\\Control Panel\\Desktop", "AutoEndTasks", "REG_DWORD"): "Windows reads AutoEndTasks as a REG_SZ, as the program also writes it",
-    ("HKEY_CURRENT_USER\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore", "HarvestContact"): "the value Windows reads is HarvestContacts, which the program also writes",
-    ("HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Control\\Session Manager\\Power", "HibernteEnabled"): "the value Windows reads is HibernateEnabled",
-    ("HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\PcaSvc\\Start", "Start"): "Windows reads Start as a value of the PcaSvc key, which the program also sets, so this makes a subkey named Start",
     ("HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Control\\TimeZoneInformation", "DaylightName"): "a time zone name points into tzres.dll with a resource number, such as @tzres.dll,-111, and this one has none",
     ("HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Control\\TimeZoneInformation", "StandardName"): "a time zone name points into tzres.dll with a resource number, such as @tzres.dll,-112, and this one has none",
-    ("HKEY_CLASSES_ROOT\\Software\\Wow6432Node\\CLSID\\{679f85cb-0220-4080-b29b-5540cc05aab6}\\ShellFolder", "Attributes"): WOW_CLASSES,
-    ("HKEY_CLASSES_ROOT\\Software\\Wow6432Node\\CLSID\\{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}", "System.IsPinnedToNameSpaceTree"): WOW_CLASSES,
-    ("HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\TapiSvr", "Start"): "Windows has no TapiSvr service, the Telephony service is named TapiSrv, so this changes nothing",
 }
-FOREIGN_SID = re.compile(r"\\S-1-5-21-\d+-\d+-\d+-\d+(\\|$)")
-FOREIGN_SID_NOTE = "the SID in this key belongs to one user on the PC the program was written on, so no user on this PC has it"
 COMMAND_IN_KEY = ("HKEY_CLASSES_ROOT\\Directory\\Background\\shell\\cmdprompt", "cmd.exe /s /k pushd \"%V\"")
 COMMAND_IN_KEY_NOTE = "this puts the command into the cmdprompt key itself, over its name, while the program puts it under cmdprompt\\command for Directory and Drive"
 TOKEN = re.compile(r"""\s*(?:\$\("((?:[^"`]|`.)*)"\)|"((?:[^"`]|`.)*)"|'((?:[^']|'')*)'|\(\[byte\[\]\]\(([\d,\s]*)\)\)|(\S+))""")
@@ -366,8 +355,6 @@ class Script:
 
     def note(self, key, name, kind=None):
         texts = [NOTES.get((key, name)), NOTES.get((key, name, kind))]
-        if FOREIGN_SID.search(key):
-            texts.append(FOREIGN_SID_NOTE)
         return [TAG + text for text in texts if text]
 
     def statement(self, line):

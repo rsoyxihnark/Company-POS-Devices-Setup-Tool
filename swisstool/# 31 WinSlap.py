@@ -21,13 +21,10 @@ LIMIT = 8191
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 GUESS = "# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: "
 LONG = GUESS + "the program imports this value with regedit, and written as one reg add command it is longer than the 8191 characters cmd can run"
-BROKEN = TAG + "the program's start layout file breaks this key over two lines, so its name stops at curatedtilecollection. instead of curatedtilecollection.group"
 DRIVE = TAG + "the program builds its HKCR drive with a broken New-PSDrive line, so PowerShell finds no such drive and deletes nothing"
 NOTES = [
     (r'\\Session Manager\\Power" /v "HiberbootEnabled" /t REG_DWORD /d "1"', "HiberbootEnabled 1 turns fast startup on, the opposite of the setting name"),
-    (r'\\Policies\\Microsoft\\Windows" /v "AllowgameDVR"', "Windows reads AllowGameDVR from the GameDVR key under this one, not from this key"),
     (r'\\Control Panel\\Mouse" /v "(MouseSpeed|MouseThreshold1|MouseThreshold2)" /t REG_DWORD', "Windows keeps {0} as text (REG_SZ), and the program writes it as a number (REG_DWORD)"),
-    (r'\\SmartGlass" /v "PenWorkspaceAppSuggestionsEnabled"', "Windows reads PenWorkspaceAppSuggestionsEnabled from the PenWorkspace key, not from the SmartGlass key"),
 ]
 NAMED = {
     ("Disable Application Compatibility Engine", "DisablePCA"): "the program runs its Program Compatibility Assistant code for this setting, so it sets DisablePCA instead of DisableEngine",
@@ -248,7 +245,7 @@ def reg_file(text):
             continue
         if line.startswith("[") and not line.endswith("]"):
             key = None
-            out.append(('reg add "%s" /f' % line[1:], [BROKEN]))
+            out.append(('reg add "%s" /f' % line[1:], []))
             continue
         found = re.fullmatch(r'"([^"]+)"=(dword:([0-9a-f]{8})|hex:([0-9a-f]{2}(?:,[0-9a-f]{2})*))', line)
         if not found or key is None:

@@ -16,10 +16,8 @@ reg add "HKEY_CLASSES_ROOT\Applications\photoviewer.dll\shell\print\DropTarget" 
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: WinPurify writes 0001.reg as a single line, so regedit imports none of it
 # Delete pagefiles on shutdown
 reg add "HKEY_CURRENT_USER\SOFTWARE\CurrentControlSet\Control\Session Manager\Memory Management" /v "ClearPageFileAtShutDown" /t REG_DWORD /d "1" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads ClearPageFileAtShutdown under HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet, so this user key does nothing
 # Disable Windows Telemetry
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Input" /v "TIPC" /t REG_SZ /d "0" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads Enabled from the TIPC key under this one, not a value named TIPC in this key
 # Disable Cortana
 reg add "HKEY_CURRENT_USER\Software\Microsoft\InputPersonalization" /v "RestrictImplicitInkCollection" /t REG_DWORD /d "1" /f
 # Disable Cortana
@@ -35,7 +33,6 @@ reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\WcmSvc\wifinetworkmanager\config" 
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: AutoConnectAllowedOEM 1 lets Wi-Fi Sense connect, the opposite of Disable Wi-fi sense
 # Disable Advertising ID
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion" /v "AdvertisingInfo" /t REG_DWORD /d "1" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads Enabled from the AdvertisingInfo key under this one, not a value named AdvertisingInfo in this key
 # Replace CMD with Powershell in Menu
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "DontUsePowerShellOnWinX" /t REG_DWORD /d "0" /f
 # Show known file extensions
@@ -96,7 +93,6 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\PushNotific
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search" /v "SearchboxTaskbarMode" /t REG_DWORD /d "0" /f
 # Disable window Aero Shake
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows" /v "Explorer" /t REG_DWORD /d "1" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads NoWindowMinimizingShortcuts from the Explorer key under this one, not a value named Explorer in this key
 # Disable Windows Defender
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows Defender" /v "DisableAntiSpyware" /t REG_DWORD /d "1" /f
 # Disable Windows Telemetry
@@ -107,7 +103,6 @@ reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\Explorer" /v "Dis
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "EnableLegacyBalloonNotifications" /t REG_DWORD /d "1" /f
 # Enable legacy balloon Notifications
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "Explorer" /t REG_DWORD /d "1" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads EnableLegacyBalloonNotifications in this key, not a value named Explorer
 # Prevent update installation on shutdown/reboot
 reg add "HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAUAsDefaultShutdownOption" /t REG_DWORD /d "1" /f
 # Disable Windows Updates

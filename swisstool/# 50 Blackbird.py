@@ -12,7 +12,6 @@ FILLED = GUESS + "the program fills in the %s environment variable as it runs, s
 DELAYED = GUESS + "the program sets %s to start automatically after a delay with sc config, so the Start and DelayedAutostart values were worked out from it"
 GATE = GUESS + "the program makes this change only on %s"
 UNNAMED = NOTE + "the program leaves out /v before %s, so reg.exe refuses this line and writes nothing"
-DEFAULT = NOTE + "reg.exe writes a value named (Default) here instead of the default value of the key, which needs /ve"
 SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 HIVES = {"hklm": "HKEY_LOCAL_MACHINE", "hkcu": "HKEY_CURRENT_USER", "hkcr": "HKEY_CLASSES_ROOT", "hku": "HKEY_USERS", "hkcc": "HKEY_CURRENT_CONFIG"}
 STARTS = {"boot": 0, "system": 1, "auto": 2, "demand": 3, "disabled": 4}
@@ -662,8 +661,6 @@ class Reader:
         words = tokens(text)
         if words[1].lower() == "add" and len(words) > 3 and not words[3].startswith("/"):
             notes.append(UNNAMED % bare(words[3]))
-        if re.search(r'(?i)\s/v\s+"\(Default\)"', text):
-            notes.append(DEFAULT)
         self.emit(text, cond, notes)
 
     def emit(self, command, cond, notes=()):

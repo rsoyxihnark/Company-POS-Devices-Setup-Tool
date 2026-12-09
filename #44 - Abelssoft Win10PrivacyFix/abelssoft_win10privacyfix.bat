@@ -197,8 +197,6 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\Windows\CurrentVersion\WindowsUpd
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\WindowsUpdate\UX\Settings" /v "UxOption" /t REG_DWORD /d "1" /f
 # Fast access for OneDrive; Telemetry
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows" /v "AllowTelemetry" /t REG_DWORD /d "0" /f
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: Windows reads AllowTelemetry from the DataCollection key below this one, so this value does nothing
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: AllowTelemetry has nothing to do with Fast access for OneDrive, and Windows reads it from the DataCollection key below this one
 # Inventory Collector
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppCompat" /v "DisableInventory" /t REG_DWORD /d "1" /f
 # Telemetry

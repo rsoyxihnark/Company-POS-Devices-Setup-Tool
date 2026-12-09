@@ -53,8 +53,6 @@ WRITES = re.compile(r"(?i)\b(RegKey|Set-KeyProperty|Remove-KeyProperty|Set-ItemP
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 DOUBLED = TAG + "the value carries doubled backslashes copied from .reg file syntax, which PowerShell writes as they stand"
 NOTES = {
-    ("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersionStorageSense\\Parameters\\StoragePolicy", "512"): [TAG + "the key is missing the backslash between CurrentVersion and StorageSense, so Windows never reads this value"],
-    ("HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Microsoft\\Windows\\CurrentVersion\\PushNotifications", "NoCloudApplicationNotification"): [TAG + "the key repeats Microsoft, so Windows never reads this value"],
     ("HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\CLSID\\{580722FF-16A7-44C1-BF74-7E1ACD00F4F9}", "InfoTip"): [DOUBLED],
     ("HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\CLSID\\{580722FF-16A7-44C1-BF74-7E1ACD00F4F9}\\DefaultIcon", "(default)"): [DOUBLED],
 }

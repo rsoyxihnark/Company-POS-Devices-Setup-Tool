@@ -24,7 +24,6 @@ HIVES = {0x80000001: "HKEY_CURRENT_USER", 0x80000002: "HKEY_LOCAL_MACHINE"}
 LITERAL = b"\xb0\x04\x02\x00\xff\xff\xff\xff"
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 WRONG = {
-    ("Disable WiFi Sense", "FeatureStates"): TAG + "the SID in this key belongs to one user on the PC the program was written on, so no user on this PC has it",
     ("Disable app access to calendar", "Value"): TAG + "Disable app access to calendar writes this radios key, the key of Disable app access to wireless connections, instead of the calendar key {D89823BA-7180-4B81-B50C-7E471E6121A3}",
     ("Disable access to local language for browsers", "HttpAcceptLanguageOptOut"): TAG + "HttpAcceptLanguageOptOut 0 lets websites read the language list, the opposite of disabling access to it",
 }

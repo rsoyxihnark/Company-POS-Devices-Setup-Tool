@@ -23,7 +23,6 @@ HIVES = {0x80000000: "HKEY_CLASSES_ROOT", 0x80000001: "HKEY_CURRENT_USER", 0x800
 SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 SHELL_VIEW = " /reg:32"
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
-NESTED = TAG + "the program opens this key inside the key it opened just before it, not at the root of the hive, so Windows never reads the value written here"
 LEFT_OUT = re.compile(r'(?i)^(powershell\.exe -command "(Get-AppxPackage \S+ \| Remove-AppxPackage|Disable-ScheduledTask .*)"|SCHTASKS\.exe /.*|cmd\.exe /c (taskkill /f /im \S+|rd ".*" /Q /S|echo y\|cacls ".*" /d "SYSTEM")|ipconfig\.exe /flushdns)$')
 NET_STOP = re.compile(r"^net\.exe stop (\w+)$")
 SC_DELETE = re.compile(r"^sc\.exe delete (\w+)$")
@@ -312,7 +311,7 @@ def call(image, target, regs, pushes, locals_, exes):
             raise ValueError("the Remove Windows 10 Spying Features program runs a command swisstool cannot work out")
         return ("run", exes[regs[2][1]] + " " + text)
     elif target == CREATE:
-        return ("registry", {"access": value(regs, 1), "root": None, "current": None, "nested": False})
+        return ("registry", {"access": value(regs, 1), "root": None, "current": None})
     elif target in (ROOT, OPEN, WRITE, CLOSE, DELETE):
         return (target, regs.get(1, UNKNOWN), regs.get(2, UNKNOWN))
     return None
@@ -344,24 +343,20 @@ def registry(image, state, event):
         state["root"] = HIVES[edx[1]]
         return []
     if kind == CLOSE:
-        state["current"], state["nested"] = None, False
+        state["current"] = None
         return []
     if kind in (OPEN, DELETE):
         path = image.text(edx[1])
-        if state["current"] is not None and not path.startswith("\\"):
-            state["nested"] = True
         key = state["root"] + "\\" + safe(path.strip("\\"))
-        notes = [NESTED] if state["nested"] else []
         if kind == DELETE:
-            return [('reg delete "%s" /f%s' % (key, view), notes)]
+            return [('reg delete "%s" /f%s' % (key, view), [])]
         if ecx[0] != "i" or ecx[1] & 0xFF != 1:
             raise ValueError("the Remove Windows 10 Spying Features program opens a key without making it, which swisstool does not read")
         state["current"] = key
         return []
     if state["current"] is None or ecx[0] != "i":
         raise ValueError("the Remove Windows 10 Spying Features program writes a value swisstool cannot work out")
-    notes = [NESTED] if state["nested"] else []
-    return [('reg add "%s" /v "%s" /t REG_DWORD /d "%d" /f%s' % (state["current"], safe(image.text(edx[1])), ecx[1], view), notes)]
+    return [('reg add "%s" /v "%s" /t REG_DWORD /d "%d" /f%s' % (state["current"], safe(image.text(edx[1])), ecx[1], view), [])]
 
 
 def safe(text):

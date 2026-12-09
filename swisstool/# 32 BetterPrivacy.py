@@ -21,8 +21,6 @@ TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 GUESS = "# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: "
 UNTYPED = GUESS + "the program gives no type here, and PowerShell only writes %s when the value does not exist yet"
 NOTES = [
-    (r'\\CurrentVersion" /v "AdvertisingInfo"', "Windows reads Enabled from the AdvertisingInfo key under this one, not a value named AdvertisingInfo in this key"),
-    (r'(?i)\\AppHost\\EnableWebContentEvaluation"', "Windows reads EnableWebContentEvaluation as a value in the AppHost key, not as a key of its own holding Enabled"),
 ]
 NAMED = {
     ("disable defender antimalware service", "SpyNetReporting"): "SpyNetReporting 0 turns off Microsoft MAPS reporting, not the Defender antimalware service",

@@ -24,7 +24,6 @@ DRIVE = TAG + "this script uses the HKCR drive without making it, so on its own 
 WIDE = TAG + "regedit reads at most eight hex digits after dword:, and this line gives nine or more (%s)"
 NOTES = {
     ("HKEY_CURRENT_USER\\Control Panel\\Desktop", "LowLevelHooksTimeout"): TAG + "dword:00001000 is hexadecimal, so this sets 4096 milliseconds rather than the 1000 this tweak usually sets",
-    ("HKEY_CURRENT_USER\\Control Panel\\Desktop", "WaitToKillServiceTimeout"): TAG + "Windows reads WaitToKillServiceTimeout as a string from HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control, not from this key, and dword:00002000 is 8192",
 }
 
 

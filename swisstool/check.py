@@ -86,6 +86,19 @@ BROKEN = [
     VIEWED + " /reg:64",
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\v" /v "v" /t REG_DWORD /d "1" /f /reg:32',
 ]
+NOT_READ = [
+    "Windows reads X from HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Y, not from this policy key",
+    "the key repeats Microsoft, so Windows never reads this value",
+    "the service is named dmwappushservice, so no service called dmwappushsvc exists",
+    "the SID in this key belongs to one user on the PC the program was written on, so no user on this PC has it",
+    "Windows reads Start as a value of the PcaSvc key, which the program also sets, so this makes a subkey named Start",
+]
+READ = [
+    "0 turns Do Not Track off in Microsoft Edge, so websites are never asked to stop tracking",
+    "Windows keeps MouseSpeed as text (REG_SZ), and the program writes it as a number (REG_DWORD)",
+    "this script uses the HKCR drive without making it, so on its own PowerShell finds no such drive and writes nothing here",
+    "Windows reads AutoEndTasks as a REG_SZ, as the program also writes it",
+]
 MISORDERED = [
     ['reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f', 'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /f'],
     ['reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f', 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f'],
@@ -229,7 +242,7 @@ TIER2_SCRIPT = [
     'reg add "HKEY_USERS\\.DEFAULT\\Control Panel\\Keyboard" /v "InitialKeyboardIndicators" /t REG_SZ /d "2147483650" /f',
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\typed" /v "t" /t REG_SZ /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching" /v "DontSearchWindowsUpdate" /t REG_DWORD /d "0" /f',
-    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Edge" /v "TranslateEnabled" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Edge" /v "SpellcheckEnabled" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\p" /v "p" /t REG_DWORD /d "1" /f /reg:32',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\p" /v "q" /t REG_DWORD /d "1" /f /reg:32',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\d" /v "d" /t REG_DWORD /d "1" /f',
@@ -260,7 +273,7 @@ TIER2_AGAINST = [
     'reg add "HKEY_CURRENT_USER\\Control Panel\\Keyboard" /v "InitialKeyboardIndicators" /t REG_SZ /d "2" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\typed" /v "t" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching" /v "DontSearchWindowsUpdate" /t REG_DWORD /d "1" /f',
-    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended" /v "TranslateEnabled" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended" /v "SpellcheckEnabled" /t REG_DWORD /d "0" /f',
     'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Dsh" /v "AllowNewsAndInterests" /f',
     'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\DriverSearching" /f',
     'reg delete "HKEY_CURRENT_USER\\Control Panel\\Keyboard" /va /f',
@@ -421,6 +434,23 @@ TIER2_UNWANTED = [
     'reg delete "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Sophia" /v "Enabled" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager" /v "SubscribedContent-338389Enabled" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games" /v "Priority" /t REG_DWORD /d "6" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ControlPanel\\NameSpace\\{98641F47-8C25-4936-BEE4-C2CE1298969D}" /ve /t REG_SZ /d "Advanced User Accounts" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\CLSID\\{580722FF-16A7-44C1-BF74-7E1ACD00F4F9}" /v "System.ControlPanel.Category" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_CLASSES_ROOT\\CLSID\\{98641F47-8C25-4936-BEE4-C2CE1298969D}\\Shell\\Open\\command" /ve /t REG_SZ /d "netplwiz.exe" /f',
+    'reg add "HKEY_CURRENT_USER\\Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}" /v "System.IsPinnedToNameSpaceTree" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\MicrosoftEdge\\PhishingFilter" /v "PreventOverride" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Edge" /v "SmartScreenEnabled" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\MicrosoftEdge\\Main" /v "Cookies" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppHost" /v "Enabled" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\MicrosoftEdge\\Privacy" /v "ClearBrowsingHistoryOnExit" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors" /v "DisableLocation" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Sensor\\Overrides\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}" /v "Value" /t REG_SZ /d "Deny" /f',
+    'reg add "HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Internet Explorer\\Geolocation" /v "PolicyDisableGeolocation" /t REG_DWORD /d "1" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\lfsvc" /f',
+    'reg add "HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Windows\\CredUI" /v "DisablePasswordReveal" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended" /v "TranslateEnabled" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Mozilla\\Firefox\\AIControls\\Translations" /v "Value" /t REG_SZ /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Edge" /v "LiveVideoTranslationEnabled" /t REG_DWORD /d "0" /f',
     'netsh interface ipv6 set teredo disable',
     T2_KEY % ("theirs", 3),
 ]
@@ -444,8 +474,7 @@ TIER2_WANTED = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\serialCommunication" /v "Value" /t REG_SZ /d "Allow" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat" /v "DisableInventory" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\AppMgmt" /v "Start" /t REG_DWORD /d "3" /f',
-    'reg add "HKEY_CLASSES_ROOT\\CLSID\\{98641F47-8C25-4936-BEE4-C2CE1298969D}\\Shell\\Open\\command" /ve /t REG_SZ /d "netplwiz.exe" /f',
-    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ControlPanel\\NameSpace\\{98641F47-8C25-4936-BEE4-C2CE1298969D}" /ve /t REG_SZ /d "Advanced User Accounts" /f',
+    'reg add "HKEY_CLASSES_ROOT\\CLSID\\{00000000-0000-0000-0000-000000000002}\\Shell\\Open\\command" /ve /t REG_SZ /d "notepad.exe" /f',
     'reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows Script\\Settings" /v "AmsiEnable" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\bluetoothSync" /v "Value" /t REG_SZ /d "Deny" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\BluetoothUserService" /v "Start" /t REG_DWORD /d "3" /f',
@@ -470,6 +499,12 @@ TIER2_WANTED = [
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\TroubleshootingSvc" /v "Start" /t REG_DWORD /d "3" /f',
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\MicrosoftEdge\\SearchScopes" /v "ShowSearchSuggestionsGlobal" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager" /v "SoftLandingEnabled" /t REG_DWORD /d "0" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ControlPanel\\NameSpace\\{00000000-0000-0000-0000-000000000001}" /f',
+    'reg delete "HKEY_CLASSES_ROOT\\Directory\\Background\\shellex\\ContextMenuHandlers\\igfxcui" /f',
+    'reg delete "HKEY_CLASSES_ROOT\\Folder\\ShellEx\\ContextMenuHandlers\\Library Location" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Defender\\Spynet" /v "SpyNetReportingLocation" /t REG_MULTI_SZ /d "0" /f',
+    'reg add "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer" /v "ClearRecentDocsOnExit" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Google\\Chrome" /v "TranslateEnabled" /t REG_DWORD /d "1" /f',
 ]
 T2_NAMED = 'reg add "HKEY_CURRENT_USER\\Software\\Sample" /v "Named%d" /t REG_DWORD /d "1" /f'
 TIER2_UNWANTED_NAMED = [
@@ -520,8 +555,13 @@ def tiering():
         problems.append("tier2.py does not open T2-MERGED.bat with the Tier 2 script byte for byte")
     part = merged[len(theirs):].decode("utf-8")
     additions = files[tier2.ADDITIONALS].decode("utf-8")
-    if not merged.endswith(files[tier2.ADDITIONALS]) or "\r\n".join(TIER2_SCRIPT[:3]) in additions:
+    below = merged[len(tier2.joined(theirs)):]
+    if files[tier2.ADDITIONALS] != tier2.uncommented(below) or "\r\n".join(TIER2_SCRIPT[:3]) in additions:
         problems.append("tier2.py does not write T2-ADDITIONALS.bat as the commands of ours below the Tier 2 script in T2-MERGED.bat")
+    if any(line.startswith("#") for line in additions.split("\r\n")):
+        problems.append("tier2.py writes comment lines into T2-ADDITIONALS.bat")
+    if not any(line.startswith("# Sample") for line in below.decode("utf-8").split("\r\n")):
+        problems.append("tier2.py leaves the setting names out of the commands of ours in T2-MERGED.bat")
     for command in TIER2_KEPT:
         if command not in additions:
             problems.append("tier2.py leaves a command that agrees with the Tier 2 script out of T2-ADDITIONALS.bat: " + command[:120])
@@ -578,9 +618,8 @@ def tiered(original):
         if command.strip() in lines:
             problems.append("swisstool/%s repeats a line the Tier 2 script already has: %s" % (tier2.MERGED, command[:120]))
     additions = read(os.path.join(tier2.HERE, tier2.ADDITIONALS))
-    if additions != part:
-        problems.append("swisstool/%s is not exactly the commands below the Tier 2 script in %s" % (tier2.ADDITIONALS, tier2.MERGED))
-    problems += ["swisstool/%s %s" % (tier2.ADDITIONALS, problem) for problem in swisstool.breaches(additions)]
+    if additions != tier2.uncommented(part):
+        problems.append("swisstool/%s is not exactly the commands below the Tier 2 script in %s, without their comment lines" % (tier2.ADDITIONALS, tier2.MERGED))
     conflicts = read(os.path.join(tier2.HERE, tier2.CONFLICTS)).decode("utf-8")
     if conflicts.split("\r\n")[:3] != [swisstool.CODE_PAGE] + tier2.STOP:
         problems.append("swisstool/%s does not stop at its start, under one comment line saying why" % tier2.CONFLICTS)
@@ -607,6 +646,10 @@ def sample(commands, names=None):
 
 def rules():
     problems = []
+    for text in NOT_READ + READ:
+        content = sample(['reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f']).decode("utf-8") + swisstool.NOTE + text + "\r\n"
+        if bool(swisstool.breaches(content.encode("utf-8"))) != (text in NOT_READ):
+            problems.append("the rules in swisstool.py do not tell a value Windows never reads from a true incorrection: " + text[:120])
     for command in BROKEN:
         if not swisstool.breaches(sample([command])) or command in swisstool.enforce(sample([command])).decode("utf-8"):
             problems.append("the rules in swisstool.py let this line through: " + command[:120])
@@ -825,11 +868,13 @@ def main():
             if not os.path.isfile(path) or read(path) != content:
                 problems.append("swisstool/%s is out of date, run merge.py" % name)
         problems += ["swisstool/%s %s" % (merge.MERGED, problem) for problem in swisstool.breaches(read(os.path.join(merge.HERE, merge.MERGED)))]
+        texts = {name: read(os.path.join(merge.HERE, name)) for name in (merge.MERGED, merge.CONFLICTS, tier2.CONFLICTS)}
+        texts[tier2.ADDITIONALS] = read(os.path.join(tier2.HERE, tier2.MERGED))[len(tier2.joined(tier2.load()[1])):]
         for name in (merge.MERGED, merge.CONFLICTS, tier2.ADDITIONALS, tier2.CONFLICTS):
-            problems += ["swisstool/%s writes a command more than once: %s" % (name, command[:120]) for command in once(read(os.path.join(merge.HERE, name)))]
+            problems += ["swisstool/%s writes a command more than once: %s" % (name, command[:120]) for command in once(texts[name])]
         problems += tiered(tier2.load()[1])
         for name in (tier2.ADDITIONALS, tier2.CONFLICTS):
-            for labels, command, notes in swisstool.units(read(os.path.join(tier2.HERE, name))):
+            for labels, command, notes in swisstool.units(texts[name]):
                 names = given.get(command.strip().lower(), [])
                 if tier2.named(names):
                     problems.append("swisstool/%s writes a command a client gives a setting name the owner asked to leave out: %s" % (name, command[:120]))

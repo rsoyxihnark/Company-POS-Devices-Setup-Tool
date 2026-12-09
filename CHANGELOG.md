@@ -1,5 +1,51 @@
 # Changelog
 
+## 1.59.0
+
+- T2-ADDITIONALS.bat now holds the commands alone, without the setting name above each one, while T2-MERGED.bat keeps the setting names.
+- Commands that only do nothing on Windows no longer carry an incorrection note or go to PosCompliance-Conflicts.bat for that reason alone.
+- Adding privacy respecting user defaults... now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Adding privacy settings in registry... now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Delete Keylogger and Telemetry now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Delete pagefiles on shutdown now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Delete the dmwappushsvc telemetry service now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Device History now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Disable Game DVR and Game Bar now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Disable Location now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Disable Remote Assistance Connections to This Computer now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Disable suggested apps in Windows Ink Workspace now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Disable Telemetry now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Disable WiFi Sense now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Disable window Aero Shake now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Disable Windows Telemetry now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Disable Windows Update Sharing now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Disabling Explorer/IE/LockScreen/StartMenu/PushNotification ads now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Disabling Telemetry and Related Services now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Disabling un-needed Services... now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Enable legacy balloon Notifications now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Fast access for OneDrive and Telemetry now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- FixSearchBar and Search Bar Fix now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- fsvc now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- lower-ram-usage now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Microsoft OneDrive now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Mozilla Firefox: Telemetry now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Remove preinstalled apps except Photos, Calculator, Store now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Security - Disable projecting (Connect) to the device, and require a pin for pairing. now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Turn off Bing in Windows search by policy now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- turn off smartscreen filter now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Use Windows Photo Viewer to open photo files now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Windows update sharing now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- 34 commands that moved to PosCompliance-MERGED.bat now also reach T2-MERGED.bat and T2-ADDITIONALS.bat.
+- lower-ram-usage now reaches T2-Conflicts.bat.
+- Disable Telemetry for the dmwappushservice service under HKEY_CURRENT_USER now reaches T2-Conflicts.bat.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer add Advanced User Accounts or the classic Personalization panel to the Control Panel.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer remove Home from the File Explorer navigation pane.
+- T2-MERGED.bat, T2-ADDITIONALS.bat and T2-Conflicts.bat no longer touch SmartScreen, the phishing filter or cookies.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer clear the Edge browsing history on exit.
+- T2-MERGED.bat, T2-ADDITIONALS.bat and T2-Conflicts.bat no longer touch location settings.
+- T2-MERGED.bat and T2-ADDITIONALS.bat no longer hide the password reveal button.
+- T2-MERGED.bat, T2-ADDITIONALS.bat and T2-Conflicts.bat no longer turn off translation in Edge or Firefox.
+
 ## 1.58.0
 
 - T2-MERGED.bat now opens with the Tier 2 script Absolutism_Script_v2026.12.06-POS.bat.

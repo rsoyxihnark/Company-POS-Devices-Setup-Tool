@@ -28,11 +28,8 @@ LAST = GUESS + "the program restarts Windows only after every other change, and 
 NOTES = {
     "DisableOnline": "the line ends in / instead of /f, so reg.exe refuses it and writes nothing",
     "NeverShowExt": "adding NeverShowExt hides the extension of this file type, while Show hidden extension needs the value deleted",
-    "REG_SZ": "the value is named REG_SZ instead of being the default value, so Photo Viewer does not become the program for this file type",
-    "rundll32": "the program splits the Photo Viewer command between a value name and its data, so this key never gets a working default value",
     "3D Objects": "adding this NameSpace key keeps the 3D Objects folder in This PC, while Remove 3D Objects needs the key deleted",
     "HKSU": "HKSU is no registry hive, so reg.exe refuses this line and deletes nothing",
-    "Wow6432Node": "Windows Defender reads its policies from SOFTWARE\\Policies\\Microsoft\\Windows Defender, not from this Wow6432Node copy, so this value does nothing",
 }
 
 
@@ -66,16 +63,10 @@ def notes(line):
         found.append(TAG + NOTES["DisableOnline"])
     if re.search(r'(?i)/v "NeverShowExt" /f$', line):
         found.append(TAG + NOTES["NeverShowExt"])
-    if re.search(r"(?i)\s/v REG_SZ\s", line):
-        found.append(TAG + NOTES["REG_SZ"])
-    if re.search(r'(?i)/v "%%%%(SystemRoot|ProgramFiles)%%%%', line):
-        found.append(TAG + NOTES["rundll32"])
     if re.search(r'(?i)^reg add "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MyComputer\\NameSpace\\\{0DB7E03F-FC29-4DC6-9020-FF41B59E513A\}" /f$', line):
         found.append(TAG + NOTES["3D Objects"])
     if re.search(r"(?i)^reg delete HKSU\\", line):
         found.append(TAG + NOTES["HKSU"])
-    if re.search(r'(?i)"HKLM\\SOFTWARE\\Wow6432Node\\Policies\\Microsoft\\Windows Defender[^"]*" /v ', line):
-        found.append(TAG + NOTES["Wow6432Node"])
     return found
 
 

@@ -23,13 +23,8 @@ KINDS = {"1": "REG_BINARY", "2": "REG_DWORD", "3": "REG_EXPAND_SZ", "4": "REG_MU
 SKIPPED = ("ignore", "exists")
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 NOTES = {
-    ("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\\Config", "DODownloadMode"): "Windows reads the Delivery Optimization policy from HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization, so this key has no effect",
     ("HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Storage\\EnabledDenyGP", "DenyAllGPState"): "DenyAllGPState 1 is the policy state that denies access to all removable storage, which Disable OneDrive does not say it does",
 }
-USER_NOTES = (
-    ("HKEY_CURRENT_USER\\SYSTEM\\CurrentControlSet\\Services\\", "Windows reads services only from HKEY_LOCAL_MACHINE, so this copy under HKEY_CURRENT_USER has no effect"),
-    ("HKEY_CURRENT_USER\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance\"", "Windows reads Remote Assistance settings only from HKEY_LOCAL_MACHINE, so this copy under HKEY_CURRENT_USER has no effect"),
-)
 CACHE = {}
 
 ONE = {}
@@ -294,5 +289,4 @@ def extract(data):
                 bat += [tag(PREFIX.sub("", title)), command]
                 note = NOTES.get((key, value))
                 bat += [TAG + note] if note and "reg add" in command else []
-                bat += [TAG + said for start, said in USER_NOTES if '"' + start.lower() in command.lower()]
     return {"donotspy11.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

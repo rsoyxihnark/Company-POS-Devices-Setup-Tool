@@ -17,7 +17,6 @@ NOTES = {
     ("onedrive", "DisableFileSyncNGSC", 0): "DisableWinTracking writes 0 here, which leaves OneDrive file sync allowed, and 1 when it reverts, the wrong way round",
     ("onedrive", "System.IsPinnedToNameSpaceTree", 1): "DisableWinTracking writes 1 here, which keeps OneDrive in the File Explorer sidebar, though Uninstall OneDrive says it removes it from Explorer",
 }
-WRONG_NAMES = {"dmwappushsvc": "the service is named dmwappushservice, so no service called dmwappushsvc exists"}
 GREYED = ("defender",)
 GREYED_NOTE = "DisableWinTracking greys out Windows Defender collection and leaves it out of -silent, so the program never writes this line"
 SIZE_NOTE = "DisableWinTracking reads the size of its Service Method box instead of the choice, so its window always deletes the services and only -silent runs this line"
@@ -292,8 +291,7 @@ def tag(name):
 
 
 def notes(command, extra):
-    found = [TAG + text for key, text in WRONG_NAMES.items() if re.search(r'\\%s"' % re.escape(key), command, re.I)]
-    return found + [TAG + text for text in extra]
+    return [TAG + text for text in extra]
 
 
 def extract(data):

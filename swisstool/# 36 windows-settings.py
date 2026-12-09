@@ -30,8 +30,6 @@ NOTES = {
         TAG + "0 lets Windows collect what you type to learn from it, though Disable Handwriting Data Sharing means to stop it, which 1 would do",
     ("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\InputPersonalization", "RestrictImplicitInkCollection"):
         TAG + "0 lets Windows collect your handwriting to learn from it, though Disable Handwriting Data Sharing means to stop it, which 1 would do",
-    ("HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters", "EnablePlainTextPassword"):
-        TAG + "Windows reads EnablePlainTextPassword from LanmanWorkstation\\Parameters, not from LanManServer, so this value does nothing",
 }
 SUBORDINATE = {
     ".NET Framework 4",

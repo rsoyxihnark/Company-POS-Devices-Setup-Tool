@@ -11,7 +11,6 @@ SERVICES = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
 STARTS = {"boot": 0, "system": 1, "auto": 2, "demand": 3, "disabled": 4}
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 NOTES = {
-    "net stop dmwappushsvc": "the service is named dmwappushservice, so no service called dmwappushsvc exists to turn off",
 }
 CACHE = {}
 

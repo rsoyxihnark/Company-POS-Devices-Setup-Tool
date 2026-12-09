@@ -24,7 +24,6 @@ WORKED = GUESS + "the program gives no type here, so %s was worked out from the 
 EMPTY = GUESS + "the program gives no type and no value here, so REG_SZ and an empty value were worked out for it"
 DRIVE = TAG + "the %s %s uses the HKCR drive without making it, so on its own PowerShell finds no such drive and writes nothing here"
 NOTES = {
-    ("HKEY_LOCAL_MACHINE\\Software\\Policies\\Microsoft\\Windows\\OneDrive", "OneDrive"): TAG + "the program writes a value named OneDrive holding the text DisableFileSyncNGSC, while the policy needs DisableFileSyncNGSC set to 1",
 }
 
 

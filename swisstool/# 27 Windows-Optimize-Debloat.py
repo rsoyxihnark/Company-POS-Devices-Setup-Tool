@@ -46,7 +46,6 @@ FILLED = GUESS + "the program fills in the %s environment variable as it runs, s
 DRIVE = TAG + "the program uses the %s drive in a background job that never makes it, so PowerShell finds no such drive and writes nothing here"
 SYNTAX = TAG + "reg.exe does not take PowerShell's -Name and -Force, so it refuses this line and deletes nothing"
 NOTES = {
-    ("HKEY_LOCAL_MACHINE\\Software\\CurrentControlSet\\Control", "SvcHostSplitThresholdInKB"): TAG + "the key is under Software instead of SYSTEM, so Windows never reads SvcHostSplitThresholdInKB here",
 }
 DEFAULT = object()
 

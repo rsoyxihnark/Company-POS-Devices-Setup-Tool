@@ -44,11 +44,9 @@ REDIRECT = re.compile(r"(?i)\s*>\s*NUL\s+2>&1\s*$")
 STOP = re.compile(r'(?i)^stop-service\s+"?([\w.]+)"?$')
 DISABLE = re.compile(r'(?i)^set-service\s+"?([\w.]+)"?\s+-startuptype\s+(\w+)$')
 SINGLE = re.compile(r"(?<!%)%[A-Za-z](?![A-Za-z0-9_%])")
-POLICY = re.compile(r'(?i)\\Policies\\Microsoft\\Windows\\Windows Search"?\s+/v\s+"?(BingSearchEnabled|CortanaConsent)\b')
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 LOOP = TAG + "the program names the loop variable with one percent sign instead of two in a .bat file, so cmd stops the script at this line and deletes nothing"
 CMDLET = TAG + "the program runs this PowerShell command straight in a .bat file, where cmd does not know it, so the service is left as it was"
-SEARCH = TAG + "Windows reads %s from HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Search, not from this policy key"
 
 
 def files(data):
@@ -77,15 +75,10 @@ def decoded(raw):
     return raw.decode("utf-8-sig").replace("\r\n", "\n")
 
 
-def notes(line):
-    found = POLICY.search(line)
-    return [SEARCH % found.group(1)] if found else []
-
-
 def registry(line):
     found = REG.match(line)
     line = "reg %s %s" % (found.group(1).lower(), REDIRECT.sub("", found.group(2)).rstrip())
-    return [(line, notes(line))]
+    return [(line, [])]
 
 
 def command(line, path):
@@ -154,7 +147,7 @@ def reg_file(text, path):
             out.append(('reg delete "%s" /v "%s" /f' % (key, found.group(1)), []))
         else:
             command_line = 'reg add "%s" /v "%s" /t REG_DWORD /d "%d" /f' % (key, found.group(1), int(found.group(3), 16))
-            out.append((command_line, notes(command_line)))
+            out.append((command_line, []))
             added = True
     close()
     return out

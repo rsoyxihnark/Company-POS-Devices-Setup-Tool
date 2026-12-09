@@ -1072,6 +1072,14 @@ UNWANTED = [
     *(re.compile(r'^reg delete "HKEY_(CLASSES_ROOT|LOCAL_MACHINE\\SOFTWARE\\Classes)\\(WOW6432Node\\)?CLSID\\\{%s\}" /f$' % guid, re.I) for guid in COM_LEFT_OUT),
     re.compile(r'\\Group Policy Objects\\\{7C0F6EBB-E44C-48D1-82A9-0561C4650831\}Machine\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Servicing" /v "\*\*del\.RepairContentServerSource" /t REG_SZ /d " " /f$', re.I),
     re.compile(r'photo ?viewer|ImageView_|\{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A\}', re.I),
+    re.compile(r'^reg add "HKEY_[^"]+\\(Explorer\\ControlPanel\\NameSpace\\|CLSID\\\{(98641F47-8C25-4936-BEE4-C2CE1298969D|580722FF-16A7-44C1-BF74-7E1ACD00F4F9)\})', re.I),
+    re.compile(r'\{f874310e-b6b7-47dc-bc84-b9e6b38f5903\}', re.I),
+    re.compile(r'smartscreen|phishing|cookie|\\AppHost(\\|")|\{3BC4EE9F-1FC1-44DB-81FA-AD94DEC7AF30\}', re.I),
+    re.compile(r'\\MicrosoftEdge\\Privacy" /v "ClearBrowsingHistoryOnExit"|\\Edge" /v "ClearBrowsingDataOnExit"', re.I),
+    re.compile(r'geolocation|\\(LocationAndSensors|UserLocationOverridePrivacySetting)"|\\Services\\lfsvc(\\|")|\{BFA794E4-F964-4FDB-90F6-51056BFE4B44\}', re.I),
+    re.compile(r'\\ConsentStore\\location(\\|")|/v "(LocationSyncEnabled|AllowSearchToUseLocation|LetAppsAccessLocation\w*)"', re.I),
+    re.compile(r'/v "DisablePasswordReveal" /t REG_DWORD /d "1"|/v "PasswordRevealEnabled" /t REG_DWORD /d "0"', re.I),
+    re.compile(r'/v "(TranslateEnabled|LiveVideoTranslationEnabled|LiveTranslationAllowed)" /t REG_DWORD /d "0"|\\AIControls\\Translations"', re.I),
     re.compile(r'sophia|spotlight|subscribedcontent', re.I),
     *(re.compile("^" + re.escape(line) + "$", re.I) for line in UNWANTED_LINES),
 ]
@@ -1447,6 +1455,10 @@ def written(units):
     return swisstool.enforce(("\r\n".join(lines) + "\r\n").encode("utf-8"))
 
 
+def uncommented(content):
+    return b"\r\n".join(line for line in content.split(b"\r\n") if not line.startswith(b"#"))
+
+
 def joined(original):
     return original if original.endswith(b"\n") or not original else original + b"\r\n"
 
@@ -1461,7 +1473,7 @@ def build(merged, source=None):
         lines += [""] + written(against).decode("utf-8").split("\r\n")[1:-1]
     return {
         MERGED: joined(original) + mine,
-        ADDITIONALS: mine,
+        ADDITIONALS: uncommented(mine),
         CONFLICTS: ("\r\n".join(lines) + "\r\n").encode("utf-8"),
     }
 

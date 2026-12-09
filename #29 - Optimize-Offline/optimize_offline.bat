@@ -569,7 +569,6 @@ reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\UserProfile
 # Disabling the Automatic Clean-up of Downloads by Storage Sense.
 reg add "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersionStorageSense\Parameters\StoragePolicy" /v "512" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the key is missing the backslash between CurrentVersion and StorageSense, so Windows never reads this value
 # Disabling Windows Tracking.
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Assistance\Client\1.0" /v "NoExplicitFeedback" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
@@ -579,7 +578,6 @@ reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Messenger\Client" /v "CEI
 # Disabling Services, Drivers and Integration Content for Removed Apps.
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Microsoft\Windows\CurrentVersion\PushNotifications" /v "NoCloudApplicationNotification" /t REG_DWORD /d "1" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it
-# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the key repeats Microsoft, so Windows never reads this value
 # Disabling Microsoft Edge Desktop Shortcut Creation and Pre-Launching.; Integrating the Microsoft Edge Administrative Policy Templates.
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\MicrosoftEdge\Main" /v "AllowPrelaunch" /t REG_DWORD /d "0" /f
 # NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: the program writes this into the Default user profile of the Windows image it builds, so HKEY_CURRENT_USER stands in for it

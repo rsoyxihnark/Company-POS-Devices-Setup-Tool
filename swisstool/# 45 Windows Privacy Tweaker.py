@@ -31,7 +31,6 @@ TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 WRONG = {
     ("hkey_current_user\\software\\policies\\microsoft\\office\\15.0\\osm", "enablefileobfuscation"): TAG + "enablefileobfuscation 0 stops Office hiding file names in the data it collects, the opposite of turning Office telemetry off",
     ("hkey_current_user\\software\\policies\\microsoft\\office\\16.0\\osm", "enablefileobfuscation"): TAG + "enablefileobfuscation 0 stops Office hiding file names in the data it collects, the opposite of turning Office telemetry off",
-    ((SERVICE_KEY + "fsvc").lower(), "start"): TAG + "Windows has no service named fsvc, so this writes a key that no service reads",
 }
 CACHE = {}
 

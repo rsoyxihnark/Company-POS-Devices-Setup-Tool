@@ -14,10 +14,7 @@ COMMAND = re.compile(r"(?i)^(reg|sc|net|netsh|schtasks|w32tm)(\.exe)?\s")
 HEADING = re.compile(r"^[A-Z ]+$")
 PLACE = re.compile(r'(?i)^reg add "([^"]+)" /v "([^"]+)"')
 TAG = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
-CONNECT = "Windows reads %s from HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\Connect, not from the CloudContent key, so this value does nothing"
 NOTES = {
-    ("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent", "AllowProjectionToPC"): TAG + CONNECT % "AllowProjectionToPC",
-    ("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent", "RequirePinForPairing"): TAG + CONNECT % "RequirePinForPairing",
     ("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive", "DisableLibrariesDefaultSaveToOneDrive"): TAG + "0 lets Windows save documents to OneDrive by default, though Disable OneDrive for file storage means to stop it, which 1 would do",
 }
 
