@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.58.0
+
+- T2-MERGED.bat now opens with the Tier 2 script Absolutism_Script_v2026.12.06-POS.bat.
+- 184 commands that Tier 2 script v2026.12.06 now gives itself are no longer repeated in T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Piriform CCleaner Telemetry now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disable CCleaner data collection now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+
 ## 1.57.2
 
 - A command that touches a setting the Tier 2 script has commented out under another path now goes to T2-Conflicts.bat.
