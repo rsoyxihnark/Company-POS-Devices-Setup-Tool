@@ -79,7 +79,6 @@ NAMES = {
         "Disable Upload of User Activities",
         "Disable User Activity History",
         "DisableActivityHistory",
-        "Disabling user activity uploading",
         "Disabling Windows Tracking.",
         "Don't Upload User Activities",
         "Group Policy > Computer Configuration\\Administrative Templates\\System\\OS Policies\\Allow upload of User Activities => Disabled",
@@ -3648,7 +3647,6 @@ NAMES = {
         "Adding privacy settings in registry...",
         "Disable Handwriting Data Sharing",
         "Disable Handwriting Error Reporting",
-        "Disable Handwriting Error Reports",
         "Disable handwriting error reports",
         "Disable handwriting recognition error reporting",
         "Disable Input Personalization and reporting",
@@ -5029,7 +5027,6 @@ NAMES = {
         "Disabling automatic installation of Windows updates",
         "Disabling Telemetry and Related Services",
         "Disabling Telemetry via Group Policies",
-        "No Auto updates",
         "No Forced Updates",
         "No more forced updates",
         "optimize-windows-update",
@@ -6820,7 +6817,6 @@ NAMES = {
     (
         "Disable Defender Antivirus cloud protection reporting",
         "Disable submission of Windows Defender findings (w/ elevated privileges)",
-        "Don't allow SpyNet",
         "fix-privacy-settings",
         "Patching Windows Defender data leaks",
         "Windows Defender collection",
@@ -7989,7 +7985,6 @@ NAMES = {
     ): "Stop Acrobat Reader DC from storing sensitive data",
     (
         "Disable submission of Windows Defender findings (w/ elevated privileges)",
-        "Don't allow SpyNet",
         "fix-privacy-settings",
         "Windows Defender collection",
     ): "Stop Windows Defender from sending file samples to Microsoft",
@@ -9792,10 +9787,6 @@ NAMES = {
         "Removing CloudStore from registry if it exists",
         "Run Windows10Debloater (Community)",
     ): "Remove the CloudStore key from the registry",
-    (
-        "Replace CMD with Powershell in Menu",
-        "SetWinXMenuPowerShell",
-    ): "Show PowerShell instead of Command Prompt in the Win+X menu",
     (
         "Restore \"Windows Photo Viewer\"",
         "Restoring Windows Photo Viewer.",

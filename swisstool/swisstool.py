@@ -6,7 +6,7 @@ import os
 import re
 import sys
 
-VERSION = "1.60.1"
+VERSION = "1.60.2"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -82,9 +82,6 @@ TYPOS = {
     r"\bHKEY_CURRENTUSER\b": "HKEY_CURRENT_USER",
     r"\bHKEY_CLASSESROOT\b": "HKEY_CLASSES_ROOT",
     r"\bHKEY_CURRENTCONFIG\b": "HKEY_CURRENT_CONFIG",
-    r"\bDisbale(?=[A-Z])": "Disable",
-    r"\bDontUserPowerShellOnWinx\b": "DontUsePowerShellOnWinX",
-    r"\bHandwritingErrorReport(?=\")": "HandwritingErrorReports",
 }
 NAME_TYPOS = {
     r"\bThelemetry\b": "Telemetry",
@@ -240,7 +237,6 @@ def standard(line):
             tail = switches(tail[:start]) + tail[start:end] + switches(tail[end:])
         else:
             tail = switches(tail)
-        tail = re.sub(r'(?i)(\s/v\s+")([^"]*)"', lambda part: part.group(1) + part.group(2).strip() + '"', tail)
         tail = re.sub(r'(?i)^(reg(?:\.exe)?\s+(?:add|delete)\s+)"([^"]*)"', lambda part: part.group(1) + '"' + re.sub(r"\\{2,}", r"\\", part.group(2)).rstrip("\\") + '"', tail)
         line = head + tail
     return line

@@ -42,7 +42,8 @@ MIRROR = [
 MISSPELLED = [re.compile(pattern, re.I) for pattern in (
     r'\\Services\\(dmwappushsvc|Diagnostics Tracking Service|TapiSvr|OneSyncSvc_Session1|fsvc)(\\|")|\\Services\\PcaSvc\\Start"',
     r'/v "(HibernteEnabled|HarvestContact)"',
-    r'\\Capabilitie"|\\CurrentVersionStorageSense\\|\\Microsoft\\Microsoft\\',
+    r'\\Capabilitie"|\\CurrentVersionStorageSense\\|\\Microsoft\\Microsoft\\|\\HandwritingErrorReport"',
+    r'/v "(Disbale[A-Z]\w*|DontUserPowerShellOnWinx)"|/v "(\s[^"]*|[^"]*\s)"',
 )]
 OPAQUE = re.compile(r"\{[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\}|S-1-5-21-|(^|\\)\d+(\\|$)", re.I)
 Item = namedtuple("Item", "key value effect view kind")

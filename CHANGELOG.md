@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.60.2
+
+- swisstool now writes a misspelled key or value name exactly as the program has it, unless that address could never exist.
+- A stray space at either end of a value name is now kept as the program has it.
+- Disable Handwriting Error Reports from PrivateWin10 now writes the HandwritingErrorReport key as PrivateWin10 has it.
+- Replace CMD with Powershell in Menu now writes DontUserPowerShellOnWinx as WinPurify has it.
+- Disabling Windows Update... now writes DisbaleWUPostOOBE1 and DisbaleWUPostOOBE2 as tiny11builder has them.
+- Disable System Restore now goes to PosCompliance-MERGED.bat instead of PosCompliance-Conflicts.bat.
+- Replace CMD with Powershell in Menu, Don't allow SpyNet and System Restore now go to T2-Conflicts.bat for their misspelled values.
+- Disabling user activity uploading and No Auto updates now go to T2-Conflicts.bat for their misspelled values.
+- Disable Handwriting Error Reports for the misspelled HandwritingErrorReport key now goes to T2-Conflicts.bat.
+- Disable Chrome AI Features now reaches T2-ADDITIONALS.bat, because the Tier 2 script misspells GenAILocalFoundationalModelSettings for Chrome.
+
 ## 1.60.1
 
 - A misspelled command of ours now goes to T2-Conflicts.bat exactly as it is, so it is decided by hand.
@@ -139,9 +152,6 @@
 - Hiding Edge tabs in Alt+Tab now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
 - Turning off the location sensor now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
 - Microsoft Handwriting Error Reports now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
-- swisstool now fixes HandwritingErrorReport to HandwritingErrorReports in a registry key path.
-- Disable Handwriting Error Reports from PrivateWin10 now joins the other handwriting error report commands in PosCompliance-Conflicts.bat.
-- T2-MERGED.bat and T2-ADDITIONALS.bat no longer write the misspelled HandwritingErrorReport key.
 
 ## 1.56.13
 
@@ -494,7 +504,6 @@
 ## 1.51.0
 
 - swisstool now recognises WinPurify as client 46 and writes winpurify.bat from the program in its download.
-- swisstool now also fixes DontUserPowerShellOnWinx to DontUsePowerShellOnWinX in a registry value name.
 - PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the WinPurify settings.
 - T2-MERGED.bat and T2-Conflicts.bat now follow the WinPurify settings in PosCompliance-MERGED.bat.
 
@@ -654,13 +663,12 @@
 ## 1.28.0
 
 - swisstool now recognises the Windows 10 Privacy Guide web page as client 24 and writes windows_10_privacy_guide.bat from its commands.
-- swisstool now also fixes a stray space at the end of a value name.
 - PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows 10 Privacy Guide settings.
 
 ## 1.27.0
 
 - swisstool now recognises Windows-10-batch-optimizer as client 23 and writes windows_10_batch_optimizer.bat from its Win10optimizer.bat.
-- swisstool now fixes a stray space at the start of a value name or around a quoted service name.
+- swisstool now fixes a stray space around a quoted service name.
 - PosCompliance-MERGED.bat and PosCompliance-Conflicts.bat now hold the Windows-10-batch-optimizer settings.
 
 ## 1.26.0

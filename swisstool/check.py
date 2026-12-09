@@ -66,11 +66,8 @@ BROKEN = [
     'reg add HKLM\\SOFTWARE\\x /v y /t REG_DWORD /d 0 /f',
     'for /f %%I in (\'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE" /k /f "x"\') do (reg delete %%I /f)',
     'reg add "HKEY_LOCALMACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "0" /f',
-    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\HandwritingErrorReport" /v "PreventHandwritingErrorReports" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\\\x" /v "y" /t REG_DWORD /d "0" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "Tele' + chr(0xAD) + 'metry" /t REG_DWORD /d "0" /f',
-    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v " y" /t REG_DWORD /d "0" /f',
-    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y " /t REG_DWORD /d "0" /f',
     'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" /v "q" /t REG_DWORD /d "4" /f',
     'reg query "HKEY_LOCAL_MACHINE\\SOFTWARE\\q" /reg:64 >nul 2>&1 && reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\q\\r" /f /reg:64',
     'reg query "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" >nul 2>&1 || reg add "HKEY_CURRENT_USER\\SOFTWARE\\q" /v "q" /t REG_SZ /d "" /f',
@@ -85,6 +82,13 @@ BROKEN = [
     VIEWED + " /reg:32",
     VIEWED + " /reg:64",
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\v" /v "v" /t REG_DWORD /d "1" /f /reg:32',
+]
+AS_IS = [
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\HandwritingErrorReport" /v "PreventHandwritingErrorReports" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v " y" /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y " /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "DisbaleWUPostOOBE1" /t REG_SZ /d "0" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "DontUserPowerShellOnWinx" /t REG_DWORD /d "0" /f',
 ]
 NOT_READ = [
     "Windows reads X from HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Y, not from this policy key",
@@ -287,6 +291,8 @@ TIER2_MISSPELLED = [
     'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\dmwappushsvc" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\TapiSvr" /v "Start" /t REG_DWORD /d "3" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power" /v "HibernteEnabled" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\System" /v "UploadUserActivities " /t REG_DWORD /d "0" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\HandwritingErrorReport" /v "PreventHandwritingErrorReports" /t REG_DWORD /d "1" /f',
 ]
 TIER2_INSANE = [
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard" /v "Unlocked" /t REG_DWORD /d "1" /f',
@@ -667,6 +673,9 @@ def sample(commands, names=None):
 
 def rules():
     problems = []
+    for command in AS_IS:
+        if swisstool.breaches(sample([command])) or command not in swisstool.enforce(sample([command])).decode("utf-8"):
+            problems.append("the rules in swisstool.py correct a misspelled name that could exist instead of writing it as the program has it: " + command[:120])
     for text in NOT_READ + READ:
         content = sample(['reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\x" /v "y" /t REG_DWORD /d "1" /f']).decode("utf-8") + swisstool.NOTE + text + "\r\n"
         if bool(swisstool.breaches(content.encode("utf-8"))) != (text in NOT_READ):
