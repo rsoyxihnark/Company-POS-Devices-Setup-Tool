@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.57.2
+
+- A command that touches a setting the Tier 2 script has commented out under another path now goes to T2-Conflicts.bat.
+- Disable synchronization of data using Microsoft sync services now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+
 ## 1.57.1
 
 - Clearing Visual Studio licenses now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.

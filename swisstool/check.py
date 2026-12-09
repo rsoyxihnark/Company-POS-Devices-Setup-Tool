@@ -217,6 +217,7 @@ TIER2_SCRIPT = [
     T2_KEY % ("same", 1),
     T2_KEY % ("theirs", 1),
     "#" + T2_KEY % ("shut", 1),
+    '#reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Sy" /v "Sync" /t REG_DWORD /d "1" /f',
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\gone" /f',
     'reg add "HKEY_USERS\\S-1-5-21-1-2-3-1001\\SOFTWARE\\t" /v "user" /t REG_DWORD /d "1" /f',
     'sc config "held" start= demand',
@@ -241,6 +242,12 @@ TIER2_KEPT = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Other" /v "DontSearchWindowsUpdate" /t REG_DWORD /d "1" /f',
     'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Dsh" /v "Other" /f',
     'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\DriverSearching\\Other" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Other" /v "Sync" /t REG_DWORD /d "1" /f',
+]
+TIER2_ELSEWHERE = [
+    'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Sy\\Recommended" /v "Sync" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Sy" /v "Sync" /t REG_DWORD /d "0" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Sy" /f',
 ]
 TIER2_AGAINST = [
     T2_KEY % ("theirs", 0),
@@ -489,7 +496,7 @@ def tiering():
         original, tier2.INSANE = tier2.INSANE, tier2.INSANE + insane
         left, tier2.UNWANTED = tier2.UNWANTED, tier2.UNWANTED + [re.compile(re.escape(TIER2_UNWANTED[-1]))]
         try:
-            files = tier2.build(swisstool.enforce(sample(TIER2_KEPT + TIER2_AGAINST + TIER2_DROPPED + TIER2_INSANE + TIER2_SANE + TIER2_UNWANTED + TIER2_WANTED)), ("sample.bat", theirs))
+            files = tier2.build(swisstool.enforce(sample(TIER2_KEPT + TIER2_AGAINST + TIER2_ELSEWHERE + TIER2_DROPPED + TIER2_INSANE + TIER2_SANE + TIER2_UNWANTED + TIER2_WANTED)), ("sample.bat", theirs))
         finally:
             tier2.INSANE, tier2.UNWANTED = original, left
         pairs = TIER2_UNWANTED_NAMED + TIER2_INSANE_NAMED + TIER2_WANTED_NAMED
@@ -527,6 +534,9 @@ def tiering():
     for command in TIER2_AGAINST:
         if command in part or command not in conflicts:
             problems.append("tier2.py does not send a command that overrules the Tier 2 script to T2-Conflicts.bat: " + command[:120])
+    for command in TIER2_ELSEWHERE:
+        if command in part or command not in conflicts:
+            problems.append("tier2.py does not send a command that touches what the Tier 2 script has commented out under another path to T2-Conflicts.bat: " + command[:120])
     for command in TIER2_DROPPED:
         if command in part or command in conflicts:
             problems.append("tier2.py writes a command the Tier 2 script already gives or has commented out: " + command[:120])

@@ -250,6 +250,7 @@ These hold for the Tier 2 script, a company's own script that swisstool's merge 
 - A command of ours the owner has asked to leave out, listed in `UNWANTED` in `swisstool/tier2.py`, is left out of all three files, even where it agrees with the Tier 2 script or would go to `T2-Conflicts.bat`. A session adds to that list or takes from it only when the owner asks.
 - A command of ours that the Tier 2 script already gives, in the same way and in the same registry view, is not written again.
 - Where the Tier 2 script has commented a command out with `#`, every command of ours that touches the same value, a key that command covers, or a key that covers it, is left out of both files, to respect that choice.
+- Where the Tier 2 script has commented a command out, a command of ours that touches the same value or key under another path, compared as above, goes to `T2-Conflicts.bat`, so the owner decides it by hand.
 - A comment or description the Tier 2 script writes above its own commands is left exactly where it is, and is never read as a command unless it holds one that was commented out.
 - `PosCompliance-Conflicts.bat` plays no part in Tier 2.
 - `T2-Conflicts.bat` stops as soon as it starts, with `exit /b 1` under one comment line saying why, so running it by mistake changes nothing.

@@ -1240,13 +1240,14 @@ def agrees(final, mine):
 
 class Script:
     def __init__(self, found):
-        self.values, self.keys, self.under, self.other, self.mirrors, self.registry = {}, {}, {}, {}, {}, []
+        self.values, self.keys, self.under, self.other, self.mirrors, self.registry, self.placed = {}, {}, {}, {}, {}, [], []
         for position, item in enumerate(found):
             event = (position, item)
             if item.kind == "other":
                 self.other.setdefault((item.key, item.value), []).append(event)
                 continue
             self.registry.append(event)
+            self.placed.append((mirror(item.key), item))
             if item.kind == "value":
                 self.values.setdefault((item.key, item.value), []).append(event)
                 self.mirrors.setdefault((mirror(item.key), item.value), set()).add(item.key)
@@ -1301,6 +1302,20 @@ class Script:
             return mine.key in self.under
         if mine.kind == "values":
             return any(item.kind == "value" and item.key == mine.key and item.value is not None for position, item in self.under.get(mine.key, []))
+        return False
+
+    def elsewhere(self, mine):
+        if isinstance(mine, Dynamic) or mine.kind == "other":
+            return False
+        base = mirror(mine.key)
+        above = set(ancestors(base))
+        for place, item in self.placed:
+            if item.kind == "value" and place == base and (item.value == mine.value or (mine.kind == "values" and item.value is not None)):
+                return True
+            if item.kind != "value" and place in above:
+                return True
+            if mine.kind == "key" and base in ancestors(place):
+                return True
         return False
 
     def near(self, mine, item):
@@ -1415,7 +1430,7 @@ def classify(merged, original):
         mine = ours(command)
         verdict = None if mine is None else active.judge(mine)
         if verdict is None:
-            verdict = COMMENTED if mine is not None and commented.touches(mine) else KEPT
+            verdict = KEPT if mine is None else COMMENTED if commented.touches(mine) else CONFLICT if commented.elsewhere(mine) else KEPT
         if verdict in (KEPT, CONFLICT) and unwanted(command, labels):
             verdict = LEFT_OUT
         mad = insanity(command, labels)
