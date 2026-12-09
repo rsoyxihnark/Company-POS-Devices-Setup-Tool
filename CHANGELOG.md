@@ -1,12 +1,19 @@
 # Changelog
 
+## 1.60.1
+
+- A misspelled command of ours now goes to T2-Conflicts.bat exactly as it is, so it is decided by hand.
+- Adding privacy respecting user defaults... for the misspelled HarvestContact value now goes to T2-Conflicts.bat.
+- Adding privacy settings in registry... for the misspelled HibernteEnabled value now goes to T2-Conflicts.bat.
+- Adding privacy settings in registry... for the misspelled PcaSvc\Start key now goes to T2-Conflicts.bat.
+- fsvc, a misspelled service name, now goes to T2-Conflicts.bat.
+
 ## 1.60.0
 
 - Every .bat file swisstool writes is now plain English text and no longer starts with chcp 65001 >nul.
 - Letters outside English are now written as their English equivalents, such as a curly quote as a straight one.
 - Remove "Ask Copilot" From Context Menu and Disable access to the browser's language list now use straight quotes.
 - T2-ADDITIONALS.bat now keeps the setting name above a command whose key or value name is a GUID, a user SID or a number.
-- A command that names a service by a wrong name is now compared with the Tier 2 script as the service it means.
 - Delete the dmwappushsvc telemetry service now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
 - Delete Keylogger and Telemetry for the Diagnostics Tracking Service now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
 - Microsoft OneDrive for the OneSyncSvc_Session1 service now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.

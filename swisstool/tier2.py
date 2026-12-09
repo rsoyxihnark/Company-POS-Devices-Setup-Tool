@@ -39,8 +39,11 @@ MIRROR = [
     (re.compile(r"^\\software\\microsoft\\windows\\currentversion\\policies(?=\\)"), r"\\software\\microsoft\\windows"),
     (re.compile(r"^\\software\\microsoft\\windows\\currentversion(?=\\)"), r"\\software\\microsoft\\windows"),
 ]
-MEANT = {"dmwappushsvc": "dmwappushservice", "diagnostics tracking service": "diagtrack", "tapisvr": "tapisrv", "onesyncsvc_session1": "onesyncsvc"}
-SERVICE_KEY = re.compile(r"^(hkey_local_machine\\system\\currentcontrolset\\services\\)([^\\]+)")
+MISSPELLED = [re.compile(pattern, re.I) for pattern in (
+    r'\\Services\\(dmwappushsvc|Diagnostics Tracking Service|TapiSvr|OneSyncSvc_Session1|fsvc)(\\|")|\\Services\\PcaSvc\\Start"',
+    r'/v "(HibernteEnabled|HarvestContact)"',
+    r'\\Capabilitie"|\\CurrentVersionStorageSense\\|\\Microsoft\\Microsoft\\',
+)]
 OPAQUE = re.compile(r"\{[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\}|S-1-5-21-|(^|\\)\d+(\\|$)", re.I)
 Item = namedtuple("Item", "key value effect view kind")
 Dynamic = namedtuple("Dynamic", "pattern value effect kind")
@@ -1181,9 +1184,7 @@ def ours(command):
         spot = swisstool.place(text)
         return Dynamic(components(found.group(2), loops), spot[2], merge.effect(text), kind(spot, spot[2], text))
     found = items(text)
-    if not found:
-        return None
-    return found[0]._replace(key=SERVICE_KEY.sub(lambda name: name.group(1) + MEANT.get(name.group(2), name.group(2)), found[0].key, count=1))
+    return found[0] if found else None
 
 
 def walk(pattern, parts):
@@ -1444,6 +1445,8 @@ def classify(merged, original):
         verdict = None if mine is None else active.judge(mine)
         if verdict is None:
             verdict = KEPT if mine is None else COMMENTED if commented.touches(mine) else CONFLICT if commented.elsewhere(mine) else KEPT
+        if verdict == KEPT and any(pattern.search(command) for pattern in MISSPELLED):
+            verdict = CONFLICT
         if verdict in (KEPT, CONFLICT) and unwanted(command, labels):
             verdict = LEFT_OUT
         mad = insanity(command, labels)

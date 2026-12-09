@@ -282,8 +282,11 @@ TIER2_AGAINST = [
     'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Dsh" /v "AllowNewsAndInterests" /f',
     'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\DriverSearching" /f',
     'reg delete "HKEY_CURRENT_USER\\Control Panel\\Keyboard" /va /f',
+]
+TIER2_MISSPELLED = [
     'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\dmwappushsvc" /f',
-    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\TapiSvr" /v "Start" /t REG_DWORD /d "4" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\TapiSvr" /v "Start" /t REG_DWORD /d "3" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power" /v "HibernteEnabled" /t REG_DWORD /d "1" /f',
 ]
 TIER2_INSANE = [
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard" /v "Unlocked" /t REG_DWORD /d "1" /f',
@@ -538,7 +541,7 @@ def tiering():
         original, tier2.INSANE = tier2.INSANE, tier2.INSANE + insane
         left, tier2.UNWANTED = tier2.UNWANTED, tier2.UNWANTED + [re.compile(re.escape(TIER2_UNWANTED[-1]))]
         try:
-            files = tier2.build(swisstool.enforce(sample(TIER2_KEPT + TIER2_AGAINST + TIER2_ELSEWHERE + TIER2_DROPPED + TIER2_INSANE + TIER2_SANE + TIER2_UNWANTED + TIER2_WANTED)), ("sample.bat", theirs))
+            files = tier2.build(swisstool.enforce(sample(TIER2_KEPT + TIER2_AGAINST + TIER2_ELSEWHERE + TIER2_MISSPELLED + TIER2_DROPPED + TIER2_INSANE + TIER2_SANE + TIER2_UNWANTED + TIER2_WANTED)), ("sample.bat", theirs))
         finally:
             tier2.INSANE, tier2.UNWANTED = original, left
         pairs = TIER2_UNWANTED_NAMED + TIER2_INSANE_NAMED + TIER2_WANTED_NAMED
@@ -592,6 +595,9 @@ def tiering():
     for command in TIER2_ELSEWHERE:
         if command in part or command not in conflicts:
             problems.append("tier2.py does not send a command that touches what the Tier 2 script has commented out under another path to T2-Conflicts.bat: " + command[:120])
+    for command in TIER2_MISSPELLED:
+        if command in part or command not in conflicts:
+            problems.append("tier2.py does not send a misspelled command of ours to T2-Conflicts.bat as it is: " + command[:120])
     for command in TIER2_DROPPED:
         if command in part or command in conflicts:
             problems.append("tier2.py writes a command the Tier 2 script already gives or has commented out: " + command[:120])
