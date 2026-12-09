@@ -195,7 +195,7 @@ def extract(data):
     exe = program(data)
     if exe is None:
         raise ValueError("this file holds no AntiTrack for Windows 10 program swisstool knows")
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, line, notes in settings(Image(exe)):
         bat += [tag(name), line] + notes
     return {"antitrack_for_windows_10.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

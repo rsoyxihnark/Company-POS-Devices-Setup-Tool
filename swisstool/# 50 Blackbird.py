@@ -714,7 +714,7 @@ class Reader:
                 order.append(key)
             if name not in grouped[key]:
                 grouped[key].append(name)
-        bat = ["chcp 65001 >nul"]
+        bat = []
         for command, notes in order:
             bat += [tag(name) for name in grouped[(command, notes)]] + [command] + list(notes)
         return ("\r\n".join(bat) + "\r\n").encode("utf-8")

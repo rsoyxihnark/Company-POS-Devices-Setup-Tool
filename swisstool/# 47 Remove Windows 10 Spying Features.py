@@ -377,7 +377,7 @@ def extract(data):
     if exe is None:
         raise ValueError("this file holds no Remove Windows 10 Spying Features program swisstool knows")
     image = Image(exe)
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, event, state in events(image, captions(image)):
         lines = run(event[1]) if event[0] == "run" else registry(image, state, event)
         for line, notes in lines:

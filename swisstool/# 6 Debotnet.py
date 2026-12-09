@@ -118,7 +118,7 @@ def extract(data):
                 lines.append(TAG + NOTES[original.strip()])
         if lines:
             found.append((info.get("ID", path.rsplit("/", 1)[-1][:-4]), path, lines))
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, path, lines in sorted(found, key=lambda item: (item[0].lower(), item[1].lower())):
         for line in lines:
             if not line.startswith(TAG):

@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Disable Policies
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo" /v "Id" /f
 # Remove Retail Demo

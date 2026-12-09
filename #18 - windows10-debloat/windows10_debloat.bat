@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # remove-total-access
 reg delete "HKEY_CLASSES_ROOT\*\shell\runas" /f
 # remove-total-access

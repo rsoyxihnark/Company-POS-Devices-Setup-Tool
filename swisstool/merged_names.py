@@ -480,7 +480,7 @@ NAMES = {
         "Adding privacy respecting user defaults...",
         "Allow websites to provide locally relevant content by accessing user's language list",
         "Disable Access to Language List",
-        "Disable access to the browser’s language list",
+        "Disable access to the browser's language list",
         "Disable Policies",
         "Disable Website Access of Language List",
         "DisableWebLangList",

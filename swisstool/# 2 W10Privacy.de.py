@@ -365,7 +365,7 @@ def extract(data):
         else:
             raise ValueError("unknown W10Privacy action " + kind)
 
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for key in sorted(registry):
         lines, names = registry[key]
         for line in lines:

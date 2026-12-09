@@ -99,7 +99,7 @@ def extract(data):
     script = text(data)
     if script is None:
         raise ValueError("this file holds no Windows 10 Privacy Fixer script swisstool knows")
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, line in settings(script):
         bat += [tag(name), line]
     return {"windows_10_privacy_fixer.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Disable Windows Defender antivirus
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run" /v "SecurityHealth" /f
 # Disable Windows Defender antivirus

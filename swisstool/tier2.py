@@ -39,6 +39,9 @@ MIRROR = [
     (re.compile(r"^\\software\\microsoft\\windows\\currentversion\\policies(?=\\)"), r"\\software\\microsoft\\windows"),
     (re.compile(r"^\\software\\microsoft\\windows\\currentversion(?=\\)"), r"\\software\\microsoft\\windows"),
 ]
+MEANT = {"dmwappushsvc": "dmwappushservice", "diagnostics tracking service": "diagtrack", "tapisvr": "tapisrv", "onesyncsvc_session1": "onesyncsvc"}
+SERVICE_KEY = re.compile(r"^(hkey_local_machine\\system\\currentcontrolset\\services\\)([^\\]+)")
+OPAQUE = re.compile(r"\{[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\}|S-1-5-21-|(^|\\)\d+(\\|$)", re.I)
 Item = namedtuple("Item", "key value effect view kind")
 Dynamic = namedtuple("Dynamic", "pattern value effect kind")
 KEPT, DUPLICATE, CONFLICT, COMMENTED, LEFT_OUT = "kept", "duplicate", "conflict", "commented", "left out"
@@ -1178,7 +1181,9 @@ def ours(command):
         spot = swisstool.place(text)
         return Dynamic(components(found.group(2), loops), spot[2], merge.effect(text), kind(spot, spot[2], text))
     found = items(text)
-    return found[0] if found else None
+    if not found:
+        return None
+    return found[0]._replace(key=SERVICE_KEY.sub(lambda name: name.group(1) + MEANT.get(name.group(2), name.group(2)), found[0].key, count=1))
 
 
 def walk(pattern, parts):
@@ -1449,14 +1454,28 @@ def classify(merged, original):
 
 
 def written(units):
-    lines = [swisstool.CODE_PAGE]
+    lines = []
     for labels, command, notes in units:
         lines += labels + [command] + notes
     return swisstool.enforce(("\r\n".join(lines) + "\r\n").encode("utf-8"))
 
 
-def uncommented(content):
-    return b"\r\n".join(line for line in content.split(b"\r\n") if not line.startswith(b"#"))
+def opaque(command):
+    spot = swisstool.place(command)
+    return bool(spot) and any(OPAQUE.search(part) for part in spot[1:3] if part)
+
+
+def plain(content):
+    lines, labels = [], []
+    for line in content.decode("utf-8").split("\r\n"):
+        if line.startswith((swisstool.NOTE, swisstool.GUESS, swisstool.INSANITY)):
+            lines.append(line)
+        elif line.startswith("#"):
+            labels.append(line)
+        else:
+            lines += (labels if opaque(line) else []) + [line]
+            labels = []
+    return "\r\n".join(lines).encode("utf-8")
 
 
 def joined(original):
@@ -1468,12 +1487,12 @@ def build(merged, source=None):
     found = classify(merged, original)
     mine = written([unit[:3] for unit in found if unit[3] == KEPT])
     against = [unit[:3] for unit in found if unit[3] == CONFLICT]
-    lines = [swisstool.CODE_PAGE] + STOP
+    lines = list(STOP)
     if against:
-        lines += [""] + written(against).decode("utf-8").split("\r\n")[1:-1]
+        lines += [""] + written(against).decode("utf-8").split("\r\n")[:-1]
     return {
         MERGED: joined(original) + mine,
-        ADDITIONALS: uncommented(mine),
+        ADDITIONALS: plain(mine),
         CONFLICTS: ("\r\n".join(lines) + "\r\n").encode("utf-8"),
     }
 

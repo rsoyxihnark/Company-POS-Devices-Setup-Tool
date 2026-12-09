@@ -105,7 +105,7 @@ def extract(data):
         key = safe("HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\" + service)
         add(adds, (key.lower(), "start"), (key, "Start", "REG_DWORD", 4, note("#", "svc", service)), label(item))
 
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for entry in sorted(adds, key=lambda entry: (adds[entry][0][0].lower(), adds[entry][0][1].lower())):
         (key, name, typ, value, notes), names = adds[entry]
         bat += tags("#", names)

@@ -948,7 +948,7 @@ def extract(data):
     cases, default = image.switch(ACTIVATE)
     if len(labels) != len(cases):
         raise ValueError("the XP-AntiSpy settings list and its names do not match")
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for number, start in enumerate(cases):
         label = image.label(labels[number], label_default)
         name = image.strings.get(label, "").strip() if label is not None else ""

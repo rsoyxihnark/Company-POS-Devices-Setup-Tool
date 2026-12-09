@@ -345,7 +345,7 @@ def extract(data):
         raise ValueError("this file holds no Win10PrivacyFix program swisstool knows")
     exe, loaded, names = found
     items, paranoid = Library(exe, loaded).settings()
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for item in items:
         if item.get("category") == APP:
             continue

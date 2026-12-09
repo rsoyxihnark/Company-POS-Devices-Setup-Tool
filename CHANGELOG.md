@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.60.0
+
+- Every .bat file swisstool writes is now plain English text and no longer starts with chcp 65001 >nul.
+- Letters outside English are now written as their English equivalents, such as a curly quote as a straight one.
+- Remove "Ask Copilot" From Context Menu and Disable access to the browser's language list now use straight quotes.
+- T2-ADDITIONALS.bat now keeps the setting name above a command whose key or value name is a GUID, a user SID or a number.
+- A command that names a service by a wrong name is now compared with the Tier 2 script as the service it means.
+- Delete the dmwappushsvc telemetry service now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Delete Keylogger and Telemetry for the Diagnostics Tracking Service now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Microsoft OneDrive for the OneSyncSvc_Session1 service now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Disabling un-needed Services... for the TapiSvr service now goes to T2-Conflicts.bat instead of T2-MERGED.bat and T2-ADDITIONALS.bat.
+
 ## 1.59.0
 
 - T2-ADDITIONALS.bat now holds the commands alone, without the setting name above each one, while T2-MERGED.bat keeps the setting names.

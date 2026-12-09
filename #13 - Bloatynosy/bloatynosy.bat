@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Remove Give Access To from Context Menu
 reg delete "HKEY_CLASSES_ROOT\*\shellex\ContextMenuHandlers\Sharing" /f
 # Remove Give Access To from Context Menu

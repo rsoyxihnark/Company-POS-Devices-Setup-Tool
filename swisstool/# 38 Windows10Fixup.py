@@ -462,7 +462,7 @@ def tag(name):
 
 
 def extract(data):
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, command, notes in settings(data):
         bat += [tag(name), command] + notes
     return {"windows10fixup.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

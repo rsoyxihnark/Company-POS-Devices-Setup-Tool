@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Restore telemetry
 reg delete "HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\DataCollection" /v "AllowTelemetry" /f
 # Restore delivery optimization

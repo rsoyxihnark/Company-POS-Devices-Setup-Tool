@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Disable Sharing Wizard
 reg delete "HKEY_CLASSES_ROOT\*\shellex\ContextMenuHandlers\ModernSharing" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the program builds its HKCR drive with a broken New-PSDrive line, so PowerShell finds no such drive and deletes nothing

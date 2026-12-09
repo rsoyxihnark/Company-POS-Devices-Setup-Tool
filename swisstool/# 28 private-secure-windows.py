@@ -534,7 +534,7 @@ def tag(names):
 
 
 def extract(data):
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for names, line, notes in settings(data):
         bat += [tag(names), line] + notes
     return {"private_secure_windows.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

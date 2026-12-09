@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Enable Edge PDF
 reg delete "HKEY_CLASSES_ROOT\.pdf" /v "NoOpenWith" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: the Enable Edge PDF script uses the HKCR drive without making it, so on its own PowerShell finds no such drive and writes nothing here

@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Disabling MSDT-URL protocol
 reg delete "HKEY_CLASSES_ROOT\ms-msdt" /f
 # Disabling OneDrive

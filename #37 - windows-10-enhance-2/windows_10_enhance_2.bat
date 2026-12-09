@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Settings ^> Privacy ^> General ^> Let apps use advertising ID... =^> Off; Settings ^> Privacy ^> General ^> Let apps use my advertising ID... =^> Off
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo" /f
 # Settings ^> Personalization ^> Lock screen ^> Background =^> Picture

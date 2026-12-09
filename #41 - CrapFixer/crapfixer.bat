@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Reduce Menu Show Delay
 reg add "HKEY_CURRENT_USER\Control Panel\Desktop" /v "MenuShowDelay" /t REG_SZ /d "10" /f
 # Enable Classic Context Menus

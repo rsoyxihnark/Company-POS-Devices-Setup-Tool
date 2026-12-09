@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Replace Photo with Legacy Image Viewer
 reg add "HKEY_CLASSES_ROOT\Applications\photoviewer.dll\shell\open" /v "MuiVerb" /t REG_SZ /d "@photoviewer.dll,-3043" /f
 # EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: WinPurify writes 0001.reg as a single line, so regedit imports none of it

@@ -96,7 +96,7 @@ def notes(line):
 
 
 def extract(data):
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, line in settings(data):
         bat += [tag(name), line] + notes(line)
     return {"windows_10_hardening.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

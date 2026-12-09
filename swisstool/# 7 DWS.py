@@ -327,7 +327,7 @@ def extract(data):
     for event in events(exe, loaded, "ButtonDisableWindowsUpdate_Click", ()):
         update += translate(event, data_, exe, loaded)
     blocks["Disable Windows Update"] = update
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name in sorted(blocks, key=lambda item: item.strip().lower()):
         for line in blocks[name]:
             if not line.startswith(TAG):

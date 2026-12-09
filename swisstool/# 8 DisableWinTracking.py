@@ -301,7 +301,7 @@ def extract(data):
     util = found["dwt_util"]
     panel = function(function(found["dwt"], "MainPanel"), "__init__")
     go = function(function(found["dwt"], "MainPanel"), "go")
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for setting, choice, unreachable, target, args in settings(go, labels(panel)):
         lines = []
         if target in SKIPPED:

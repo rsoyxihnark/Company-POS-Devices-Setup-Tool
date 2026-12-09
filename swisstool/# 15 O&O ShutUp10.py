@@ -415,7 +415,7 @@ def command(key, action):
 
 
 def extract(data):
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for item in settings(data):
         for key, action in item["keys"]:
             line = command(key, action)

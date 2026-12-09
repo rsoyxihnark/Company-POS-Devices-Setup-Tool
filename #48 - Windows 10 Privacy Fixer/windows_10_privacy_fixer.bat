@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Checking Advert Info....
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo" /v "Id" /f
 

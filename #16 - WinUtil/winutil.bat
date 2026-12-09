@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # File Explorer Automatic Folder Discovery - Disable
 reg delete "HKEY_CURRENT_USER\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\BagMRU" /f
 # File Explorer Automatic Folder Discovery - Disable

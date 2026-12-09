@@ -1113,7 +1113,7 @@ def tag(name):
 
 
 def extract(data):
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, line, notes in settings(data):
         bat += [tag(name), line] + notes
     return {"optimize_offline.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

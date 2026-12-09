@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Don't Share Lang List
 reg add "HKEY_CURRENT_USER\Control Panel\International\User Profile" /v "HttpAcceptLanguageOptOut" /t REG_DWORD /d "1" /f
 # Don't Sync Messages (user)

@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # HideShareMenu
 reg delete "HKEY_CLASSES_ROOT\*\shellex\ContextMenuHandlers\ModernSharing" /f
 # HideGiveAccessToMenu

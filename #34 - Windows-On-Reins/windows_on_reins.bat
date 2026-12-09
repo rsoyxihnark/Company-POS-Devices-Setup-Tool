@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Clearing subscriptions
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\Subscriptions" /f
 # Clearing suggested apps

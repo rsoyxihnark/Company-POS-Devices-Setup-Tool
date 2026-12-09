@@ -80,7 +80,7 @@ def tag(name):
 
 
 def extract(data):
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, line, notes in settings(data):
         if name is None:
             raise ValueError("the Windows 10 Privacy Guide gives a command with no heading above it: " + line[:80])

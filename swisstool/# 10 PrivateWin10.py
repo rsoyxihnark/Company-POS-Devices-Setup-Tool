@@ -212,7 +212,7 @@ def extract(data):
     found = program(data)
     if not found:
         raise ValueError("this file holds no PrivateWin10 program")
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for setting in settings(*found):
         if setting["kind"] not in SKIPPED:
             bat += [tag(setting["name"]), command(setting)]

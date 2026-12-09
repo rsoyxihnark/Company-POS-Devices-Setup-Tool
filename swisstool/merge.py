@@ -208,7 +208,7 @@ def build(found=None, table=None, order=None):
     groups = {}
     for row in found:
         groups.setdefault(target(row.command), []).append(row)
-    merged, conflicts, missing, used = [swisstool.CODE_PAGE], [swisstool.CODE_PAGE] + STOP, set(), set()
+    merged, conflicts, missing, used = [], list(STOP), set(), set()
     links = covered(groups)
     done = set()
     for spot in sorted(groups, key=lambda key: (key[0], key[1] or "")):

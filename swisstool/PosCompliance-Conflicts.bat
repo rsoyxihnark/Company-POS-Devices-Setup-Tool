@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Every value below is one the programs disagree on, so this file stops here until each one is settled by hand
 exit /b 1
 

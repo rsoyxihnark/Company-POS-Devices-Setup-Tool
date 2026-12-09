@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Always show *.url suffixes
 reg delete "HKEY_CLASSES_ROOT\InternetShortcut" /v "NeverShowExt" /f
 # Always show *.lnk suffixes

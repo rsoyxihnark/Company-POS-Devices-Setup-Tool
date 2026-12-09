@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Removing Telemetry and other unnecessary services
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /f
 # Removing Windows defender

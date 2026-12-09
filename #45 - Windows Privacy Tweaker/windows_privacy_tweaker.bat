@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # TIPC
 reg add "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Input\TIPC" /v "Enabled" /t REG_DWORD /d "0" /f
 # HandWriting Data Sharing

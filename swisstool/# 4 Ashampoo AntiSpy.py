@@ -205,7 +205,7 @@ def extract(data):
         for shown in item["names"]:
             if english.get(shown, shown) not in names:
                 names.append(english.get(shown, shown))
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for key in sorted(registry):
         line, names = registry[key]
         bat += tag(names)

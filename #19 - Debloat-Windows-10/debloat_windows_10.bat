@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # optimize-user-interface
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{088e3905-0323-4b02-9826-5d99428e115f}" /f
 # optimize-user-interface

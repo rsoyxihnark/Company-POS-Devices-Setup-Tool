@@ -102,7 +102,7 @@ def extract(data):
     settings = {}
     for text in found:
         sections(text, settings)
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, setting in settings.items():
         items = entries(setting)
         if not items:

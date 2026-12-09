@@ -665,7 +665,7 @@ def tag(name):
 
 
 def extract(data):
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, lines in settings(data):
         for line, notes in lines:
             bat += [tag(name), line] + notes

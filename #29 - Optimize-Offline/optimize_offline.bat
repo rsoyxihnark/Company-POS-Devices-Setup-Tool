@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Remove New Bitmap from Context Menu
 reg delete "HKEY_CLASSES_ROOT\.bmp\ShellNew" /f
 # Remove New Contact from Context Menu

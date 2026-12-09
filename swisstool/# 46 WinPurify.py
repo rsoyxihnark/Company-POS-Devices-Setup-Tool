@@ -367,7 +367,7 @@ def extract(data):
     if exe is None:
         raise ValueError("this file holds no WinPurify program swisstool knows")
     loaded = Program(exe)
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, function in loaded.switches():
         for line, notes in commands(loaded.run(function)):
             bat += [tag(name), line] + notes

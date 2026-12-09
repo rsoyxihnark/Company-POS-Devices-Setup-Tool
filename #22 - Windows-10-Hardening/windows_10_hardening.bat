@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Privacy - Delete, or disable, unneeded services.
 reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /f
 # Privacy - Delete, or disable, unneeded services.

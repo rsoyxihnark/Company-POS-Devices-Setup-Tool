@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Let websites provide locally relevant content by accessing my language list
 reg add "HKEY_CURRENT_USER\Control Panel\International\User Profile" /v "HttpAcceptLanguageOptOut" /t REG_DWORD /d "1" /f
 # Messaging cloud sync

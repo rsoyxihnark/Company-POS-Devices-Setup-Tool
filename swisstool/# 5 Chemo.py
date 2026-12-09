@@ -194,7 +194,7 @@ def extract(data):
     if loaded is None:
         raise ValueError("this file holds no Chemo treatments")
     found = [entry for entry in treatments(data, loaded) if entry.get("name")]
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for entry in sorted(found, key=lambda item: item["name"].lower()):
         for owner, args in entry["settings"]:
             for line in lines_for(owner, args):

@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Restore "Windows Photo Viewer"
 reg add "HKEY_CLASSES_ROOT\Applications\photoviewer.dll\shell\open" /v "MuiVerb" /t REG_SZ /d "@photoviewer.dll,-3043" /f
 # Restore "Windows Photo Viewer"

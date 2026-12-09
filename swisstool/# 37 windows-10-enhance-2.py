@@ -204,7 +204,7 @@ def tag(name):
 
 
 def extract(data):
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, line in settings(data):
         bat += [tag(name), line]
     return {"windows_10_enhance_2.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

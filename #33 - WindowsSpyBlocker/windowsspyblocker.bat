@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Apply Debian NCSI; Apply Firefox NCSI
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet" /v "ActiveDnsProbeContent" /t REG_SZ /d "208.67.222.222" /f
 # Apply Microsoft NCSI

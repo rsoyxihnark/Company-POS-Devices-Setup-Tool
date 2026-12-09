@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Disable updates for other Microsoft products on Windows Update
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Services\7971f918-a847-4430-9279-4a52d1efe18d" /v "RegisteredWithAU" /f
 # Disable installation of the "DevHome" app (option only applies for new Windows logins)

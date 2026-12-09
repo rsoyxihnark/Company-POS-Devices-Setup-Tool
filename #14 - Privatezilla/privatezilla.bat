@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Run Windows10Debloater (Community)
 reg delete "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CloudStore" /f
 # Run Windows10Debloater (Community)

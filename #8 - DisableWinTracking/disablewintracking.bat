@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Clear DiagTrack log; Services
 reg delete "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack" /f
 # Clear DiagTrack log

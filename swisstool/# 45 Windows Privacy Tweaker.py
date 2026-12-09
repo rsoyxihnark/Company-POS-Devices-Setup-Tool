@@ -321,7 +321,7 @@ def extract(data):
     if exe is None:
         raise ValueError("this file holds no Windows Privacy Tweaker program swisstool knows")
     image = Image(exe)
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for group in settings(image):
         for item in group["items"]:
             key, name, line = command(item)

@@ -213,7 +213,7 @@ def extract(data):
     exe, loaded = found
     english = strings(resources(exe, loaded, SETTINGS))
     owned = methods(loaded)
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for group in groups(exe, loaded, owned):
         for name, target, args in items(exe, loaded, body(exe, loaded, group), english):
             if target in SKIPPED:

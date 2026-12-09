@@ -379,7 +379,7 @@ def tag(name):
 
 
 def extract(data):
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for name, line, marks in settings(data):
         bat += [tag(name), line] + marks
     return {"winslap.bat": ("\r\n".join(bat) + "\r\n").encode("utf-8")}

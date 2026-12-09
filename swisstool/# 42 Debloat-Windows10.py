@@ -171,7 +171,7 @@ def number(value):
 class Script:
     def __init__(self, text):
         self.lines = text.replace("\r\n", "\n").split("\n")
-        self.bat = ["chcp 65001 >nul"]
+        self.bat = []
         self.activity = None
         self.made = set()
 

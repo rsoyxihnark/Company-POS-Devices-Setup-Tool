@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Setup Windows Explorer View
 reg delete "HKEY_CLASSES_ROOT\CABFolder\CLSID" /f
 # Removing OneDrive from the Explorer Side Panel.

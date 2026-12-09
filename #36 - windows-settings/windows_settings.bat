@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # REMOVED / DEPRECATED
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\current\device\System" /v "AllowExperimentation" /f
 # REMOVED / DEPRECATED

@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Delete Keylogger and Telemetry
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /f 
 # Delete Keylogger and Telemetry

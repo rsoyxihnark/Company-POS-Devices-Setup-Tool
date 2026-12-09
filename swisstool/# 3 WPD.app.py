@@ -194,7 +194,7 @@ def extract(data):
             continue
         else:
             raise ValueError("unknown WPD switch type %s" % item["Type"])
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for key in sorted(registry):
         line, names = registry[key]
         bat += tag(names)

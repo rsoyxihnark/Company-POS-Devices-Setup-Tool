@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Clear Adobe recent file history
 reg delete "HKEY_CURRENT_USER\Software\Adobe\MediaBrowser\MRU" /f
 # Clear Windows Media Player recent activity history

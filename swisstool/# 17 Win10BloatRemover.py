@@ -599,7 +599,7 @@ def extract(data):
     if found is None:
         raise ValueError("this file holds no Win10BloatRemover source")
     reader = Reader(found)
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for label, made in entries(reader, found):
         for line in operation(reader, made):
             if not line.startswith(GUESS):

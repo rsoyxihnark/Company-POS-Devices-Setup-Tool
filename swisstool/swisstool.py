@@ -1,11 +1,12 @@
 import argparse
 import importlib.util
 import operator
+import unicodedata
 import os
 import re
 import sys
 
-VERSION = "1.59.0"
+VERSION = "1.60.0"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = re.compile(r"^# (\d+) (.+)\.py$")
 
@@ -30,7 +31,6 @@ def folder(client):
     return "#%d - %s" % (client.ID, client.NAME)
 
 
-CODE_PAGE = "chcp 65001 >nul"
 NOTE = "# EVEN THOUGH THERE IS AN INCORRECTION , LEFT AS-IS. INCORRECTION: "
 GUESS = "# NOT TAKEN AS-IS FROM THE PROGRAM, LEFT FOR THE OWNER TO DECIDE: "
 INSANITY = "# INSANITY : "
@@ -69,9 +69,14 @@ LEFT_OUT = {name: re.compile("(?i)" + pattern) for name, pattern in {
     "file permissions": r"\b(icacls|cacls|takeown|attrib)(\.exe)?\s",
     "an icon file": r"\\Shell Icons\b",
     "a loop": r"(^|[\s&|(])for\s+/[a-z]\b",
+    "a code page change": r"(^|[\s&|(;])chcp(\.com)?\b",
 }.items()}
 JOIN = "; "
 INVISIBLE = "[" + "".join(chr(code) for code in (0xAD, 0x200B, 0x200C, 0x200D, 0xFEFF)) + "]"
+ENGLISH = {0x131: "i", 0xDF: "ss", 0xE6: "ae", 0xC6: "AE", 0xF8: "o", 0xD8: "O", 0x142: "l", 0x141: "L", 0x111: "d", 0x110: "D", 0xA0: " ", 0x2026: "..."}
+ENGLISH.update({code: "'" for code in (0x2018, 0x2019, 0x201A, 0x2032)})
+ENGLISH.update({code: '"' for code in (0x201C, 0x201D, 0x201E, 0x2033)})
+ENGLISH.update({code: "-" for code in (0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2212)})
 TYPOS = {
     r"\bHKEY_LOCALMACHINE\b": "HKEY_LOCAL_MACHINE",
     r"\bHKEY_CURRENTUSER\b": "HKEY_CURRENT_USER",
@@ -411,7 +416,7 @@ def units(content):
             found[-1][2].append(line)
         elif line.startswith("# "):
             labels.append(line)
-        elif not line or (line == CODE_PAGE and not found and not labels):
+        elif not line:
             continue
         elif not labels:
             raise ValueError("a command has no setting name above it: " + line[:120])
@@ -447,7 +452,16 @@ def labelled(names, tail=""):
     return lines
 
 
+def english(text):
+    text = unicodedata.normalize("NFKD", re.sub(INVISIBLE, "", text).translate(ENGLISH))
+    text = "".join(letter for letter in text if not unicodedata.combining(letter))
+    if not text.isascii():
+        raise ValueError("swisstool has no English letter for a character in: " + next(line for line in text.split("\n") if not line.isascii())[:120])
+    return text
+
+
 def enforce(content):
+    content = english(content.decode("utf-8")).encode("utf-8")
     kept = []
     for labels, command, notes in units(content):
         command = service(command)
@@ -495,7 +509,7 @@ def enforce(content):
             block.sort(key=lambda unit: unit[0][0].lower())
         if block:
             blocks.append(block)
-    lines = [CODE_PAGE]
+    lines = []
     for number, block in enumerate(blocks):
         if number:
             lines.append("")
@@ -509,6 +523,8 @@ def enforce(content):
 
 
 def breaches(content):
+    if not content.isascii():
+        return ["writes a character outside plain English: " + next(line for line in content.split(b"\n") if not line.isascii()).decode("utf-8", "replace")[:120]]
     try:
         parsed = units(content)
     except ValueError as error:

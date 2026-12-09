@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Hide the "Install" item from the Cabinet (.cab) file context menu (default value)
 reg delete "HKEY_CLASSES_ROOT\CABFolder\Shell\runas" /f
 # Hide the "Extract all" item from the Windows Installer (.msi) context menu (default value)

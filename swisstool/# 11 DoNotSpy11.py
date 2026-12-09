@@ -278,7 +278,7 @@ def extract(data):
     if not found:
         raise ValueError("this file holds no DoNotSpy11 program")
     exe, loaded, english = found
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for line in lines(exe, loaded):
         ident, items = settings(line)
         title = english.get("Tweak_Title_" + ident)

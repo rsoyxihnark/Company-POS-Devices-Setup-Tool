@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Remove Everything; Remove Telemetry Etc
 reg delete "HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules" /v "PeriodInNanoSeconds" /f
 # Some Settings are Managed Fix; Some Settings Are Managed Fix

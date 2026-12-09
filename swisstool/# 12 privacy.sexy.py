@@ -523,7 +523,7 @@ def extract(data):
     found = []
     for action in rules["actions"]:
         scripts(action, found)
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for script in found:
         if FIREWALL.search(script["name"]):
             continue

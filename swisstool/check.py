@@ -164,8 +164,8 @@ def merging():
         problems.append("merge.py does not write each conflicting value under its own merged name and how many clients set it")
     if merged.count("\\z\"") != 1 or "# Shared z\r\nreg add" not in merged:
         problems.append("merge.py does not write a command two programs share once, under one name")
-    start = conflicts.split("\r\n")[:3]
-    if len(start) < 3 or start[0] != swisstool.CODE_PAGE or not start[1].startswith("# ") or start[2] != "exit /b 1":
+    start = conflicts.split("\r\n")[:2]
+    if len(start) < 2 or not start[0].startswith("# ") or start[1] != "exit /b 1":
         problems.append("merge.py does not stop PosCompliance-Conflicts.bat at its start, under one comment line saying why")
     for spot in ("\\tt\"", "\\gg\"", "\\nn\"", "\\vv\""):
         if spot in merged or spot not in conflicts:
@@ -231,6 +231,8 @@ TIER2_SCRIPT = [
     T2_KEY % ("theirs", 1),
     "#" + T2_KEY % ("shut", 1),
     '#reg add "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Sy" /v "Sync" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\dmwappushservice" /v "Start" /t REG_DWORD /d "1" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\TapiSrv" /v "Start" /t REG_DWORD /d "3" /f',
     'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\gone" /f',
     'reg add "HKEY_USERS\\S-1-5-21-1-2-3-1001\\SOFTWARE\\t" /v "user" /t REG_DWORD /d "1" /f',
     'sc config "held" start= demand',
@@ -256,7 +258,10 @@ TIER2_KEPT = [
     'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Dsh" /v "Other" /f',
     'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\DriverSearching\\Other" /f',
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Other" /v "Sync" /t REG_DWORD /d "1" /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FolderDescriptions\\{12D4C69E-24AD-4923-BE19-31321C43A767}" /f',
+    'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Zones\\3" /v "1806" /t REG_DWORD /d "0" /f',
 ]
+TIER2_OPAQUE = TIER2_KEPT[-2:]
 TIER2_ELSEWHERE = [
     'reg add "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Sy\\Recommended" /v "Sync" /t REG_DWORD /d "1" /f',
     'reg add "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Sy" /v "Sync" /t REG_DWORD /d "0" /f',
@@ -277,6 +282,8 @@ TIER2_AGAINST = [
     'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\Microsoft\\Dsh" /v "AllowNewsAndInterests" /f',
     'reg delete "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\DriverSearching" /f',
     'reg delete "HKEY_CURRENT_USER\\Control Panel\\Keyboard" /va /f',
+    'reg delete "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\dmwappushsvc" /f',
+    'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\TapiSvr" /v "Start" /t REG_DWORD /d "4" /f',
 ]
 TIER2_INSANE = [
     'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard" /v "Unlocked" /t REG_DWORD /d "1" /f',
@@ -556,10 +563,18 @@ def tiering():
     part = merged[len(theirs):].decode("utf-8")
     additions = files[tier2.ADDITIONALS].decode("utf-8")
     below = merged[len(tier2.joined(theirs)):]
-    if files[tier2.ADDITIONALS] != tier2.uncommented(below) or "\r\n".join(TIER2_SCRIPT[:3]) in additions:
+    if files[tier2.ADDITIONALS] != tier2.plain(below) or "\r\n".join(TIER2_SCRIPT[:3]) in additions:
         problems.append("tier2.py does not write T2-ADDITIONALS.bat as the commands of ours below the Tier 2 script in T2-MERGED.bat")
-    if any(line.startswith("#") for line in additions.split("\r\n")):
-        problems.append("tier2.py writes comment lines into T2-ADDITIONALS.bat")
+    rows = additions.split("\r\n")
+    for number, line in enumerate(rows):
+        if line and not line.startswith("#"):
+            named = number > 0 and rows[number - 1].startswith("# ") and not rows[number - 1].startswith((swisstool.NOTE, swisstool.GUESS, swisstool.INSANITY))
+            if named != tier2.opaque(line):
+                problems.append("tier2.py %s the setting name above this command in T2-ADDITIONALS.bat: %s" % ("keeps" if named else "drops", line[:120]))
+    for command in TIER2_OPAQUE + [T2_KEY % ("new", 1)]:
+        named = command in rows and rows[rows.index(command) - 1].startswith("# Sample")
+        if named != (command in TIER2_OPAQUE):
+            problems.append("tier2.py does not tell a command a person can read from one whose key or value name is a GUID, a SID or a number: " + command[:120])
     if not any(line.startswith("# Sample") for line in below.decode("utf-8").split("\r\n")):
         problems.append("tier2.py leaves the setting names out of the commands of ours in T2-MERGED.bat")
     for command in TIER2_KEPT:
@@ -600,7 +615,7 @@ def tiering():
         problems.append("the INSANITY list in tier2.py does not tell the known insane commands from the sane ones")
     if TIER2_SCRIPT[-2] in part or TIER2_SCRIPT[-2] in conflicts:
         problems.append("tier2.py writes a command again that the Tier 2 script gives on a key Windows shares, because ours named a registry view")
-    if conflicts.split("\r\n")[:3] != [swisstool.CODE_PAGE] + tier2.STOP:
+    if conflicts.split("\r\n")[:2] != tier2.STOP:
         problems.append("tier2.py does not stop T2-Conflicts.bat at its start, under one comment line saying why")
     return problems
 
@@ -618,10 +633,10 @@ def tiered(original):
         if command.strip() in lines:
             problems.append("swisstool/%s repeats a line the Tier 2 script already has: %s" % (tier2.MERGED, command[:120]))
     additions = read(os.path.join(tier2.HERE, tier2.ADDITIONALS))
-    if additions != tier2.uncommented(part):
+    if additions != tier2.plain(part):
         problems.append("swisstool/%s is not exactly the commands below the Tier 2 script in %s, without their comment lines" % (tier2.ADDITIONALS, tier2.MERGED))
     conflicts = read(os.path.join(tier2.HERE, tier2.CONFLICTS)).decode("utf-8")
-    if conflicts.split("\r\n")[:3] != [swisstool.CODE_PAGE] + tier2.STOP:
+    if conflicts.split("\r\n")[:2] != tier2.STOP:
         problems.append("swisstool/%s does not stop at its start, under one comment line saying why" % tier2.CONFLICTS)
     return problems
 
@@ -638,7 +653,7 @@ def once(content):
 
 def sample(commands, names=None):
     names = names or ["# Sample %d" % number for number in range(len(commands))]
-    lines = [swisstool.CODE_PAGE]
+    lines = []
     for name, command in zip(names, commands):
         lines += [name, command]
     return ("\r\n".join(lines) + "\r\n").encode("utf-8")
@@ -672,9 +687,13 @@ def rules():
     spaced = swisstool.enforce(sample(['sc config "x " start= disabled'])).decode("utf-8")
     if 'reg add "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\x" /v "Start" /t REG_DWORD /d "4" /f' not in spaced:
         problems.append("the rules in swisstool.py do not write a service named with a stray space through the registry")
-    hidden = 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_SZ /d "a' + chr(0x200B) + 'b" /f'
-    if hidden not in swisstool.enforce(sample([hidden])).decode("utf-8"):
+    kept = 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_SZ /d "a  b,%%x" /f'
+    if kept not in swisstool.enforce(sample([kept])).decode("utf-8"):
         problems.append("the rules in swisstool.py change the data of a value instead of writing it as the program has it")
+    foreign = 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_SZ /d "' + "".join(chr(code) for code in (0x47, 0xF6, 0x6C, 0x200B, 0x131, 0x15F, 0x2019)) + '" /f'
+    written = swisstool.enforce(sample([foreign], ["# " + chr(0x15E) + "ifre " + chr(0x201C) + "x" + chr(0x201D)]))
+    if written != b'# Sifre "x"\r\nreg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_SZ /d "Golis\'" /f\r\n' or not swisstool.breaches(sample([foreign])):
+        problems.append("the rules in swisstool.py do not write every letter outside English as its English equivalent")
     cased = ['reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_SZ /d "Deny" /f', 'reg add "HKEY_CURRENT_USER\\SOFTWARE\\x" /v "y" /t REG_SZ /d "deny" /f']
     both = swisstool.enforce(sample(cased)).decode("utf-8")
     if any(command not in both for command in cased):
@@ -705,7 +724,7 @@ def rules():
         if swisstool.enforce(sample([guarded])) != sample([plain]):
             problems.append("the rules in swisstool.py do not write a command plainly once its reg query is taken out: " + plain[:120])
     views = swisstool.enforce(sample([VIEWED + " /reg:32", VIEWED, VIEWED + " /reg:64"]))
-    if views != (swisstool.CODE_PAGE + "\r\n# Sample 0; Sample 1; Sample 2\r\n" + VIEWED + "\r\n").encode("utf-8"):
+    if views != ("# Sample 0; Sample 1; Sample 2\r\n" + VIEWED + "\r\n").encode("utf-8"):
         problems.append("the rules in swisstool.py do not write a value once when commands name it with and without a registry view on a key Windows shares")
     sides = [STATION + "&& " + UNDONE[0], STATION + "|| " + UNDONE[1], STATION + "&& " + UNDONE[1], STATION + "|| " + UNDONE[0].replace('"1"', '"0"')]
     shared = swisstool.enforce(sample(sides, ["# On", "# On", "# Off", "# Off"]))

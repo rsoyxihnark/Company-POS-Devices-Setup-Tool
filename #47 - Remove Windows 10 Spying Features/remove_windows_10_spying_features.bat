@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Remove the following Metro apps:
 reg delete "HKEY_CLASSES_ROOT\Wow6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}" /f
 # Don't let anyone to use AdvertisingID

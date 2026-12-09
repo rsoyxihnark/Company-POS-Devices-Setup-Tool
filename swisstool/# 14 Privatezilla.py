@@ -328,7 +328,7 @@ def extract(data):
     if found is None:
         raise ValueError("this file holds no Privatezilla rule set")
     english = strings(found[LOCALE])
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for path in sorted(found):
         if path.startswith(SETTINGS) and path.endswith(".cs"):
             name, written = setting(found[path].decode("utf-8-sig").replace("\r\n", "\n"), english)

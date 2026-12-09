@@ -146,7 +146,7 @@ def extract(data):
     if found is None:
         raise ValueError("this file holds no CrapFixer tweak database")
     database, words = found
-    bat = ["chcp 65001 >nul"]
+    bat = []
     for tweak in tweaks(database):
         label = tag(words.get("Tweak_Name_" + tweak["name"], tweak["name"]))
         for entry in tweak["entries"]:

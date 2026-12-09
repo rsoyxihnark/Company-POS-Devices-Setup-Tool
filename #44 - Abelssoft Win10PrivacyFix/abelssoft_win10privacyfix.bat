@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # CVE-2022-30190 Security gap
 reg delete "HKEY_CLASSES_ROOT\ms-msdt" /f
 

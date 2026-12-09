@@ -1,4 +1,3 @@
-chcp 65001 >nul
 # Tweaking registry for customization
 reg delete "HKEY_CLASSES_ROOT\*\shellex\ContextMenuHandlers\Sharing" /f
 # Tweaking registry for customization
