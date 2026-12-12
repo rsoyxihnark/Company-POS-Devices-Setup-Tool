@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.61.0
+
+- chemo.bat is now written from Chemo 0.3.2.
+- Skip the lock screen is no longer in chemo.bat, because Chemo 0.3.2 no longer has that setting.
+- Turn off system sounds from Chemo now also turns off notification sounds.
+- Turn off system sounds for notification sounds now reaches PosCompliance-MERGED.bat, T2-MERGED.bat and T2-ADDITIONALS.bat.
+- Skip the lock screen in PosCompliance-Conflicts.bat is now set by 10 clients instead of 11, as Chemo 0.3.2 no longer sets it.
+
 ## 1.60.2
 
 - swisstool now writes a misspelled key or value name exactly as the program has it, unless that address could never exist.

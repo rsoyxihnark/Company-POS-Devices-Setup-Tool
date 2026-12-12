@@ -2438,7 +2438,6 @@ NAMES = {
         "Don't use Lock Screen",
         "Lock Screen - Disable",
         "Lock-Screen",
-        "Skip the lock screen",
     ): "Skip the lock screen",
     (
         "Adding privacy settings in registry...",
